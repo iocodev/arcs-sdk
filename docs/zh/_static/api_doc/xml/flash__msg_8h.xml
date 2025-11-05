@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="flash__msg_8h" kind="file" language="C++">
+    <compoundname>flash_msg.h</compoundname>
+    <includedby refid="arcs__flash_8c" local="yes">components/flash/arcs_flash.c</includedby>
+    <includedby refid="flash__msg_8c" local="yes">components/flash/flash_msg.c</includedby>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/flash/arcs_flash.c</label>
+        <link refid="arcs__flash_8c"/>
+      </node>
+      <node id="3">
+        <label>components/flash/flash_msg.c</label>
+        <link refid="flash__msg_8c"/>
+      </node>
+      <node id="1">
+        <label>components/flash/flash_msg.h</label>
+        <link refid="flash__msg_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="flash__msg_8h_1a5b746550ec97311fa363976decbc7ba8" prot="public" static="no">
+        <name>CMD_FLASH_INIT</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/flash/flash_msg.h" line="4" column="9" bodyfile="components/flash/flash_msg.h" bodystart="4" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="flash__msg_8h_1a8e8012f3c6456953477b2618a2caf429" prot="public" static="no">
+        <name>CMD_FLASH_WRITE</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/flash/flash_msg.h" line="5" column="9" bodyfile="components/flash/flash_msg.h" bodystart="5" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="flash__msg_8h_1ab53282917cb8a19581be60d73f1513e2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int flash_msg_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>flash_msg_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/flash/flash_msg.h" line="7" column="5" bodyfile="components/flash/flash_msg.c" bodystart="112" bodyend="127" declfile="components/flash/flash_msg.h" declline="7" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="flash__msg_8h_1af0b49ab2336d12e0f1917b24c4099119" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int flash_msg_send</definition>
+        <argsstring>(uint8_t cmd)</argsstring>
+        <name>flash_msg_send</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>cmd</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/flash/flash_msg.h" line="8" column="5" declfile="components/flash/flash_msg.h" declline="8" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="flash__msg_8h_1a7a724b7b53a2b4156c7b0542e15d1c06" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int flash_set_flash_flag</definition>
+        <argsstring>(void)</argsstring>
+        <name>flash_set_flash_flag</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/flash/flash_msg.h" line="9" column="5" declfile="components/flash/flash_msg.h" declline="9" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>FLASH_MSG_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>FLASH_MSG_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4" refid="flash__msg_8h_1a5b746550ec97311fa363976decbc7ba8" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CMD_FLASH_INIT<sp/><sp/><sp/><sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5" refid="flash__msg_8h_1a8e8012f3c6456953477b2618a2caf429" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CMD_FLASH_WRITE<sp/><sp/><sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="flash__msg_8h_1ab53282917cb8a19581be60d73f1513e2" kindref="member">flash_msg_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="flash__msg_8h_1af0b49ab2336d12e0f1917b24c4099119" kindref="member">flash_msg_send</ref>(uint8_t<sp/>cmd);</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="flash__msg_8h_1a7a724b7b53a2b4156c7b0542e15d1c06" kindref="member">flash_set_flash_flag</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/flash/flash_msg.h"/>
+  </compounddef>
+</doxygen>

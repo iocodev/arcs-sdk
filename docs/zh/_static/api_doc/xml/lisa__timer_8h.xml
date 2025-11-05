@@ -1,0 +1,388 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__timer_8h" kind="file" language="C++">
+    <compoundname>lisa_timer.h</compoundname>
+    <includes local="yes">FreeRTOS.h</includes>
+    <includes local="no">timers.h</includes>
+    <includes local="no">stdbool.h</includes>
+    <includes refid="lisa__err_8h" local="no">lisa_err.h</includes>
+    <includedby refid="lisa__timer_8c" local="yes">components/lisa_porting/os/lisa_timer.c</includedby>
+    <incdepgraph>
+      <node id="4">
+        <label>stdbool.h</label>
+      </node>
+      <node id="5">
+        <label>lisa_err.h</label>
+        <link refid="lisa__err_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>stdint.h</label>
+      </node>
+      <node id="3">
+        <label>timers.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/os/inc/lisa_timer.h</label>
+        <link refid="lisa__timer_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>lisa_typedef.h</label>
+        <link refid="lisa__typedef_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>FreeRTOS.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/lisa_porting/os/lisa_timer.c</label>
+        <link refid="lisa__timer_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/os/inc/lisa_timer.h</label>
+        <link refid="lisa__timer_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structlisa__timer__t" prot="public">lisa_timer_t</innerclass>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="lisa__timer_8h_1a6d4027abcf0dd36230daf3807373cea8" prot="public" static="no">
+        <type>void(*</type>
+        <definition>typedef void(* lisa_timercb_t) (void *arg)</definition>
+        <argsstring>)(void *arg)</argsstring>
+        <name>lisa_timercb_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_timer.h" line="9" column="9" bodyfile="components/lisa_porting/os/inc/lisa_timer.h" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__timer_8h_1a0b5dd4e5f425fb90203a1d28131ea923" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref> *</type>
+        <definition>lisa_timer_t* lisa_timer_create</definition>
+        <argsstring>(uint32_t period_ms, lisa_timercb_t cb, void *arg)</argsstring>
+        <name>lisa_timer_create</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>period_ms</declname>
+        </param>
+        <param>
+          <type><ref refid="lisa__timer_8h_1a6d4027abcf0dd36230daf3807373cea8" kindref="member">lisa_timercb_t</ref></type>
+          <declname>cb</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>arg</declname>
+        </param>
+        <briefdescription>
+<para>定时器创建 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cb</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回调函数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回调参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>period_ms</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>时间 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>句柄 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_timer.h" line="25" column="14" bodyfile="components/lisa_porting/os/lisa_timer.c" bodystart="21" bodyend="41" declfile="components/lisa_porting/os/inc/lisa_timer.h" declline="25" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__timer_8h_1a55aa44e83f0a409ac8a25f6b9b9c29ff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_timer_delete</definition>
+        <argsstring>(lisa_timer_t *timer)</argsstring>
+        <name>lisa_timer_delete</name>
+        <param>
+          <type><ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref> *</type>
+          <declname>timer</declname>
+        </param>
+        <briefdescription>
+<para>定时器销毁 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_timer.h" line="31" column="12" bodyfile="components/lisa_porting/os/lisa_timer.c" bodystart="43" bodyend="55" declfile="components/lisa_porting/os/inc/lisa_timer.h" declline="31" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__timer_8h_1a0481f3757366a261bcd9f9f119c779f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_timer_start</definition>
+        <argsstring>(lisa_timer_t *timer)</argsstring>
+        <name>lisa_timer_start</name>
+        <param>
+          <type><ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref> *</type>
+          <declname>timer</declname>
+        </param>
+        <briefdescription>
+<para>定时器开始 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_timer.h" line="38" column="12" bodyfile="components/lisa_porting/os/lisa_timer.c" bodystart="57" bodyend="67" declfile="components/lisa_porting/os/inc/lisa_timer.h" declline="38" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__timer_8h_1abe336d31c60ec33e0253faf35472dd00" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_timer_stop</definition>
+        <argsstring>(lisa_timer_t *timer)</argsstring>
+        <name>lisa_timer_stop</name>
+        <param>
+          <type><ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref> *</type>
+          <declname>timer</declname>
+        </param>
+        <briefdescription>
+<para>定时器停止 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_timer.h" line="45" column="12" bodyfile="components/lisa_porting/os/lisa_timer.c" bodystart="69" bodyend="79" declfile="components/lisa_porting/os/inc/lisa_timer.h" declline="45" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__timer_8h_1a588732c67c4ad18a1920ecae3ad99fe8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_timer_change_period</definition>
+        <argsstring>(lisa_timer_t *timer, uint32_t period_ms)</argsstring>
+        <name>lisa_timer_change_period</name>
+        <param>
+          <type><ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref> *</type>
+          <declname>timer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>period_ms</declname>
+        </param>
+        <briefdescription>
+<para>定时器改变时间 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_timer.h" line="52" column="12" bodyfile="components/lisa_porting/os/lisa_timer.c" bodystart="81" bodyend="91" declfile="components/lisa_porting/os/inc/lisa_timer.h" declline="52" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__timer_8h_1ab5b2e6552233e5f55a095d722d36beff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t lisa_timer_remain_time</definition>
+        <argsstring>(lisa_timer_t *timer)</argsstring>
+        <name>lisa_timer_remain_time</name>
+        <param>
+          <type><ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref> *</type>
+          <declname>timer</declname>
+        </param>
+        <briefdescription>
+<para>定时器超时剩余时间 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>剩余超时时间, ms </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_timer.h" line="59" column="10" bodyfile="components/lisa_porting/os/lisa_timer.c" bodystart="93" bodyend="105" declfile="components/lisa_porting/os/inc/lisa_timer.h" declline="59" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__timer_8h_1a32aad8ddf730da1fc23be5c693357fc3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool lisa_timer_isactive</definition>
+        <argsstring>(lisa_timer_t *timer)</argsstring>
+        <name>lisa_timer_isactive</name>
+        <param>
+          <type><ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref> *</type>
+          <declname>timer</declname>
+        </param>
+        <briefdescription>
+<para>定时器是否有效 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_timer.h" line="66" column="6" bodyfile="components/lisa_porting/os/lisa_timer.c" bodystart="107" bodyend="115" declfile="components/lisa_porting/os/inc/lisa_timer.h" declline="66" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__timer_8h_1a5b94f6a003472a7aed107ba76d3db30a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_timer_reset</definition>
+        <argsstring>(lisa_timer_t *timer)</argsstring>
+        <name>lisa_timer_reset</name>
+        <param>
+          <type><ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref> *</type>
+          <declname>timer</declname>
+        </param>
+        <briefdescription>
+<para>定时器重新启动 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>timer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para></para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_timer.h" line="73" column="12" bodyfile="components/lisa_porting/os/lisa_timer.c" bodystart="117" bodyend="125" declfile="components/lisa_porting/os/inc/lisa_timer.h" declline="73" declcolumn="12"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LISA_OS_TIMER__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_OS_TIMER__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;FreeRTOS.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;timers.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="lisa__err_8h" kindref="compound">lisa_err.h</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="lisa__timer_8h_1a6d4027abcf0dd36230daf3807373cea8" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>void<sp/>(*<ref refid="lisa__timer_8h_1a6d4027abcf0dd36230daf3807373cea8" kindref="member">lisa_timercb_t</ref>)(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*arg);</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="structlisa__timer__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="12" refid="structlisa__timer__t_1a1f59e6658ce08ab953ef57b058ef45e6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>TimerHandle_t<sp/><ref refid="structlisa__timer__t_1a1f59e6658ce08ab953ef57b058ef45e6" kindref="member">handle</ref>;</highlight></codeline>
+<codeline lineno="13" refid="structlisa__timer__t_1a6f1290a38753c4cf08ff7fd516fe9541" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__timer_8h_1a6d4027abcf0dd36230daf3807373cea8" kindref="member">lisa_timercb_t</ref><sp/><ref refid="structlisa__timer__t_1a6f1290a38753c4cf08ff7fd516fe9541" kindref="member">cb</ref>;</highlight></codeline>
+<codeline lineno="14" refid="structlisa__timer__t_1ae400a4ebe7d01fe7f7eba00db2735c24" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structlisa__timer__t_1ae400a4ebe7d01fe7f7eba00db2735c24" kindref="member">period_ms</ref>;</highlight></codeline>
+<codeline lineno="15" refid="structlisa__timer__t_1ab7cee17bd609f88cd4352d2907254ebd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structlisa__timer__t_1ab7cee17bd609f88cd4352d2907254ebd" kindref="member">usr_arg</ref>;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal">}<sp/><ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref>;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref><sp/>*<ref refid="lisa__timer_8h_1a0b5dd4e5f425fb90203a1d28131ea923" kindref="member">lisa_timer_create</ref>(uint32_t<sp/>period_ms,<sp/><ref refid="lisa__timer_8h_1a6d4027abcf0dd36230daf3807373cea8" kindref="member">lisa_timercb_t</ref><sp/>cb,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*arg);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__timer_8h_1a55aa44e83f0a409ac8a25f6b9b9c29ff" kindref="member">lisa_timer_delete</ref>(<ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref><sp/>*timer);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__timer_8h_1a0481f3757366a261bcd9f9f119c779f6" kindref="member">lisa_timer_start</ref>(<ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref><sp/>*timer);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__timer_8h_1abe336d31c60ec33e0253faf35472dd00" kindref="member">lisa_timer_stop</ref>(<ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref><sp/>*timer);</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__timer_8h_1a588732c67c4ad18a1920ecae3ad99fe8" kindref="member">lisa_timer_change_period</ref>(<ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref><sp/>*timer,<sp/>uint32_t<sp/>period_ms);</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal">uint32_t<sp/><ref refid="lisa__timer_8h_1ab5b2e6552233e5f55a095d722d36beff" kindref="member">lisa_timer_remain_time</ref>(<ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref><sp/>*timer);</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="lisa__timer_8h_1a32aad8ddf730da1fc23be5c693357fc3" kindref="member">lisa_timer_isactive</ref>(<ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref><sp/>*timer);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__timer_8h_1a5b94f6a003472a7aed107ba76d3db30a" kindref="member">lisa_timer_reset</ref>(<ref refid="structlisa__timer__t" kindref="compound">lisa_timer_t</ref><sp/>*timer);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//__LISA_OS_TIMER__</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_porting/os/inc/lisa_timer.h"/>
+  </compounddef>
+</doxygen>

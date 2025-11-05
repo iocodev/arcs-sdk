@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="ov9655_8h" kind="file" language="C++">
+    <compoundname>ov9655.h</compoundname>
+    <includes refid="sensor_8h" local="yes">sensor.h</includes>
+    <includedby refid="ov9655_8c" local="yes">components/camera/sensors/src/ov9655.c</includedby>
+    <incdepgraph>
+      <node id="4">
+        <label>stdbool.h</label>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="6">
+        <label>log_print.h</label>
+      </node>
+      <node id="1">
+        <label>components/camera/sensors/inc/ov9655.h</label>
+        <link refid="ov9655_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>systick.h</label>
+      </node>
+      <node id="2">
+        <label>sensor.h</label>
+        <link refid="sensor_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/camera/sensors/src/ov9655.c</label>
+        <link refid="ov9655_8c"/>
+      </node>
+      <node id="1">
+        <label>components/camera/sensors/inc/ov9655.h</label>
+        <link refid="ov9655_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="ov9655_8h_1a661c9d46dcc6432a8d982702a4875e09" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int ov9655_detect</definition>
+        <argsstring>(int slv_addr, sensor_id_t *id)</argsstring>
+        <name>ov9655_detect</name>
+        <param>
+          <type>int</type>
+          <declname>slv_addr</declname>
+        </param>
+        <param>
+          <type><ref refid="structsensor__id__t" kindref="compound">sensor_id_t</ref> *</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Detect sensor pid. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>slv_addr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SCCB address </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Detection result </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>0: Can&apos;t detect this sensor Nonzero: This sensor has been detected </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov9655.h" line="16" column="5" bodyfile="components/camera/sensors/src/ov9655.c" bodystart="321" bodyend="348" declfile="components/camera/sensors/inc/ov9655.h" declline="16" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="ov9655_8h_1a6ea6c3f135584cdb75bac46deb1657ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int ov9655_init</definition>
+        <argsstring>(sensor_t *sensor)</argsstring>
+        <name>ov9655_init</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <briefdescription>
+<para>initialize sensor function pointers </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sensor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>pointer of sensor </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Always 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov9655.h" line="25" column="5" bodyfile="components/camera/sensors/src/ov9655.c" bodystart="351" bodyend="395" declfile="components/camera/sensors/inc/ov9655.h" declline="25" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*<sp/>Define<sp/>to<sp/>prevent<sp/>recursive<sp/>inclusion<sp/>-------------------------------------*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>__OV9655_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__OV9655_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="sensor_8h" kindref="compound">sensor.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ov9655_8h_1a661c9d46dcc6432a8d982702a4875e09" kindref="member">ov9655_detect</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>slv_addr,<sp/><ref refid="structsensor__id__t" kindref="compound">sensor_id_t</ref><sp/>*</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ov9655_8h_1a6ea6c3f135584cdb75bac46deb1657ef" kindref="member">ov9655_init</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>__OV9655_H<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
+    </programlisting>
+    <location file="components/camera/sensors/inc/ov9655.h"/>
+  </compounddef>
+</doxygen>

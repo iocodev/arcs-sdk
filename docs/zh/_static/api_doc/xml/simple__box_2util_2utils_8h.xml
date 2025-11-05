@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="simple__box_2util_2utils_8h" kind="file" language="C++">
+    <compoundname>utils.h</compoundname>
+    <includes local="no">stddef.h</includes>
+    <includedby refid="cd_8c" local="yes">components/simple_box/cd.c</includedby>
+    <includedby refid="cp_8c" local="yes">components/simple_box/cp.c</includedby>
+    <includedby refid="ls_8c" local="yes">components/simple_box/ls.c</includedby>
+    <includedby refid="mkdir_8c" local="yes">components/simple_box/mkdir.c</includedby>
+    <includedby refid="pwd_8c" local="yes">components/simple_box/pwd.c</includedby>
+    <includedby refid="rm_8c" local="yes">components/simple_box/rm.c</includedby>
+    <includedby refid="touch_8c" local="yes">components/simple_box/touch.c</includedby>
+    <includedby refid="utils_8c" local="yes">components/simple_box/util/utils.c</includedby>
+    <incdepgraph>
+      <node id="2">
+        <label>stddef.h</label>
+      </node>
+      <node id="1">
+        <label>components/simple_box/util/utils.h</label>
+        <link refid="simple__box_2util_2utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="5">
+        <label>components/simple_box/mkdir.c</label>
+        <link refid="mkdir_8c"/>
+      </node>
+      <node id="6">
+        <label>components/simple_box/pwd.c</label>
+        <link refid="pwd_8c"/>
+      </node>
+      <node id="2">
+        <label>components/simple_box/cd.c</label>
+        <link refid="cd_8c"/>
+      </node>
+      <node id="3">
+        <label>components/simple_box/cp.c</label>
+        <link refid="cp_8c"/>
+      </node>
+      <node id="8">
+        <label>components/simple_box/touch.c</label>
+        <link refid="touch_8c"/>
+      </node>
+      <node id="4">
+        <label>components/simple_box/ls.c</label>
+        <link refid="ls_8c"/>
+      </node>
+      <node id="7">
+        <label>components/simple_box/rm.c</label>
+        <link refid="rm_8c"/>
+      </node>
+      <node id="9">
+        <label>components/simple_box/util/utils.c</label>
+        <link refid="utils_8c"/>
+      </node>
+      <node id="1">
+        <label>components/simple_box/util/utils.h</label>
+        <link refid="simple__box_2util_2utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="simple__box_2util_2utils_8h_1a5facee44a8e095f28ee99a1e68e2d9f0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int convert_to_absolute_path</definition>
+        <argsstring>(const char *path, char *full_path, size_t size)</argsstring>
+        <name>convert_to_absolute_path</name>
+        <param>
+          <type>const char *</type>
+          <declname>path</declname>
+        </param>
+        <param>
+          <type>char *</type>
+          <declname>full_path</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>将相对路径转换为绝对路径 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输入路径，可能是相对路径或绝对路径 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>full_path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出缓冲区，存放转换后的绝对路径 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>输出缓冲区大小 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>int 0成功，非0失败 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/simple_box/util/utils.h" line="23" column="5" bodyfile="components/simple_box/util/utils.c" bodystart="26" bodyend="71" declfile="components/simple_box/util/utils.h" declline="23" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(c)<sp/>2025,<sp/>LISTENAI</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/>SPDX-License-Identifier:<sp/>Apache-2.0</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;C&quot;</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stddef.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="simple__box_2util_2utils_8h_1a5facee44a8e095f28ee99a1e68e2d9f0" kindref="member">convert_to_absolute_path</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*path,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*full_path,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/simple_box/util/utils.h"/>
+  </compounddef>
+</doxygen>

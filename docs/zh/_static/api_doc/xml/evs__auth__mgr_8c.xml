@@ -1,0 +1,469 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="evs__auth__mgr_8c" kind="file" language="C++">
+    <compoundname>evs_auth_mgr.c</compoundname>
+    <includes refid="evs__auth__mgr_8h" local="yes">evs_auth_mgr.h</includes>
+    <includes refid="lisa__evs__auth_8h" local="yes">lisa_evs_auth.h</includes>
+    <includes refid="lisa__semaphore_8h" local="yes">lisa_semaphore.h</includes>
+    <includes refid="lisa__log_8h" local="yes">lisa_log.h</includes>
+    <includes refid="lisa__err_8h" local="yes">lisa_err.h</includes>
+    <includes refid="lisa__typedef_8h" local="yes">lisa_typedef.h</includes>
+    <includes refid="lisa__thread_8h" local="yes">lisa_thread.h</includes>
+    <includes local="no">string.h</includes>
+    <incdepgraph>
+      <node id="10">
+        <label>stdbool.h</label>
+      </node>
+      <node id="8">
+        <label>lisa_err.h</label>
+        <link refid="lisa__err_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>assert.h</label>
+      </node>
+      <node id="4">
+        <label>stdint.h</label>
+      </node>
+      <node id="3">
+        <label>lisa_evs_config.h</label>
+        <link refid="lisa__evs__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c</label>
+        <link refid="evs__auth__mgr_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>evs_auth_mgr.h</label>
+        <link refid="evs__auth__mgr_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>lisa_thread.h</label>
+        <link refid="lisa__thread_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>syslog.h</label>
+      </node>
+      <node id="17">
+        <label>string.h</label>
+      </node>
+      <node id="5">
+        <label>lisa_evs_auth.h</label>
+        <link refid="lisa__evs__auth_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>lisa_semaphore.h</label>
+        <link refid="lisa__semaphore_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>lisa_typedef.h</label>
+        <link refid="lisa__typedef_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>log_print.h</label>
+      </node>
+      <node id="6">
+        <label>lisa_evs_error.h</label>
+        <link refid="lisa__evs__error_8h"/>
+      </node>
+      <node id="16">
+        <label>FreeRTOS.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="evs__auth__mgr_8c_1afc3d101f633a076cc1ca84b85b6224b2" prot="public" static="no">
+        <name>TAG</name>
+        <initializer>&quot;ScanpenApp_auth&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="10" column="9" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="evs__auth__mgr_8c_1af1dafda1732869622103aed4063e4f11" prot="public" static="no">
+        <name>EVS_KEY_REFRESH_TOKEN</name>
+        <initializer>(&quot;refresh_token&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="12" column="9" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="evs__auth__mgr_8c_1ae213c94e3977a432e962e6db69b1f095" prot="public" static="yes" mutable="no">
+        <type><ref refid="lisa__evs__auth_8h_1ac270a93c225a346a0324a8b71d05812a" kindref="member">lisa_evs_auth_t</ref> *</type>
+        <definition>lisa_evs_auth_t* g_auth_handle</definition>
+        <argsstring></argsstring>
+        <name>g_auth_handle</name>
+        <initializer>= <ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="15" column="24" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="evs__auth__mgr_8c_1a490972e1eaec4865e8a31aac249bf730" prot="public" static="yes" mutable="no">
+        <type><ref refid="lisa__evs__auth_8h_1a2934c1994f7f6fa6353ac9e6f5430d5f" kindref="member">lisa_evs_auth_cb_t</ref></type>
+        <definition>lisa_evs_auth_cb_t g_auth_cb</definition>
+        <argsstring></argsstring>
+        <name>g_auth_cb</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="16" column="27" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="evs__auth__mgr_8c_1a8bda0db2505e92b0e2075bf17cada710" prot="public" static="yes" mutable="no">
+        <type>char</type>
+        <definition>char g_user_code[80]</definition>
+        <argsstring>[80]</argsstring>
+        <name>g_user_code</name>
+        <initializer>= {0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="17" column="13" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="evs__auth__mgr_8c_1aaf1e05552e4bfeaf19a915d74cd9873b" prot="public" static="yes" mutable="no">
+        <type>char</type>
+        <definition>char g_device_code[80]</definition>
+        <argsstring>[80]</argsstring>
+        <name>g_device_code</name>
+        <initializer>= {0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="18" column="13" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="evs__auth__mgr_8c_1ac52db180712b18ed35758ee5e9b1be1e" prot="public" static="yes" mutable="no">
+        <type>char</type>
+        <definition>char g_refresh_token[80]</definition>
+        <argsstring>[80]</argsstring>
+        <name>g_refresh_token</name>
+        <initializer>= {0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="19" column="13" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="evs__auth__mgr_8c_1a6c3853a40875e4ee450f919b1192f9d5" prot="public" static="yes" mutable="no">
+        <type>char</type>
+        <definition>char g_access_token[80]</definition>
+        <argsstring>[80]</argsstring>
+        <name>g_access_token</name>
+        <initializer>= {0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="20" column="13" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="evs__auth__mgr_8c_1a3dc6122299f1830fe2cd6c7dae39d2ca" prot="public" static="no" mutable="no">
+        <type><ref refid="structlisa__semaphore__t" kindref="compound">lisa_semaphore_t</ref> *</type>
+        <definition>lisa_semaphore_t* g_auth_semaphore</definition>
+        <argsstring></argsstring>
+        <name>g_auth_semaphore</name>
+        <initializer>= <ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="22" column="18" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="evs__auth__mgr_8c_1a8e249064a8c5e058739024b277b087a7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void get_devicecode_success_cb</definition>
+        <argsstring>(const lisa_evs_get_devicecode_response_t *const code_response)</argsstring>
+        <name>get_devicecode_success_cb</name>
+        <param>
+          <type>const <ref refid="lisa__evs__auth_8h_1a2bf6912548e319ff1bb02731e9b92a92" kindref="member">lisa_evs_get_devicecode_response_t</ref> *const</type>
+          <declname>code_response</declname>
+        </param>
+        <briefdescription>
+<para>获取devicecode、usercode回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="25" column="6" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="25" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__auth__mgr_8c_1aa9fba1ffdb8e8e9eff3efd63937253e7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void get_token_success_cb</definition>
+        <argsstring>(const lisa_evs_get_token_response_t *const token_response)</argsstring>
+        <name>get_token_success_cb</name>
+        <param>
+          <type>const <ref refid="lisa__evs__auth_8h_1ad06e098ad9af909f0a3cfa0c35a04e78" kindref="member">lisa_evs_get_token_response_t</ref> *const</type>
+          <declname>token_response</declname>
+        </param>
+        <briefdescription>
+<para>获取token回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="35" column="6" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="35" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__auth__mgr_8c_1acd00255b98c1a02627bca331527aa9a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void get_devicecode_fail_cb</definition>
+        <argsstring>(const uint8_t *const msg)</argsstring>
+        <name>get_devicecode_fail_cb</name>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+<para>获取devicecode, usercode失败 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="47" column="6" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="47" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__auth__mgr_8c_1a4fc25f7c6e1a4ecd513d678813ed7c3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void get_token_failed_cb</definition>
+        <argsstring>(const uint8_t *const msg)</argsstring>
+        <name>get_token_failed_cb</name>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+<para>获取token失败 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="54" column="6" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="54" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__auth__mgr_8c_1a31744479140646ebd5d13b67ddd65f33" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int start_evs_auth</definition>
+        <argsstring>(const lisa_evs_config_t *const config)</argsstring>
+        <name>start_evs_auth</name>
+        <param>
+          <type>const <ref refid="lisa__evs__config_8h_1a682004ba9e3327bc221d0df4ba1e28b2" kindref="member">lisa_evs_config_t</ref> *const</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="60" column="5" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="60" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__auth__mgr_8c_1a8b17dd40d4aca6625ae942ace76f689d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const char *</type>
+        <definition>const char* get_evs_access_token</definition>
+        <argsstring>()</argsstring>
+        <name>get_evs_access_token</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" line="115" column="12" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="115" bodyend="118"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="evs__auth__mgr_8h" kindref="compound">evs_auth_mgr.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__evs__auth_8h" kindref="compound">lisa_evs_auth.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__semaphore_8h" kindref="compound">lisa_semaphore.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__log_8h" kindref="compound">lisa_log.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__err_8h" kindref="compound">lisa_err.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__typedef_8h" kindref="compound">lisa_typedef.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__thread_8h" kindref="compound">lisa_thread.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TAG<sp/>&quot;ScanpenApp_auth&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>EVS_KEY_REFRESH_TOKEN<sp/>(&quot;refresh_token&quot;)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">//<sp/>鉴权相关</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__auth" kindref="compound">lisa_evs_auth_t</ref><sp/>*<ref refid="evs__auth__mgr_8c_1ae213c94e3977a432e962e6db69b1f095" kindref="member">g_auth_handle</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__auth__cb" kindref="compound">lisa_evs_auth_cb_t</ref><sp/><ref refid="evs__auth__mgr_8c_1a490972e1eaec4865e8a31aac249bf730" kindref="member">g_auth_cb</ref>;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/><ref refid="evs__auth__mgr_8c_1a8bda0db2505e92b0e2075bf17cada710" kindref="member">g_user_code</ref>[80]<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/><ref refid="evs__auth__mgr_8c_1aaf1e05552e4bfeaf19a915d74cd9873b" kindref="member">g_device_code</ref>[80]<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/><ref refid="evs__auth__mgr_8c_1ac52db180712b18ed35758ee5e9b1be1e" kindref="member">g_refresh_token</ref>[80]<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/><ref refid="evs__auth__mgr_8c_1a6c3853a40875e4ee450f919b1192f9d5" kindref="member">g_access_token</ref>[80]<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><ref refid="structlisa__semaphore__t" kindref="compound">lisa_semaphore_t</ref><sp/>*<ref refid="evs__auth__mgr_8c_1a3dc6122299f1830fe2cd6c7dae39d2ca" kindref="member">g_auth_semaphore</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__auth__mgr_8c_1a8e249064a8c5e058739024b277b087a7" kindref="member">get_devicecode_success_cb</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__get__devicecode__response" kindref="compound">lisa_evs_get_devicecode_response_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>code_response)</highlight></codeline>
+<codeline lineno="26"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>strcpy(<ref refid="evs__auth__mgr_8c_1a8bda0db2505e92b0e2075bf17cada710" kindref="member">g_user_code</ref>,<sp/>code_response-&gt;<ref refid="structlisa__evs__get__devicecode__response_1a102a8782163d50efadf93ef9c6426a2d" kindref="member">user_code</ref>);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>strcpy(<ref refid="evs__auth__mgr_8c_1aaf1e05552e4bfeaf19a915d74cd9873b" kindref="member">g_device_code</ref>,<sp/>code_response-&gt;<ref refid="structlisa__evs__get__devicecode__response_1a85d43bfd301ffb35433f63a9416806f5" kindref="member">device_code</ref>);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="evs__auth__mgr_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;get<sp/>device<sp/>code<sp/>success,<sp/>device<sp/>code:<sp/>%s,<sp/>usr<sp/>code:<sp/>%s&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>code_response-&gt;<ref refid="structlisa__evs__get__devicecode__response_1a85d43bfd301ffb35433f63a9416806f5" kindref="member">device_code</ref>,<sp/>code_response-&gt;<ref refid="structlisa__evs__get__devicecode__response_1a102a8782163d50efadf93ef9c6426a2d" kindref="member">user_code</ref>);</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1a34b360e9b1b97158ad7716f8daeab229" kindref="member">lisa_semaphore_give</ref>(<ref refid="evs__auth__mgr_8c_1a3dc6122299f1830fe2cd6c7dae39d2ca" kindref="member">g_auth_semaphore</ref>);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__auth__mgr_8c_1aa9fba1ffdb8e8e9eff3efd63937253e7" kindref="member">get_token_success_cb</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__get__token__response" kindref="compound">lisa_evs_get_token_response_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>token_response)</highlight></codeline>
+<codeline lineno="36"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>strcpy(<ref refid="evs__auth__mgr_8c_1ac52db180712b18ed35758ee5e9b1be1e" kindref="member">g_refresh_token</ref>,<sp/>token_response-&gt;<ref refid="structlisa__evs__get__token__response_1a07c95d83a8f266c7f3e59811e1d45c8d" kindref="member">m_refresh_token</ref>);</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>strcpy(<ref refid="evs__auth__mgr_8c_1a6c3853a40875e4ee450f919b1192f9d5" kindref="member">g_access_token</ref>,<sp/>token_response-&gt;<ref refid="structlisa__evs__get__token__response_1a5d73045afa2d0073d6047835d47a7b3f" kindref="member">m_access_token</ref>);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="evs__auth__mgr_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;get<sp/>token<sp/>success,<sp/>access<sp/>token:<sp/>%s,<sp/>refresh<sp/>token:<sp/>%s&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>token_response-&gt;<ref refid="structlisa__evs__get__token__response_1a5d73045afa2d0073d6047835d47a7b3f" kindref="member">m_access_token</ref>,<sp/>token_response-&gt;<ref refid="structlisa__evs__get__token__response_1a07c95d83a8f266c7f3e59811e1d45c8d" kindref="member">m_refresh_token</ref>);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//保存refresh_token</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//ef_set_env(EVS_KEY_REFRESH_TOKEN,<sp/>g_refresh_token);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1a34b360e9b1b97158ad7716f8daeab229" kindref="member">lisa_semaphore_give</ref>(<ref refid="evs__auth__mgr_8c_1a3dc6122299f1830fe2cd6c7dae39d2ca" kindref="member">g_auth_semaphore</ref>);</highlight></codeline>
+<codeline lineno="44"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__auth__mgr_8c_1acd00255b98c1a02627bca331527aa9a8" kindref="member">get_devicecode_fail_cb</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>)</highlight></codeline>
+<codeline lineno="48"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__auth__mgr_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;get<sp/>device<sp/>code<sp/>fail,<sp/>msg:<sp/>%s&quot;</highlight><highlight class="normal">,<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1a34b360e9b1b97158ad7716f8daeab229" kindref="member">lisa_semaphore_give</ref>(<ref refid="evs__auth__mgr_8c_1a3dc6122299f1830fe2cd6c7dae39d2ca" kindref="member">g_auth_semaphore</ref>);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__auth__mgr_8c_1a4fc25f7c6e1a4ecd513d678813ed7c3d" kindref="member">get_token_failed_cb</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>)</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__auth__mgr_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;get<sp/>token<sp/>fail,<sp/>msg:<sp/>%s&quot;</highlight><highlight class="normal">,<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1a34b360e9b1b97158ad7716f8daeab229" kindref="member">lisa_semaphore_give</ref>(<ref refid="evs__auth__mgr_8c_1a3dc6122299f1830fe2cd6c7dae39d2ca" kindref="member">g_auth_semaphore</ref>);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="evs__auth__mgr_8c_1a31744479140646ebd5d13b67ddd65f33" kindref="member">start_evs_auth</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__config" kindref="compound">lisa_evs_config_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>config)</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structxz__dec__bcj_1a3ddc35c1fbf76d313c2cf2b0832e9db2" kindref="member">ret</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="evs__auth__mgr_8c_1ae213c94e3977a432e962e6db69b1f095" kindref="member">g_auth_handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__auth__mgr_8c_1a490972e1eaec4865e8a31aac249bf730" kindref="member">g_auth_cb</ref>.<ref refid="structlisa__evs__auth__cb_1ab433721a2bbc4c1dbc657f124600a455" kindref="member">get_devicecode_success</ref><sp/>=<sp/><ref refid="evs__auth__mgr_8c_1a8e249064a8c5e058739024b277b087a7" kindref="member">get_devicecode_success_cb</ref>;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__auth__mgr_8c_1a490972e1eaec4865e8a31aac249bf730" kindref="member">g_auth_cb</ref>.<ref refid="structlisa__evs__auth__cb_1aa92b3f196756a455488a10cba04504a7" kindref="member">get_token_success</ref><sp/>=<sp/><ref refid="evs__auth__mgr_8c_1aa9fba1ffdb8e8e9eff3efd63937253e7" kindref="member">get_token_success_cb</ref>;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__auth__mgr_8c_1a490972e1eaec4865e8a31aac249bf730" kindref="member">g_auth_cb</ref>.<ref refid="structlisa__evs__auth__cb_1a0792f430532c8fe18cfca03abc676756" kindref="member">get_devicecode_failed</ref><sp/>=<sp/><ref refid="evs__auth__mgr_8c_1acd00255b98c1a02627bca331527aa9a8" kindref="member">get_devicecode_fail_cb</ref>;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__auth__mgr_8c_1a490972e1eaec4865e8a31aac249bf730" kindref="member">g_auth_cb</ref>.<ref refid="structlisa__evs__auth__cb_1adfb18bf53d03219269f8105183add414" kindref="member">get_token_failed</ref><sp/>=<sp/><ref refid="evs__auth__mgr_8c_1a4fc25f7c6e1a4ecd513d678813ed7c3d" kindref="member">get_token_failed_cb</ref>;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__auth__mgr_8c_1ae213c94e3977a432e962e6db69b1f095" kindref="member">g_auth_handle</ref><sp/>=<sp/><ref refid="lisa__evs__auth_8c_1a57bf945a51676a41b72ae0ea891c4d49" kindref="member">lisa_evs_auth_create</ref>(&amp;<ref refid="evs__auth__mgr_8c_1a490972e1eaec4865e8a31aac249bf730" kindref="member">g_auth_cb</ref>,<sp/>config);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="evs__auth__mgr_8c_1ae213c94e3977a432e962e6db69b1f095" kindref="member">g_auth_handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__auth__mgr_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>create<sp/>evs<sp/>auth<sp/>handle&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__auth__mgr_8c_1a3dc6122299f1830fe2cd6c7dae39d2ca" kindref="member">g_auth_semaphore</ref><sp/>=<sp/><ref refid="lisa__semaphore_8h_1aeb0e25958a02a4b2757fcba6ccc6bf31" kindref="member">lisa_semaphore_create</ref>(2);</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="evs__auth__mgr_8c_1a3dc6122299f1830fe2cd6c7dae39d2ca" kindref="member">g_auth_semaphore</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__auth__mgr_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>create<sp/>evs<sp/>auth<sp/>sema&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__auth_8c_1a8eb9952197905145ceaee7c45806c115" kindref="member">lisa_evs_auth_destory</ref>(<ref refid="evs__auth__mgr_8c_1ae213c94e3977a432e962e6db69b1f095" kindref="member">g_auth_handle</ref>);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__auth__mgr_8c_1ae213c94e3977a432e962e6db69b1f095" kindref="member">g_auth_handle</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(<ref refid="evs__auth__mgr_8c_1a8bda0db2505e92b0e2075bf17cada710" kindref="member">g_user_code</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="evs__auth__mgr_8c_1a8bda0db2505e92b0e2075bf17cada710" kindref="member">g_user_code</ref>));</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(<ref refid="evs__auth__mgr_8c_1aaf1e05552e4bfeaf19a915d74cd9873b" kindref="member">g_device_code</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="evs__auth__mgr_8c_1aaf1e05552e4bfeaf19a915d74cd9873b" kindref="member">g_device_code</ref>));</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(<ref refid="evs__auth__mgr_8c_1ac52db180712b18ed35758ee5e9b1be1e" kindref="member">g_refresh_token</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="evs__auth__mgr_8c_1ac52db180712b18ed35758ee5e9b1be1e" kindref="member">g_refresh_token</ref>));</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(<ref refid="evs__auth__mgr_8c_1a6c3853a40875e4ee450f919b1192f9d5" kindref="member">g_access_token</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="evs__auth__mgr_8c_1a6c3853a40875e4ee450f919b1192f9d5" kindref="member">g_access_token</ref>));</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//先从flash里面读取refresh_token</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//char<sp/>*refreshToken<sp/>=<sp/>ef_get_env(EVS_KEY_REFRESH_TOKEN);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*refreshToken<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//LISA_LOGD(TAG,<sp/>&quot;ef_get_env<sp/>refreshToken<sp/>:<sp/>%s\n&quot;,<sp/>refreshToken);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(refreshToken<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>||<sp/>refreshToken[0]<sp/>==<sp/></highlight><highlight class="charliteral">&apos;\0&apos;</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//refresh_token不存在则需要先调用接口code，再调用接口获取access_token</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structxz__dec__bcj_1a3ddc35c1fbf76d313c2cf2b0832e9db2" kindref="member">ret</ref><sp/>=<sp/><ref refid="lisa__evs__auth_8c_1aa9826a844f48dd653018a5f720397e1c" kindref="member">lisa_evs_auth_request_device_code</ref>(<ref refid="evs__auth__mgr_8c_1ae213c94e3977a432e962e6db69b1f095" kindref="member">g_auth_handle</ref>);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structxz__dec__bcj_1a3ddc35c1fbf76d313c2cf2b0832e9db2" kindref="member">ret</ref><sp/>!=<sp/>0)</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1a600e06a5ef12dcf3be244e595db70d0b" kindref="member">lisa_semaphore_take</ref>(<ref refid="evs__auth__mgr_8c_1a3dc6122299f1830fe2cd6c7dae39d2ca" kindref="member">g_auth_semaphore</ref>,<sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>);</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__thread_8h_1a70dc7dee75eaf778cee3cb08f317b36c" kindref="member">lisa_thread_delay</ref>(1);</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structxz__dec__bcj_1a3ddc35c1fbf76d313c2cf2b0832e9db2" kindref="member">ret</ref><sp/>=<sp/><ref refid="lisa__evs__auth_8c_1ad6be6c836fe84e0c8ba32034e73934b5" kindref="member">lisa_evs_auth_request_refreshtoken</ref>(<ref refid="evs__auth__mgr_8c_1ae213c94e3977a432e962e6db69b1f095" kindref="member">g_auth_handle</ref>,<sp/><ref refid="evs__auth__mgr_8c_1a8bda0db2505e92b0e2075bf17cada710" kindref="member">g_user_code</ref>,<sp/><ref refid="evs__auth__mgr_8c_1aaf1e05552e4bfeaf19a915d74cd9873b" kindref="member">g_device_code</ref>);</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structxz__dec__bcj_1a3ddc35c1fbf76d313c2cf2b0832e9db2" kindref="member">ret</ref><sp/>!=<sp/>0)</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1a600e06a5ef12dcf3be244e595db70d0b" kindref="member">lisa_semaphore_take</ref>(<ref refid="evs__auth__mgr_8c_1a3dc6122299f1830fe2cd6c7dae39d2ca" kindref="member">g_auth_semaphore</ref>,<sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//refresh_token存在直接调用接口获取access_token</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>strcpy(<ref refid="evs__auth__mgr_8c_1ac52db180712b18ed35758ee5e9b1be1e" kindref="member">g_refresh_token</ref>,<sp/>refreshToken);</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//刷新access<sp/>token接口</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structxz__dec__bcj_1a3ddc35c1fbf76d313c2cf2b0832e9db2" kindref="member">ret</ref><sp/>=<sp/><ref refid="lisa__evs__auth_8c_1a5756fc913a27454b8330d4fcbcb5a8ef" kindref="member">lisa_evs_auth_request_accesstoken</ref>(<ref refid="evs__auth__mgr_8c_1ae213c94e3977a432e962e6db69b1f095" kindref="member">g_auth_handle</ref>,<sp/><ref refid="evs__auth__mgr_8c_1ac52db180712b18ed35758ee5e9b1be1e" kindref="member">g_refresh_token</ref>);</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structxz__dec__bcj_1a3ddc35c1fbf76d313c2cf2b0832e9db2" kindref="member">ret</ref><sp/>!=<sp/>0)</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1a600e06a5ef12dcf3be244e595db70d0b" kindref="member">lisa_semaphore_take</ref>(<ref refid="evs__auth__mgr_8c_1a3dc6122299f1830fe2cd6c7dae39d2ca" kindref="member">g_auth_semaphore</ref>,<sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>);</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__err_8h_1a27cae2bb75a3f5a73d194ed9e797fb5e" kindref="member">LISA_OK</ref>;</highlight></codeline>
+<codeline lineno="113"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="evs__auth__mgr_8c_1a8b17dd40d4aca6625ae942ace76f689d" kindref="member">get_evs_access_token</ref>()</highlight></codeline>
+<codeline lineno="116"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="evs__auth__mgr_8c_1a6c3853a40875e4ee450f919b1192f9d5" kindref="member">g_access_token</ref>;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c"/>
+  </compounddef>
+</doxygen>

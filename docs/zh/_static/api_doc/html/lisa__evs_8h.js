@@ -1,0 +1,28 @@
+var lisa__evs_8h =
+[
+    [ "lisa_dictionary_lookup_cb", "structlisa__dictionary__lookup__cb.html", "structlisa__dictionary__lookup__cb" ],
+    [ "lisa_evs_cb", "structlisa__evs__cb.html", "structlisa__evs__cb" ],
+    [ "lisa_evs_state", "structlisa__evs__state.html", "structlisa__evs__state" ],
+    [ "lisa_evs_state_cb", "structlisa__evs__state__cb.html", "structlisa__evs__state__cb" ],
+    [ "lisa_evs", "structlisa__evs.html", "structlisa__evs" ],
+    [ "lisa_dictionary_lookup_cb_t", "lisa__evs_8h.html#a4c4347733502b543bfa795ffe1b02d91", null ],
+    [ "lisa_evs_cb_t", "lisa__evs_8h.html#a43a0388a685159b3ba5a45eac152bd38", null ],
+    [ "lisa_evs_state_cb_t", "lisa__evs_8h.html#a46e8f8730a73ba51616c2ae7960ac69c", null ],
+    [ "lisa_evs_state_t", "lisa__evs_8h.html#adb7d4bd4261ff28c9554b040923e5fba", null ],
+    [ "lisa_evs_t", "lisa__evs_8h.html#a392fd7e125aa650aa6d62e4297c12585", null ],
+    [ "lisa_http_resp_cb", "lisa__evs_8h.html#a1919b3441dd027a6f9473d4505664210", null ],
+    [ "lisa_dictionary_lookup", "lisa__evs_8h.html#a6f64f5126bd80e778146abfe7e40f617", null ],
+    [ "lisa_evs_client_request", "lisa__evs_8h.html#a4f1d3ea3b9a715e4da7c6044d0913fec", null ],
+    [ "lisa_evs_connect", "lisa__evs_8h.html#aaed271bbfc4b2eaed6c349c1447ffac9", null ],
+    [ "lisa_evs_create", "lisa__evs_8h.html#a2cef100fc5fa99338b3060f2684f2cb5", null ],
+    [ "lisa_evs_destroy", "lisa__evs_8h.html#aaeb59c49c2af15e40c9faffabe5b002f", null ],
+    [ "lisa_evs_disconnect", "lisa__evs_8h.html#a5c77f44c7d5d7ac4a4036696ed296c8b", null ],
+    [ "lisa_evs_progress_sync", "lisa__evs_8h.html#a7466342c36159d03c216cb57932ad38c", null ],
+    [ "lisa_evs_set_access_token", "lisa__evs_8h.html#aecbf275b3abfadcc89cf5749008b7d8e", null ],
+    [ "lisa_evs_system_sync", "lisa__evs_8h.html#a7142bd06da923c5c22d3ee7c5b531707", null ],
+    [ "lisa_evs_upload_check_result", "lisa__evs_8h.html#ac1e9aef20a86dd8103401237a387d248", null ],
+    [ "lisa_get_evaluate_level", "lisa__evs_8h.html#abdec3a664b18665c8e67b422c485ecd2", null ],
+    [ "lisa_get_evaluate_quest", "lisa__evs_8h.html#a798bc50bb0e942d1ca6e5fea66e50ee7", null ],
+    [ "lisa_get_online_tts_speed", "lisa__evs_8h.html#ab620412f098e71efe149438a33cb6755", null ],
+    [ "lisa_set_online_tts_speed", "lisa__evs_8h.html#aef08b86839da14b3e7ae9e8194f4ad44", null ]
+];

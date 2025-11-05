@@ -1,0 +1,556 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__touch_8h" kind="file" language="C++">
+    <compoundname>lisa_touch.h</compoundname>
+    <includes local="no">stddef.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">stdlib.h</includes>
+    <includes local="no">stdbool.h</includes>
+    <includedby refid="lisa__touch_8c" local="yes">components/touch/lisa_touch.c</includedby>
+    <includedby refid="touch__axs15231b_8h" local="yes">components/touch/touch_axs15231b.h</includedby>
+    <includedby refid="touch__bl6133_8h" local="yes">components/touch/touch_bl6133.h</includedby>
+    <includedby refid="touch__cst328_8h" local="yes">components/touch/touch_cst328.h</includedby>
+    <includedby refid="touch__cst816d_8h" local="yes">components/touch/touch_cst816d.h</includedby>
+    <includedby refid="touch__ft5336_8h" local="yes">components/touch/touch_ft5336.h</includedby>
+    <includedby refid="touch__st77921_8h" local="yes">components/touch/touch_st77921.h</includedby>
+    <incdepgraph>
+      <node id="5">
+        <label>stdbool.h</label>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="4">
+        <label>stdlib.h</label>
+      </node>
+      <node id="2">
+        <label>stddef.h</label>
+      </node>
+      <node id="1">
+        <label>components/touch/lisa_touch.h</label>
+        <link refid="lisa__touch_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="14">
+        <label>components/touch/touch_st77921.c</label>
+        <link refid="touch__st77921_8c"/>
+      </node>
+      <node id="13">
+        <label>components/touch/touch_st77921.h</label>
+        <link refid="touch__st77921_8h"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>components/touch/touch_bl6133.c</label>
+        <link refid="touch__bl6133_8c"/>
+      </node>
+      <node id="5">
+        <label>components/touch/touch_bl6133.h</label>
+        <link refid="touch__bl6133_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>components/touch/touch_ft5336.c</label>
+        <link refid="touch__ft5336_8c"/>
+      </node>
+      <node id="11">
+        <label>components/touch/touch_ft5336.h</label>
+        <link refid="touch__ft5336_8h"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>components/touch/touch_axs15231b.c</label>
+        <link refid="touch__axs15231b_8c"/>
+      </node>
+      <node id="3">
+        <label>components/touch/touch_axs15231b.h</label>
+        <link refid="touch__axs15231b_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>components/touch/touch_cst328.c</label>
+        <link refid="touch__cst328_8c"/>
+      </node>
+      <node id="7">
+        <label>components/touch/touch_cst328.h</label>
+        <link refid="touch__cst328_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/touch/lisa_touch.c</label>
+        <link refid="lisa__touch_8c"/>
+      </node>
+      <node id="1">
+        <label>components/touch/lisa_touch.h</label>
+        <link refid="lisa__touch_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>components/touch/touch_cst816d.c</label>
+        <link refid="touch__cst816d_8c"/>
+      </node>
+      <node id="9">
+        <label>components/touch/touch_cst816d.h</label>
+        <link refid="touch__cst816d_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structtouch__hw__config__t" prot="public">touch_hw_config_t</innerclass>
+    <innerclass refid="structtouch__driver__api" prot="public">touch_driver_api</innerclass>
+    <innerclass refid="structtouch__device" prot="public">touch_device</innerclass>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="lisa__touch_8h_1a7d8aac6d509b9dbc198f1f17f3d74c07" prot="public" static="no">
+        <type>void(*</type>
+        <definition>typedef void(* lisa_touch_callback_t) (void)</definition>
+        <argsstring>)(void)</argsstring>
+        <name>lisa_touch_callback_t</name>
+        <briefdescription>
+<para>Touch interrupt callback function type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Do not call any touch driver functions from within this callback</para>
+</simplesect>
+<simplesect kind="note"><para>This callback is called from interrupt context </para>
+</simplesect>
+<simplesect kind="note"><para>The callback should be kept as short as possible </para>
+</simplesect>
+<simplesect kind="note"><para>The callback should not call any blocking functions </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/lisa_touch.h" line="64" column="9" bodyfile="components/touch/lisa_touch.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__touch_8h_1a90dd83941acb8fa51462cc59f7346c55" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* lisa_touch_create</definition>
+        <argsstring>(touch_hw_config_t *config)</argsstring>
+        <name>lisa_touch_create</name>
+        <param>
+          <type><ref refid="structtouch__hw__config__t" kindref="compound">touch_hw_config_t</ref> *</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+<para>Create and initialize a touch device instance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This function creates a new touch device instance and performs necessary hardware initialization.</para>
+<para><simplesect kind="note"><para>This function must be called before any other touch functions </para>
+</simplesect>
+<simplesect kind="note"><para>The returned pointer should be passed to other touch functions</para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>Pointer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>to touch device structure on success </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>NULL</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on initialization failure </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/lisa_touch.h" line="112" column="6" bodyfile="components/touch/lisa_touch.c" bodystart="42" bodyend="101" declfile="components/touch/lisa_touch.h" declline="112" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__touch_8h_1a59560b297b77d32b594f6d052c9ed846" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_touch_read_coordinates</definition>
+        <argsstring>(const struct touch_device *dev, uint16_t *x, uint16_t *y, bool *pressed)</argsstring>
+        <name>lisa_touch_read_coordinates</name>
+        <param>
+          <type>const struct <ref refid="structtouch__device" kindref="compound">touch_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>bool *</type>
+          <declname>pressed</declname>
+        </param>
+        <briefdescription>
+<para>Set touch interrupt callback function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to touch device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cb</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Callback function to be called when touch interrupt occurs</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>The callback function will be called from interrupt context </para>
+</simplesect>
+<simplesect kind="note"><para>Previous callback will be replaced if already set </para>
+</simplesect>
+<simplesect kind="note"><para>Set NULL to disable interrupt callback </para>
+</simplesect>
+<simplesect kind="warning"><para>The callback function should be kept as short as possible</para>
+</simplesect>
+Read current touch coordinates</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to touch device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="out">x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to store X coordinate </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="out">y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to store Y coordinate</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Touch detected and coordinates read successfully</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>This function may block until valid coordinates are available </para>
+</simplesect>
+<simplesect kind="note"><para>If multiple touches are supported, only the first touch is returned </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/lisa_touch.h" line="141" column="5" bodyfile="components/touch/lisa_touch.c" bodystart="116" bodyend="127" declfile="components/touch/lisa_touch.h" declline="141" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__touch_8h_1a9d8edb1d2ceff721a8bf138a1ef7ffb7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_touch_set_enable</definition>
+        <argsstring>(const struct touch_device *dev, bool enable)</argsstring>
+        <name>lisa_touch_set_enable</name>
+        <param>
+          <type>const struct <ref refid="structtouch__device" kindref="compound">touch_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+<para>Enable or disable touch screen. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to touch device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">enable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>0 disable, 1 enable </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>int </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/lisa_touch.h" line="150" column="5" bodyfile="components/touch/lisa_touch.c" bodystart="129" bodyend="140" declfile="components/touch/lisa_touch.h" declline="150" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__touch_8h_1acfc514659216bb5bd422cd5543f64083" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_touch_set_inverted_x</definition>
+        <argsstring>(const struct touch_device *dev, bool inverted)</argsstring>
+        <name>lisa_touch_set_inverted_x</name>
+        <param>
+          <type>const struct <ref refid="structtouch__device" kindref="compound">touch_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>inverted</declname>
+        </param>
+        <briefdescription>
+<para>Set whether X-axis coordinates should be inverted. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to touch device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>inverted[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>true to invert X coordinates, false for normal orientation </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>int 0 on success, negative errno on failure </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/lisa_touch.h" line="159" column="5" bodyfile="components/touch/lisa_touch.c" bodystart="142" bodyend="153" declfile="components/touch/lisa_touch.h" declline="159" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__touch_8h_1a5f747d66bb554bf5079c811fdb5b79b2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_touch_set_inverted_y</definition>
+        <argsstring>(const struct touch_device *dev, bool inverted)</argsstring>
+        <name>lisa_touch_set_inverted_y</name>
+        <param>
+          <type>const struct <ref refid="structtouch__device" kindref="compound">touch_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>inverted</declname>
+        </param>
+        <briefdescription>
+<para>Set whether Y-axis coordinates should be inverted. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to touch device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>inverted[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>true to invert Y coordinates, false for normal orientation </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>int 0 on success, negative errno on failure </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/lisa_touch.h" line="168" column="5" bodyfile="components/touch/lisa_touch.c" bodystart="155" bodyend="166" declfile="components/touch/lisa_touch.h" declline="168" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__touch_8h_1a6e55e7e3f5dffaba5af6a838f0e5a0a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_touch_set_swap_xy</definition>
+        <argsstring>(const struct touch_device *dev, bool swap)</argsstring>
+        <name>lisa_touch_set_swap_xy</name>
+        <param>
+          <type>const struct <ref refid="structtouch__device" kindref="compound">touch_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>swap</declname>
+        </param>
+        <briefdescription>
+<para>Set whether X and Y coordinates should be swapped. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to touch device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>swap[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>true to swap X and Y coordinates, false for normal orientation </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>int 0 on success, negative errno on failure </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/lisa_touch.h" line="177" column="5" bodyfile="components/touch/lisa_touch.c" bodystart="168" bodyend="179" declfile="components/touch/lisa_touch.h" declline="177" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(c)<sp/>2023,<sp/>LISINTNAI</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>SPDX-License-Identifier:<sp/>Apache-2.0</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stddef.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdlib.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="structtouch__hw__config__t" refkind="compound"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>I2C<sp/>configuration</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="structtouch__hw__config__t_1adbe48a994d229020df79a115d952d842" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structtouch__hw__config__t_1adbe48a994d229020df79a115d952d842" kindref="member">i2c_dev</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>I2C<sp/>pin<sp/>configuration</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="25" refid="structtouch__hw__config__t_1ae26423cf917324c8b71cb4958f3fc127" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1ae26423cf917324c8b71cb4958f3fc127" kindref="member">sda_pad</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="26" refid="structtouch__hw__config__t_1a254eccd43de395ecae69ff05dce1faf6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1a254eccd43de395ecae69ff05dce1faf6" kindref="member">sda_pin</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="27" refid="structtouch__hw__config__t_1a197ff93209a920ed38f36f84b21a7ee4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1a197ff93209a920ed38f36f84b21a7ee4" kindref="member">sda_func</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/>sda;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="30" refid="structtouch__hw__config__t_1af665356267bebea9cc03af6767bf7d19" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1af665356267bebea9cc03af6767bf7d19" kindref="member">scl_pad</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="31" refid="structtouch__hw__config__t_1a9553ee797fbf093a95d3b8271193e1a3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1a9553ee797fbf093a95d3b8271193e1a3" kindref="member">scl_pin</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="32" refid="structtouch__hw__config__t_1a75e4943361dfd2caf98149032b4e4abd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1a75e4943361dfd2caf98149032b4e4abd" kindref="member">scl_func</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/>scl;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>i2c_pins;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>GPIO<sp/>configuration</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="39" refid="structtouch__hw__config__t_1ad007bcc1f4cfe96d43bc2bba4b130eb1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1ad007bcc1f4cfe96d43bc2bba4b130eb1" kindref="member">reset_pad</ref>;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="40" refid="structtouch__hw__config__t_1ae07aed5970e7aeafb082ab89720aea8e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1ae07aed5970e7aeafb082ab89720aea8e" kindref="member">reset_pin</ref>;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="41" refid="structtouch__hw__config__t_1a6e6cce06dc1dc5e77256e5926b468751" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1a6e6cce06dc1dc5e77256e5926b468751" kindref="member">reset_func</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><ref refid="bf20a6_8c_1a34bc517b3324f3d817faf544b8d0a3de" kindref="member">reset</ref>;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="44" refid="structtouch__hw__config__t_1a5d267e3efe042c6b57f919a8b762c1ae" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1a5d267e3efe042c6b57f919a8b762c1ae" kindref="member">int_pad</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="45" refid="structtouch__hw__config__t_1aa00a9d65b3bc9b40659c0ad379f6155a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1aa00a9d65b3bc9b40659c0ad379f6155a" kindref="member">int_pin</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="46" refid="structtouch__hw__config__t_1af19fd1417f34763722c66b6365f1e1b4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structtouch__hw__config__t_1af19fd1417f34763722c66b6365f1e1b4" kindref="member">int_func</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/>intr;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>gpio_pins;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal">}<sp/><ref refid="structtouch__hw__config__t" kindref="compound">touch_hw_config_t</ref>;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;C&quot;</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64" refid="lisa__touch_8h_1a7d8aac6d509b9dbc198f1f17f3d74c07" refkind="member"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>void<sp/>(*<ref refid="lisa__touch_8h_1a7d8aac6d509b9dbc198f1f17f3d74c07" kindref="member">lisa_touch_callback_t</ref>)(void);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72" refid="structtouch__driver__api" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structtouch__driver__api" kindref="compound">touch_driver_api</ref><sp/>{</highlight></codeline>
+<codeline lineno="73" refid="structtouch__driver__api_1a6b8a51742356d8494cf09760877aa14a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structtouch__driver__api_1a6b8a51742356d8494cf09760877aa14a" kindref="member">read_coordinates</ref>)(uint16_t<sp/>*x,<sp/>uint16_t<sp/>*y,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>*pressed);</highlight></codeline>
+<codeline lineno="74" refid="structtouch__driver__api_1aa95593a07a5a4f0dd46f79c073d44d54" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>void<sp/>(*<ref refid="structtouch__driver__api_1aa95593a07a5a4f0dd46f79c073d44d54" kindref="member">set_int_callback</ref>)(<ref refid="lisa__touch_8h_1a7d8aac6d509b9dbc198f1f17f3d74c07" kindref="member">lisa_touch_callback_t</ref><sp/>cb);</highlight></codeline>
+<codeline lineno="75" refid="structtouch__driver__api_1a5b404f225d6e3f9067fa217d8b17cc01" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structtouch__driver__api_1a5b404f225d6e3f9067fa217d8b17cc01" kindref="member">set_enable</ref>)(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enable);</highlight></codeline>
+<codeline lineno="76" refid="structtouch__driver__api_1aa40be1481508a431a372db1ec39be5f9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structtouch__driver__api_1aa40be1481508a431a372db1ec39be5f9" kindref="member">set_inverted_x</ref>)(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>inverted);</highlight></codeline>
+<codeline lineno="77" refid="structtouch__driver__api_1ac24d5e06b03c0f9555aced2504b07bda" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structtouch__driver__api_1ac24d5e06b03c0f9555aced2504b07bda" kindref="member">set_inverted_y</ref>)(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>inverted);</highlight></codeline>
+<codeline lineno="78" refid="structtouch__driver__api_1ae27db04d92f74d17e859b9ea312916d8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structtouch__driver__api_1ae27db04d92f74d17e859b9ea312916d8" kindref="member">set_swap_xy</ref>)(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>swap);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86" refid="structtouch__device" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structtouch__device" kindref="compound">touch_device</ref><sp/>{</highlight></codeline>
+<codeline lineno="88" refid="structtouch__device_1a8c881df44a64ccacf642534e4f4008c1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="structtouch__device_1a8c881df44a64ccacf642534e4f4008c1" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94" refid="structtouch__device_1aa89c8a0c9a683409b686e8fc703d5091" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structtouch__device_1aa89c8a0c9a683409b686e8fc703d5091" kindref="member">device_init</ref>)(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structtouch__hw__config__t" kindref="compound">touch_hw_config_t</ref><sp/>*config);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97" refid="structtouch__device_1a27c5784306ab947e5d4fd685f4b499b5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structtouch__driver__api" kindref="compound">touch_driver_api</ref><sp/>*<ref refid="structtouch__device_1a27c5784306ab947e5d4fd685f4b499b5" kindref="member">api</ref>;</highlight></codeline>
+<codeline lineno="98"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="lisa__touch_8h_1a90dd83941acb8fa51462cc59f7346c55" kindref="member">lisa_touch_create</ref>(<ref refid="structtouch__hw__config__t" kindref="compound">touch_hw_config_t</ref><sp/>*config);</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_TOUCH_INTERRUPT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>lisa_touch_set_int_callback(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structtouch__device" kindref="compound">touch_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/><ref refid="lisa__touch_8h_1a7d8aac6d509b9dbc198f1f17f3d74c07" kindref="member">lisa_touch_callback_t</ref><sp/>cb);</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__touch_8h_1a59560b297b77d32b594f6d052c9ed846" kindref="member">lisa_touch_read_coordinates</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structtouch__device" kindref="compound">touch_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/>uint16_t<sp/>*x,<sp/>uint16_t<sp/>*y,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>*pressed);</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__touch_8h_1a9d8edb1d2ceff721a8bf138a1ef7ffb7" kindref="member">lisa_touch_set_enable</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structtouch__device" kindref="compound">touch_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enable);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="159"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__touch_8h_1acfc514659216bb5bd422cd5543f64083" kindref="member">lisa_touch_set_inverted_x</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structtouch__device" kindref="compound">touch_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>inverted);</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="168"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__touch_8h_1a5f747d66bb554bf5079c811fdb5b79b2" kindref="member">lisa_touch_set_inverted_y</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structtouch__device" kindref="compound">touch_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>inverted);</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="177"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__touch_8h_1a6e55e7e3f5dffaba5af6a838f0e5a0a8" kindref="member">lisa_touch_set_swap_xy</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structtouch__device" kindref="compound">touch_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>swap);</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight></codeline>
+<codeline lineno="179"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="180"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/touch/lisa_touch.h"/>
+  </compounddef>
+</doxygen>

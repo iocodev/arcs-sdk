@@ -1,0 +1,474 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="adb__services_8c" kind="file" language="C++">
+    <compoundname>adb_services.c</compoundname>
+    <includes refid="adb__services_8h" local="yes">adb_services.h</includes>
+    <includes refid="adb__shell_8h" local="yes">adb_shell.h</includes>
+    <includes refid="adb_8h" local="yes">adb.h</includes>
+    <includes refid="adb__utils_8h" local="yes">adb_utils.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">stddef.h</includes>
+    <includes local="no">string.h</includes>
+    <includes local="no">stdio.h</includes>
+    <incdepgraph>
+      <node id="4">
+        <label>adb.h</label>
+        <link refid="adb_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="7">
+        <label>sysheap.h</label>
+      </node>
+      <node id="8">
+        <label>stddef.h</label>
+      </node>
+      <node id="1">
+        <label>components/tinyusb-appclass/adb/adb_services.c</label>
+        <link refid="adb__services_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>adb_services.h</label>
+        <link refid="adb__services_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>adb_shell.h</label>
+        <link refid="adb__shell_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>string.h</label>
+      </node>
+      <node id="6">
+        <label>adb_utils.h</label>
+        <link refid="adb__utils_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>stdio.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="adb__services_8c_1a7ce0df38eb467e59f209470c8f5ac4e6" prot="public" static="no">
+        <name>LOG_TAG</name>
+        <initializer>&quot;adb.srv&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="1" column="9" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="1" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="adb__services_8c_1ab14eb20ede80420dc55dbdcfac8624d5" prot="public" static="no">
+        <name>ADB_SERVICE_LOCAL_ID_DEFAULT</name>
+        <initializer>100</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="17" column="9" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" prot="public" static="yes" mutable="no">
+        <type>struct <ref refid="structadb__service" kindref="compound">adb_service</ref></type>
+        <definition>struct adb_service adb_services[10]</definition>
+        <argsstring>[10]</argsstring>
+        <name>adb_services</name>
+        <initializer>= {0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="1" column="0" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="adb__services_8c_1ab23e9ac74d746b76422b6ac67a6d0c02" prot="public" static="yes" mutable="no">
+        <type>struct <ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref> const  *</type>
+        <definition>struct adb_service_handle const* adb_services_handle[3]</definition>
+        <argsstring>[3]</argsstring>
+        <name>adb_services_handle</name>
+        <initializer>= {0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="15" column="33" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="adb__services_8c_1ab18ce504f513e5ce5954ed2659da6687" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t local_id_get</definition>
+        <argsstring>(void)</argsstring>
+        <name>local_id_get</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="19" column="17" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="19" bodyend="27"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__services_8c_1a067565c878e6dcf9eacf51b6ade28476" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const struct <ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref> *</type>
+        <definition>static const struct adb_service_handle* adb_service_handle_find</definition>
+        <argsstring>(const uint8_t *name)</argsstring>
+        <name>adb_service_handle_find</name>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="29" column="38" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="29" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__services_8c_1abd637af106c49e791a71b2f6db51d52f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct <ref refid="structadb__service" kindref="compound">adb_service</ref> *</type>
+        <definition>static struct adb_service* adb_service_find</definition>
+        <argsstring>(uint32_t local_id, uint32_t remote_id)</argsstring>
+        <name>adb_service_find</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>local_id</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>remote_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="46" column="25" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="46" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__services_8c_1ada8a581018876a153cd52bef1c2dbb6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t adb_service_open</definition>
+        <argsstring>(const uint8_t *name, const uint8_t *args, uint32_t remote_id)</argsstring>
+        <name>adb_service_open</name>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>args</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>remote_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="63" column="10" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="63" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__services_8c_1a4dc1bfde830d40bada85c89ae8fd765c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int adb_service_write</definition>
+        <argsstring>(uint32_t local_id, uint32_t remote_id, adb_packet_t *p)</argsstring>
+        <name>adb_service_write</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>local_id</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>remote_id</declname>
+        </param>
+        <param>
+          <type><ref refid="structadb__packet__t" kindref="compound">adb_packet_t</ref> *</type>
+          <declname>p</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="100" column="5" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="100" bodyend="121"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__services_8c_1ab05c3a62eeb45ef99559317c61987e6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_service_write_remote</definition>
+        <argsstring>(struct adb_service *s, uint8_t *data, int len)</argsstring>
+        <name>adb_service_write_remote</name>
+        <param>
+          <type>struct <ref refid="structadb__service" kindref="compound">adb_service</ref> *</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="123" column="6" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="123" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__services_8c_1afa95aadf91216426bec3cac12cd267c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_service_close</definition>
+        <argsstring>(uint32_t local_id, uint32_t remote_id)</argsstring>
+        <name>adb_service_close</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>local_id</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>remote_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="130" column="6" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="130" bodyend="149"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__services_8c_1a1ec8fa4646309e05673a180d17413231" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int adb_service_hd_register</definition>
+        <argsstring>(const struct adb_service_handle *handle)</argsstring>
+        <name>adb_service_hd_register</name>
+        <param>
+          <type>const struct <ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.c" line="151" column="5" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="151" bodyend="167"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#define<sp/>LOG_TAG<sp/>&quot;adb.srv&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="adb__services_8h" kindref="compound">adb_services.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="adb__shell_8h" kindref="compound">adb_shell.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="adb_8h" kindref="compound">adb.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="adb__utils_8h" kindref="compound">adb_utils.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stddef.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdio.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service" kindref="compound">adb_service</ref><sp/><ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[<ref refid="adb__services_8h_1a2aeab37840e6e3430f88c072ba01939a" kindref="member">ADB_SERVICE_MAX_NUM</ref>]<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref><sp/>const*<sp/><ref refid="adb__services_8c_1ab23e9ac74d746b76422b6ac67a6d0c02" kindref="member">adb_services_handle</ref>[<ref refid="adb__services_8h_1a0e3d5560e4b0839cd5224300d7335f7d" kindref="member">ADB_SERVICE_HANDLE_MAX_NUM</ref>]<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_SERVICE_LOCAL_ID_DEFAULT<sp/>100</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint32_t<sp/><ref refid="adb__services_8c_1ab18ce504f513e5ce5954ed2659da6687" kindref="member">local_id_get</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="20"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint32_t<sp/>local_id<sp/>=<sp/><ref refid="adb__services_8c_1ab14eb20ede80420dc55dbdcfac8624d5" kindref="member">ADB_SERVICE_LOCAL_ID_DEFAULT</ref>;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(local_id<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>local_id<sp/>=<sp/><ref refid="adb__services_8c_1ab14eb20ede80420dc55dbdcfac8624d5" kindref="member">ADB_SERVICE_LOCAL_ID_DEFAULT</ref>;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>local_id++;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref><sp/>*<ref refid="adb__services_8c_1a067565c878e6dcf9eacf51b6ade28476" kindref="member">adb_service_handle_find</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*<ref refid="structadb__service__handle_1a4507ade936c3e070b49d1ec623b9537a" kindref="member">name</ref>)</highlight></codeline>
+<codeline lineno="30"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/><ref refid="adb__services_8h_1a0e3d5560e4b0839cd5224300d7335f7d" kindref="member">ADB_SERVICE_HANDLE_MAX_NUM</ref>;<sp/>i++)<sp/>{</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="adb__services_8c_1ab23e9ac74d746b76422b6ac67a6d0c02" kindref="member">adb_services_handle</ref>[i]<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(strcmp((</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*)<ref refid="structadb__service__handle_1a4507ade936c3e070b49d1ec623b9537a" kindref="member">name</ref>,<sp/>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*)<ref refid="adb__services_8c_1ab23e9ac74d746b76422b6ac67a6d0c02" kindref="member">adb_services_handle</ref>[i]-&gt;<ref refid="structadb__service__handle_1a4507ade936c3e070b49d1ec623b9537a" kindref="member">name</ref>)<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="adb__services_8c_1ab23e9ac74d746b76422b6ac67a6d0c02" kindref="member">adb_services_handle</ref>[i];</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service" kindref="compound">adb_service</ref><sp/>*<ref refid="adb__services_8c_1abd637af106c49e791a71b2f6db51d52f" kindref="member">adb_service_find</ref>(uint32_t<sp/><ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/>uint32_t<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>)</highlight></codeline>
+<codeline lineno="47"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>)<sp/>/<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[0]);<sp/>i++)<sp/>{</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i].<ref refid="structadb__service_1a63dd370362f326c727b7c59bc2a541f5" kindref="member">used</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i].<ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref><sp/>==<sp/><ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref><sp/>&amp;&amp;<sp/><ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i].<ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref><sp/>==<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>&amp;<ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i];</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal">uint32_t<sp/><ref refid="adb__services_8c_1ada8a581018876a153cd52bef1c2dbb6b" kindref="member">adb_service_open</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*args,<sp/>uint32_t<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>)</highlight></codeline>
+<codeline lineno="64"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>i;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref><sp/>*service_hd<sp/>=<sp/><ref refid="adb__services_8c_1a067565c878e6dcf9eacf51b6ade28476" kindref="member">adb_service_handle_find</ref>(<ref refid="structadb__service__handle_1a4507ade936c3e070b49d1ec623b9537a" kindref="member">name</ref>);</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(service_hd<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>||<sp/>service_hd-&gt;<ref refid="structadb__service__handle_1a61738c5babc01b955a2701841e5183b7" kindref="member">open</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;service<sp/>handle<sp/>not<sp/>found,<sp/>name:<sp/>%s\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="structadb__service__handle_1a4507ade936c3e070b49d1ec623b9537a" kindref="member">name</ref>);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>)<sp/>/<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[0]);<sp/>i++)<sp/>{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i].used)<sp/>{</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i].<ref refid="structadb__service_1a63dd370362f326c727b7c59bc2a541f5" kindref="member">used</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i].<ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref><sp/>=<sp/><ref refid="adb__services_8c_1ab18ce504f513e5ce5954ed2659da6687" kindref="member">local_id_get</ref>();</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i].<ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref><sp/>=<sp/>remote_id;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i].<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref><sp/>=<sp/>service_hd;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(service_hd-&gt;<ref refid="structadb__service__handle_1a61738c5babc01b955a2701841e5183b7" kindref="member">open</ref>(&amp;<ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i],<sp/>args)<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;service<sp/>handle<sp/>open<sp/>failed,<sp/>name:<sp/>%s\n&quot;</highlight><highlight class="normal">,<sp/>service_hd-&gt;<ref refid="structadb__service__handle_1a4507ade936c3e070b49d1ec623b9537a" kindref="member">name</ref>);</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" kindref="member">ADB_LOGI</ref>(</highlight><highlight class="stringliteral">&quot;service<sp/>open<sp/>success,<sp/>idx:<sp/>%d,<sp/>local_id:<sp/>%d,<sp/>remote_id:<sp/>%d,<sp/>handle:<sp/>%s\n&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>i,<sp/><ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i].local_id,<sp/>remote_id,<sp/>service_hd-&gt;<ref refid="structadb__service__handle_1a4507ade936c3e070b49d1ec623b9537a" kindref="member">name</ref>);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="adb__services_8c_1ac25dc1c288139a71908f5cc0b26738c8" kindref="member">adb_services</ref>[i].<ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;no<sp/>available<sp/>service<sp/>slot\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="98"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__services_8c_1a4dc1bfde830d40bada85c89ae8fd765c" kindref="member">adb_service_write</ref>(uint32_t<sp/>local_id,<sp/>uint32_t<sp/>remote_id,<sp/><ref refid="structadb__packet__t" kindref="compound">adb_packet_t</ref><sp/>*p)</highlight></codeline>
+<codeline lineno="101"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service" kindref="compound">adb_service</ref><sp/>*s<sp/>=<sp/><ref refid="adb__services_8c_1abd637af106c49e791a71b2f6db51d52f" kindref="member">adb_service_find</ref>(<ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;service<sp/>not<sp/>found,<sp/>local_id:<sp/>%d,<sp/>remote_id:<sp/>%d\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>);</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s-&gt;<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>||<sp/>s-&gt;<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref>-&gt;<ref refid="structadb__service__handle_1abb4cf1a650401ab8bc45d8db22a80cd1" kindref="member">write</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;service<sp/>handle<sp/>invalid,<sp/>%p,<sp/>%p\n&quot;</highlight><highlight class="normal">,<sp/>s-&gt;<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref>,<sp/>s-&gt;<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref>-&gt;<ref refid="structadb__service__handle_1abb4cf1a650401ab8bc45d8db22a80cd1" kindref="member">write</ref>);</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s-&gt;<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref>-&gt;<ref refid="structadb__service__handle_1abb4cf1a650401ab8bc45d8db22a80cd1" kindref="member">write</ref>(s,<sp/>p)<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;service<sp/>write<sp/>failed,<sp/>local_id:<sp/>%d,<sp/>remote_id:<sp/>%d\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>);</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__services_8c_1afa95aadf91216426bec3cac12cd267c9" kindref="member">adb_service_close</ref>(<ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>);</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__services_8c_1ab05c3a62eeb45ef99559317c61987e6b" kindref="member">adb_service_write_remote</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__service" kindref="compound">adb_service</ref><sp/>*s,<sp/>uint8_t<sp/>*<ref refid="structadb__service_1ab661c364152a8ac7142973c89f11ebb3" kindref="member">data</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>len)</highlight></codeline>
+<codeline lineno="124"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s<sp/>&amp;&amp;<sp/><ref refid="structadb__service_1ab661c364152a8ac7142973c89f11ebb3" kindref="member">data</ref><sp/>&amp;&amp;<sp/>len<sp/>&gt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb_8c_1aaef11edfe8fedb12f59b5ad39b8bd99a" kindref="member">adb_write</ref>(s-&gt;<ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/>s-&gt;<ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>,<sp/><ref refid="structadb__service_1ab661c364152a8ac7142973c89f11ebb3" kindref="member">data</ref>,<sp/>len);</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="128"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__services_8c_1afa95aadf91216426bec3cac12cd267c9" kindref="member">adb_service_close</ref>(uint32_t<sp/><ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/>uint32_t<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>)</highlight></codeline>
+<codeline lineno="131"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service" kindref="compound">adb_service</ref><sp/>*s<sp/>=<sp/><ref refid="adb__services_8c_1abd637af106c49e791a71b2f6db51d52f" kindref="member">adb_service_find</ref>(<ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>);</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" kindref="member">ADB_LOGI</ref>(</highlight><highlight class="stringliteral">&quot;adb<sp/>service<sp/>close,<sp/>local_id:<sp/>%d,<sp/>remote_id:<sp/>%d,<sp/>%p\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>,<sp/>s);</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s)<sp/>{</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s-&gt;<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref><sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>&amp;&amp;<sp/>s-&gt;<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref>-&gt;<ref refid="structadb__service__handle_1a3288f2e0f69301c1de23cf4504dd88b6" kindref="member">close</ref><sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s-&gt;<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref>-&gt;<ref refid="structadb__service__handle_1a3288f2e0f69301c1de23cf4504dd88b6" kindref="member">close</ref>(s);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb_8c_1ae0fdc3e4875ee8a57bd2aa37f4b38505" kindref="member">adb_close</ref>(<ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>);</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" kindref="member">ADB_LOGI</ref>(</highlight><highlight class="stringliteral">&quot;adb<sp/>service<sp/>close,<sp/>%p,<sp/>%p\n&quot;</highlight><highlight class="normal">,<sp/>s-&gt;<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref>,<sp/>s-&gt;<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref>-&gt;<ref refid="structadb__service__handle_1abb4cf1a650401ab8bc45d8db22a80cd1" kindref="member">write</ref>);</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s-&gt;<ref refid="structadb__service_1a63dd370362f326c727b7c59bc2a541f5" kindref="member">used</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s-&gt;<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s-&gt;<ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s-&gt;<ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s-&gt;<ref refid="structadb__service_1ab661c364152a8ac7142973c89f11ebb3" kindref="member">data</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="149"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__services_8c_1a1ec8fa4646309e05673a180d17413231" kindref="member">adb_service_hd_register</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>)</highlight></codeline>
+<codeline lineno="152"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/><ref refid="adb__services_8h_1a0e3d5560e4b0839cd5224300d7335f7d" kindref="member">ADB_SERVICE_HANDLE_MAX_NUM</ref>;<sp/>i++)<sp/>{</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="adb__services_8c_1ab23e9ac74d746b76422b6ac67a6d0c02" kindref="member">adb_services_handle</ref>[i]<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" kindref="member">ADB_LOGI</ref>(</highlight><highlight class="stringliteral">&quot;service<sp/>handle<sp/>register<sp/>success,<sp/>name:<sp/>%s\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;name);</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__services_8c_1ab23e9ac74d746b76422b6ac67a6d0c02" kindref="member">adb_services_handle</ref>[i]<sp/>=<sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>;</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;service<sp/>handle<sp/>register<sp/>failed,<sp/>name:<sp/>%s\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;name);</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="167"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/tinyusb-appclass/adb/adb_services.c"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dma__irq__proxy_8c" kind="file" language="C++">
+    <compoundname>dma_irq_proxy.c</compoundname>
+    <includes refid="dma__irq__proxy_8h" local="yes">dma_irq_proxy.h</includes>
+    <includes local="yes">dma.h</includes>
+    <includes local="yes">log_print.h</includes>
+    <incdepgraph>
+      <node id="5">
+        <label>dma.h</label>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/irq_proxy/dma_irq_proxy.c</label>
+        <link refid="dma__irq__proxy_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dma_irq_proxy.h</label>
+        <link refid="dma__irq__proxy_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>irq_proxy.h</label>
+        <link refid="irq__proxy_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>log_print.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="dma__irq__proxy_8c_1a27640e6f6ad9e9b56ca2f2427bde1afd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void DMA_DrvEvent</definition>
+        <argsstring>(uint32_t event_info, uint32_t xfer_bytes, uint32_t usr_param)</argsstring>
+        <name>DMA_DrvEvent</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>event_info</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>xfer_bytes</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>usr_param</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/irq_proxy/dma_irq_proxy.c" line="5" column="13" bodyfile="components/irq_proxy/dma_irq_proxy.c" bodystart="5" bodyend="10"/>
+      </memberdef>
+      <memberdef kind="function" id="dma__irq__proxy_8c_1a42788db25ff1af60165accb4b29d0a5d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t dma_irq_proxy_bind</definition>
+        <argsstring>(uint8_t ch, irq_proxy_channel_t channel)</argsstring>
+        <name>dma_irq_proxy_bind</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>ch</declname>
+        </param>
+        <param>
+          <type><ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260b" kindref="member">irq_proxy_channel_t</ref></type>
+          <declname>channel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/irq_proxy/dma_irq_proxy.c" line="12" column="9" bodyfile="components/irq_proxy/dma_irq_proxy.c" bodystart="12" bodyend="23"/>
+      </memberdef>
+      <memberdef kind="function" id="dma__irq__proxy_8c_1a0767a9cc7dc85ea3a8e6c4492ef0a8aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t dma_irq_proxy_register_callback</definition>
+        <argsstring>(irq_proxy_channel_t ch, irq_proxy_callback_fn callback)</argsstring>
+        <name>dma_irq_proxy_register_callback</name>
+        <param>
+          <type><ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260b" kindref="member">irq_proxy_channel_t</ref></type>
+          <declname>ch</declname>
+        </param>
+        <param>
+          <type><ref refid="irq__proxy_8h_1a42d17399c89e30608052f93cdd995ace" kindref="member">irq_proxy_callback_fn</ref></type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/irq_proxy/dma_irq_proxy.c" line="25" column="9" bodyfile="components/irq_proxy/dma_irq_proxy.c" bodystart="25" bodyend="29"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="dma__irq__proxy_8h" kindref="compound">dma_irq_proxy.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;dma.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;log_print.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="dma__irq__proxy_8c_1a27640e6f6ad9e9b56ca2f2427bde1afd" kindref="member">DMA_DrvEvent</ref>(uint32_t<sp/>event_info,<sp/>uint32_t<sp/>xfer_bytes,<sp/>uint32_t<sp/>usr_param)</highlight></codeline>
+<codeline lineno="6"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<sp/>DMA_EVENT_TRANSFER_COMPLETE<sp/>&amp;<sp/>(event_info<sp/>&amp;<sp/>0xFF))<sp/>{</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="irq__proxy_8c_1a6ac92b3cb62e1706d66ae6bbfa3f461f" kindref="member">irq_proxy_trigger</ref>(usr_param);</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="10"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal">int32_t<sp/><ref refid="dma__irq__proxy_8c_1a42788db25ff1af60165accb4b29d0a5d" kindref="member">dma_irq_proxy_bind</ref>(uint8_t<sp/>ch,<sp/><ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260b" kindref="member">irq_proxy_channel_t</ref><sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>)</highlight></codeline>
+<codeline lineno="13"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>real_ch;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>real_ch<sp/>=<sp/>dma_channel_reserve(ch,<sp/><ref refid="dma__irq__proxy_8c_1a27640e6f6ad9e9b56ca2f2427bde1afd" kindref="member">DMA_DrvEvent</ref>,<sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>,<sp/>DMA_CACHE_SYNC_AUTO);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(real_ch<sp/>==<sp/><ref refid="lite__adc_8c_1a7ace5e05bb9e2dba3d1c5dbc3d944631" kindref="member">DMA_CHANNEL_ANY</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;[FAILED]<sp/>NO<sp/>free<sp/>CP<sp/>DMA<sp/>channel!!&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal">int32_t<sp/><ref refid="dma__irq__proxy_8c_1a0767a9cc7dc85ea3a8e6c4492ef0a8aa" kindref="member">dma_irq_proxy_register_callback</ref>(<ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260b" kindref="member">irq_proxy_channel_t</ref><sp/>ch,<sp/><ref refid="irq__proxy_8h_1a42d17399c89e30608052f93cdd995ace" kindref="member">irq_proxy_callback_fn</ref><sp/><ref refid="touch__axs15231b_8c_1abda0f37dcac959823ce934ab3326e329" kindref="member">callback</ref>)</highlight></codeline>
+<codeline lineno="26"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="irq__proxy_8c_1af786dc64f8783d91ed3e1887a7b2d181" kindref="member">irq_proxy_register_callback</ref>(ch,<sp/><ref refid="touch__axs15231b_8c_1abda0f37dcac959823ce934ab3326e329" kindref="member">callback</ref>);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/irq_proxy/dma_irq_proxy.c"/>
+  </compounddef>
+</doxygen>

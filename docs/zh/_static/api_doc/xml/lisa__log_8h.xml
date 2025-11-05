@@ -1,0 +1,1123 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__log_8h" kind="file" language="C++">
+    <compoundname>lisa_log.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes local="yes">log_print.h</includes>
+    <includes local="yes">syslog.h</includes>
+    <includes local="yes">assert.h</includes>
+    <includedby refid="acomp__sample_8c" local="yes">components/acomp/acomp_sample.c</includedby>
+    <includedby refid="acomp__stream_8c" local="yes">components/acomp/comm/stream/acomp_stream.c</includedby>
+    <includedby refid="acomp__stream__ipc_8c" local="yes">components/acomp/comm/stream/acomp_stream_ipc.c</includedby>
+    <includedby refid="acomp__ipc_8c" local="yes">components/acomp/ipc/acomp_ipc.c</includedby>
+    <includedby refid="acomp__wsp_8c" local="yes">components/acomp/wsp/acomp_wsp.c</includedby>
+    <includedby refid="camera__core_8c" local="yes">components/camera/camera_core.c</includedby>
+    <includedby refid="dvp__camera_8c" local="yes">components/camera/dvp_camera/dvp_camera.c</includedby>
+    <includedby refid="sensor_8c" local="yes">components/camera/sensors/sensor.c</includedby>
+    <includedby refid="bf3901_8c" local="yes">components/camera/sensors/src/bf3901.c</includedby>
+    <includedby refid="spi__normal__xfer_8c" local="yes">components/camera/spi_camera/spi_normal_xfer.c</includedby>
+    <includedby refid="display__brightness_8c" local="yes">components/display/common/display_brightness.c</includedby>
+    <includedby refid="display__common_8c" local="yes">components/display/common/display_common.c</includedby>
+    <includedby refid="display__gc9309na_8c" local="yes">components/display/display_gc9309na.c</includedby>
+    <includedby refid="display__gc9a01_8c" local="yes">components/display/display_gc9a01.c</includedby>
+    <includedby refid="display__nv3030b_8c" local="yes">components/display/display_nv3030b.c</includedby>
+    <includedby refid="display__ssd1683_8c" local="yes">components/display/display_ssd1683.c</includedby>
+    <includedby refid="display__st7789p3_8c" local="yes">components/display/display_st7789p3.c</includedby>
+    <includedby refid="display__st7789v_8c" local="yes">components/display/display_st7789v.c</includedby>
+    <includedby refid="display__uc8253c_8c" local="yes">components/display/display_uc8253c.c</includedby>
+    <includedby refid="display__trans__ctx_8c" local="yes">components/display/trans_ctx/display_trans_ctx.c</includedby>
+    <includedby refid="qspi__trans_8c" local="yes">components/display/trans_ctx/qspi_trans.c</includedby>
+    <includedby refid="spi__4line__trans_8c" local="yes">components/display/trans_ctx/spi_4line_trans.c</includedby>
+    <includedby refid="arcs__flash_8c" local="yes">components/flash/arcs_flash.c</includedby>
+    <includedby refid="flash__msg_8c" local="yes">components/flash/flash_msg.c</includedby>
+    <includedby refid="client_2disk__mem__urpc_8c" local="yes">components/ipclsf/diskmem/client/disk_mem_urpc.c</includedby>
+    <includedby refid="lis__algo_8h" local="yes">components/lis_algo/lis_algo.h</includedby>
+    <includedby refid="lisa__evs__auth_8c" local="yes">components/lisa_evs/lisa_evs/auth/lisa_evs_auth.c</includedby>
+    <includedby refid="lisa__evs__audiomgr_8c" local="yes">components/lisa_evs/lisa_evs/focus/lisa_evs_audiomgr.c</includedby>
+    <includedby refid="lisa__evs_8c" local="yes">components/lisa_evs/lisa_evs/lisa_evs.c</includedby>
+    <includedby refid="lisa__evs__websocket_8h" local="yes">components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h</includedby>
+    <includedby refid="lisa__evs__sync_8c" local="yes">components/lisa_evs/lisa_evs/lisa_evs_sync.c</includedby>
+    <includedby refid="lisa__evs__proc_8c" local="yes">components/lisa_evs/lisa_evs/proc/lisa_evs_proc.c</includedby>
+    <includedby refid="lisa__evs__rec_8c" local="yes">components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</includedby>
+    <includedby refid="evs__event_8c" local="yes">components/lisa_evs/lisa_evs/utils/evs_event.c</includedby>
+    <includedby refid="evs__utils_8c" local="yes">components/lisa_evs/lisa_evs/utils/evs_utils.c</includedby>
+    <includedby refid="lisa__evs__uuid_8c" local="yes">components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c</includedby>
+    <includedby refid="lisa__ring__buffer_8c" local="yes">components/lisa_evs/lisa_evs/utils/lisa_ring_buffer.c</includedby>
+    <includedby refid="memorypool_8c" local="yes">components/lisa_evs/lisa_evs/utils/memorypool.c</includedby>
+    <includedby refid="evs__auth__mgr_8c" local="yes">components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c</includedby>
+    <includedby refid="lisa__evs__app_8c" local="yes">components/lisa_evs/lisa_evs_app/lisa_evs_app.c</includedby>
+    <includedby refid="playmp3_8c" local="yes">components/lisa_evs/lisa_evs_app/playmp3.c</includedby>
+    <includedby refid="ef_2lisa__kv_8c" local="yes">components/lisa_porting/kv/ef/lisa_kv.c</includedby>
+    <includedby refid="fs_2lisa__kv_8c" local="yes">components/lisa_porting/kv/fs/lisa_kv.c</includedby>
+    <includedby refid="lisa__log_8c" local="yes">components/lisa_porting/log/lisa_log.c</includedby>
+    <includedby refid="lisa__http_8c" local="yes">components/lisa_porting/net/lisa_http.c</includedby>
+    <includedby refid="lisa__websocket_8c" local="yes">components/lisa_porting/net/lisa_websocket.c</includedby>
+    <includedby refid="lisa__mem_8c" local="yes">components/lisa_porting/os/lisa_mem.c</includedby>
+    <includedby refid="lisa__mutex_8c" local="no">components/lisa_porting/os/lisa_mutex.c</includedby>
+    <includedby refid="lisa__semaphore_8c" local="no">components/lisa_porting/os/lisa_semaphore.c</includedby>
+    <includedby refid="lisa__thread_8c" local="no">components/lisa_porting/os/lisa_thread.c</includedby>
+    <includedby refid="lisa__timer_8c" local="yes">components/lisa_porting/os/lisa_timer.c</includedby>
+    <includedby refid="cd_8c" local="yes">components/simple_box/cd.c</includedby>
+    <includedby refid="cp_8c" local="yes">components/simple_box/cp.c</includedby>
+    <includedby refid="ls_8c" local="yes">components/simple_box/ls.c</includedby>
+    <includedby refid="mkdir_8c" local="yes">components/simple_box/mkdir.c</includedby>
+    <includedby refid="pwd_8c" local="yes">components/simple_box/pwd.c</includedby>
+    <includedby refid="rm_8c" local="yes">components/simple_box/rm.c</includedby>
+    <includedby refid="touch_8c" local="yes">components/simple_box/touch.c</includedby>
+    <includedby refid="utils_8c" local="yes">components/simple_box/util/utils.c</includedby>
+    <includedby refid="touch__bl6133_8c" local="yes">components/touch/touch_bl6133.c</includedby>
+    <includedby refid="touch__cst328_8c" local="yes">components/touch/touch_cst328.c</includedby>
+    <includedby refid="touch__cst816d_8c" local="yes">components/touch/touch_cst816d.c</includedby>
+    <includedby refid="touch__ft5336_8c" local="yes">components/touch/touch_ft5336.c</includedby>
+    <incdepgraph>
+      <node id="5">
+        <label>assert.h</label>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="4">
+        <label>syslog.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/log/lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>log_print.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="22">
+        <label>components/display/trans_ctx/qspi_trans.c</label>
+        <link refid="qspi__trans_8c"/>
+      </node>
+      <node id="60">
+        <label>components/lisa_porting/kv/ef/lisa_kv.c</label>
+        <link refid="ef_2lisa__kv_8c"/>
+      </node>
+      <node id="10">
+        <label>components/camera/sensors/src/bf3901.c</label>
+        <link refid="bf3901_8c"/>
+      </node>
+      <node id="19">
+        <label>components/display/display_st7789v.c</label>
+        <link refid="display__st7789v_8c"/>
+      </node>
+      <node id="64">
+        <label>components/lisa_porting/net/lisa_websocket.c</label>
+        <link refid="lisa__websocket_8c"/>
+      </node>
+      <node id="46">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h</label>
+        <link refid="lisa__evs__websocket_8h"/>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+      </node>
+      <node id="54">
+        <label>components/lisa_evs/lisa_evs/utils/evs_utils.c</label>
+        <link refid="evs__utils_8c"/>
+      </node>
+      <node id="69">
+        <label>components/lisa_porting/os/lisa_timer.c</label>
+        <link refid="lisa__timer_8c"/>
+      </node>
+      <node id="73">
+        <label>components/simple_box/mkdir.c</label>
+        <link refid="mkdir_8c"/>
+      </node>
+      <node id="12">
+        <label>components/display/common/display_brightness.c</label>
+        <link refid="display__brightness_8c"/>
+      </node>
+      <node id="44">
+        <label>components/lisa_evs/lisa_evs/focus/lisa_evs_audiomgr.c</label>
+        <link refid="lisa__evs__audiomgr_8c"/>
+      </node>
+      <node id="16">
+        <label>components/display/display_nv3030b.c</label>
+        <link refid="display__nv3030b_8c"/>
+      </node>
+      <node id="40">
+        <label>components/lis_algo/lis_trans.c</label>
+        <link refid="lis__trans_8c"/>
+      </node>
+      <node id="67">
+        <label>components/lisa_porting/os/lisa_semaphore.c</label>
+        <link refid="lisa__semaphore_8c"/>
+      </node>
+      <node id="39">
+        <label>components/lis_algo/lis_trans.h</label>
+        <link refid="lis__trans_8h"/>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="68">
+        <label>components/lisa_porting/os/lisa_thread.c</label>
+        <link refid="lisa__thread_8c"/>
+      </node>
+      <node id="42">
+        <label>components/lis_algo/lis_tts.c</label>
+        <link refid="lis__tts_8c"/>
+      </node>
+      <node id="41">
+        <label>components/lis_algo/lis_tts.h</label>
+        <link refid="lis__tts_8h"/>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+      </node>
+      <node id="56">
+        <label>components/lisa_evs/lisa_evs/utils/lisa_ring_buffer.c</label>
+        <link refid="lisa__ring__buffer_8c"/>
+      </node>
+      <node id="6">
+        <label>components/acomp/wsp/acomp_wsp.c</label>
+        <link refid="acomp__wsp_8c"/>
+      </node>
+      <node id="36">
+        <label>components/lis_algo/lis_algo.c</label>
+        <link refid="lis__algo_8c"/>
+      </node>
+      <node id="27">
+        <label>components/lis_algo/lis_algo.h</label>
+        <link refid="lis__algo_8h"/>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+      </node>
+      <node id="45">
+        <label>components/lisa_evs/lisa_evs/lisa_evs.c</label>
+        <link refid="lisa__evs_8c"/>
+      </node>
+      <node id="52">
+        <label>components/lisa_evs/lisa_evs/proc/lisa_evs_proc.c</label>
+        <link refid="lisa__evs__proc_8c"/>
+      </node>
+      <node id="58">
+        <label>components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c</label>
+        <link refid="evs__auth__mgr_8c"/>
+      </node>
+      <node id="11">
+        <label>components/camera/spi_camera/spi_normal_xfer.c</label>
+        <link refid="spi__normal__xfer_8c"/>
+      </node>
+      <node id="74">
+        <label>components/simple_box/pwd.c</label>
+        <link refid="pwd_8c"/>
+      </node>
+      <node id="3">
+        <label>components/acomp/comm/stream/acomp_stream.c</label>
+        <link refid="acomp__stream_8c"/>
+      </node>
+      <node id="70">
+        <label>components/simple_box/cd.c</label>
+        <link refid="cd_8c"/>
+      </node>
+      <node id="57">
+        <label>components/lisa_evs/lisa_evs/utils/memorypool.c</label>
+        <link refid="memorypool_8c"/>
+      </node>
+      <node id="35">
+        <label>components/lis_algo/algo/xttsservice/xtts_stream.c</label>
+        <link refid="xtts__stream_8c"/>
+      </node>
+      <node id="29">
+        <label>components/lis_algo/algo/xttsservice/xtts_stream.h</label>
+        <link refid="xtts__stream_8h"/>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/acomp/acomp_sample.c</label>
+        <link refid="acomp__sample_8c"/>
+      </node>
+      <node id="26">
+        <label>components/ipclsf/diskmem/client/disk_mem_urpc.c</label>
+        <link refid="client_2disk__mem__urpc_8c"/>
+      </node>
+      <node id="5">
+        <label>components/acomp/ipc/acomp_ipc.c</label>
+        <link refid="acomp__ipc_8c"/>
+      </node>
+      <node id="71">
+        <label>components/simple_box/cp.c</label>
+        <link refid="cp_8c"/>
+      </node>
+      <node id="66">
+        <label>components/lisa_porting/os/lisa_mutex.c</label>
+        <link refid="lisa__mutex_8c"/>
+      </node>
+      <node id="20">
+        <label>components/display/display_uc8253c.c</label>
+        <link refid="display__uc8253c_8c"/>
+      </node>
+      <node id="47">
+        <label>components/lisa_evs/lisa_evs/lisa_evs_sync.c</label>
+        <link refid="lisa__evs__sync_8c"/>
+      </node>
+      <node id="32">
+        <label>components/lis_algo/algo/xttsservice/xtts_service.c</label>
+        <link refid="xtts__service_8c"/>
+      </node>
+      <node id="30">
+        <label>components/lis_algo/algo/xttsservice/xtts_service.h</label>
+        <link refid="xtts__service_8h"/>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>components/display/display_st7789p3.c</label>
+        <link refid="display__st7789p3_8c"/>
+      </node>
+      <node id="65">
+        <label>components/lisa_porting/os/lisa_mem.c</label>
+        <link refid="lisa__mem_8c"/>
+      </node>
+      <node id="76">
+        <label>components/simple_box/touch.c</label>
+        <link refid="touch_8c"/>
+      </node>
+      <node id="53">
+        <label>components/lisa_evs/lisa_evs/utils/evs_event.c</label>
+        <link refid="evs__event_8c"/>
+      </node>
+      <node id="61">
+        <label>components/lisa_porting/kv/fs/lisa_kv.c</label>
+        <link refid="fs_2lisa__kv_8c"/>
+      </node>
+      <node id="49">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c</label>
+        <link refid="lisa__evs__ws_8c"/>
+      </node>
+      <node id="62">
+        <label>components/lisa_porting/log/lisa_log.c</label>
+        <link refid="lisa__log_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/log/lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="54" relation="include">
+        </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
+        <childnode refid="56" relation="include">
+        </childnode>
+        <childnode refid="57" relation="include">
+        </childnode>
+        <childnode refid="58" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
+        </childnode>
+        <childnode refid="61" relation="include">
+        </childnode>
+        <childnode refid="62" relation="include">
+        </childnode>
+        <childnode refid="63" relation="include">
+        </childnode>
+        <childnode refid="64" relation="include">
+        </childnode>
+        <childnode refid="65" relation="include">
+        </childnode>
+        <childnode refid="66" relation="include">
+        </childnode>
+        <childnode refid="67" relation="include">
+        </childnode>
+        <childnode refid="68" relation="include">
+        </childnode>
+        <childnode refid="69" relation="include">
+        </childnode>
+        <childnode refid="70" relation="include">
+        </childnode>
+        <childnode refid="71" relation="include">
+        </childnode>
+        <childnode refid="72" relation="include">
+        </childnode>
+        <childnode refid="73" relation="include">
+        </childnode>
+        <childnode refid="74" relation="include">
+        </childnode>
+        <childnode refid="75" relation="include">
+        </childnode>
+        <childnode refid="76" relation="include">
+        </childnode>
+        <childnode refid="77" relation="include">
+        </childnode>
+        <childnode refid="78" relation="include">
+        </childnode>
+        <childnode refid="79" relation="include">
+        </childnode>
+        <childnode refid="80" relation="include">
+        </childnode>
+        <childnode refid="81" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>components/display/trans_ctx/spi_4line_trans.c</label>
+        <link refid="spi__4line__trans_8c"/>
+      </node>
+      <node id="24">
+        <label>components/flash/arcs_flash.c</label>
+        <link refid="arcs__flash_8c"/>
+      </node>
+      <node id="78">
+        <label>components/touch/touch_bl6133.c</label>
+        <link refid="touch__bl6133_8c"/>
+      </node>
+      <node id="4">
+        <label>components/acomp/comm/stream/acomp_stream_ipc.c</label>
+        <link refid="acomp__stream__ipc_8c"/>
+      </node>
+      <node id="38">
+        <label>components/lis_algo/lis_ocr.c</label>
+        <link refid="lis__ocr_8c"/>
+      </node>
+      <node id="37">
+        <label>components/lis_algo/lis_ocr.h</label>
+        <link refid="lis__ocr_8h"/>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+      </node>
+      <node id="81">
+        <label>components/touch/touch_ft5336.c</label>
+        <link refid="touch__ft5336_8c"/>
+      </node>
+      <node id="25">
+        <label>components/flash/flash_msg.c</label>
+        <link refid="flash__msg_8c"/>
+      </node>
+      <node id="21">
+        <label>components/display/trans_ctx/display_trans_ctx.c</label>
+        <link refid="display__trans__ctx_8c"/>
+      </node>
+      <node id="63">
+        <label>components/lisa_porting/net/lisa_http.c</label>
+        <link refid="lisa__http_8c"/>
+      </node>
+      <node id="59">
+        <label>components/lisa_evs/lisa_evs_app/playmp3.c</label>
+        <link refid="playmp3_8c"/>
+      </node>
+      <node id="55">
+        <label>components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c</label>
+        <link refid="lisa__evs__uuid_8c"/>
+      </node>
+      <node id="72">
+        <label>components/simple_box/ls.c</label>
+        <link refid="ls_8c"/>
+      </node>
+      <node id="75">
+        <label>components/simple_box/rm.c</label>
+        <link refid="rm_8c"/>
+      </node>
+      <node id="17">
+        <label>components/display/display_ssd1683.c</label>
+        <link refid="display__ssd1683_8c"/>
+      </node>
+      <node id="28">
+        <label>components/lis_algo/algo/algo_lsf_client.c</label>
+        <link refid="algo__lsf__client_8c"/>
+      </node>
+      <node id="79">
+        <label>components/touch/touch_cst328.c</label>
+        <link refid="touch__cst328_8c"/>
+      </node>
+      <node id="7">
+        <label>components/camera/camera_core.c</label>
+        <link refid="camera__core_8c"/>
+      </node>
+      <node id="51">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+      <node id="48">
+        <label>components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</label>
+        <link refid="lisa__evs__rec_8c"/>
+      </node>
+      <node id="50">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.h</label>
+        <link refid="lisa__evs__app_8h"/>
+        <childnode refid="51" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>components/display/display_gc9a01.c</label>
+        <link refid="display__gc9a01_8c"/>
+      </node>
+      <node id="14">
+        <label>components/display/display_gc9309na.c</label>
+        <link refid="display__gc9309na_8c"/>
+      </node>
+      <node id="31">
+        <label>components/lis_algo/algo/xttsservice/xtts_app.c</label>
+        <link refid="xtts__app_8c"/>
+      </node>
+      <node id="34">
+        <label>components/lis_algo/algo/xttsservice/xtts_server.c</label>
+        <link refid="xtts__server_8c"/>
+      </node>
+      <node id="33">
+        <label>components/lis_algo/algo/xttsservice/xtts_server.h</label>
+        <link refid="xtts__server_8h"/>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>components/camera/dvp_camera/dvp_camera.c</label>
+        <link refid="dvp__camera_8c"/>
+      </node>
+      <node id="13">
+        <label>components/display/common/display_common.c</label>
+        <link refid="display__common_8c"/>
+      </node>
+      <node id="80">
+        <label>components/touch/touch_cst816d.c</label>
+        <link refid="touch__cst816d_8c"/>
+      </node>
+      <node id="9">
+        <label>components/camera/sensors/sensor.c</label>
+        <link refid="sensor_8c"/>
+      </node>
+      <node id="77">
+        <label>components/simple_box/util/utils.c</label>
+        <link refid="utils_8c"/>
+      </node>
+      <node id="43">
+        <label>components/lisa_evs/lisa_evs/auth/lisa_evs_auth.c</label>
+        <link refid="lisa__evs__auth_8c"/>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lisa__log_8h_1a7ce0df38eb467e59f209470c8f5ac4e6" prot="public" static="no">
+        <name>LOG_TAG</name>
+        <initializer>&quot;NO_TAG&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Copyright (c) 2025, LISTENAI</para>
+<para>Created on: 2022 Author: USER </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="20" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1aef66c907e7ca1b0958efd44c5d57ad78" prot="public" static="no">
+        <name>LISA_LOG_LEVEL_NONE</name>
+        <initializer>0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="24" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1aec0f2c1627fb0f080848de3ad7266dbc" prot="public" static="no">
+        <name>LISA_LOG_LEVEL_ERROR</name>
+        <initializer>1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="27" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a3ca9c4a20d88a7cd3899aba6114573ec" prot="public" static="no">
+        <name>LISA_LOG_LEVEL_WARN</name>
+        <initializer>2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="30" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a9c62da08999e08a7de21db5b689bffb7" prot="public" static="no">
+        <name>LISA_LOG_LEVEL_INFO</name>
+        <initializer>3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="33" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1aff4760a02118e786328f4e0ee2b61816" prot="public" static="no">
+        <name>LISA_LOG_LEVEL_DEBUG</name>
+        <initializer>4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="36" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1aab3796c8117245dfb26ee19377315343" prot="public" static="no">
+        <name>LISA_LOG_LEVEL_VERBOSE</name>
+        <initializer>5</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="39" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a6e4abe81044a8b6031723aebc827ec91" prot="public" static="no">
+        <name>LISA_LOG_LEVEL</name>
+        <initializer><ref refid="lisa__log_8h_1aab3796c8117245dfb26ee19377315343" kindref="member">LISA_LOG_LEVEL_VERBOSE</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="43" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" prot="public" static="no">
+        <name>LOGE</name>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(<ref refid="lisa__timer_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>, &quot;E:&quot; fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="134" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a7f332d50cbb255285411ff250e6da404" prot="public" static="no">
+        <name>LOGW</name>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(<ref refid="lisa__timer_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>, &quot;W:&quot; fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="135" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="135" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a92abf411d2087c8985085d430336626c" prot="public" static="no">
+        <name>LOGI</name>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(<ref refid="lisa__timer_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>, &quot;I:&quot; fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="136" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="136" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a48bbf993b1b3c921f9576776376abd2b" prot="public" static="no">
+        <name>LOGD</name>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(<ref refid="lisa__timer_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>, &quot;D:&quot; fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="137" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="137" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1ae73e6e027cb8b77a969c9dfcbc8bfc54" prot="public" static="no">
+        <name>LOGV</name>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(<ref refid="lisa__timer_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>, &quot;V:&quot; fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="138" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a080b3d5113bbc42de51a6f03ce0a41ae" prot="public" static="no">
+        <name>LOGH</name>
+        <param><defname>name</defname></param>
+        <param><defname>data</defname></param>
+        <param><defname>len</defname></param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="139" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a3ee626315aeaa52fea6a46a48700415f" prot="public" static="no">
+        <name>LISA_LOGV</name>
+        <param><defname>tag</defname></param>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(tag, &quot;V:&quot; fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="141" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="141" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" prot="public" static="no">
+        <name>LISA_LOGD</name>
+        <param><defname>tag</defname></param>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(tag, &quot;D:&quot; fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="142" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a9428666ef873a89594ca10ef334fd0f4" prot="public" static="no">
+        <name>LISA_LOGT</name>
+        <param><defname>tag</defname></param>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(tag, &quot;T:&quot; fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="143" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="143" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" prot="public" static="no">
+        <name>LISA_LOGI</name>
+        <param><defname>tag</defname></param>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(tag, &quot;I:&quot; fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="144" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="144" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a24249493a258d8a38ef833a2a082bd68" prot="public" static="no">
+        <name>LISA_LOGW</name>
+        <param><defname>tag</defname></param>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(tag, &quot;W:&quot; fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="145" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="145" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" prot="public" static="no">
+        <name>LISA_LOGE</name>
+        <param><defname>tag</defname></param>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(tag, &quot;E:&quot; fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="146" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a98780cf7bb5cbfefed8c1463a58e84e8" prot="public" static="no">
+        <name>LISA_LOG</name>
+        <param><defname>tag</defname></param>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>__LISA_LOG_RAW(tag, fmt, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="148" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1a4b2f08628f98f47a21f658d822c55c96" prot="public" static="no">
+        <name>LISA_ASSERT</name>
+        <param><defname>exp</defname></param>
+        <param><defname>fmt</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>    do {                                                                                                               \
+        if (__builtin_expect(!(exp), 0)) {                                                                             \
+            printk(&quot;assert@%d:%s: &quot; fmt &quot;\n&quot;, __LINE__, __FUNCTION__, ##__VA_ARGS__);                                  \
+            assert(exp);                                                                                               \
+        }                                                                                                              \
+    } while (0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="149" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="149" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__log_8h_1ad86271a08d153f0a78c0afd3dc965fc3" prot="public" static="no">
+        <name>LISA_LOGH</name>
+        <param><defname>tag</defname></param>
+        <param><defname>data</defname></param>
+        <param><defname>len</defname></param>
+        <param><defname>name</defname></param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="156" column="9" bodyfile="components/lisa_porting/log/lisa_log.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__log_8h_1a5790a6ccfe3c2e51a1178496cd30c38c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_log_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_log_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="46" column="5" bodyfile="components/lisa_porting/log/lisa_log.c" bodystart="27" bodyend="54" declfile="components/lisa_porting/log/lisa_log.h" declline="46" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__log_8h_1a15e692977badcabacf4e11509cc21868" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_log_set_level</definition>
+        <argsstring>(uint8_t lvl)</argsstring>
+        <name>lisa_log_set_level</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>lvl</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="47" column="6" bodyfile="components/lisa_porting/log/lisa_log.c" bodystart="106" bodyend="111" declfile="components/lisa_porting/log/lisa_log.h" declline="47" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__log_8h_1ae150d1c3d3bcca24b3ac4950af2a85b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_log_output_handle_set</definition>
+        <argsstring>(void(*handle)(const char *, int))</argsstring>
+        <name>lisa_log_output_handle_set</name>
+        <param>
+          <type>void(*)(const char *, int)</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/log/lisa_log.h" line="48" column="6" bodyfile="components/lisa_porting/log/lisa_log.c" bodystart="14" bodyend="17" declfile="components/lisa_porting/log/lisa_log.h" declline="48" declcolumn="6"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"></codeline>
+<codeline lineno="8"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;log_print.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;syslog.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;assert.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>!defined(LOG_TAG)<sp/>&amp;&amp;<sp/>defined(TAG)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOG_TAG<sp/>TAG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>LOG_TAG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="lisa__log_8h_1a7ce0df38eb467e59f209470c8f5ac4e6" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOG_TAG<sp/>&quot;NO_TAG&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>LISA_LOG_LEVEL_NONE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="lisa__log_8h_1aef66c907e7ca1b0958efd44c5d57ad78" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOG_LEVEL_NONE<sp/><sp/><sp/><sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>LISA_LOG_LEVEL_ERROR</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="lisa__log_8h_1aec0f2c1627fb0f080848de3ad7266dbc" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOG_LEVEL_ERROR<sp/><sp/><sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>LISA_LOG_LEVEL_WARN</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30" refid="lisa__log_8h_1a3ca9c4a20d88a7cd3899aba6114573ec" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOG_LEVEL_WARN<sp/><sp/><sp/><sp/>2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>LISA_LOG_LEVEL_INFO</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33" refid="lisa__log_8h_1a9c62da08999e08a7de21db5b689bffb7" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOG_LEVEL_INFO<sp/><sp/><sp/><sp/>3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>LISA_LOG_LEVEL_DEBUG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36" refid="lisa__log_8h_1aff4760a02118e786328f4e0ee2b61816" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOG_LEVEL_DEBUG<sp/><sp/><sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>LISA_LOG_LEVEL_VERBOSE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="lisa__log_8h_1aab3796c8117245dfb26ee19377315343" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOG_LEVEL_VERBOSE<sp/>5</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>!defined(LISA_LOG_LEVEL)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="lisa__log_8h_1a6e4abe81044a8b6031723aebc827ec91" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOG_LEVEL<sp/>LISA_LOG_LEVEL_VERBOSE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__log_8h_1a5790a6ccfe3c2e51a1178496cd30c38c" kindref="member">lisa_log_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__log_8h_1a15e692977badcabacf4e11509cc21868" kindref="member">lisa_log_set_level</ref>(uint8_t<sp/>lvl);</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__log_8h_1ae150d1c3d3bcca24b3ac4950af2a85b5" kindref="member">lisa_log_output_handle_set</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>)(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>CONFIG_LOG_FRONTEND_EASYLOGGER</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;elog.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>LISA_LOG_LEVEL<sp/>&gt;=<sp/>LISA_LOG_LEVEL_ERROR</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGE(fmt,<sp/>...)<sp/>elog_e(LOG_TAG,<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGE(fmt,<sp/>...)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>LISA_LOG_LEVEL<sp/>&gt;=<sp/>LISA_LOG_LEVEL_WARN</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGW(fmt,<sp/>...)<sp/>elog_w(LOG_TAG,<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGW(fmt,<sp/>...)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>LISA_LOG_LEVEL<sp/>&gt;=<sp/>LISA_LOG_LEVEL_INFO</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGI(fmt,<sp/>...)<sp/>elog_i(LOG_TAG,<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGI(fmt,<sp/>...)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>LISA_LOG_LEVEL<sp/>&gt;=<sp/>LISA_LOG_LEVEL_DEBUG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGD(fmt,<sp/>...)<sp/>elog_d(LOG_TAG,<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGD(fmt,<sp/>...)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>LISA_LOG_LEVEL<sp/>&gt;=<sp/>LISA_LOG_LEVEL_VERBOSE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGV(fmt,<sp/>...)<sp/>elog_v(LOG_TAG,<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGV(fmt,<sp/>...)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGH(name,<sp/>data,<sp/>len)<sp/>elog_hexdump(name,<sp/>16,<sp/>data,<sp/>len)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>LISA_LOG_LEVEL<sp/>&gt;=<sp/>LISA_LOG_LEVEL_ERROR</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGE(tag,<sp/>format,<sp/>...)<sp/>elog_e(tag,<sp/>format,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGE(tag,<sp/>format,<sp/>...)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>LISA_LOG_LEVEL<sp/>&gt;=<sp/>LISA_LOG_LEVEL_WARN</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGW(tag,<sp/>format,<sp/>...)<sp/>elog_w(tag,<sp/>format,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGW(tag,<sp/>format,<sp/>...)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>LISA_LOG_LEVEL<sp/>&gt;=<sp/>LISA_LOG_LEVEL_INFO</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGI(tag,<sp/>format,<sp/>...)<sp/>elog_i(tag,<sp/>format,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGI(tag,<sp/>format,<sp/>...)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>LISA_LOG_LEVEL<sp/>&gt;=<sp/>LISA_LOG_LEVEL_DEBUG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGD(tag,<sp/>format,<sp/>...)<sp/>elog_d(tag,<sp/>format,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGD(tag,<sp/>format,<sp/>...)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>LISA_LOG_LEVEL<sp/>&gt;=<sp/>LISA_LOG_LEVEL_VERBOSE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGV(tag,<sp/>format,<sp/>...)<sp/>elog_v(tag,<sp/>format,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGV(tag,<sp/>format,<sp/>...)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGT(tag,<sp/>format,<sp/>...)<sp/>elog_d(tag,<sp/>format,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOG(tag,<sp/>format,<sp/>...)<sp/><sp/>elog_i(tag,<sp/>format,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOG_RAW(...)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>elog_raw(__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGH(tag,<sp/>data,<sp/>len,<sp/>name)<sp/>elog_hexdump(name,<sp/>16,<sp/>data,<sp/>len)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_ASSERT(exp,<sp/>fmt,<sp/>...)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="122"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>do<sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="123"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>if<sp/>(__builtin_expect(!(exp),<sp/>0))<sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="124"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>printk(&quot;assert@%d:%s:<sp/>&quot;<sp/>fmt<sp/>&quot;\n&quot;,<sp/>__LINE__,<sp/>__FUNCTION__,<sp/>##__VA_ARGS__);<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="125"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>assert(exp);<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="126"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="127"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>}<sp/>while<sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_LOG_RAW(tag,<sp/>fmt,<sp/>...)<sp/>printk(&quot;%s\r\n&quot;<sp/>fmt,<sp/>tag,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>No<sp/>logger<sp/>system<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="134" refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGE(fmt,<sp/>...)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__LISA_LOG_RAW(TAG,<sp/>&quot;E:&quot;<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="135" refid="lisa__log_8h_1a7f332d50cbb255285411ff250e6da404" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGW(fmt,<sp/>...)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__LISA_LOG_RAW(TAG,<sp/>&quot;W:&quot;<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="136" refid="lisa__log_8h_1a92abf411d2087c8985085d430336626c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGI(fmt,<sp/>...)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__LISA_LOG_RAW(TAG,<sp/>&quot;I:&quot;<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="137" refid="lisa__log_8h_1a48bbf993b1b3c921f9576776376abd2b" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGD(fmt,<sp/>...)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__LISA_LOG_RAW(TAG,<sp/>&quot;D:&quot;<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="138" refid="lisa__log_8h_1ae73e6e027cb8b77a969c9dfcbc8bfc54" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGV(fmt,<sp/>...)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__LISA_LOG_RAW(TAG,<sp/>&quot;V:&quot;<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="139" refid="lisa__log_8h_1a080b3d5113bbc42de51a6f03ce0a41ae" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGH(name,<sp/>data,<sp/>len)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141" refid="lisa__log_8h_1a3ee626315aeaa52fea6a46a48700415f" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGV(tag,<sp/>fmt,<sp/>...)<sp/>__LISA_LOG_RAW(tag,<sp/>&quot;V:&quot;<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="142" refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGD(tag,<sp/>fmt,<sp/>...)<sp/>__LISA_LOG_RAW(tag,<sp/>&quot;D:&quot;<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="143" refid="lisa__log_8h_1a9428666ef873a89594ca10ef334fd0f4" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGT(tag,<sp/>fmt,<sp/>...)<sp/>__LISA_LOG_RAW(tag,<sp/>&quot;T:&quot;<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="144" refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGI(tag,<sp/>fmt,<sp/>...)<sp/>__LISA_LOG_RAW(tag,<sp/>&quot;I:&quot;<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="145" refid="lisa__log_8h_1a24249493a258d8a38ef833a2a082bd68" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGW(tag,<sp/>fmt,<sp/>...)<sp/>__LISA_LOG_RAW(tag,<sp/>&quot;W:&quot;<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="146" refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGE(tag,<sp/>fmt,<sp/>...)<sp/>__LISA_LOG_RAW(tag,<sp/>&quot;E:&quot;<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="148" refid="lisa__log_8h_1a98780cf7bb5cbfefed8c1463a58e84e8" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOG(tag,<sp/>fmt,<sp/>...)<sp/>__LISA_LOG_RAW(tag,<sp/>fmt,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149" refid="lisa__log_8h_1a4b2f08628f98f47a21f658d822c55c96" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_ASSERT(exp,<sp/>fmt,<sp/>...)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="150"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>do<sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="151"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>if<sp/>(__builtin_expect(!(exp),<sp/>0))<sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="152"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>printk(&quot;assert@%d:%s:<sp/>&quot;<sp/>fmt<sp/>&quot;\n&quot;,<sp/>__LINE__,<sp/>__FUNCTION__,<sp/>##__VA_ARGS__);<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="153"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>assert(exp);<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="154"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="155"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>}<sp/>while<sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="156" refid="lisa__log_8h_1ad86271a08d153f0a78c0afd3dc965fc3" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_LOGH(tag,<sp/>data,<sp/>len,<sp/>name)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_porting/log/lisa_log.h"/>
+  </compounddef>
+</doxygen>

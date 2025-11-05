@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['gainceiling_5f128x_8390',['GAINCEILING_128X',['../sensor_8h.html#a9da4a126b14503ef5474dee7630fb9caa475e38f7515fabd72f7586dbe0c3ac46',1,'sensor.h']]],
+  ['gainceiling_5f16x_8391',['GAINCEILING_16X',['../sensor_8h.html#a9da4a126b14503ef5474dee7630fb9caab635790b54e3f30f140be198e558046f',1,'sensor.h']]],
+  ['gainceiling_5f2x_8392',['GAINCEILING_2X',['../sensor_8h.html#a9da4a126b14503ef5474dee7630fb9caa280b34a790e68ca6369ff8b3d2141797',1,'sensor.h']]],
+  ['gainceiling_5f32x_8393',['GAINCEILING_32X',['../sensor_8h.html#a9da4a126b14503ef5474dee7630fb9caaf6b70257fb31fd6d4017f58ce0c7a8cf',1,'sensor.h']]],
+  ['gainceiling_5f4x_8394',['GAINCEILING_4X',['../sensor_8h.html#a9da4a126b14503ef5474dee7630fb9caaabea813402f77155829da60fa2838393',1,'sensor.h']]],
+  ['gainceiling_5f64x_8395',['GAINCEILING_64X',['../sensor_8h.html#a9da4a126b14503ef5474dee7630fb9caab86dbbfdec1d4bfdb2d87734f2ea6cc9',1,'sensor.h']]],
+  ['gainceiling_5f8x_8396',['GAINCEILING_8X',['../sensor_8h.html#a9da4a126b14503ef5474dee7630fb9caa6933b95fb1da7ae796db3f694108c3a6',1,'sensor.h']]],
+  ['gc0308_5fpid_8397',['GC0308_PID',['../sensor_8h.html#a5efc159d443ad029c34bd415b1f6707dadb1a7930a9ff8a429d3ef3b7fed4b6a7',1,'sensor.h']]],
+  ['gc0308_5fsccb_5faddr_8398',['GC0308_SCCB_ADDR',['../sensor_8h.html#ada7ef233b04b601869cf56d898862264a85938c16949d49642f2b55340ec5fe12',1,'sensor.h']]],
+  ['gc0310_5fpid_8399',['GC0310_PID',['../sensor_8h.html#a5efc159d443ad029c34bd415b1f6707da42cab5c975fc8a6cab4de55cfd36346a',1,'sensor.h']]],
+  ['gc0310_5fsccb_5faddr_8400',['GC0310_SCCB_ADDR',['../sensor_8h.html#ada7ef233b04b601869cf56d898862264ac62e93f94bf6d63d6a1e3bccba1be7de',1,'sensor.h']]],
+  ['gc0328_5fpid_8401',['GC0328_PID',['../sensor_8h.html#a5efc159d443ad029c34bd415b1f6707da02063418ef976dfa8ddeb6d0ba6b4c06',1,'sensor.h']]],
+  ['gc0328_5fsccb_5faddr_8402',['GC0328_SCCB_ADDR',['../sensor_8h.html#ada7ef233b04b601869cf56d898862264a114ade2ad16c10370023e7090843a3fe',1,'sensor.h']]],
+  ['gc032a_5fpid_8403',['GC032A_PID',['../sensor_8h.html#a5efc159d443ad029c34bd415b1f6707dae85911cec9a1e55f5b9188c911f061c4',1,'sensor.h']]],
+  ['gc032a_5fsccb_5faddr_8404',['GC032A_SCCB_ADDR',['../sensor_8h.html#ada7ef233b04b601869cf56d898862264a9fe1253967574e903a9e9328e8dcce98',1,'sensor.h']]],
+  ['gc2145_5fpid_8405',['GC2145_PID',['../sensor_8h.html#a5efc159d443ad029c34bd415b1f6707da0fa6d2d11fe88abf72d010eedf2a4232',1,'sensor.h']]],
+  ['gc2145_5fsccb_5faddr_8406',['GC2145_SCCB_ADDR',['../sensor_8h.html#ada7ef233b04b601869cf56d898862264a46317fa5084a8524f14925e68706b8f8',1,'sensor.h']]]
+];

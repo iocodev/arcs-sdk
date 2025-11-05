@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['wait_5fctrl_5fack_10556',['WAIT_CTRL_ACK',['../lis__ocr_8c.html#aac8dc6af92d8ec50d9308670e0ec648f',1,'WAIT_CTRL_ACK():&#160;lis_ocr.c'],['../lis__trans_8c.html#aac8dc6af92d8ec50d9308670e0ec648f',1,'WAIT_CTRL_ACK():&#160;lis_trans.c'],['../lis__tts_8c.html#aac8dc6af92d8ec50d9308670e0ec648f',1,'WAIT_CTRL_ACK():&#160;lis_tts.c']]],
+  ['wait_5fpic_5ftime_10557',['WAIT_PIC_TIME',['../lis__ocr_8c.html#a15343c43533b3caea480db356a5b5aea',1,'lis_ocr.c']]],
+  ['websocket_5fhost_10558',['WEBSOCKET_HOST',['../lisa__evs__ws_8c.html#a6c41b799660aa083873b4ef179dda034',1,'lisa_evs_ws.c']]],
+  ['websocket_5fpath_5fformat_10559',['WEBSOCKET_PATH_FORMAT',['../lisa__evs__ws_8c.html#acab5641c510d40dcc83ba7bab10ac1b7',1,'lisa_evs_ws.c']]],
+  ['websocket_5fport_10560',['WEBSOCKET_PORT',['../lisa__evs__ws_8c.html#a302e2e74dcd5119458782b85db470731',1,'lisa_evs_ws.c']]],
+  ['websocket_5fscheme_10561',['WEBSOCKET_SCHEME',['../lisa__evs__ws_8c.html#a63269df63d8a4b61beb98cbfd800180f',1,'lisa_evs_ws.c']]],
+  ['websocket_5fwss_10562',['WEBSOCKET_WSS',['../lisa__evs__ws_8c.html#a582d6f3dd2d07f2f234c7cad9248f01f',1,'lisa_evs_ws.c']]],
+  ['write_5freg_5fbits_10563',['write_reg_bits',['../nt99141_8c.html#ab82c6ec5af61b7efc7378bb0e2b22b52',1,'write_reg_bits():&#160;nt99141.c'],['../ov3660_8c.html#ab82c6ec5af61b7efc7378bb0e2b22b52',1,'write_reg_bits():&#160;ov3660.c'],['../ov5640_8c.html#ab82c6ec5af61b7efc7378bb0e2b22b52',1,'write_reg_bits():&#160;ov5640.c']]],
+  ['write_5freg_5for_5freturn_10564',['WRITE_REG_OR_RETURN',['../ov2640_8c.html#a8942c70f17b879b76c986f93f58809b5',1,'WRITE_REG_OR_RETURN():&#160;ov2640.c'],['../sc030iot_8c.html#a97fa799483d46ed619235eb2ebc048d6',1,'WRITE_REG_OR_RETURN():&#160;sc030iot.c'],['../sc031gs_8c.html#a97fa799483d46ed619235eb2ebc048d6',1,'WRITE_REG_OR_RETURN():&#160;sc031gs.c'],['../sc101iot_8c.html#a97fa799483d46ed619235eb2ebc048d6',1,'WRITE_REG_OR_RETURN():&#160;sc101iot.c']]],
+  ['write_5fregs_5for_5freturn_10565',['WRITE_REGS_OR_RETURN',['../ov2640_8c.html#aee42fca62b72fc2a55071462cb4ab229',1,'WRITE_REGS_OR_RETURN():&#160;ov2640.c'],['../sc030iot_8c.html#a18e689224e6b27f550ed967e8f3db5e8',1,'WRITE_REGS_OR_RETURN():&#160;sc030iot.c'],['../sc031gs_8c.html#aee42fca62b72fc2a55071462cb4ab229',1,'WRITE_REGS_OR_RETURN():&#160;sc031gs.c'],['../sc101iot_8c.html#a18e689224e6b27f550ed967e8f3db5e8',1,'WRITE_REGS_OR_RETURN():&#160;sc101iot.c']]],
+  ['ws_5fqueue_5fcount_10566',['WS_QUEUE_COUNT',['../lisa__websocket_8c.html#a5452268e5ce188aa98b8c0d4b4dbd999',1,'lisa_websocket.c']]],
+  ['ws_5fsend_5fretry_5fbin_5fcount_10567',['WS_SEND_RETRY_BIN_COUNT',['../lisa__evs__ws_8c.html#a85a98752baacdc9bed1a79161fdcacf8',1,'WS_SEND_RETRY_BIN_COUNT():&#160;lisa_evs_ws.c'],['../lisa__websocket_8c.html#a85a98752baacdc9bed1a79161fdcacf8',1,'WS_SEND_RETRY_BIN_COUNT():&#160;lisa_websocket.c']]],
+  ['ws_5fsend_5fretry_5fdelay_10568',['WS_SEND_RETRY_DELAY',['../lisa__evs__ws_8c.html#a73206ef30912f76a2265c14c7b7faaf9',1,'WS_SEND_RETRY_DELAY():&#160;lisa_evs_ws.c'],['../lisa__websocket_8c.html#a73206ef30912f76a2265c14c7b7faaf9',1,'WS_SEND_RETRY_DELAY():&#160;lisa_websocket.c']]],
+  ['ws_5fsend_5fretry_5ftxt_5fcount_10569',['WS_SEND_RETRY_TXT_COUNT',['../lisa__evs__ws_8c.html#aa3abf17931b45e2bbb3f4ebc08ab36bb',1,'WS_SEND_RETRY_TXT_COUNT():&#160;lisa_evs_ws.c'],['../lisa__websocket_8c.html#aa3abf17931b45e2bbb3f4ebc08ab36bb',1,'WS_SEND_RETRY_TXT_COUNT():&#160;lisa_websocket.c']]],
+  ['wsp_5fcb_5fevent_5fengine_5frlt_10570',['WSP_CB_EVENT_ENGINE_RLT',['../acomp__wsp_8h.html#a5c3cf996f59fdea7595c4a55ba054c45',1,'acomp_wsp.h']]],
+  ['wsp_5fcb_5fevent_5fengine_5fvad_5fbegin_10571',['WSP_CB_EVENT_ENGINE_VAD_BEGIN',['../acomp__wsp_8h.html#a7a4ede73ec0c2372dfd395b0c6ea8886',1,'acomp_wsp.h']]],
+  ['wsp_5fcb_5fevent_5fengine_5fvad_5fend_10572',['WSP_CB_EVENT_ENGINE_VAD_END',['../acomp__wsp_8h.html#a0256c75709826ac1c54d14bd5e040272',1,'acomp_wsp.h']]],
+  ['wsp_5fcb_5fevent_5fengine_5fwr_5ferr_10573',['WSP_CB_EVENT_ENGINE_WR_ERR',['../acomp__wsp_8h.html#aec3fa67df7f16ca1f01464657a0fb158',1,'acomp_wsp.h']]],
+  ['wsp_5fcb_5fevent_5fstream_5fupdate_10574',['WSP_CB_EVENT_STREAM_UPDATE',['../acomp__wsp_8h.html#aaf189882d813ec3bc7f32b4e8954ca52',1,'acomp_wsp.h']]],
+  ['wsp_5fframe_5fbytes_10575',['WSP_FRAME_BYTES',['../acomp__wsp_8h.html#ab920920ae10a2fad3f1b3b69a98d03f3',1,'acomp_wsp.h']]],
+  ['wsp_5findex_5fmlp_5fdecoder_10576',['WSP_INDEX_MLP_DECODER',['../acomp__wsp_8c.html#aa9ec332ab93ac4e1e072ca3445161ef6',1,'acomp_wsp.c']]],
+  ['wsp_5findex_5fmlp_5fencoder_10577',['WSP_INDEX_MLP_ENCODER',['../acomp__wsp_8c.html#a457255c4e2c75f9d0ef0d39bb6d70ed5',1,'acomp_wsp.c']]]
+];

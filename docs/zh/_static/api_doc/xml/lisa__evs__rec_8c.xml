@@ -1,0 +1,1180 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__evs__rec_8c" kind="file" language="C++">
+    <compoundname>lisa_evs_rec.c</compoundname>
+    <includes refid="lisa__evs__rec_8h" local="yes">lisa_evs_rec.h</includes>
+    <includes refid="lisa__mem_8h" local="yes">lisa_mem.h</includes>
+    <includes refid="lisa__mutex_8h" local="yes">lisa_mutex.h</includes>
+    <includes refid="lisa__queue_8h" local="yes">lisa_queue.h</includes>
+    <includes refid="lisa__thread_8h" local="yes">lisa_thread.h</includes>
+    <includes refid="lisa__log_8h" local="yes">lisa_log.h</includes>
+    <includes local="yes">cJSON.h</includes>
+    <includes refid="lisa__evs_8h" local="yes">lisa_evs.h</includes>
+    <includes refid="lisa__evs__audiomgr_8h" local="yes">lisa_evs_audiomgr.h</includes>
+    <includes refid="evs__utils_8h" local="yes">utils/evs_utils.h</includes>
+    <includes refid="lisa__evs__websocket_8h" local="yes">sockets/lisa_evs_websocket.h</includes>
+    <includes refid="lisa__typedef_8h" local="yes">lisa_typedef.h</includes>
+    <incdepgraph>
+      <node id="3">
+        <label>stdbool.h</label>
+      </node>
+      <node id="5">
+        <label>lisa_err.h</label>
+        <link refid="lisa__err_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>lisa_evs_system.h</label>
+        <link refid="lisa__evs__system_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="32">
+        <label>lisa_websocket.h</label>
+        <link refid="lisa__websocket_8h"/>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="29">
+        <label>sockets/lisa_evs_websocket.h</label>
+        <link refid="lisa__evs__websocket_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>assert.h</label>
+      </node>
+      <node id="2">
+        <label>lisa_evs_rec.h</label>
+        <link refid="lisa__evs__rec_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>stdint.h</label>
+      </node>
+      <node id="19">
+        <label>lisa_evs_config.h</label>
+        <link refid="lisa__evs__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="23">
+        <label>lisa_evs_audiomgr.h</label>
+        <link refid="lisa__evs__audiomgr_8h"/>
+      </node>
+      <node id="31">
+        <label>lisa_time.h</label>
+        <link refid="lisa__time_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>lisa_queue.h</label>
+        <link refid="lisa__queue_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>stddef.h</label>
+      </node>
+      <node id="20">
+        <label>lisa_evs_audio.h</label>
+        <link refid="lisa__evs__audio_8h"/>
+      </node>
+      <node id="12">
+        <label>lisa_thread.h</label>
+        <link refid="lisa__thread_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>syslog.h</label>
+      </node>
+      <node id="17">
+        <label>cJSON.h</label>
+      </node>
+      <node id="33">
+        <label>string.h</label>
+      </node>
+      <node id="21">
+        <label>lisa_evs_auth.h</label>
+        <link refid="lisa__evs__auth_8h"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>lisa_mutex.h</label>
+        <link refid="lisa__mutex_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="27">
+        <label>utils/evs_utils.h</label>
+        <link refid="evs__utils_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+      </node>
+      <node id="30">
+        <label>lisa_semaphore.h</label>
+        <link refid="lisa__semaphore_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>lisa_typedef.h</label>
+        <link refid="lisa__typedef_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>log_print.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</label>
+        <link refid="lisa__evs__rec_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>lisa_evs.h</label>
+        <link refid="lisa__evs_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>lisa_evs_speaker.h</label>
+        <link refid="lisa__evs__speaker_8h"/>
+      </node>
+      <node id="22">
+        <label>lisa_evs_error.h</label>
+        <link refid="lisa__evs__error_8h"/>
+      </node>
+      <node id="26">
+        <label>lisa_evs_ws.h</label>
+        <link refid="lisa__evs__ws_8h"/>
+      </node>
+      <node id="10">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="7">
+        <label>lisa_mem.h</label>
+        <link refid="lisa__mem_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="28">
+        <label>evs_event.h</label>
+        <link refid="evs__event_8h"/>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structrec__audio__block__s" prot="public">rec_audio_block_s</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" prot="public" static="no">
+        <name>TAG</name>
+        <initializer>&quot;lisa_rec&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="15" column="9" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__evs__rec_8c_1a3143f81af0656416d333925241791a2c" prot="public" static="no">
+        <name>REC_QUEUE_WAIT_FOREVER</name>
+        <initializer><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="26" column="9" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="lisa__evs__rec_8c_1afe1658eb74faff07bba6d79699c463ae" prot="public" static="no">
+        <type>struct <ref refid="structrec__audio__block__s" kindref="compound">rec_audio_block_s</ref></type>
+        <definition>typedef struct rec_audio_block_s rec_audio_block_t</definition>
+        <argsstring></argsstring>
+        <name>rec_audio_block_t</name>
+        <briefdescription>
+<para>音频块 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="24" column="19"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="lisa__evs__rec_8c_1a32b0dacdd39e1148619bf7da43c5437c" prot="public" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool g_debug</definition>
+        <argsstring></argsstring>
+        <name>g_debug</name>
+        <initializer>= <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="28" column="13" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__evs__rec_8c_1a2576f011077b51785ad40b0d1eb28f84" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *</type>
+        <definition>lisa_evs_rec_t* lisa_evs_rec_create</definition>
+        <argsstring>(lisa_evs_t *evs, lisa_evs_ws_t *ws)</argsstring>
+        <name>lisa_evs_rec_create</name>
+        <param>
+          <type><ref refid="lisa__evs_8h_1a392fd7e125aa650aa6d62e4297c12585" kindref="member">lisa_evs_t</ref> *</type>
+          <declname>evs</declname>
+        </param>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>ws</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="30" column="16" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="30" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1a972c4f61aa2cef7edd9b46ff3aa8bfa9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_audio_start</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle, const uint8_t *const req_id, const lisa_evs_rec_audio_param_t *const param)</argsstring>
+        <name>lisa_evs_rec_audio_start</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>req_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a375b6e780ea2c9f27e53e93aad927ca8" kindref="member">lisa_evs_rec_audio_param_t</ref> *const</type>
+          <declname>param</declname>
+        </param>
+        <briefdescription>
+<para>音频识别开始 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>识别句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>req_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>param</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>音频参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="51" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="51" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1a50fccdfe9a61accd783f1aef74906a14" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_audio_end</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle, const uint8_t *const req_id)</argsstring>
+        <name>lisa_evs_rec_audio_end</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>req_id</declname>
+        </param>
+        <briefdescription>
+<para>音频识别结束 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>识别句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>req_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求ID </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="85" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="85" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1a5e41fe9d75a25280e58e922c4b58e6b9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_audio_stop</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle)</argsstring>
+        <name>lisa_evs_rec_audio_stop</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+<para>音频识别停止 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>识别句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="91" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="91" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1ac103ba09908ea77a93888a48e1e5823c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_audio_cancel</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle)</argsstring>
+        <name>lisa_evs_rec_audio_cancel</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+<para>音频识别取消 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>识别句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="97" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="97" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1adb184ca947def343483e7840fc3dd54d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_send_audio</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle, const uint8_t *const audio, int len)</argsstring>
+        <name>lisa_evs_rec_send_audio</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>audio</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+<para>发送音频到云端 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>识别句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>audio</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>音频buffer(&gt;=640字节数据,建议640) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>音频长度 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="103" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="103" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1ab587910f2df2b14db10b867e739e0e0c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_destory</definition>
+        <argsstring>(lisa_evs_rec_t *handle)</argsstring>
+        <name>lisa_evs_rec_destory</name>
+        <param>
+          <type><ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="109" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="109" bodyend="121"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1a9a7d93a7a7a0faab52ee417f81dcc307" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_evaluate_start</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle, const uint8_t *const req_id, const lisa_evs_rec_audio_param_t *const param, const lisa_evs_rec_evaluate_param_t *const evaluate)</argsstring>
+        <name>lisa_evs_rec_evaluate_start</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>req_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a375b6e780ea2c9f27e53e93aad927ca8" kindref="member">lisa_evs_rec_audio_param_t</ref> *const</type>
+          <declname>param</declname>
+        </param>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1ac53e4015bde7d4d6cb68281e945f7039" kindref="member">lisa_evs_rec_evaluate_param_t</ref> *const</type>
+          <declname>evaluate</declname>
+        </param>
+        <briefdescription>
+<para>口语评测开始 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>req_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求id </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>param</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>音频参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>evaluate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>评测参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="123" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="123" bodyend="171"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1a6cc5cc3f182b696e30588c0e301c50c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_evaluate_end</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle, const uint8_t *const req_id)</argsstring>
+        <name>lisa_evs_rec_evaluate_end</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>req_id</declname>
+        </param>
+        <briefdescription>
+<para>口语评测结束 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>req_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求id </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="173" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="173" bodyend="177"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1a5768e800dd8586b4422c4c0fcc5e2a48" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_evaluate_cancel</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle, const uint8_t *const req_id)</argsstring>
+        <name>lisa_evs_rec_evaluate_cancel</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>req_id</declname>
+        </param>
+        <briefdescription>
+<para>口语评测取消 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>req_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求id </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="179" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="179" bodyend="183"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1a14357f309195a4e5d961b6f363f04574" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_translate_start</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle, const uint8_t *const req_id, const lisa_evs_rec_translation_param_t *const param)</argsstring>
+        <name>lisa_evs_rec_translate_start</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>req_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structlisa__evs__rec__translation__param__t" kindref="compound">lisa_evs_rec_translation_param_t</ref> *const</type>
+          <declname>param</declname>
+        </param>
+        <briefdescription>
+<para>文本翻译开始 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>req_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求id </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>param</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>翻译参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="185" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="185" bodyend="214"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1a2ab04b5829c175183d1fd8fd69bc6642" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_translation_cancel</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle)</argsstring>
+        <name>lisa_evs_rec_translation_cancel</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+<para>文本翻译取消 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>req_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求id </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="216" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="216" bodyend="219"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1af2c362cac307e3e0b062b5006715673b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_tts_start</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle, const uint8_t *const req_id, const lisa_evs_rec_tts_param_t *const param)</argsstring>
+        <name>lisa_evs_rec_tts_start</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>req_id</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structlisa__evs__rec__tts__param__t" kindref="compound">lisa_evs_rec_tts_param_t</ref> *const</type>
+          <declname>param</declname>
+        </param>
+        <briefdescription>
+<para>tts开始 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>req_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求id </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>param</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>tts参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="221" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="221" bodyend="251"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__rec_8c_1a85c7c6834c71d5f800f8fd616f9d2c92" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_evs_rec_tts_cancel</definition>
+        <argsstring>(const lisa_evs_rec_t *const handle)</argsstring>
+        <name>lisa_evs_rec_tts_cancel</name>
+        <param>
+          <type>const <ref refid="lisa__evs__rec_8h_1a8b9c2529827af323dcf032421a58b9b6" kindref="member">lisa_evs_rec_t</ref> *const</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+<para>tts取消 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>req_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求id </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" line="253" column="12" bodyfile="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c" bodystart="253" bodyend="256"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__evs__rec_8h" kindref="compound">lisa_evs_rec.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__mem_8h" kindref="compound">lisa_mem.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__mutex_8h" kindref="compound">lisa_mutex.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__queue_8h" kindref="compound">lisa_queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__thread_8h" kindref="compound">lisa_thread.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__log_8h" kindref="compound">lisa_log.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;cJSON.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__evs_8h" kindref="compound">lisa_evs.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__evs__audiomgr_8h" kindref="compound">lisa_evs_audiomgr.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="evs__utils_8h" kindref="compound">utils/evs_utils.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__evs__websocket_8h" kindref="compound">sockets/lisa_evs_websocket.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__typedef_8h" kindref="compound">lisa_typedef.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TAG<sp/>&quot;lisa_rec&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21" refid="structrec__audio__block__s" refkind="compound"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structrec__audio__block__s" kindref="compound">rec_audio_block_s</ref><sp/>{</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="structrec__audio__block__s_1abc046560bb3d93978d7fa5f023edac4c" kindref="member">data</ref>;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structrec__audio__block__s_1ae1d4f204bf3b5e06baa0e1f453b1f47f" kindref="member">len</ref>;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal">}<sp/><ref refid="lisa__evs__rec_8c_1afe1658eb74faff07bba6d79699c463ae" kindref="member">rec_audio_block_t</ref>;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REC_QUEUE_WAIT_FOREVER<sp/>LISA_OS_WAIT_FOREVER</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8c_1a32b0dacdd39e1148619bf7da43c5437c" kindref="member">g_debug</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*<ref refid="lisa__evs__rec_8c_1a2576f011077b51785ad40b0d1eb28f84" kindref="member">lisa_evs_rec_create</ref>(<ref refid="structlisa__evs" kindref="compound">lisa_evs_t</ref><sp/>*evs,<sp/><ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*ws)</highlight></codeline>
+<codeline lineno="31"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>recognizer<sp/>create<sp/>[START]&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*rec<sp/>=<sp/>(<ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*)<ref refid="lisa__mem_8h_1ace2adf24449d4c9e5c12cfe4c811eaa3" kindref="member">lisa_mem_calloc</ref>(1,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref>));</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!rec)<sp/>{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;alloc<sp/>lisa_evs_rec<sp/>pointer<sp/>error.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>LISA_EVS_REC_EXIT_ERROR;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>rec-&gt;<ref refid="structlisa__evs__rec_1a8975e1bff3e9060b445118ccaed70885" kindref="member">ws</ref><sp/>=<sp/>ws;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>rec-&gt;<ref refid="structlisa__evs__rec_1a5a3fa677d06d161cfa3f4673e22846f5" kindref="member">evs</ref><sp/>=<sp/>evs;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>LISA_EVS_REC_EXIT_SUCCESS;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal">LISA_EVS_REC_EXIT_ERROR:</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>rec<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">LISA_EVS_REC_EXIT_SUCCESS:</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>recognizer<sp/>create<sp/>[END]&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>rec;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1a972c4f61aa2cef7edd9b46ff3aa8bfa9" kindref="member">lisa_evs_rec_audio_start</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>req_id,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec__audio__param__s" kindref="compound">lisa_evs_rec_audio_param_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>param)</highlight></codeline>
+<codeline lineno="52"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>rec<sp/>audio<sp/>start<sp/>with<sp/>request<sp/>id:<sp/>%s<sp/>[BEGIN]&quot;</highlight><highlight class="normal">,<sp/>req_id);</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON<sp/>*root<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON<sp/>*header<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON<sp/>*payload<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(header,<sp/></highlight><highlight class="stringliteral">&quot;name&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;recognizer.audio_in&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(header,<sp/></highlight><highlight class="stringliteral">&quot;request_id&quot;</highlight><highlight class="normal">,<sp/>req_id);</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddItemToObject(root,<sp/></highlight><highlight class="stringliteral">&quot;header&quot;</highlight><highlight class="normal">,<sp/>header);</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;profile&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;CLOSE_TALK&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1a8856e8249dcbb31d0288037b92475962" kindref="member">format</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1ae0a04d98497fc62c82d4ea366e7780d4a36fe40ddd766c91f9309b90555c27feb" kindref="member">EVS_REC_AUDIO_FORMAT_BASE</ref>:<sp/>cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;format&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;AUDIO_L16_RATE_16000_CHANNELS_1&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1ae0a04d98497fc62c82d4ea366e7780d4a22ef37e14ad73461ca77e20b1302a396" kindref="member">EVS_REC_AUDIO_FORMAT_OPUS</ref>:<sp/>cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;format&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;OPUS&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1ae0a04d98497fc62c82d4ea366e7780d4a553c81b1d45e89fab19a7a64262d1810" kindref="member">EVS_REC_AUDIO_FORMAT_SPEEX</ref>:<sp/>cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;format&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;SPEEX_WB_QUALITY_9&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddBoolToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;enable_vad&quot;</highlight><highlight class="normal">,<sp/>param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1a0a06a0838103e4d3b4fb2378c18d844d" kindref="member">enable_vad</ref>);</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddBoolToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;translation&quot;</highlight><highlight class="normal">,<sp/>param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1a83946441172060b57f04b7498aa38b6c" kindref="member">translation</ref>);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddNumberToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;vad_eos&quot;</highlight><highlight class="normal">,<sp/>((param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1afe666b2a0537081ca291a74ed0ad431c" kindref="member">vad_eos</ref><sp/>&lt;<sp/>800)?<sp/>800:(param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1afe666b2a0537081ca291a74ed0ad431c" kindref="member">vad_eos</ref>)));</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;reply_key&quot;</highlight><highlight class="normal">,<sp/>param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1a902baa55c9a8f3e736c3b72b5527cc0d" kindref="member">reply_key</ref>);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddItemToObject(root,<sp/></highlight><highlight class="stringliteral">&quot;payload&quot;</highlight><highlight class="normal">,<sp/>payload);</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lisa__evs_8h_1a4f1d3ea3b9a715e4da7c6044d0913fec" kindref="member">lisa_evs_client_request</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs,<sp/>root,<sp/>req_id);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;request<sp/>error!&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__err_8h_1a79bb69c6dd4881365591d13a14ad2279" kindref="member">LISA_FAIL</ref>;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>speex_enable<sp/>=<sp/>(param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1a8856e8249dcbb31d0288037b92475962" kindref="member">format</ref><sp/>==<sp/><ref refid="lisa__evs__rec_8h_1ae0a04d98497fc62c82d4ea366e7780d4a553c81b1d45e89fab19a7a64262d1810" kindref="member">EVS_REC_AUDIO_FORMAT_SPEEX</ref>)<sp/>?<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal"><sp/>:<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1aae1fec8fbfe1317f8498e7e6dcde0734" kindref="member">lisa_evs_websocket_begin_audio</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws,<sp/>speex_enable);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>rec<sp/>audio<sp/>start<sp/>[END]&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__err_8h_1a27cae2bb75a3f5a73d194ed9e797fb5e" kindref="member">LISA_OK</ref>;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1a50fccdfe9a61accd783f1aef74906a14" kindref="member">lisa_evs_rec_audio_end</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>req_id)</highlight></codeline>
+<codeline lineno="86"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1a461dca6aa647c99ada4112dd686077de" kindref="member">lisa_evs_websocket_end_audio</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws);</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a56a729d8e49e8ddebe2703e52a14f951" kindref="member">lisa_evs_websocket_send_text</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws,<sp/></highlight><highlight class="stringliteral">&quot;__END__&quot;</highlight><highlight class="normal">,<sp/>strlen(</highlight><highlight class="stringliteral">&quot;__END__&quot;</highlight><highlight class="normal">),<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="89"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1a5e41fe9d75a25280e58e922c4b58e6b9" kindref="member">lisa_evs_rec_audio_stop</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>)</highlight></codeline>
+<codeline lineno="92"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1a461dca6aa647c99ada4112dd686077de" kindref="member">lisa_evs_websocket_end_audio</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws);</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a56a729d8e49e8ddebe2703e52a14f951" kindref="member">lisa_evs_websocket_send_text</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws,<sp/></highlight><highlight class="stringliteral">&quot;__END__&quot;</highlight><highlight class="normal">,<sp/>strlen(</highlight><highlight class="stringliteral">&quot;__END__&quot;</highlight><highlight class="normal">),<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1ac103ba09908ea77a93888a48e1e5823c" kindref="member">lisa_evs_rec_audio_cancel</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>)</highlight></codeline>
+<codeline lineno="98"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1a461dca6aa647c99ada4112dd686077de" kindref="member">lisa_evs_websocket_end_audio</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws);</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a56a729d8e49e8ddebe2703e52a14f951" kindref="member">lisa_evs_websocket_send_text</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws,<sp/></highlight><highlight class="stringliteral">&quot;__CANCEL__&quot;</highlight><highlight class="normal">,<sp/>strlen(</highlight><highlight class="stringliteral">&quot;__CANCEL__&quot;</highlight><highlight class="normal">),<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="101"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1adb184ca947def343483e7840fc3dd54d" kindref="member">lisa_evs_rec_send_audio</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>audio,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>len)</highlight></codeline>
+<codeline lineno="104"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1afb52474feb237d2af01c1b846ce9ab4f" kindref="member">lisa_evs_websocket_send_audio</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws,<sp/>audio,<sp/>len);</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__err_8h_1a27cae2bb75a3f5a73d194ed9e797fb5e" kindref="member">LISA_OK</ref>;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1ab587910f2df2b14db10b867e739e0e0c" kindref="member">lisa_evs_rec_destory</ref>(<ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>)</highlight></codeline>
+<codeline lineno="110"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>recognizer<sp/>destory<sp/>[START]&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;ctx)<sp/>{</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mem_8h_1af7ada78dca99383badbca5e6aee900c1" kindref="member">lisa_mem_free</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;ctx);</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mem_8h_1af7ada78dca99383badbca5e6aee900c1" kindref="member">lisa_mem_free</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>);</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>recognizer<sp/>destory<sp/>[END]&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__err_8h_1a27cae2bb75a3f5a73d194ed9e797fb5e" kindref="member">LISA_OK</ref>;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1a9a7d93a7a7a0faab52ee417f81dcc307" kindref="member">lisa_evs_rec_evaluate_start</ref>(</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>req_id,<sp/></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec__audio__param__s" kindref="compound">lisa_evs_rec_audio_param_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>param,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec__assess__param" kindref="compound">lisa_evs_rec_evaluate_param_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>evaluate)</highlight></codeline>
+<codeline lineno="126"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>rec<sp/>evaluate<sp/>start<sp/>with<sp/>request<sp/>id:<sp/>%s<sp/>[BEGIN]&quot;</highlight><highlight class="normal">,<sp/>req_id);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON<sp/>*root<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON<sp/>*header<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON<sp/>*payload<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON<sp/>*evaluate_obj<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(header,<sp/></highlight><highlight class="stringliteral">&quot;name&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;recognizer.audio_in&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(header,<sp/></highlight><highlight class="stringliteral">&quot;request_id&quot;</highlight><highlight class="normal">,<sp/>req_id);</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddItemToObject(root,<sp/></highlight><highlight class="stringliteral">&quot;header&quot;</highlight><highlight class="normal">,<sp/>header);</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;profile&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;EVALUATE&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1a8856e8249dcbb31d0288037b92475962" kindref="member">format</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1ae0a04d98497fc62c82d4ea366e7780d4a36fe40ddd766c91f9309b90555c27feb" kindref="member">EVS_REC_AUDIO_FORMAT_BASE</ref>:<sp/>cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;format&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;AUDIO_L16_RATE_16000_CHANNELS_1&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1ae0a04d98497fc62c82d4ea366e7780d4a22ef37e14ad73461ca77e20b1302a396" kindref="member">EVS_REC_AUDIO_FORMAT_OPUS</ref>:<sp/>cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;format&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;OPUS&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1ae0a04d98497fc62c82d4ea366e7780d4a553c81b1d45e89fab19a7a64262d1810" kindref="member">EVS_REC_AUDIO_FORMAT_SPEEX</ref>:<sp/>cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;format&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;SPEEX_WB_QUALITY_9&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddBoolToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;enable_vad&quot;</highlight><highlight class="normal">,<sp/>param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1a0a06a0838103e4d3b4fb2378c18d844d" kindref="member">enable_vad</ref>);</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddNumberToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;vad_eos&quot;</highlight><highlight class="normal">,<sp/>((param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1afe666b2a0537081ca291a74ed0ad431c" kindref="member">vad_eos</ref><sp/>&lt;<sp/>0)?<sp/>800:(param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1afe666b2a0537081ca291a74ed0ad431c" kindref="member">vad_eos</ref>)));</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(evaluate_obj,<sp/></highlight><highlight class="stringliteral">&quot;text&quot;</highlight><highlight class="normal">,<sp/>evaluate-&gt;<ref refid="structlisa__evs__rec__assess__param_1a86a7c8a21e01d891459a38d66be2a7e4" kindref="member">text</ref>);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(evaluate-&gt;<ref refid="structlisa__evs__rec__assess__param_1ad84503ab6d7c10260da902afad616fd0" kindref="member">category</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1aad92abda70e0ef5031eec90c8544ca55a2334075233925fca9b244338c9b2b8b8" kindref="member">EVS_REC_EVALUATE_READ_CHAPTER</ref>:<sp/>cJSON_AddStringToObject(evaluate_obj,<sp/></highlight><highlight class="stringliteral">&quot;category&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;read_chapter&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1aad92abda70e0ef5031eec90c8544ca55a55c7901cf729a9adb8da856bb02c7a22" kindref="member">EVS_REC_EVALUATE_READ_SENTENCE</ref>:<sp/>cJSON_AddStringToObject(evaluate_obj,<sp/></highlight><highlight class="stringliteral">&quot;category&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;read_sentence&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1aad92abda70e0ef5031eec90c8544ca55ab0a20188637139bfbaf04be0d4f1131e" kindref="member">EVS_REC_EVALUATE_READ_WORD</ref>:<sp/>cJSON_AddStringToObject(evaluate_obj,<sp/></highlight><highlight class="stringliteral">&quot;category&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;read_word&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1aad92abda70e0ef5031eec90c8544ca55ab780acc1f317eb4209f8a1b1b5f3bfbd" kindref="member">EVS_REC_EVALUATE_READ_SYLLABLE</ref>:<sp/>cJSON_AddStringToObject(evaluate_obj,<sp/></highlight><highlight class="stringliteral">&quot;category&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;read_syllable&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1aad92abda70e0ef5031eec90c8544ca55a177f7a29dbaae9235a97cacaacaf72e1" kindref="member">EVS_REC_EVALUATE_READ_CHOICE</ref>:<sp/>cJSON_AddStringToObject(evaluate_obj,<sp/></highlight><highlight class="stringliteral">&quot;category&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;read_choice&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(evaluate-&gt;<ref refid="structlisa__evs__rec__assess__param_1ae81a0e34aa3d24787cee3533297f22fa" kindref="member">language</ref>)</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1a27d4e0f82ffd789548e8dd4bf83ef66da6a4f8e2808993362290d6fc245048e2b" kindref="member">EVS_REC_EVALUATE_ZH_CN</ref>:<sp/>cJSON_AddStringToObject(evaluate_obj,<sp/></highlight><highlight class="stringliteral">&quot;language&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;zh_cn&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__rec_8h_1a27d4e0f82ffd789548e8dd4bf83ef66da5486ae1ab05f2d2d19c3b2598a96bbbd" kindref="member">EVS_REC_EVALUATE_EN_US</ref>:<sp/>cJSON_AddStringToObject(evaluate_obj,<sp/></highlight><highlight class="stringliteral">&quot;language&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;en_us&quot;</highlight><highlight class="normal">);<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddItemToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;evaluate&quot;</highlight><highlight class="normal">,<sp/>evaluate_obj);</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddItemToObject(root,<sp/></highlight><highlight class="stringliteral">&quot;payload&quot;</highlight><highlight class="normal">,<sp/>payload);</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lisa__evs_8h_1a4f1d3ea3b9a715e4da7c6044d0913fec" kindref="member">lisa_evs_client_request</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs,<sp/>root,<sp/>req_id);</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;request<sp/>error!&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__err_8h_1a79bb69c6dd4881365591d13a14ad2279" kindref="member">LISA_FAIL</ref>;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>speex_enable<sp/>=<sp/>(param-&gt;<ref refid="structlisa__evs__rec__audio__param__s_1a8856e8249dcbb31d0288037b92475962" kindref="member">format</ref><sp/>==<sp/><ref refid="lisa__evs__rec_8h_1ae0a04d98497fc62c82d4ea366e7780d4a553c81b1d45e89fab19a7a64262d1810" kindref="member">EVS_REC_AUDIO_FORMAT_SPEEX</ref>)<sp/>?<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal"><sp/>:<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1aae1fec8fbfe1317f8498e7e6dcde0734" kindref="member">lisa_evs_websocket_begin_audio</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws,<sp/>speex_enable);</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>rec<sp/>audio<sp/>start<sp/>[END]&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__err_8h_1a27cae2bb75a3f5a73d194ed9e797fb5e" kindref="member">LISA_OK</ref>;</highlight></codeline>
+<codeline lineno="171"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"></highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1a6cc5cc3f182b696e30588c0e301c50c2" kindref="member">lisa_evs_rec_evaluate_end</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>req_id)</highlight></codeline>
+<codeline lineno="174"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1a461dca6aa647c99ada4112dd686077de" kindref="member">lisa_evs_websocket_end_audio</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws);</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a56a729d8e49e8ddebe2703e52a14f951" kindref="member">lisa_evs_websocket_send_text</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws,<sp/></highlight><highlight class="stringliteral">&quot;__END__&quot;</highlight><highlight class="normal">,<sp/>strlen(</highlight><highlight class="stringliteral">&quot;__END__&quot;</highlight><highlight class="normal">),<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="177"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1a5768e800dd8586b4422c4c0fcc5e2a48" kindref="member">lisa_evs_rec_evaluate_cancel</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>req_id)</highlight></codeline>
+<codeline lineno="180"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1a461dca6aa647c99ada4112dd686077de" kindref="member">lisa_evs_websocket_end_audio</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws);</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a56a729d8e49e8ddebe2703e52a14f951" kindref="member">lisa_evs_websocket_send_text</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws,<sp/></highlight><highlight class="stringliteral">&quot;__CANCEL__&quot;</highlight><highlight class="normal">,<sp/>strlen(</highlight><highlight class="stringliteral">&quot;__CANCEL__&quot;</highlight><highlight class="normal">),<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="183"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1a14357f309195a4e5d961b6f363f04574" kindref="member">lisa_evs_rec_translate_start</ref>(</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>req_id,</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec__translation__param__t" kindref="compound">lisa_evs_rec_translation_param_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>param)</highlight></codeline>
+<codeline lineno="188"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>rec<sp/>translate<sp/>start<sp/>with<sp/>request<sp/>id:<sp/>%s<sp/>[BEGIN]&quot;</highlight><highlight class="normal">,<sp/>req_id);</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"></highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON<sp/>*root<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON<sp/>*header<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON<sp/>*payload<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON<sp/>*translate_obj<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(header,<sp/></highlight><highlight class="stringliteral">&quot;name&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;recognizer.text_in&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(header,<sp/></highlight><highlight class="stringliteral">&quot;request_id&quot;</highlight><highlight class="normal">,<sp/>req_id);</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddItemToObject(root,<sp/></highlight><highlight class="stringliteral">&quot;header&quot;</highlight><highlight class="normal">,<sp/>header);</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"></highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;query&quot;</highlight><highlight class="normal">,<sp/>param-&gt;<ref refid="structlisa__evs__rec__translation__param__t_1af6fa619cddb9596cf55ba8bf71c0d35c" kindref="member">text</ref>);</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddBoolToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;with_tts&quot;</highlight><highlight class="normal">,<sp/>param-&gt;<ref refid="structlisa__evs__rec__translation__param__t_1a0c6dbf2c6912382dabab517b4a7ecb49" kindref="member">with_tts</ref>);</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddBoolToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;translation&quot;</highlight><highlight class="normal">,<sp/>param-&gt;<ref refid="structlisa__evs__rec__translation__param__t_1a3926efec9753543b9045ea8b41ad4d5a" kindref="member">translation</ref>);</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cJSON_AddItemToObject(root,<sp/></highlight><highlight class="stringliteral">&quot;payload&quot;</highlight><highlight class="normal">,<sp/>payload);</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lisa__evs_8h_1a4f1d3ea3b9a715e4da7c6044d0913fec" kindref="member">lisa_evs_client_request</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs,<sp/>root,<sp/>req_id);</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;request<sp/>error!&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__err_8h_1a79bb69c6dd4881365591d13a14ad2279" kindref="member">LISA_FAIL</ref>;</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"></highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>rec<sp/>translate<sp/>start<sp/>[END]&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__err_8h_1a27cae2bb75a3f5a73d194ed9e797fb5e" kindref="member">LISA_OK</ref>;</highlight></codeline>
+<codeline lineno="214"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1a2ab04b5829c175183d1fd8fd69bc6642" kindref="member">lisa_evs_rec_translation_cancel</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>)</highlight></codeline>
+<codeline lineno="217"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a56a729d8e49e8ddebe2703e52a14f951" kindref="member">lisa_evs_websocket_send_text</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws,<sp/></highlight><highlight class="stringliteral">&quot;__CANCEL__&quot;</highlight><highlight class="normal">,<sp/>strlen(</highlight><highlight class="stringliteral">&quot;__CANCEL__&quot;</highlight><highlight class="normal">),<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="219"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1af2c362cac307e3e0b062b5006715673b" kindref="member">lisa_evs_rec_tts_start</ref>(</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>req_id,</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec__tts__param__t" kindref="compound">lisa_evs_rec_tts_param_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>param)</highlight></codeline>
+<codeline lineno="224"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>rec<sp/>tts<sp/>start<sp/>with<sp/>request<sp/>id:<sp/>%s<sp/>[BEGIN]&quot;</highlight><highlight class="normal">,<sp/>req_id);</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"></highlight></codeline>
+<codeline lineno="227"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="228"><highlight class="normal">cJSON<sp/>*root<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="229"><highlight class="normal">cJSON<sp/>*header<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="230"><highlight class="normal">cJSON<sp/>*payload<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="231"><highlight class="normal">cJSON<sp/>*translate_obj<sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"></highlight></codeline>
+<codeline lineno="233"><highlight class="normal">cJSON_AddStringToObject(header,<sp/></highlight><highlight class="stringliteral">&quot;name&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;audio_player.tts.text_in&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="234"><highlight class="normal">cJSON_AddStringToObject(header,<sp/></highlight><highlight class="stringliteral">&quot;request_id&quot;</highlight><highlight class="normal">,<sp/>req_id);</highlight></codeline>
+<codeline lineno="235"><highlight class="normal">cJSON_AddItemToObject(root,<sp/></highlight><highlight class="stringliteral">&quot;header&quot;</highlight><highlight class="normal">,<sp/>header);</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"></highlight></codeline>
+<codeline lineno="237"><highlight class="normal">cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;text&quot;</highlight><highlight class="normal">,<sp/>param-&gt;<ref refid="structlisa__evs__rec__tts__param__t_1acbbe01315c76b7c3b14d3e3d411c8913" kindref="member">text</ref>);</highlight></codeline>
+<codeline lineno="238"><highlight class="normal">cJSON_AddNumberToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;speed&quot;</highlight><highlight class="normal">,<sp/>param-&gt;<ref refid="structlisa__evs__rec__tts__param__t_1aac159538caed87319c4f0823e1f3965a" kindref="member">speed</ref>);</highlight></codeline>
+<codeline lineno="239"><highlight class="normal">cJSON_AddNumberToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;volume&quot;</highlight><highlight class="normal">,<sp/>param-&gt;<ref refid="structlisa__evs__rec__tts__param__t_1ad63e7e9ad87b4cef148708ca94bdf259" kindref="member">volume</ref>);</highlight></codeline>
+<codeline lineno="240"><highlight class="normal">cJSON_AddStringToObject(payload,<sp/></highlight><highlight class="stringliteral">&quot;vcn&quot;</highlight><highlight class="normal">,<sp/>param-&gt;<ref refid="structlisa__evs__rec__tts__param__t_1ad91f4e1c4812acc2be6125db45f310e2" kindref="member">vcn</ref>);</highlight></codeline>
+<codeline lineno="241"><highlight class="normal">cJSON_AddItemToObject(root,<sp/></highlight><highlight class="stringliteral">&quot;payload&quot;</highlight><highlight class="normal">,<sp/>payload);</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight></codeline>
+<codeline lineno="243"><highlight class="normal">ret<sp/>=<sp/><ref refid="lisa__evs_8h_1a4f1d3ea3b9a715e4da7c6044d0913fec" kindref="member">lisa_evs_client_request</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs,<sp/>root,<sp/>req_id);</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;request<sp/>error!&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__err_8h_1a79bb69c6dd4881365591d13a14ad2279" kindref="member">LISA_FAIL</ref>;</highlight></codeline>
+<codeline lineno="247"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"></highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__rec_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lisa<sp/>evs<sp/>rec<sp/>tts<sp/>start<sp/>[END]&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__err_8h_1a27cae2bb75a3f5a73d194ed9e797fb5e" kindref="member">LISA_OK</ref>;</highlight></codeline>
+<codeline lineno="251"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"></highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__evs__rec_8c_1a85c7c6834c71d5f800f8fd616f9d2c92" kindref="member">lisa_evs_rec_tts_cancel</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__rec" kindref="compound">lisa_evs_rec_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>)</highlight></codeline>
+<codeline lineno="254"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a56a729d8e49e8ddebe2703e52a14f951" kindref="member">lisa_evs_websocket_send_text</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;evs-&gt;ws,<sp/></highlight><highlight class="stringliteral">&quot;__CANCEL__&quot;</highlight><highlight class="normal">,<sp/>strlen(</highlight><highlight class="stringliteral">&quot;__CANCEL__&quot;</highlight><highlight class="normal">),<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="256"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c"/>
+  </compounddef>
+</doxygen>

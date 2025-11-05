@@ -1,0 +1,1201 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="acomp__wsp_8c" kind="file" language="C++">
+    <compoundname>acomp_wsp.c</compoundname>
+    <includes local="no">string.h</includes>
+    <includes refid="acomp__ipc_8h" local="yes">ipc/acomp_ipc.h</includes>
+    <includes refid="acomp__wsp_8h" local="yes">acomp_wsp.h</includes>
+    <includes refid="acomp__err_8h" local="yes">acomp_err.h</includes>
+    <includes refid="gcl__cb__list_8h" local="yes">gcl_cb_list/gcl_cb_list.h</includes>
+    <includes refid="wsp__ipc_8h" local="yes">private/wsp_ipc.h</includes>
+    <includes refid="acomp__stream__ipc_8h" local="yes">acomp_stream_ipc.h</includes>
+    <includes refid="lisa__log_8h" local="yes">lisa_log.h</includes>
+    <incdepgraph>
+      <node id="11">
+        <label>utils/list.h</label>
+        <link refid="list_8h"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>stdbool.h</label>
+      </node>
+      <node id="10">
+        <label>virtio_ring.h</label>
+        <link refid="virtio__ring_8h"/>
+      </node>
+      <node id="20">
+        <label>assert.h</label>
+      </node>
+      <node id="14">
+        <label>utils/acomp_err.h</label>
+        <link refid="acomp__err_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>stdint.h</label>
+      </node>
+      <node id="9">
+        <label>../virtio/virtqueue.h</label>
+        <link refid="virtqueue_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>private/wsp_ipc.h</label>
+        <link refid="wsp__ipc_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>components/acomp/wsp/acomp_wsp.c</label>
+        <link refid="acomp__wsp_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>../ipc/acomp_ipc.h</label>
+      </node>
+      <node id="5">
+        <label>acomp_wsp.h</label>
+        <link refid="acomp__wsp_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>stddef.h</label>
+      </node>
+      <node id="7">
+        <label>comm/stream/acomp_stream.h</label>
+        <link refid="acomp__stream_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>syslog.h</label>
+      </node>
+      <node id="3">
+        <label>ipc/acomp_ipc.h</label>
+        <link refid="acomp__ipc_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>string.h</label>
+      </node>
+      <node id="17">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>comm/stream/acomp_stream_ipc.h</label>
+        <link refid="acomp__stream__ipc_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>log_print.h</label>
+      </node>
+      <node id="15">
+        <label>gcl_cb_list/gcl_cb_list.h</label>
+        <link refid="gcl__cb__list_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structacomp__wsp__handle__t" prot="public">acomp_wsp_handle_t</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="acomp__wsp_8c_1afc3d101f633a076cc1ca84b85b6224b2" prot="public" static="no">
+        <name>TAG</name>
+        <initializer>&quot;acomp_wsp&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="11" column="9" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__wsp_8c_1a279c94d1ce783f0521f76938aa98d4cc" prot="public" static="no">
+        <name>ACOMP_WSP_DEV_NAME</name>
+        <initializer>&quot;acomp.wsp&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="15" column="9" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__wsp_8c_1a5e84499b6a66b8911d0bf6c725bceb4f" prot="public" static="no">
+        <name>ACOMP_WSP_RES_NUMBER</name>
+        <initializer>(2)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="137" column="9"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__wsp_8c_1a457255c4e2c75f9d0ef0d39bb6d70ed5" prot="public" static="no">
+        <name>WSP_INDEX_MLP_ENCODER</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="138" column="9"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__wsp_8c_1aa9ec332ab93ac4e1e072ca3445161ef6" prot="public" static="no">
+        <name>WSP_INDEX_MLP_DECODER</name>
+        <initializer>(2)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="139" column="9"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" prot="public" static="yes" mutable="no">
+        <type><ref refid="structacomp__wsp__handle__t" kindref="compound">acomp_wsp_handle_t</ref> *</type>
+        <definition>acomp_wsp_handle_t* wsp_handle</definition>
+        <argsstring></argsstring>
+        <name>wsp_handle</name>
+        <initializer>= <ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="24" column="27" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="acomp__wsp_8c_1ad0d63edc3206b12f21b2bf070afda395" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void event_callback</definition>
+        <argsstring>(acomp_ipc_message_t *message, void *priv)</argsstring>
+        <name>event_callback</name>
+        <param>
+          <type>acomp_ipc_message_t *</type>
+          <declname>message</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>priv</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="26" column="6" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="26" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1a7b107d09395f716893a941b143e0b8f0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_wsp_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>初始化发音拼读组件（WSP） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NOT_FOUND</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 设备未找到 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="85" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="85" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1ad7aa43df786b324ffe7882dee9d65873" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_wsp_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="129" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="129" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1a8304e0fd803ab679922f42d2418764fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_prepare</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_wsp_prepare</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>就绪发音拼读组件（WSP） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>该函数会初始化内存块及算法资源，在调用wsp_gcl_start之前，必须调用该函数让组件进入就绪状态。</para>
+</simplesect>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="135" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="135" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1a1a44870b5998ec206765accbb7f44747" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_cleanup</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_wsp_cleanup</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>复位发音拼读组件（WSP） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>该函数会释放内存块及算法资源。</para>
+</simplesect>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="167" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="167" bodyend="174"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1ae908be7df7562bdf0b0a74977af38a87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_start</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_wsp_start</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>启动发音拼读组件（WSP） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>该函数会启动发音拼读组件，同步会启动音频流传输</para>
+</simplesect>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="176" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="176" bodyend="183"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1aa236f4359b43ad4d8df00daf40695627" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_stop</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_wsp_stop</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>停止发音拼读组件（WSP） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>该函数会停止发音拼读组件，同步会停止音频流传输</para>
+</simplesect>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="185" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="185" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1a8405251f9abcabe9774ed144d9fbeaaa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_params_set</definition>
+        <argsstring>(acomp_wsp_params_t *params)</argsstring>
+        <name>acomp_wsp_params_set</name>
+        <param>
+          <type>acomp_wsp_params_t *</type>
+          <declname>params</declname>
+        </param>
+        <briefdescription>
+<para>设置组件参数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>设置组件参数信息，该参数项将在组件进入就绪态时生效（调用wsp_gcl_prepare（））。</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>params[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>存储参数的结构指针</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_ARG</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 错误参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="194" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="194" bodyend="201"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1a77afe11deb649df7f594c41c2442e674" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_add_callback</definition>
+        <argsstring>(uint32_t events, wsp_event_cb_t cb, void *priv)</argsstring>
+        <name>acomp_wsp_add_callback</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>events</declname>
+        </param>
+        <param>
+          <type><ref refid="acomp__wsp_8h_1aa5142ea826ed4c09105b9de96bb48c83" kindref="member">wsp_event_cb_t</ref></type>
+          <declname>cb</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>priv</declname>
+        </param>
+        <briefdescription>
+<para>写入音频数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>只有当参数（stream_direction）设置为1（playback）时，可以使用该接口向engine输入音频数据</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>音频数据指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据长度，固定为WSP_FRAME_BYTES（320 bytes）</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_ARG</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 错误参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+给组件增加事件回调函数</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>events[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待增加的事件位，可以同步注册多个事件位; </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cb[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回调的函数指针; </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>priv[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回调函数的私有数据指针;</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_ARG</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 错误参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="203" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="203" bodyend="213"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1af6d33fd85d698e48c259fca8eeb9b61c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_remove_callback</definition>
+        <argsstring>(wsp_event_cb_t cb)</argsstring>
+        <name>acomp_wsp_remove_callback</name>
+        <param>
+          <type><ref refid="acomp__wsp_8h_1aa5142ea826ed4c09105b9de96bb48c83" kindref="member">wsp_event_cb_t</ref></type>
+          <declname>cb</declname>
+        </param>
+        <briefdescription>
+<para>移除组件的毁掉函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cb[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待移除的回调函数</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_ARG</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 错误参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NOT_SUPPORTED</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效操作 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="215" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="215" bodyend="224"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1ad6c882a8acbcb07f819a58f58be0847b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_stream_ch_enable</definition>
+        <argsstring>(int chn, acomp_stream_chn_create_desc_t *desc)</argsstring>
+        <name>acomp_wsp_stream_ch_enable</name>
+        <param>
+          <type>int</type>
+          <declname>chn</declname>
+        </param>
+        <param>
+          <type><ref refid="structacomp__stream__chn__create__desc__t" kindref="compound">acomp_stream_chn_create_desc_t</ref> *</type>
+          <declname>desc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="226" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="226" bodyend="245"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1a833c9317ce0036fb1dc0866a4eb3c95a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_stream_ch_disable</definition>
+        <argsstring>(int chn)</argsstring>
+        <name>acomp_wsp_stream_ch_disable</name>
+        <param>
+          <type>int</type>
+          <declname>chn</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="247" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="247" bodyend="261"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1aed29f94f9e8e05ca6e3923cba752d7a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* acomp_wsp_stream_rx_buffer_get</definition>
+        <argsstring>(int chn, uint32_t *len, uint16_t *desc_idx)</argsstring>
+        <name>acomp_wsp_stream_rx_buffer_get</name>
+        <param>
+          <type>int</type>
+          <declname>chn</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>desc_idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="263" column="6" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="263" bodyend="281"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1ac8295983ca64c941dc097d6f61a9e3dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_stream_rx_buffer_release</definition>
+        <argsstring>(int chn, uint16_t desc_idx, uint32_t len, void *buffer)</argsstring>
+        <name>acomp_wsp_stream_rx_buffer_release</name>
+        <param>
+          <type>int</type>
+          <declname>chn</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>desc_idx</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>buffer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="283" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="283" bodyend="297"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1a4e7fb4f364d3cb6ec93778cf59f0f6f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* acomp_wsp_stream_tx_buffer_alloc</definition>
+        <argsstring>(int chn, uint32_t *len, uint16_t *desc_idx)</argsstring>
+        <name>acomp_wsp_stream_tx_buffer_alloc</name>
+        <param>
+          <type>int</type>
+          <declname>chn</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>desc_idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="299" column="6" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="299" bodyend="318"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1ae5fac054a5384a72be162c0f7172ee28" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_stream_tx_buffer_submit</definition>
+        <argsstring>(int chn, void *buffer, uint32_t len, uint16_t desc_idx)</argsstring>
+        <name>acomp_wsp_stream_tx_buffer_submit</name>
+        <param>
+          <type>int</type>
+          <declname>chn</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>desc_idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="321" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="321" bodyend="339"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8c_1a4a49eae0cc94e2f29e48a435a6a67ab7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_virtqueue_dump</definition>
+        <argsstring>(int chn)</argsstring>
+        <name>acomp_virtqueue_dump</name>
+        <param>
+          <type>int</type>
+          <declname>chn</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.c" line="341" column="5" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="341" bodyend="345"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="acomp__ipc_8h" kindref="compound">ipc/acomp_ipc.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="acomp__wsp_8h" kindref="compound">acomp_wsp.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="acomp__err_8h" kindref="compound">acomp_err.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="gcl__cb__list_8h" kindref="compound">gcl_cb_list/gcl_cb_list.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="wsp__ipc_8h" kindref="compound">private/wsp_ipc.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="acomp__stream__ipc_8h" kindref="compound">acomp_stream_ipc.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TAG<sp/>&quot;acomp_wsp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__log_8h" kindref="compound">lisa_log.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_WSP_DEV_NAME<sp/>&quot;acomp.wsp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="structacomp__wsp__handle__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>dev_index;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref><sp/>event_callbacks;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structacomp__stream" kindref="compound">acomp_stream_t</ref><sp/>*stream;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal">}<sp/><ref refid="structacomp__wsp__handle__t" kindref="compound">acomp_wsp_handle_t</ref>;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structacomp__wsp__handle__t" kindref="compound">acomp_wsp_handle_t</ref><sp/>*<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1ad0d63edc3206b12f21b2bf070afda395" kindref="member">event_callback</ref>(acomp_ipc_message_t<sp/>*<ref refid="structmessage" kindref="compound">message</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*priv)</highlight></codeline>
+<codeline lineno="27"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structacomp__wsp__handle__t" kindref="compound">acomp_wsp_handle_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref><sp/>=<sp/>(<ref refid="structacomp__wsp__handle__t" kindref="compound">acomp_wsp_handle_t</ref><sp/>*)priv;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structmessage" kindref="compound">message</ref>-&gt;hdr.hdr.cmd<sp/>==<sp/><ref refid="acomp__ipc_8h_1a937b2e8a0aa647fe95c594b692f50f6e" kindref="member">ACOMP_CONTEXT_IPC_GLB_NOTIFY</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structmessage" kindref="compound">message</ref>-&gt;acomp_cmd<sp/>==<sp/><ref refid="acomp__ipc_8h_1a65051120c1e6000cc376014c38bf0492" kindref="member">ACOMP_IPC_CMD_NOTIFY_RESULT</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(((</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)<ref refid="structmessage" kindref="compound">message</ref>-&gt;address<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>&amp;&amp;<sp/>(<ref refid="structmessage" kindref="compound">message</ref>-&gt;len<sp/>&gt;<sp/>0))<sp/>{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>acomp_ipc_notify_result_t<sp/>*<ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref><sp/>=<sp/>(acomp_ipc_notify_result_t<sp/>*)<ref refid="structmessage" kindref="compound">message</ref>-&gt;address;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="gcl__cb__list_8c_1adefa52ab2290b9b21f37f4887bf391b6" kindref="member">gcl_cb_event_dispatch</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;event_callbacks,<sp/><ref refid="acomp__wsp_8h_1a5c3cf996f59fdea7595c4a55ba054c45" kindref="member">WSP_CB_EVENT_ENGINE_RLT</ref>,<sp/><ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref>-&gt;data,<sp/><ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref>-&gt;len);</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structmessage" kindref="compound">message</ref>-&gt;acomp_cmd<sp/>==<sp/><ref refid="acomp__ipc_8h_1a871a4ad8035a65bd71a906740328dbc8" kindref="member">ACOMP_IPC_CMD_NOTIFY_SUBCMD</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(((</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)<ref refid="structmessage" kindref="compound">message</ref>-&gt;address<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>&amp;&amp;<sp/>(<ref refid="structmessage" kindref="compound">message</ref>-&gt;len<sp/>&gt;<sp/>0))<sp/>{</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>acomp_ipc_notify_subcmd_t<sp/>*subcmd<sp/>=<sp/>(acomp_ipc_notify_subcmd_t<sp/>*)<ref refid="structmessage" kindref="compound">message</ref>-&gt;address;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>wsp_ipc_notify_subcmd_hdr_t<sp/>*hdr<sp/>=<sp/>(wsp_ipc_notify_subcmd_hdr_t<sp/>*)subcmd-&gt;data;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((hdr-&gt;cmd<sp/>==<sp/><ref refid="wsp__ipc_8h_1a300142d5b91e63eb6dc9d0823a3b8060aebe17971d13f2bff1c405fa3ae8d508e" kindref="member">WSP_IPC_NOTIFY_SUBCMD_VAD_BEGIN</ref>)<sp/>||<sp/>(hdr-&gt;cmd<sp/>==<sp/><ref refid="wsp__ipc_8h_1a300142d5b91e63eb6dc9d0823a3b8060a496951081b1a4ee799c58dc5b7b6fe58" kindref="member">WSP_IPC_NOTIFY_SUBCMD_VAD_END</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>wsp_ipc_notify_subcmd_vad_t<sp/>*vad<sp/>=<sp/>(wsp_ipc_notify_subcmd_vad_t<sp/>*)subcmd-&gt;data;</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>if<sp/>(vad-&gt;hdr.cmd<sp/>==<sp/><ref refid="wsp__ipc_8h_1a300142d5b91e63eb6dc9d0823a3b8060aebe17971d13f2bff1c405fa3ae8d508e" kindref="member">WSP_IPC_NOTIFY_SUBCMD_VAD_BEGIN</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="gcl__cb__list_8c_1adefa52ab2290b9b21f37f4887bf391b6" kindref="member">gcl_cb_event_dispatch</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;event_callbacks,<sp/><ref refid="acomp__wsp_8h_1a7a4ede73ec0c2372dfd395b0c6ea8886" kindref="member">WSP_CB_EVENT_ENGINE_VAD_BEGIN</ref>,<sp/>&amp;vad-&gt;frame_idx,</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vad-&gt;frame_idx));</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vad-&gt;hdr.cmd<sp/>==<sp/><ref refid="wsp__ipc_8h_1a300142d5b91e63eb6dc9d0823a3b8060a496951081b1a4ee799c58dc5b7b6fe58" kindref="member">WSP_IPC_NOTIFY_SUBCMD_VAD_END</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="gcl__cb__list_8c_1adefa52ab2290b9b21f37f4887bf391b6" kindref="member">gcl_cb_event_dispatch</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;event_callbacks,<sp/><ref refid="acomp__wsp_8h_1a0256c75709826ac1c54d14bd5e040272" kindref="member">WSP_CB_EVENT_ENGINE_VAD_END</ref>,<sp/>&amp;vad-&gt;frame_idx,</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vad-&gt;frame_idx));</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a24249493a258d8a38ef833a2a082bd68" kindref="member">LISA_LOGW</ref>(<ref refid="acomp__wsp_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,</highlight><highlight class="stringliteral">&quot;unknow<sp/>notify<sp/>hdr<sp/>cmd:%d&quot;</highlight><highlight class="normal">,hdr-&gt;cmd);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="structmessage" kindref="compound">message</ref>-&gt;acomp_cmd<sp/>==<sp/><ref refid="acomp__ipc_8h_1a31d5b4fc50011268525769757e8e2899" kindref="member">ACOMP_IPC_CMD_NOTIFY_STREAM_UPDATE</ref>){</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(((</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)<ref refid="structmessage" kindref="compound">message</ref>-&gt;address<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>&amp;&amp;<sp/>(<ref refid="structmessage" kindref="compound">message</ref>-&gt;len<sp/>&gt;<sp/>0))<sp/>{</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>acomp_ipc_stream_update_t<sp/>*ipc_msg;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>chn;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ipc_msg<sp/>=<sp/>(acomp_ipc_stream_update_t<sp/>*)<ref refid="structmessage" kindref="compound">message</ref>-&gt;address;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>chn<sp/>=<sp/>ipc_msg-&gt;index;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(chn<sp/>&lt;<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;stream-&gt;ch)/</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;stream-&gt;ch[0])){</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="gcl__cb__list_8c_1adefa52ab2290b9b21f37f4887bf391b6" kindref="member">gcl_cb_event_dispatch</ref>(<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;event_callbacks,<sp/></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8h_1aaf189882d813ec3bc7f32b4e8954ca52" kindref="member">WSP_CB_EVENT_STREAM_UPDATE</ref>,<sp/></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>-&gt;stream-&gt;ch[chn],<sp/></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref>));</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1a7b107d09395f716893a941b143e0b8f0" kindref="member">acomp_wsp_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="86"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1ac0b6d7fe5b7713d63d714fa5c149b10e" kindref="member">ACOMP_ERR_INVALID_STATE</ref>;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>=<sp/>(<ref refid="structacomp__wsp__handle__t" kindref="compound">acomp_wsp_handle_t</ref><sp/>*)psram_malloc(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structacomp__wsp__handle__t" kindref="compound">acomp_wsp_handle_t</ref>));</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1aba879381f64b9c8a1405cb914eea17f8" kindref="member">ACOMP_ERR_NO_MEM</ref>;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/>memset(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structacomp__wsp__handle__t" kindref="compound">acomp_wsp_handle_t</ref>));</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a7e32e0b6dd2e3d63b57343198a5bcbcd" kindref="member">event_callbacks</ref><sp/>=<sp/><ref refid="gcl__cb__list_8c_1afac79b6b1a9feaad199f2826a6159d20" kindref="member">gcl_cb_list_create</ref>();</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a0b5cd6923908b0bc5be3a7347799a134" kindref="member">dev_index</ref><sp/>=<sp/><ref refid="acomp__ipc_8c_1a8811e55490d500df4f0674e31ab29a80" kindref="member">acomp_ipc_get_dev_index</ref>(<ref refid="acomp__wsp_8c_1a279c94d1ce783f0521f76938aa98d4cc" kindref="member">ACOMP_WSP_DEV_NAME</ref>);</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a0b5cd6923908b0bc5be3a7347799a134" kindref="member">dev_index</ref><sp/>&lt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>psram_free(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="acomp__wsp_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;acomp<sp/>wsp<sp/>dev<sp/>index<sp/>not<sp/>found!&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1ac6534e1f0a7c527aec49bf67b44fb988" kindref="member">ACOMP_ERR_NOT_FOUND</ref>;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" kindref="member">LISA_LOGI</ref>(<ref refid="acomp__wsp_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;acomp<sp/>wsp<sp/>dev<sp/>index<sp/>%d,name:%s&quot;</highlight><highlight class="normal">,<sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a0b5cd6923908b0bc5be3a7347799a134" kindref="member">dev_index</ref>,<sp/><ref refid="acomp__wsp_8c_1a279c94d1ce783f0521f76938aa98d4cc" kindref="member">ACOMP_WSP_DEV_NAME</ref>);</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="acomp__ipc_8c_1a6f79aaedadccb80511990cfc86b32c20" kindref="member">acomp_ipc_add_callback</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a0b5cd6923908b0bc5be3a7347799a134" kindref="member">dev_index</ref>,<sp/>(<ref refid="acomp__ipc_8h_1a44f8103622bd1e5eff63c0b1446b5e62" kindref="member">ipc_event_cb_t</ref>)<ref refid="acomp__wsp_8c_1ad0d63edc3206b12f21b2bf070afda395" kindref="member">event_callback</ref>,<sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/><ref refid="acomp__err_8h_1a0bf38070df1596c1412983cec5de9644" kindref="member">ACOMP_ERR_OK</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="acomp__ipc_8c_1a72e6b3fb8167921ffb628ee3ae70861a" kindref="member">acomp_ipc_build_frame_send_sync</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a0b5cd6923908b0bc5be3a7347799a134" kindref="member">dev_index</ref>,<sp/><ref refid="acomp__ipc_8h_1a896711a9955aeed40cce33e5027832be" kindref="member">ACOMP_CONTEXT_IPC_GLB_NEW</ref><sp/>|<sp/><ref refid="acomp__ipc_8h_1a6365e5893d4f77406aaab2f7193b54e0" kindref="member">IPC_HEADER_REQ_REPALY</ref>,<sp/>0,</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/><ref refid="acomp__err_8h_1a0bf38070df1596c1412983cec5de9644" kindref="member">ACOMP_ERR_OK</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref><sp/>=<sp/><ref refid="acomp__stream_8c_1a86b5fd7d198c5e401deb31d289be7991" kindref="member">acomp_stream_create</ref>(<ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>){</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1abe29485d042f8bd49cce03d058714d46" kindref="member">ACOMP_ERR_CREATE_STREAM_FAILED</ref>;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="127"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1ad7aa43df786b324ffe7882dee9d65873" kindref="member">acomp_wsp_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="130"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*TODO*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1a9889f7fc7e53ca598371352e465d55e0" kindref="member">ACOMP_ERR_NOT_SUPPORTED</ref>;</highlight></codeline>
+<codeline lineno="133"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1a8304e0fd803ab679922f42d2418764fd" kindref="member">acomp_wsp_prepare</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="136"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_WSP_RES_NUMBER<sp/><sp/>(2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>WSP_INDEX_MLP_ENCODER<sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>WSP_INDEX_MLP_DECODER<sp/>(2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/>acomp_ipc_prepare_t<sp/>*prepare;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(acomp_ipc_prepare_t)<sp/>+<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(acomp_res_item_t)<sp/>*<sp/><ref refid="acomp__wsp_8c_1a5e84499b6a66b8911d0bf6c725bceb4f" kindref="member">ACOMP_WSP_RES_NUMBER</ref>;</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/>prepare<sp/>=<sp/>psram_malloc_align(<ref refid="acomp__ipc_8h_1afb7183c59e7af813a170430dc232bc28" kindref="member">IPC_ALIGN_SIZE</ref>,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(prepare<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1aba879381f64b9c8a1405cb914eea17f8" kindref="member">ACOMP_ERR_NO_MEM</ref>;</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>memset(prepare,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(acomp_ipc_prepare_t));</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/>prepare-&gt;number<sp/>=<sp/><ref refid="acomp__wsp_8c_1a5e84499b6a66b8911d0bf6c725bceb4f" kindref="member">ACOMP_WSP_RES_NUMBER</ref>;</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/>prepare-&gt;item[0].index<sp/>=<sp/><ref refid="acomp__wsp_8c_1a457255c4e2c75f9d0ef0d39bb6d70ed5" kindref="member">WSP_INDEX_MLP_ENCODER</ref>;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/>prepare-&gt;item[0].addr<sp/>=<sp/>CONFIG_ACOMP_WSP_RES_ENCODER_ADDRESS;</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/>prepare-&gt;item[0].offset<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/>prepare-&gt;item[0].size<sp/>=<sp/>CONFIG_ACOMP_WSP_RES_ENCODER_LENGTH;</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/>prepare-&gt;item[1].index<sp/>=<sp/><ref refid="acomp__wsp_8c_1aa9ec332ab93ac4e1e072ca3445161ef6" kindref="member">WSP_INDEX_MLP_DECODER</ref>;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/>prepare-&gt;item[1].addr<sp/>=<sp/>CONFIG_ACOMP_WSP_RES_DECODER_ADDRESS;</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/>prepare-&gt;item[1].offset<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/>prepare-&gt;item[1].size<sp/>=<sp/>CONFIG_ACOMP_WSP_RES_DECODER_LENGTH;</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="acomp__ipc_8c_1a72e6b3fb8167921ffb628ee3ae70861a" kindref="member">acomp_ipc_build_frame_send_sync</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a0b5cd6923908b0bc5be3a7347799a134" kindref="member">dev_index</ref>,<sp/><ref refid="acomp__ipc_8h_1a4aa01ee8041d78e147f2cc31c301c372" kindref="member">ACOMP_CONTEXT_IPC_GLB_CONTROL</ref><sp/>|<sp/><ref refid="acomp__ipc_8h_1a6365e5893d4f77406aaab2f7193b54e0" kindref="member">IPC_HEADER_REQ_REPALY</ref>,</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8h_1a82bc8d74cc55b9f2e1db432ac03f099d" kindref="member">ACOMP_IPC_CMD_PREPARE</ref>,<sp/>0,<sp/>prepare,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/>psram_free(prepare);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight></codeline>
+<codeline lineno="167"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1a1a44870b5998ec206765accbb7f44747" kindref="member">acomp_wsp_cleanup</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="168"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="acomp__ipc_8c_1a72e6b3fb8167921ffb628ee3ae70861a" kindref="member">acomp_ipc_build_frame_send_sync</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a0b5cd6923908b0bc5be3a7347799a134" kindref="member">dev_index</ref>,<sp/><ref refid="acomp__ipc_8h_1a4aa01ee8041d78e147f2cc31c301c372" kindref="member">ACOMP_CONTEXT_IPC_GLB_CONTROL</ref><sp/>|<sp/><ref refid="acomp__ipc_8h_1a6365e5893d4f77406aaab2f7193b54e0" kindref="member">IPC_HEADER_REQ_REPALY</ref>,</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8h_1ad28cc641bbb8331ddc9c9143c04ff234" kindref="member">ACOMP_IPC_CMD_CLEANUP</ref>,<sp/>0,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="174"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"></highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1ae908be7df7562bdf0b0a74977af38a87" kindref="member">acomp_wsp_start</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="177"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="acomp__ipc_8c_1a72e6b3fb8167921ffb628ee3ae70861a" kindref="member">acomp_ipc_build_frame_send_sync</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a0b5cd6923908b0bc5be3a7347799a134" kindref="member">dev_index</ref>,<sp/><ref refid="acomp__ipc_8h_1a4aa01ee8041d78e147f2cc31c301c372" kindref="member">ACOMP_CONTEXT_IPC_GLB_CONTROL</ref><sp/>|<sp/><ref refid="acomp__ipc_8h_1a6365e5893d4f77406aaab2f7193b54e0" kindref="member">IPC_HEADER_REQ_REPALY</ref>,</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8h_1a110e8b8fa8b775baf132cc21a274482e" kindref="member">ACOMP_IPC_CMD_START</ref>,<sp/>0,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="183"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1aa236f4359b43ad4d8df00daf40695627" kindref="member">acomp_wsp_stop</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="186"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="acomp__ipc_8c_1a72e6b3fb8167921ffb628ee3ae70861a" kindref="member">acomp_ipc_build_frame_send_sync</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a0b5cd6923908b0bc5be3a7347799a134" kindref="member">dev_index</ref>,<sp/><ref refid="acomp__ipc_8h_1a4aa01ee8041d78e147f2cc31c301c372" kindref="member">ACOMP_CONTEXT_IPC_GLB_CONTROL</ref><sp/>|<sp/><ref refid="acomp__ipc_8h_1a6365e5893d4f77406aaab2f7193b54e0" kindref="member">IPC_HEADER_REQ_REPALY</ref>,</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8h_1a9a78261cb8f6883911e8b49e62ec9845" kindref="member">ACOMP_IPC_CMD_STOP</ref>,<sp/>0,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="192"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"></highlight></codeline>
+<codeline lineno="194"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1a8405251f9abcabe9774ed144d9fbeaaa" kindref="member">acomp_wsp_params_set</ref>(acomp_wsp_params_t<sp/>*params)</highlight></codeline>
+<codeline lineno="195"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"></highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="acomp__ipc_8c_1a72e6b3fb8167921ffb628ee3ae70861a" kindref="member">acomp_ipc_build_frame_send_sync</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a0b5cd6923908b0bc5be3a7347799a134" kindref="member">dev_index</ref>,<sp/><ref refid="acomp__ipc_8h_1a4aa01ee8041d78e147f2cc31c301c372" kindref="member">ACOMP_CONTEXT_IPC_GLB_CONTROL</ref><sp/>|<sp/><ref refid="acomp__ipc_8h_1a6365e5893d4f77406aaab2f7193b54e0" kindref="member">IPC_HEADER_REQ_REPALY</ref>,</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8h_1a77af8536cad427120b59afc97622071b" kindref="member">ACOMP_IPC_CMD_CONTROL</ref>,<sp/>0,<sp/>params,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(acomp_wsp_params_t));</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="201"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"></highlight></codeline>
+<codeline lineno="203"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1a77afe11deb649df7f594c41c2442e674" kindref="member">acomp_wsp_add_callback</ref>(uint32_t<sp/>events,<sp/><ref refid="acomp__wsp_8h_1aa5142ea826ed4c09105b9de96bb48c83" kindref="member">wsp_event_cb_t</ref><sp/>cb,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*priv)</highlight></codeline>
+<codeline lineno="204"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1ac0b6d7fe5b7713d63d714fa5c149b10e" kindref="member">ACOMP_ERR_INVALID_STATE</ref>;</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="gcl__cb__list_8c_1ac585744dc212e75ae4d72d4a1e6c424b" kindref="member">gcl_cb_list_add_callback</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a7e32e0b6dd2e3d63b57343198a5bcbcd" kindref="member">event_callbacks</ref>,<sp/>events,<sp/>cb,<sp/>priv);</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="213"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1af6d33fd85d698e48c259fca8eeb9b61c" kindref="member">acomp_wsp_remove_callback</ref>(<ref refid="acomp__wsp_8h_1aa5142ea826ed4c09105b9de96bb48c83" kindref="member">wsp_event_cb_t</ref><sp/>cb)</highlight></codeline>
+<codeline lineno="216"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1ac0b6d7fe5b7713d63d714fa5c149b10e" kindref="member">ACOMP_ERR_INVALID_STATE</ref>;</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>gcl_cb_list_remove(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a7e32e0b6dd2e3d63b57343198a5bcbcd" kindref="member">event_callbacks</ref>,<sp/>cb);</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="224"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"></highlight></codeline>
+<codeline lineno="226"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1ad6c882a8acbcb07f819a58f58be0847b" kindref="member">acomp_wsp_stream_ch_enable</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>chn,<ref refid="structacomp__stream__chn__create__desc__t" kindref="compound">acomp_stream_chn_create_desc_t</ref><sp/>*desc){</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"></highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>||<sp/>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1ac0b6d7fe5b7713d63d714fa5c149b10e" kindref="member">ACOMP_ERR_INVALID_STATE</ref>;</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"></highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(chn<sp/>&gt;=<sp/><ref refid="acomp__stream_8h_1aa50cb0609f701ae806e659b9721f69d5" kindref="member">ACOMP_STREAM_MAX_CHANNEL</ref>){</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1a565b9404c1238e777bfab5e8a61d7d67" kindref="member">ACOMP_ERR_INVALID_ARG</ref>;</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"></highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[chn]<sp/>=<sp/><ref refid="acomp__stream__ipc_8c_1a6b544fa3bf3a8ae6610bdcf3bd6ebf8c" kindref="member">acomp_stream_ipc_channel_create</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>,chn,<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a0b5cd6923908b0bc5be3a7347799a134" kindref="member">dev_index</ref>,desc);</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[chn]<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>){</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1abe29485d042f8bd49cce03d058714d46" kindref="member">ACOMP_ERR_CREATE_STREAM_FAILED</ref>;</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" kindref="member">LISA_LOGI</ref>(<ref refid="acomp__wsp_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,</highlight><highlight class="stringliteral">&quot;acomp_wsp_stream_ch_enable<sp/>chn(%s)<sp/>index(%d),desc(%p)&quot;</highlight><highlight class="normal">,desc-&gt;<ref refid="structacomp__stream__chn__create__desc__t_1a0312d50a99d8f7c659e6afb8b90aa64c" kindref="member">cname</ref>,chn,desc);</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="245"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"></highlight></codeline>
+<codeline lineno="247"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1a833c9317ce0036fb1dc0866a4eb3c95a" kindref="member">acomp_wsp_stream_ch_disable</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>chn){</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1ac0b6d7fe5b7713d63d714fa5c149b10e" kindref="member">ACOMP_ERR_INVALID_STATE</ref>;</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"></highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(chn<sp/>&gt;=<sp/><ref refid="acomp__stream_8h_1aa50cb0609f701ae806e659b9721f69d5" kindref="member">ACOMP_STREAM_MAX_CHANNEL</ref>){</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1a565b9404c1238e777bfab5e8a61d7d67" kindref="member">ACOMP_ERR_INVALID_ARG</ref>;</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"></highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="acomp__stream__ipc_8c_1a438b6d7cacf5be2639bb9ca3ce15bfcb" kindref="member">acomp_stream_ipc_channel_destroy</ref>(chn);</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" kindref="member">LISA_LOGI</ref>(<ref refid="acomp__wsp_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,</highlight><highlight class="stringliteral">&quot;acomp_wsp_stream_ch_disable<sp/>chn<sp/>index(%d),ret(%d)&quot;</highlight><highlight class="normal">,chn,ret);</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[chn]<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="261"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"></highlight></codeline>
+<codeline lineno="263"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="acomp__wsp_8c_1aed29f94f9e8e05ca6e3923cba752d7a2" kindref="member">acomp_wsp_stream_rx_buffer_get</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>chn,<sp/>uint32_t*<sp/>len,<sp/>uint16_t*<sp/>desc_idx){</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>*ptr;</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"></highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(chn<sp/>&gt;=<sp/><ref refid="acomp__stream_8h_1aa50cb0609f701ae806e659b9721f69d5" kindref="member">ACOMP_STREAM_MAX_CHANNEL</ref>){</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"></highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[chn]<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>){</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"></highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/>ptr<sp/>=<sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a84510eed6a60570c4646ee01f9c7ec79" kindref="member">ops</ref>.<ref refid="structacomp__stream__ops__t_1aba53364b3037a9d4e16ecd277e13a491" kindref="member">rx_buffer_get</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[chn],<sp/>len,<sp/>desc_idx);</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ptr;</highlight></codeline>
+<codeline lineno="281"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"></highlight></codeline>
+<codeline lineno="283"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1ac8295983ca64c941dc097d6f61a9e3dc" kindref="member">acomp_wsp_stream_rx_buffer_release</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>chn,<sp/>uint16_t<sp/>desc_idx,<sp/>uint32_t<sp/>len,</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>){</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"></highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1ac0b6d7fe5b7713d63d714fa5c149b10e" kindref="member">ACOMP_ERR_INVALID_STATE</ref>;</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"></highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(chn<sp/>&gt;=<sp/><ref refid="acomp__stream_8h_1aa50cb0609f701ae806e659b9721f69d5" kindref="member">ACOMP_STREAM_MAX_CHANNEL</ref>){</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1a565b9404c1238e777bfab5e8a61d7d67" kindref="member">ACOMP_ERR_INVALID_ARG</ref>;</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"></highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a84510eed6a60570c4646ee01f9c7ec79" kindref="member">ops</ref>.<ref refid="structacomp__stream__ops__t_1a5aaf007f79e73fc0cb679a77e1df54e2" kindref="member">rx_buffer_release</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[chn],<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>len,<sp/>desc_idx);</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"></highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="297"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"></highlight></codeline>
+<codeline lineno="299"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="acomp__wsp_8c_1a4e7fb4f364d3cb6ec93778cf59f0f6f9" kindref="member">acomp_wsp_stream_tx_buffer_alloc</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>chn,<sp/>uint32_t*<sp/>len,<sp/>uint16_t*<sp/>desc_idx){</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"></highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t*<sp/><ref refid="playmp3_8c_1a56ed84df35de10bdb65e72b184309497" kindref="member">buffer</ref>;</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"></highlight></codeline>
+<codeline lineno="303"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="305"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="306"><highlight class="normal"></highlight></codeline>
+<codeline lineno="307"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(chn<sp/>&gt;=<sp/><ref refid="acomp__stream_8h_1aa50cb0609f701ae806e659b9721f69d5" kindref="member">ACOMP_STREAM_MAX_CHANNEL</ref>){</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="310"><highlight class="normal"></highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[chn]<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>){</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"></highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structbuffer" kindref="compound">buffer</ref><sp/>=<sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a84510eed6a60570c4646ee01f9c7ec79" kindref="member">ops</ref>.<ref refid="structacomp__stream__ops__t_1ae31336c6e228f2e654db37b276e1f9cd" kindref="member">tx_buffer_alloc</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[chn],<sp/>len,<sp/>desc_idx);</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"></highlight></codeline>
+<codeline lineno="317"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="playmp3_8c_1a56ed84df35de10bdb65e72b184309497" kindref="member">buffer</ref>;</highlight></codeline>
+<codeline lineno="318"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="319"><highlight class="normal"></highlight></codeline>
+<codeline lineno="320"><highlight class="normal"></highlight></codeline>
+<codeline lineno="321"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1ae5fac054a5384a72be162c0f7172ee28" kindref="member">acomp_wsp_stream_tx_buffer_submit</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>chn,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>uint32_t<sp/>len,<sp/>uint16_t<sp/>desc_idx){</highlight></codeline>
+<codeline lineno="322"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"></highlight></codeline>
+<codeline lineno="324"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="325"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1ac0b6d7fe5b7713d63d714fa5c149b10e" kindref="member">ACOMP_ERR_INVALID_STATE</ref>;</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="327"><highlight class="normal"></highlight></codeline>
+<codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(chn<sp/>&gt;=<sp/><ref refid="acomp__stream_8h_1aa50cb0609f701ae806e659b9721f69d5" kindref="member">ACOMP_STREAM_MAX_CHANNEL</ref>){</highlight></codeline>
+<codeline lineno="329"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1a565b9404c1238e777bfab5e8a61d7d67" kindref="member">ACOMP_ERR_INVALID_ARG</ref>;</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="331"><highlight class="normal"></highlight></codeline>
+<codeline lineno="332"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[chn]<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>){</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="acomp__err_8h_1ac0b6d7fe5b7713d63d714fa5c149b10e" kindref="member">ACOMP_ERR_INVALID_STATE</ref>;</highlight></codeline>
+<codeline lineno="334"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="335"><highlight class="normal"></highlight></codeline>
+<codeline lineno="336"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a84510eed6a60570c4646ee01f9c7ec79" kindref="member">ops</ref>.<ref refid="structacomp__stream__ops__t_1aadf9dcd1b2fbcc18cba8791f1caa616f" kindref="member">tx_buffer_submit</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[chn],<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>len,<sp/>desc_idx);</highlight></codeline>
+<codeline lineno="337"><highlight class="normal"></highlight></codeline>
+<codeline lineno="338"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="339"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="340"><highlight class="normal"></highlight></codeline>
+<codeline lineno="341"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8c_1a4a49eae0cc94e2f29e48a435a6a67ab7" kindref="member">acomp_virtqueue_dump</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>chn)</highlight></codeline>
+<codeline lineno="342"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="343"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8c_1a3bc3f4d3de6d8a5fabf2fcb1fdff8ab4" kindref="member">virtqueue_dump</ref>(<ref refid="acomp__wsp_8c_1af3a0830be1c8c3bbffa2116474f9dde4" kindref="member">wsp_handle</ref>-&gt;<ref refid="structacomp__wsp__handle__t_1a21e3c04f8d412761013eea87eefcf41f" kindref="member">stream</ref>-&gt;<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[chn]-&gt;<ref refid="structacomp__stream__channel__t_1ab7f30cb6cad9721158fe75d3acc7a9fd" kindref="member">vq</ref>);</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="345"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/acomp/wsp/acomp_wsp.c"/>
+  </compounddef>
+</doxygen>

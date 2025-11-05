@@ -1,0 +1,320 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="adb__device_8h" kind="file" language="C++">
+    <compoundname>adb_device.h</compoundname>
+    <includes local="yes">tusb.h</includes>
+    <includes local="yes">FreeRTOS.h</includes>
+    <includes refid="queue_8h" local="yes">queue.h</includes>
+    <includes local="yes">semphr.h</includes>
+    <includes local="yes">task.h</includes>
+    <includedby refid="adb_8c" local="yes">components/tinyusb-appclass/adb/adb.c</includedby>
+    <includedby refid="adb__device_8c" local="yes">components/tinyusb-appclass/adb/adb_device.c</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>components/tinyusb-appclass/adb/adb_device.h</label>
+        <link refid="adb__device_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>queue.h</label>
+        <link refid="queue_8h"/>
+      </node>
+      <node id="5">
+        <label>semphr.h</label>
+      </node>
+      <node id="2">
+        <label>tusb.h</label>
+      </node>
+      <node id="3">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="6">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/tinyusb-appclass/adb/adb.c</label>
+        <link refid="adb_8c"/>
+      </node>
+      <node id="3">
+        <label>components/tinyusb-appclass/adb/adb_device.c</label>
+        <link refid="adb__device_8c"/>
+      </node>
+      <node id="1">
+        <label>components/tinyusb-appclass/adb/adb_device.h</label>
+        <link refid="adb__device_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structadb__interface__t" prot="public">adb_interface_t</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="adb__device_8h_1aa6a1f3e198329c38cfb750aabd2a5b92" prot="public" static="no">
+        <name>ADB_BUFFER_SIZE</name>
+        <initializer>(1024 * 5)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.h" line="11" column="9" bodyfile="components/tinyusb-appclass/adb/adb_device.h" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="adb__device_8h_1a1325de73962c2a2d4d7ba0784e7817ba" prot="public" static="no">
+        <name>ADB_EP_BUFSIZE</name>
+        <initializer>(TUD_OPT_HIGH_SPEED ? 512 : 64)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.h" line="12" column="9" bodyfile="components/tinyusb-appclass/adb/adb_device.h" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="adb__device_8h_1a07f277512a3dbdb9d418b8dd6434f50a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_dev_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>adb_dev_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.h" line="25" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="27" bodyend="39" declfile="components/tinyusb-appclass/adb/adb_device.h" declline="25" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8h_1a3bfe0f21be2d896eaad468d2bc761b3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool adb_dev_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>adb_dev_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.h" line="26" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="41" bodyend="46" declfile="components/tinyusb-appclass/adb/adb_device.h" declline="26" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8h_1aa89a7d8f89b4905df42946cee7b492c6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_dev_reset</definition>
+        <argsstring>(uint8_t rhport)</argsstring>
+        <name>adb_dev_reset</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>rhport</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.h" line="27" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="48" bodyend="52" declfile="components/tinyusb-appclass/adb/adb_device.h" declline="27" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8h_1a91a70aba5f1f202404bf5e1b881d77da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t adb_dev_open</definition>
+        <argsstring>(uint8_t rhport, tusb_desc_interface_t const *itf_desc, uint16_t max_len)</argsstring>
+        <name>adb_dev_open</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>rhport</declname>
+        </param>
+        <param>
+          <type>tusb_desc_interface_t const *</type>
+          <declname>itf_desc</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>max_len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.h" line="28" column="10" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="54" bodyend="93" declfile="components/tinyusb-appclass/adb/adb_device.h" declline="28" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8h_1a9e6ec0489265c5f8c7d8e48bcf09d0b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool adb_dev_control_xfer_cb</definition>
+        <argsstring>(uint8_t rhport, uint8_t stage, tusb_control_request_t const *request)</argsstring>
+        <name>adb_dev_control_xfer_cb</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>rhport</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>tusb_control_request_t const *</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.h" line="29" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="95" bodyend="120" declfile="components/tinyusb-appclass/adb/adb_device.h" declline="29" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8h_1aadf070db618002bb7ee7db76f2d04e99" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool adb_dev_xfer_cb</definition>
+        <argsstring>(uint8_t rhport, uint8_t ep_addr, xfer_result_t result, uint32_t xferred_bytes)</argsstring>
+        <name>adb_dev_xfer_cb</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>rhport</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>ep_addr</declname>
+        </param>
+        <param>
+          <type>xfer_result_t</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>xferred_bytes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.h" line="30" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="128" bodyend="158" declfile="components/tinyusb-appclass/adb/adb_device.h" declline="30" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8h_1af61a07b7b8b823a23105f845d2138773" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t adb_dev_write</definition>
+        <argsstring>(void const *buffer, uint32_t bufsize)</argsstring>
+        <name>adb_dev_write</name>
+        <param>
+          <type>void const *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>bufsize</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.h" line="32" column="10" declfile="components/tinyusb-appclass/adb/adb_device.h" declline="32" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8h_1a98b73629b91b35e5f00da007538291f8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_dev_recv_cb_set</definition>
+        <argsstring>(void(*cb)(uint8_t *, uint32_t))</argsstring>
+        <name>adb_dev_recv_cb_set</name>
+        <param>
+          <type>void(*)(uint8_t *, uint32_t)</type>
+          <declname>cb</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.h" line="33" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="123" bodyend="126" declfile="components/tinyusb-appclass/adb/adb_device.h" declline="33" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8h_1a7baa37162b0058e4fc4bb2f96c16b415" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool adb_dev_send</definition>
+        <argsstring>(uint8_t *buf, uint32_t len)</argsstring>
+        <name>adb_dev_send</name>
+        <param>
+          <type>uint8_t *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.h" line="34" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="16" bodyend="25" declfile="components/tinyusb-appclass/adb/adb_device.h" declline="34" declcolumn="6"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__ADB_DEVICE_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__ADB_DEVICE_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;tusb.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;FreeRTOS.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="queue_8h" kindref="compound">queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;semphr.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;task.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="adb__device_8h_1aa6a1f3e198329c38cfb750aabd2a5b92" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_BUFFER_SIZE<sp/>(1024<sp/>*<sp/>5)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="adb__device_8h_1a1325de73962c2a2d4d7ba0784e7817ba" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_EP_BUFSIZE<sp/><sp/>(TUD_OPT_HIGH_SPEED<sp/>?<sp/>512<sp/>:<sp/>64)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="structadb__interface__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="15" refid="structadb__interface__t_1a211c42bb1158c8bad36228ec26b681dd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structadb__interface__t_1a211c42bb1158c8bad36228ec26b681dd" kindref="member">itf_num</ref>;</highlight></codeline>
+<codeline lineno="16" refid="structadb__interface__t_1ab7b4042ee1c627d1ef2df84ce46115b1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structadb__interface__t_1ab7b4042ee1c627d1ef2df84ce46115b1" kindref="member">ep_in</ref>;</highlight></codeline>
+<codeline lineno="17" refid="structadb__interface__t_1a3cac40cdd3be59fb47af28e02e8ab745" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structadb__interface__t_1a3cac40cdd3be59fb47af28e02e8ab745" kindref="member">ep_out</ref>;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="structadb__interface__t_1a4686c012e36642fc7aef48c5d55ec264" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CFG_TUSB_MEM_ALIGN<sp/>uint8_t<sp/>epout_buf[<ref refid="adb__device_8h_1a1325de73962c2a2d4d7ba0784e7817ba" kindref="member">ADB_EP_BUFSIZE</ref>];</highlight></codeline>
+<codeline lineno="20" refid="structadb__interface__t_1a0fdbd03b0219f4070c454dcce04b47a0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CFG_TUSB_MEM_ALIGN<sp/>uint8_t<sp/>epin_buf[<ref refid="adb__device_8h_1a1325de73962c2a2d4d7ba0784e7817ba" kindref="member">ADB_EP_BUFSIZE</ref>];</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22" refid="structadb__interface__t_1a793eb8f48a67d929fdaf9cd88998fccd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>SemaphoreHandle_t<sp/><ref refid="structadb__interface__t_1a793eb8f48a67d929fdaf9cd88998fccd" kindref="member">tx_ready_sem</ref>;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal">}<sp/><ref refid="structadb__interface__t" kindref="compound">adb_interface_t</ref>;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__device_8h_1a07f277512a3dbdb9d418b8dd6434f50a" kindref="member">adb_dev_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="adb__device_8h_1a3bfe0f21be2d896eaad468d2bc761b3d" kindref="member">adb_dev_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__device_8h_1aa89a7d8f89b4905df42946cee7b492c6" kindref="member">adb_dev_reset</ref>(uint8_t<sp/>rhport);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal">uint16_t<sp/><ref refid="adb__device_8h_1a91a70aba5f1f202404bf5e1b881d77da" kindref="member">adb_dev_open</ref>(uint8_t<sp/>rhport,<sp/>tusb_desc_interface_t<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*itf_desc,<sp/>uint16_t<sp/>max_len);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="adb__device_8h_1a9e6ec0489265c5f8c7d8e48bcf09d0b0" kindref="member">adb_dev_control_xfer_cb</ref>(uint8_t<sp/>rhport,<sp/>uint8_t<sp/>stage,<sp/>tusb_control_request_t<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*request);</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="adb__device_8h_1aadf070db618002bb7ee7db76f2d04e99" kindref="member">adb_dev_xfer_cb</ref>(uint8_t<sp/>rhport,<sp/>uint8_t<sp/>ep_addr,<sp/>xfer_result_t<sp/><ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref>,<sp/>uint32_t<sp/>xferred_bytes);</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal">uint32_t<sp/><ref refid="adb__device_8h_1af61a07b7b8b823a23105f845d2138773" kindref="member">adb_dev_write</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>uint32_t<sp/>bufsize);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__device_8h_1a98b73629b91b35e5f00da007538291f8" kindref="member">adb_dev_recv_cb_set</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*cb)(uint8_t*,<sp/>uint32_t));</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="adb__device_8h_1a7baa37162b0058e4fc4bb2f96c16b415" kindref="member">adb_dev_send</ref>(uint8_t<sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint32_t<sp/>len);</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/tinyusb-appclass/adb/adb_device.h"/>
+  </compounddef>
+</doxygen>

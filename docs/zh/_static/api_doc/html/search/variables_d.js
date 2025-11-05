@@ -1,0 +1,24 @@
+var searchData=
+[
+  ['name_7568',['name',['../structacomp__stream__channel__t.html#aaa59460ad4d2aa6baa3d0f427c29baab',1,'acomp_stream_channel_t::name()'],['../structacomp__ipc__dev__info__list__item__t.html#a21e0f76b1b1fbbf4a85d2e5e8af42f4c',1,'acomp_ipc_dev_info_list_item_t::name()'],['../structcamera__sensor__info__t.html#a2d5e8830783cd7da6fa457000e828ec8',1,'camera_sensor_info_t::name()'],['../structdisplay__device.html#a13f65d5ad3b9605f8f0b7ae429eb4409',1,'display_device::name()'],['../structcclass.html#aaad13453dadff228045e29a5affd3200',1,'cclass::name()'],['../structcname.html#a41c8ee241e24a7a44c79f18eb414128f',1,'cname::name()'],['../structrerr.html#a2f69e340c9f6404032c5f9d5ea84245b',1,'rerr::name()'],['../structfunc__entry.html#adfde33a4416cbb5d91854da615125ea4',1,'func_entry::name()'],['../structlisa__thread__attr__t.html#ac9054e596aba2fb7038b638d28d8c29e',1,'lisa_thread_attr_t::name()'],['../structadb__service__handle.html#a4507ade936c3e070b49d1ec623b9537a',1,'adb_service_handle::name()'],['../structadb__sync__ext__disk__ctx.html#ad49b662ea764b709fa922466bba078e2',1,'adb_sync_ext_disk_ctx::name()'],['../structtouch__device.html#a8c881df44a64ccacf642534e4f4008c1',1,'touch_device::name()']]],
+  ['namelen_7569',['namelen',['../structadb__sync__dent__data.html#a400e27bed7f8d4740ddaa58c7b030c7d',1,'adb_sync_dent_data']]],
+  ['nand_5faddr_7570',['nand_addr',['../structdisk__mem__msg.html#ae34184dcc3bcdb1d021ca9c32be14c6b',1,'disk_mem_msg::nand_addr()'],['../structdisk__mem__urpc__msg.html#ace0dbd05cc8aea42c57f7a67ece6901e',1,'disk_mem_urpc_msg::nand_addr()'],['../client_2disk__mem_8h.html#aabc241605ba04f3ba600760d8d7a31e3',1,'nand_addr():&#160;disk_mem.h'],['../client_2disk__mem__urpc_8c.html#aabc241605ba04f3ba600760d8d7a31e3',1,'nand_addr():&#160;disk_mem_urpc.c'],['../server_2disk__mem__urpc_8c.html#aabc241605ba04f3ba600760d8d7a31e3',1,'nand_addr():&#160;disk_mem_urpc.c']]],
+  ['nbol_7571',['nbol',['../structre__guts.html#a7adbef7b0975d302920138d236602d5d',1,'re_guts']]],
+  ['ncategories_7572',['ncategories',['../structre__guts.html#a7d8415bc7d5216e75f21a503e868064f',1,'re_guts']]],
+  ['ncsalloc_7573',['ncsalloc',['../structparse.html#ab1fa2af2f1b60167751f01d3e3fa7c79',1,'parse']]],
+  ['ncsets_7574',['ncsets',['../structre__guts.html#acab6a9ac9e1bc7c6387d63a5728c54ea',1,'re_guts']]],
+  ['need_5fdict_5freset_7575',['need_dict_reset',['../structlzma2__dec.html#aadd6117d277b863f2278895f73f291e3',1,'lzma2_dec']]],
+  ['need_5fprops_7576',['need_props',['../structlzma2__dec.html#af92626a936a7c702c9b43c7c097b513f',1,'lzma2_dec']]],
+  ['neol_7577',['neol',['../structre__guts.html#a3bcbdcee65caee2227ff8159dd1d37fd',1,'re_guts']]],
+  ['next_7578',['next',['../structvring__desc.html#a7d1a05acc86ccc917fe06b2f81d0e0d8',1,'vring_desc::next()'],['../structlist__item.html#a79b7523985d96bcd35399c5132c6e0c9',1,'list_item::next()'],['../structparse.html#a3ca9a6cdb610817329f1c5d7e41bfdd2',1,'parse::next()']]],
+  ['next_5fsequence_7579',['next_sequence',['../structlzma2__dec.html#a02dfab1cd3d95105d5504b9285b35e76',1,'lzma2_dec']]],
+  ['node_7580',['node',['../structacomp__cb__list__item__t.html#ab97c51595628d6bd4c7236230a722e9b',1,'acomp_cb_list_item_t::node()'],['../structacomp__ipc__dev__info__list__item__t.html#a2bcaa8b0a25fb5476d5c2667ae0d20b2',1,'acomp_ipc_dev_info_list_item_t::node()'],['../structgcl__cb__list__item__t.html#a1b43e2b75c3d0835de45f57f898114e4',1,'gcl_cb_list_item_t::node()'],['../structuuid__decomposed__s.html#a9f833c2e07acb763854753f3e83395eb',1,'uuid_decomposed_s::node()']]],
+  ['notify_5ffc_7581',['notify_fc',['../structacomp__stream__channel__desc__t.html#a443fbe0809354b0d31032ac3247e3ab3',1,'acomp_stream_channel_desc_t::notify_fc()'],['../structvirtqueue.html#a1787348a3f7bbacc36e375641938ecc0',1,'virtqueue::notify_fc()']]],
+  ['nplus_7582',['nplus',['../structre__guts.html#a7fb1c345e0b69262687f9f9bb57882f3',1,'re_guts']]],
+  ['nstates_7583',['nstates',['../structre__guts.html#a89f8b276a6fa5dd73078c137ee9cbac8',1,'re_guts']]],
+  ['nsub_7584',['nsub',['../structre__guts.html#a9c67a9669eca48b8d1ada5577e8d3a2c',1,'re_guts']]],
+  ['nuls_7585',['nuls',['../regcomp_8c.html#a8eb1ab58fe7e084dbbdcb71c0ecf4c9c',1,'regcomp.c']]],
+  ['num_7586',['num',['../structvring.html#adad12750981c16187838ed8697ea6ff4',1,'vring::num()'],['../structevs__memp__desc__t.html#ad405c663b3d39dc3139b4243d4e07825',1,'evs_memp_desc_t::num()']]],
+  ['num_5fdescs_7587',['num_descs',['../structacomp__stream__chn__create__desc__t.html#a9a98d871c14c3343f7f960cd13dd2950',1,'acomp_stream_chn_create_desc_t::num_descs()'],['../structvring__alloc__info.html#a60ca0f12eeea1842c3ae1c2d62d3b965',1,'vring_alloc_info::num_descs()']]],
+  ['nv3030b_5fdriver_5fapi_7588',['nv3030b_driver_api',['../display__nv3030b_8c.html#afc819a3d216c67def445c2497f1ca218',1,'display_nv3030b.c']]]
+];

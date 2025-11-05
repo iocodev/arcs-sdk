@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="core__spinlock_8h" kind="file" language="C++">
+    <compoundname>core_spinlock.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includedby refid="core__spinlock_8c" local="yes">components/core_spinlock/core_spinlock.c</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>components/core_spinlock/core_spinlock.h</label>
+        <link refid="core__spinlock_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/core_spinlock/core_spinlock.c</label>
+        <link refid="core__spinlock_8c"/>
+      </node>
+      <node id="1">
+        <label>components/core_spinlock/core_spinlock.h</label>
+        <link refid="core__spinlock_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="core__spinlock_8h_1a60ad5e6445c0fedbca0f2ad524cc01c1" prot="public" static="no">
+        <name>SPINLOCK_DEFINE</name>
+        <param><defname>x</defname></param>
+        <initializer>volatile uint32_t x __attribute((section(&quot;.ipc.spinlock&quot;)))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/core_spinlock/core_spinlock.h" line="5" column="9" bodyfile="components/core_spinlock/core_spinlock.h" bodystart="5" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="core__spinlock_8h_1a9c8675d2f59c3e21a77574b456ee9f02" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void spinlock_init</definition>
+        <argsstring>(volatile uint32_t *lock)</argsstring>
+        <name>spinlock_init</name>
+        <param>
+          <type>volatile uint32_t *</type>
+          <declname>lock</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/core_spinlock/core_spinlock.h" line="7" column="6" bodyfile="components/core_spinlock/core_spinlock.c" bodystart="5" bodyend="8" declfile="components/core_spinlock/core_spinlock.h" declline="7" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="core__spinlock_8h_1a97db625164f5ae163b0ba7b8c8c5fe1f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int spinlock_acquire</definition>
+        <argsstring>(volatile uint32_t *lock)</argsstring>
+        <name>spinlock_acquire</name>
+        <param>
+          <type>volatile uint32_t *</type>
+          <declname>lock</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/core_spinlock/core_spinlock.h" line="9" column="5" bodyfile="components/core_spinlock/core_spinlock.c" bodystart="10" bodyend="28" declfile="components/core_spinlock/core_spinlock.h" declline="9" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="core__spinlock_8h_1ad08f317ceb1dd01260218c759aea1d3b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int spinlock_release</definition>
+        <argsstring>(volatile uint32_t *lock)</argsstring>
+        <name>spinlock_release</name>
+        <param>
+          <type>volatile uint32_t *</type>
+          <declname>lock</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/core_spinlock/core_spinlock.h" line="11" column="5" bodyfile="components/core_spinlock/core_spinlock.c" bodystart="30" bodyend="45" declfile="components/core_spinlock/core_spinlock.h" declline="11" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__CORE_SPINLOCK_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__CORE_SPINLOCK_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5" refid="core__spinlock_8h_1a60ad5e6445c0fedbca0f2ad524cc01c1" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPINLOCK_DEFINE(x)<sp/><sp/>volatile<sp/>uint32_t<sp/>x<sp/>__attribute((section(&quot;.ipc.spinlock&quot;)))</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="core__spinlock_8h_1a9c8675d2f59c3e21a77574b456ee9f02" kindref="member">spinlock_init</ref>(</highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint32_t<sp/>*lock);</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="core__spinlock_8h_1a97db625164f5ae163b0ba7b8c8c5fe1f" kindref="member">spinlock_acquire</ref>(</highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint32_t<sp/>*lock);</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="core__spinlock_8h_1ad08f317ceb1dd01260218c759aea1d3b" kindref="member">spinlock_release</ref>(</highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint32_t<sp/>*lock);</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/core_spinlock/core_spinlock.h"/>
+  </compounddef>
+</doxygen>

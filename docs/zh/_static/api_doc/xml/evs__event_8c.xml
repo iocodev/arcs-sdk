@@ -1,0 +1,835 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="evs__event_8c" kind="file" language="C++">
+    <compoundname>evs_event.c</compoundname>
+    <includes local="no">stdbool.h</includes>
+    <includes local="no">stdlib.h</includes>
+    <includes local="no">string.h</includes>
+    <includes refid="evs__event_8h" local="yes">utils/evs_event.h</includes>
+    <includes refid="evs__utils_8h" local="yes">utils/evs_utils.h</includes>
+    <includes refid="lisa__log_8h" local="yes">lisa_log.h</includes>
+    <includes refid="lisa__thread_8h" local="yes">lisa_thread.h</includes>
+    <includes refid="lisa__semaphore_8h" local="yes">lisa_semaphore.h</includes>
+    <includes refid="lisa__mutex_8h" local="yes">lisa_mutex.h</includes>
+    <includes refid="lisa__queue_8h" local="yes">lisa_queue.h</includes>
+    <includes refid="lisa__err_8h" local="yes">lisa_err.h</includes>
+    <includes refid="lisa__time_8h" local="yes">lisa_time.h</includes>
+    <includes refid="lisa__typedef_8h" local="yes">lisa_typedef.h</includes>
+    <includes refid="queue_8h" local="yes">utils/queue.h</includes>
+    <incdepgraph>
+      <node id="2">
+        <label>stdbool.h</label>
+      </node>
+      <node id="13">
+        <label>lisa_err.h</label>
+        <link refid="lisa__err_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>assert.h</label>
+      </node>
+      <node id="7">
+        <label>stdint.h</label>
+      </node>
+      <node id="3">
+        <label>stdlib.h</label>
+      </node>
+      <node id="19">
+        <label>lisa_time.h</label>
+        <link refid="lisa__time_8h"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>lisa_queue.h</label>
+        <link refid="lisa__queue_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>stddef.h</label>
+      </node>
+      <node id="12">
+        <label>lisa_thread.h</label>
+        <link refid="lisa__thread_8h"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>syslog.h</label>
+      </node>
+      <node id="21">
+        <label>utils/queue.h</label>
+        <link refid="queue_8h"/>
+      </node>
+      <node id="4">
+        <label>string.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/utils/evs_event.c</label>
+        <link refid="evs__event_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>lisa_mutex.h</label>
+        <link refid="lisa__mutex_8h"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>utils/evs_utils.h</label>
+        <link refid="evs__utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>lisa_semaphore.h</label>
+        <link refid="lisa__semaphore_8h"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>lisa_typedef.h</label>
+        <link refid="lisa__typedef_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>log_print.h</label>
+      </node>
+      <node id="15">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="5">
+        <label>utils/evs_event.h</label>
+        <link refid="evs__event_8h"/>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structevs__event__message__wrap__t" prot="public">evs_event_message_wrap_t</innerclass>
+    <innerclass refid="structevs__event__message__node__t" prot="public">evs_event_message_node_t</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" prot="public" static="no">
+        <name>TAG</name>
+        <initializer>&quot;evs_event&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="17" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="evs__event_8c_1a0ec173d8fafd88fb863c4da3e11a9536" prot="public" static="no">
+        <name>MAX_QUEUE_COUNT</name>
+        <initializer>(20)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="18" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="evs__event_8c_1a6aaeab39356331e179e30f26fb49a51f" prot="public" static="no">
+        <name>THREAD_MAIN_STACK_SIZE</name>
+        <initializer>(5 * 1024)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="19" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="evs__event_8c_1a789bcd571c6b625554c4a152bd83846c" prot="public" static="no">
+        <name>OS_MSEC_PER_SEC</name>
+        <initializer>(1000U) /* milliseconds per second */</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="21" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="evs__event_8c_1a80fb486da7e3dc523f9bd460c372f505" prot="public" static="no">
+        <name>OS_USEC_PER_MSEC</name>
+        <initializer>(1000U) /* microseconds per millisecond */</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="22" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="evs__event_8c_1ab3b0535956af8c5856655f2dce738810" prot="public" static="no">
+        <name>OS_USEC_PER_SEC</name>
+        <initializer>(1000000U) /* microseconds per second */</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="23" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="evs__event_8c_1ab988d7ae0a0f166fd6f9ac710f1688e8" prot="public" static="no">
+        <type>struct <ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref></type>
+        <definition>typedef struct evs_event_message_wrap_t evs_event_message_wrap_t</definition>
+        <argsstring></argsstring>
+        <name>evs_event_message_wrap_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="29" column="26"/>
+      </memberdef>
+      <memberdef kind="typedef" id="evs__event_8c_1aba2b3a8e19632b90810d54be7d3287aa" prot="public" static="no">
+        <type>struct <ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref></type>
+        <definition>typedef struct evs_event_message_node_t evs_event_message_node_t</definition>
+        <argsstring></argsstring>
+        <name>evs_event_message_node_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="34" column="26"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="evs__event_8c_1a5c611f47036d1f1e1cb84b92cd8456e7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>typedef</type>
+        <definition>typedef SLIST_HEAD</definition>
+        <argsstring>(evs_event_message_nodes, evs_event_message_node_t)</argsstring>
+        <name>SLIST_HEAD</name>
+        <param>
+          <type>evs_event_message_nodes</type>
+        </param>
+        <param>
+          <type><ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="36" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="36" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__event_8c_1a1af3ceb0b26f37328fcbca8f20d1b451" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref> *</type>
+        <definition>evs_event_t* evs_event_create</definition>
+        <argsstring>()</argsstring>
+        <name>evs_event_create</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="184" column="13" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="184" bodyend="236"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__event_8c_1a6973d59d88cde86e0c38e77d8ff5753c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_event_set_handler</definition>
+        <argsstring>(evs_event_t *s_event, evs_event_handler handler)</argsstring>
+        <name>evs_event_set_handler</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref> *</type>
+          <declname>s_event</declname>
+        </param>
+        <param>
+          <type><ref refid="evs__event_8h_1a1fa8b3f66032fd7e0727cc1ee11db2af" kindref="member">evs_event_handler</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="238" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="238" bodyend="241"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__event_8c_1aed4f29e4d0ea5366aead3659eedfb832" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_event_send_empty_msg</definition>
+        <argsstring>(evs_event_t *s_event, int what)</argsstring>
+        <name>evs_event_send_empty_msg</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref> *</type>
+          <declname>s_event</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>what</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="243" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="243" bodyend="246"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__event_8c_1ac157308085a7ce1fd7af2afcd3c6e7bd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_event_send_empty_msg_delay</definition>
+        <argsstring>(evs_event_t *s_event, int what, long delay)</argsstring>
+        <name>evs_event_send_empty_msg_delay</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref> *</type>
+          <declname>s_event</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>what</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>delay</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="248" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="248" bodyend="254"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__event_8c_1a7071db9b8d2b4eee6aa45e9296e04c26" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_event_send_msg</definition>
+        <argsstring>(evs_event_t *s_event, evs_event_message_t *msg)</argsstring>
+        <name>evs_event_send_msg</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref> *</type>
+          <declname>s_event</declname>
+        </param>
+        <param>
+          <type><ref refid="evs__event_8h_1a64b9494562fbb3d7f37a36b607dc1c5a" kindref="member">evs_event_message_t</ref> *</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="256" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="256" bodyend="259"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__event_8c_1ab80ffb98c16e5dd09df636c1d8d18d62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_event_send_msg_delay</definition>
+        <argsstring>(evs_event_t *s_event, evs_event_message_t *msg, long delay)</argsstring>
+        <name>evs_event_send_msg_delay</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref> *</type>
+          <declname>s_event</declname>
+        </param>
+        <param>
+          <type><ref refid="evs__event_8h_1a64b9494562fbb3d7f37a36b607dc1c5a" kindref="member">evs_event_message_t</ref> *</type>
+          <declname>msg</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>delay</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="261" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="261" bodyend="294"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__event_8c_1a1d5b547fa218d60d02d34e64f519868a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_event_post_runnable</definition>
+        <argsstring>(evs_event_t *s_event, evs_event_runnable runnable, void *user_data)</argsstring>
+        <name>evs_event_post_runnable</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref> *</type>
+          <declname>s_event</declname>
+        </param>
+        <param>
+          <type><ref refid="evs__event_8h_1a9446a8d4106ea5fb46d82ecc2a5a6da6" kindref="member">evs_event_runnable</ref></type>
+          <declname>runnable</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>user_data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="296" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="296" bodyend="299"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__event_8c_1a32f95f1093a5410c32466aaa800bca79" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_event_post_runnable_delay</definition>
+        <argsstring>(evs_event_t *s_event, evs_event_runnable runnable, void *user_data, long delay)</argsstring>
+        <name>evs_event_post_runnable_delay</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref> *</type>
+          <declname>s_event</declname>
+        </param>
+        <param>
+          <type><ref refid="evs__event_8h_1a9446a8d4106ea5fb46d82ecc2a5a6da6" kindref="member">evs_event_runnable</ref></type>
+          <declname>runnable</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>user_data</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>delay</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="301" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="301" bodyend="310"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__event_8c_1a51911446a330c36586750b6628bd0c7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_event_destroy</definition>
+        <argsstring>(evs_event_t *s_event)</argsstring>
+        <name>evs_event_destroy</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref> *</type>
+          <declname>s_event</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/evs_event.c" line="312" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_event.c" bodystart="312" bodyend="347"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdlib.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="evs__event_8h" kindref="compound">utils/evs_event.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="evs__utils_8h" kindref="compound">utils/evs_utils.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__log_8h" kindref="compound">lisa_log.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__thread_8h" kindref="compound">lisa_thread.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__semaphore_8h" kindref="compound">lisa_semaphore.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__mutex_8h" kindref="compound">lisa_mutex.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__queue_8h" kindref="compound">lisa_queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__err_8h" kindref="compound">lisa_err.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__time_8h" kindref="compound">lisa_time.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__typedef_8h" kindref="compound">lisa_typedef.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="queue_8h" kindref="compound">utils/queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TAG<sp/>&quot;evs_event&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MAX_QUEUE_COUNT<sp/>(20)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>THREAD_MAIN_STACK_SIZE<sp/>(5<sp/>*<sp/>1024)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OS_MSEC_PER_SEC<sp/>(1000U)<sp/></highlight><highlight class="comment">/*<sp/>milliseconds<sp/>per<sp/>second<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OS_USEC_PER_MSEC<sp/>(1000U)<sp/></highlight><highlight class="comment">/*<sp/>microseconds<sp/>per<sp/>millisecond<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OS_USEC_PER_SEC<sp/>(1000000U)<sp/></highlight><highlight class="comment">/*<sp/>microseconds<sp/>per<sp/>second<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25" refid="structevs__event__message__wrap__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref><sp/>{</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref><sp/>*<ref refid="structevs__event__message__wrap__t_1ad1264e79ef0262fcb1ec2fe1e595dd35" kindref="member">msg</ref>;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="structevs__event__message__wrap__t_1acb3bf4b1f07e168354ff92e57b36f552" kindref="member">delay</ref>;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint64_t<sp/><ref refid="structevs__event__message__wrap__t_1ad3755496ee6682093d025ef91a3ea543" kindref="member">time</ref>;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal">}<sp/><ref refid="evs__event_8c_1ab988d7ae0a0f166fd6f9ac710f1688e8" kindref="member">evs_event_message_wrap_t</ref>;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31" refid="structevs__event__message__node__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref><sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref><sp/>*<ref refid="structevs__event__message__node__t_1aa0ff43298fe9a76fd209315690ac63f6" kindref="member">msg_wrap</ref>;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="queue_8h_1a5dd8bb1cef024ac008680e7e3b660332" kindref="member">SLIST_ENTRY</ref>(<ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref>)<sp/>next;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal">}<sp/><ref refid="evs__event_8c_1aba2b3a8e19632b90810d54be7d3287aa" kindref="member">evs_event_message_node_t</ref>;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/><ref refid="evs__event_8c_1a5c611f47036d1f1e1cb84b92cd8456e7" kindref="member">SLIST_HEAD</ref>(evs_event_message_nodes,<sp/><ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref>)<sp/>evs_event_message_nodes_t;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">evs_event_s<sp/>{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*queue;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref><sp/>*thread;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__semaphore__t" kindref="compound">lisa_semaphore_t</ref><sp/>*semaphore;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__mutex__t" kindref="compound">lisa_mutex_t</ref><sp/>*mutex;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>evs_event_message_nodes_t<sp/>msg_nodes;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__event_8h_1a1fa8b3f66032fd7e0727cc1ee11db2af" kindref="member">evs_event_handler</ref><sp/>handler;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>is_wait;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>_evs_event_run_task(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*param)</highlight></codeline>
+<codeline lineno="49"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*s_event<sp/>=<sp/>(<ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*)param;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref><sp/>msg_wrap;</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(&amp;msg_wrap,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref>));</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">true</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__queue_8h_1a6eca6f1949589209d8bbec5a7f358d9d" kindref="member">lisa_queue_pop</ref>(s_event-&gt;queue,<sp/>&amp;msg_wrap,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref>),</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>)<sp/>==<sp/><ref refid="lisa__err_8h_1a27cae2bb75a3f5a73d194ed9e797fb5e" kindref="member">LISA_OK</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;evs_event_run_task<sp/>ptr:<sp/>%p&quot;</highlight><highlight class="normal">,<sp/>msg_wrap.<ref refid="structevs__event__message__wrap__t_1ad1264e79ef0262fcb1ec2fe1e595dd35" kindref="member">msg</ref>-&gt;<ref refid="structevs__event__message__s_1a4c5a0da64feaee644574c0185e9b01f9" kindref="member">user_data</ref>);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref><sp/>*cache_msg<sp/>=</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref><sp/>*)<ref refid="evs__utils_8h_1a4c28591ef45920f0faef6b34e4a30c53" kindref="member">evs_memp_malloc</ref>(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref>));</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(cache_msg<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;malloc<sp/>cache_msg<sp/>failed!&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(cache_msg,<sp/>&amp;msg_wrap,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref>));</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LISA_LOGD(TAG,<sp/>&quot;evs_event_run_task<sp/>cache_msg<sp/>user_data<sp/>ptr:<sp/>%p&quot;,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>cache_msg-&gt;msg-&gt;user_data);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref><sp/>*msg_node<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>*last_node<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>*find_node<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="queue_8h_1a05db87878125c27e3060dd641aa3b0f4" kindref="member">SLIST_FOREACH</ref>(msg_node,<sp/>&amp;s_event-&gt;msg_nodes,<sp/>next)</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(msg_node-&gt;<ref refid="structevs__event__message__node__t_1aa0ff43298fe9a76fd209315690ac63f6" kindref="member">msg_wrap</ref>-&gt;<ref refid="structevs__event__message__wrap__t_1ad3755496ee6682093d025ef91a3ea543" kindref="member">time</ref><sp/>&gt;<sp/>msg_wrap.<ref refid="structevs__event__message__wrap__t_1ad3755496ee6682093d025ef91a3ea543" kindref="member">time</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>find_node<sp/>=<sp/>last_node;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>last_node<sp/>=<sp/>msg_node;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref><sp/>*cache_msg_node<sp/>=</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref><sp/>*)<ref refid="evs__utils_8h_1ae8bc6a35bd229e612785959b4ca3255d" kindref="member">evs_memp_malloc_set</ref>(</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref>),<sp/>0);</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(cache_msg_node<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;malloc<sp/>cache_msg_node<sp/>failed!&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(cache_msg-&gt;<ref refid="structevs__event__message__wrap__t_1ad1264e79ef0262fcb1ec2fe1e595dd35" kindref="member">msg</ref>);</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(cache_msg);</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cache_msg_node-&gt;<ref refid="structevs__event__message__node__t_1aa0ff43298fe9a76fd209315690ac63f6" kindref="member">msg_wrap</ref><sp/>=<sp/>cache_msg;</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(find_node<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="queue_8h_1af1d994d9652ccbc41a60b747dfc15ea5" kindref="member">SLIST_INSERT_AFTER</ref>(find_node,<sp/>cache_msg_node,<sp/>next);</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(last_node<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="queue_8h_1a48df7439e09a419afabdd1f2f8551e73" kindref="member">SLIST_INSERT_HEAD</ref>(&amp;s_event-&gt;msg_nodes,<sp/>cache_msg_node,<sp/>next);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="queue_8h_1af1d994d9652ccbc41a60b747dfc15ea5" kindref="member">SLIST_INSERT_AFTER</ref>(last_node,<sp/>cache_msg_node,<sp/>next);</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//如果发现队列中有数据的话，取出，不然会进入事件处理列表中，导致队列中的消息没法按时处理</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>if<sp/>(uxQueueMessagesWaiting(event-&gt;queue.handle)<sp/>&gt;<sp/>0)<sp/>{</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>LISA_LOGI(TAG,<sp/>&quot;queue<sp/>has<sp/>more<sp/>msg&quot;);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>continue;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>}</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(!<ref refid="queue_8h_1a59bcc4e6f4bf63b897bdc0644566c583" kindref="member">SLIST_EMPTY</ref>(&amp;s_event-&gt;msg_nodes))<sp/>{</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" kindref="member">LISA_LOGI</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;s_event-&gt;mutex<sp/>wait&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a9660ecf634f79a78e250d239e65e042f" kindref="member">lisa_mutex_lock</ref>(s_event-&gt;mutex,<sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>每次循环前检查队列中是否有数据，有此接口可不需要handler和runnable返回值的结果</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__queue_8h_1a5c2e6880f7a0b0e232e5ff0527bba5cb" kindref="member">lisa_queue_waiting</ref>(s_event-&gt;queue)<sp/>&gt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" kindref="member">LISA_LOGI</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;queue<sp/>has<sp/>more<sp/>msg<sp/>check<sp/>in<sp/>list&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(s_event-&gt;mutex);</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref><sp/>*first_node<sp/>=<sp/><ref refid="queue_8h_1a91bac7d0d32e3ec56bc579ace45ed8cd" kindref="member">SLIST_FIRST</ref>(&amp;s_event-&gt;msg_nodes);</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>uint32_t<sp/>cur_time<sp/>=<sp/>lisa_os_get_time()<sp/>*<sp/>OS_MSEC_PER_SEC;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint64_t<sp/>cur_time<sp/>=<sp/><ref refid="lisa__time_8h_1a24543ba7a6dfaf33313ce3a755d8b177" kindref="member">lisa_os_get_ticks</ref>();</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(cur_time<sp/>&gt;=<sp/>first_node-&gt;<ref refid="structevs__event__message__node__t_1aa0ff43298fe9a76fd209315690ac63f6" kindref="member">msg_wrap</ref>-&gt;<ref refid="structevs__event__message__wrap__t_1ad3755496ee6682093d025ef91a3ea543" kindref="member">time</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref><sp/>*<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref><sp/>=<sp/>first_node-&gt;<ref refid="structevs__event__message__node__t_1aa0ff43298fe9a76fd209315690ac63f6" kindref="member">msg_wrap</ref>-&gt;<ref refid="structevs__event__message__wrap__t_1ad1264e79ef0262fcb1ec2fe1e595dd35" kindref="member">msg</ref>;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;runnable<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LISA_LOGD(TAG,<sp/>&quot;evs_event_run_task<sp/>msg-&gt;runnable<sp/>user_data<sp/>ptr:<sp/>%p&quot;,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>msg-&gt;user_data);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;runnable(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;user_data);</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;handler<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>s_event-&gt;handler(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>);</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="queue_8h_1a9c7950d61593ab9198524fca81b17ab0" kindref="member">SLIST_REMOVE</ref>(&amp;s_event-&gt;msg_nodes,<sp/>first_node,<sp/><ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref>,<sp/>next);</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(first_node-&gt;<ref refid="structevs__event__message__node__t_1aa0ff43298fe9a76fd209315690ac63f6" kindref="member">msg_wrap</ref>);</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(first_node);</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>如果有回调中消息嵌套的话，需要返回EVS_EVENT_NEST,防止没法处理消息队列中的数据</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>==<sp/><ref refid="evs__event_8h_1a6f8bd9360b755c8bc4489df0b8c31f0b" kindref="member">EVS_EVENT_NEST</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(s_event-&gt;mutex);</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(s_event-&gt;mutex);</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>diff_time<sp/>=<sp/>first_node-&gt;<ref refid="structevs__event__message__node__t_1aa0ff43298fe9a76fd209315690ac63f6" kindref="member">msg_wrap</ref>-&gt;<ref refid="structevs__event__message__wrap__t_1ad3755496ee6682093d025ef91a3ea543" kindref="member">time</ref><sp/>-<sp/>cur_time;</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s_event-&gt;is_wait<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(s_event-&gt;mutex);</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1a600e06a5ef12dcf3be244e595db70d0b" kindref="member">lisa_semaphore_take</ref>(s_event-&gt;semaphore,<sp/>diff_time);</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" kindref="member">LISA_LOGI</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;s_event-&gt;mutex<sp/>wait<sp/>else&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a9660ecf634f79a78e250d239e65e042f" kindref="member">lisa_mutex_lock</ref>(s_event-&gt;mutex,<sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>);</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s_event-&gt;is_wait<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>cur_time<sp/>=<sp/>lisa_os_get_time()<sp/>*<sp/>OS_MSEC_PER_SEC;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cur_time<sp/>=<sp/><ref refid="lisa__time_8h_1a24543ba7a6dfaf33313ce3a755d8b177" kindref="member">lisa_os_get_ticks</ref>();</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(cur_time<sp/>&gt;=<sp/>first_node-&gt;<ref refid="structevs__event__message__node__t_1aa0ff43298fe9a76fd209315690ac63f6" kindref="member">msg_wrap</ref>-&gt;<ref refid="structevs__event__message__wrap__t_1ad3755496ee6682093d025ef91a3ea543" kindref="member">time</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref><sp/>*<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref><sp/>=<sp/>first_node-&gt;<ref refid="structevs__event__message__node__t_1aa0ff43298fe9a76fd209315690ac63f6" kindref="member">msg_wrap</ref>-&gt;<ref refid="structevs__event__message__wrap__t_1ad1264e79ef0262fcb1ec2fe1e595dd35" kindref="member">msg</ref>;</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;runnable<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;runnable(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;user_data);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;handler<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>s_event-&gt;handler(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="queue_8h_1a9c7950d61593ab9198524fca81b17ab0" kindref="member">SLIST_REMOVE</ref>(</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;s_event-&gt;msg_nodes,<sp/>first_node,<sp/><ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref>,<sp/>next);</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>);</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(first_node-&gt;<ref refid="structevs__event__message__node__t_1aa0ff43298fe9a76fd209315690ac63f6" kindref="member">msg_wrap</ref>);</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(first_node);</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//如果有回调中消息嵌套的话，需要返回EVS_EVENT_NEST,防止没法处理消息队列中的数据</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>==<sp/><ref refid="evs__event_8h_1a6f8bd9360b755c8bc4489df0b8c31f0b" kindref="member">EVS_EVENT_NEST</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(s_event-&gt;mutex);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(s_event-&gt;mutex);</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//时间未到，被外部唤醒，重新从队列获取消息</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(s_event-&gt;mutex);</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" kindref="member">LISA_LOGI</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;s_event-&gt;queue<sp/>wait&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>list_memheap();</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>list_msgqueue();</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;WAIT<sp/>QUEUE<sp/>ERROR&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;_evs_event_run_task<sp/><sp/>OUT&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="182"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"></highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*<ref refid="evs__event_8c_1a1af3ceb0b26f37328fcbca8f20d1b451" kindref="member">evs_event_create</ref>()</highlight></codeline>
+<codeline lineno="185"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*s_event<sp/>=<sp/>(<ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*)<ref refid="evs__utils_8h_1a29eb07b02474376437e72eb14bd675bc" kindref="member">evs_calloc</ref>(1,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref>));</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;malloc<sp/>event<sp/>failed!&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s_event-&gt;queue<sp/>=<sp/><ref refid="lisa__queue_8h_1a0929220a96e08a04002890b85876709d" kindref="member">lisa_queue_create</ref>(<ref refid="evs__event_8c_1a0ec173d8fafd88fb863c4da3e11a9536" kindref="member">MAX_QUEUE_COUNT</ref>,<sp/></highlight><highlight class="stringliteral">&quot;evs_event&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref>));</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;queue<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>err_queue;</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s_event-&gt;semaphore<sp/>=<sp/><ref refid="lisa__semaphore_8h_1aeb0e25958a02a4b2757fcba6ccc6bf31" kindref="member">lisa_semaphore_create</ref>(1);</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;semaphore<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>err_semaphore;</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>clear<sp/>semaphore<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1a600e06a5ef12dcf3be244e595db70d0b" kindref="member">lisa_semaphore_take</ref>(s_event-&gt;semaphore,<sp/>0);</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"></highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s_event-&gt;mutex<sp/>=<sp/><ref refid="lisa__mutex_8h_1a7c16aa23d4f73b1eb8e29c7d8e1eda1a" kindref="member">lisa_mutex_create</ref>();</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;mutex<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>err_mutex;</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="queue_8h_1a361ac8e88cf066cc4d46d28b54fd3031" kindref="member">SLIST_INIT</ref>(&amp;s_event-&gt;msg_nodes);</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__thread__attr__t" kindref="compound">lisa_thread_attr_t</ref><sp/>thread_attr;</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>thread_attr.<ref refid="structlisa__thread__attr__t_1ac9054e596aba2fb7038b638d28d8c29e" kindref="member">name</ref><sp/>=<sp/><ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>;</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>thread_attr.<ref refid="structlisa__thread__attr__t_1ad37ca7286cb3fd9da0594817a52e1978" kindref="member">stack_size</ref><sp/>=<sp/><ref refid="evs__event_8c_1a6aaeab39356331e179e30f26fb49a51f" kindref="member">THREAD_MAIN_STACK_SIZE</ref>;</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>thread_attr.<ref refid="structlisa__thread__attr__t_1a196ab2a950d3917c07f8bd817bfdf199" kindref="member">priority</ref><sp/>=<sp/><ref refid="lisa__typedef_8h_1ab418b719a57b72d197ea65837b7a96e8aa53d56d26f34cdf7cbb415bb8f0bda69" kindref="member">LISA_OS_PRIORITY_ABOVE_NORMAL</ref>;<sp/></highlight><highlight class="comment">//<sp/>OS_PRIORITY_ABOVE_NORMAL</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s_event-&gt;thread<sp/>=<sp/><ref refid="lisa__thread_8h_1acab32d2ef00911c60d8a44d082d0cb80" kindref="member">lisa_thread_create</ref>(&amp;thread_attr,<sp/>_evs_event_run_task,<sp/>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)s_event);</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;thread<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;create<sp/>thread<sp/>error&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"></highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>s_event;</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>:</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;mutex<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a96deb120a00d808298618c4e82783e19" kindref="member">lisa_mutex_delete</ref>(s_event-&gt;mutex);</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"></highlight></codeline>
+<codeline lineno="224"><highlight class="normal">err_mutex:</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;semaphore<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1abcf7f3307fa4370aa8ddc1510c2be481" kindref="member">lisa_semaphore_delete</ref>(s_event-&gt;semaphore);</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"></highlight></codeline>
+<codeline lineno="229"><highlight class="normal">err_semaphore:</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;queue<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__queue_8h_1a8033c2673c75cbcbff014a9fa157f22a" kindref="member">lisa_queue_delete</ref>(s_event-&gt;queue);</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="233"><highlight class="normal">err_queue:</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1a828d15dfa876f6dae9a46e724335d2d9" kindref="member">evs_free</ref>(s_event);</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="236"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"></highlight></codeline>
+<codeline lineno="238"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__event_8c_1a6973d59d88cde86e0c38e77d8ff5753c" kindref="member">evs_event_set_handler</ref>(<ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*s_event,<sp/><ref refid="evs__event_8h_1a1fa8b3f66032fd7e0727cc1ee11db2af" kindref="member">evs_event_handler</ref><sp/>handler)</highlight></codeline>
+<codeline lineno="239"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>s_event-&gt;handler<sp/>=<sp/>handler;</highlight></codeline>
+<codeline lineno="241"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight></codeline>
+<codeline lineno="243"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__event_8c_1aed4f29e4d0ea5366aead3659eedfb832" kindref="member">evs_event_send_empty_msg</ref>(<ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*s_event,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>what)</highlight></codeline>
+<codeline lineno="244"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__event_8c_1ac157308085a7ce1fd7af2afcd3c6e7bd" kindref="member">evs_event_send_empty_msg_delay</ref>(s_event,<sp/>what,<sp/>0);</highlight></codeline>
+<codeline lineno="246"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"></highlight></codeline>
+<codeline lineno="248"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__event_8c_1ac157308085a7ce1fd7af2afcd3c6e7bd" kindref="member">evs_event_send_empty_msg_delay</ref>(<ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*s_event,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>what,<sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>delay)</highlight></codeline>
+<codeline lineno="249"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>;</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(&amp;<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref>));</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.what<sp/>=<sp/>what;</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__event_8c_1ab80ffb98c16e5dd09df636c1d8d18d62" kindref="member">evs_event_send_msg_delay</ref>(s_event,<sp/>&amp;<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/>delay);</highlight></codeline>
+<codeline lineno="254"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"></highlight></codeline>
+<codeline lineno="256"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__event_8c_1a7071db9b8d2b4eee6aa45e9296e04c26" kindref="member">evs_event_send_msg</ref>(<ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*s_event,<sp/><ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref><sp/>*<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>)</highlight></codeline>
+<codeline lineno="257"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__event_8c_1ab80ffb98c16e5dd09df636c1d8d18d62" kindref="member">evs_event_send_msg_delay</ref>(s_event,<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="259"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__event_8c_1ab80ffb98c16e5dd09df636c1d8d18d62" kindref="member">evs_event_send_msg_delay</ref>(<ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*s_event,<sp/><ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref><sp/>*<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>delay)</highlight></codeline>
+<codeline lineno="262"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref><sp/>msg_wrap;</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(&amp;msg_wrap,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref>));</highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref><sp/>*msg_copy<sp/>=</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref><sp/>*)<ref refid="evs__utils_8h_1a4c28591ef45920f0faef6b34e4a30c53" kindref="member">evs_memp_malloc</ref>(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref>));</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(msg_copy<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;malloc<sp/>failed!&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(msg_copy,<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref>));</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LISA_LOGD(TAG,<sp/>&quot;evs_event_send_msg_delay<sp/>user_data<sp/>ptr:<sp/>%p,<sp/>copy<sp/>user_data:<sp/>%p&quot;,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>msg-&gt;user_data,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>msg_copy-&gt;user_data);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>msg_wrap.<ref refid="structevs__event__message__wrap__t_1ad1264e79ef0262fcb1ec2fe1e595dd35" kindref="member">msg</ref><sp/>=<sp/>msg_copy;</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>msg_wrap.<ref refid="structevs__event__message__wrap__t_1acb3bf4b1f07e168354ff92e57b36f552" kindref="member">delay</ref><sp/>=<sp/>delay;</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>msg_wrap.<ref refid="structevs__event__message__wrap__t_1ad3755496ee6682093d025ef91a3ea543" kindref="member">time</ref><sp/>=<sp/><ref refid="lisa__time_8h_1a24543ba7a6dfaf33313ce3a755d8b177" kindref="member">lisa_os_get_ticks</ref>()<sp/>+<sp/>delay;</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>msg_wrap.time<sp/>=<sp/>lisa_os_get_time()<sp/>*<sp/>OS_MSEC_PER_SEC<sp/>+<sp/>delay;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LISA_LOGD(TAG,<sp/>&quot;evs_event_send_msg_delay<sp/>what:<sp/>%d,<sp/>delay:<sp/>%ld,<sp/>time:<sp/>%d&quot;,<sp/>0,<sp/>delay,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>msg_wrap.time);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>is_wait<sp/>添加volatile，同时去除锁，防止消息处理中，耽搁外部任务消息</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;is_wait)<sp/>{</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" kindref="member">LISA_LOGI</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;event<sp/>is<sp/>wait<sp/>msg,<sp/>wakeup&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1a34b360e9b1b97158ad7716f8daeab229" kindref="member">lisa_semaphore_give</ref>(s_event-&gt;semaphore);</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"></highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__queue_8h_1ac4b4056f39b63f540a742469c20c7a16" kindref="member">lisa_queue_push</ref>(s_event-&gt;queue,<sp/>&amp;msg_wrap,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref>),<sp/>0)<sp/>!=</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__err_8h_1a27cae2bb75a3f5a73d194ed9e797fb5e" kindref="member">LISA_OK</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;send<sp/>empty<sp/>msg<sp/>error&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(msg_copy);</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="evs__event_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;evs_event_send_msg_delay<sp/>is<sp/>ok&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="294"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"></highlight></codeline>
+<codeline lineno="296"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__event_8c_1a1d5b547fa218d60d02d34e64f519868a" kindref="member">evs_event_post_runnable</ref>(<ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*s_event,<sp/><ref refid="evs__event_8h_1a9446a8d4106ea5fb46d82ecc2a5a6da6" kindref="member">evs_event_runnable</ref><sp/>runnable,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*user_data)</highlight></codeline>
+<codeline lineno="297"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__event_8c_1a32f95f1093a5410c32466aaa800bca79" kindref="member">evs_event_post_runnable_delay</ref>(s_event,<sp/>runnable,<sp/>user_data,<sp/>0);</highlight></codeline>
+<codeline lineno="299"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"></highlight></codeline>
+<codeline lineno="301"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__event_8c_1a32f95f1093a5410c32466aaa800bca79" kindref="member">evs_event_post_runnable_delay</ref>(</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*s_event,<sp/><ref refid="evs__event_8h_1a9446a8d4106ea5fb46d82ecc2a5a6da6" kindref="member">evs_event_runnable</ref><sp/>runnable,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*user_data,<sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>delay)</highlight></codeline>
+<codeline lineno="303"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>;</highlight></codeline>
+<codeline lineno="305"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(&amp;<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref>));</highlight></codeline>
+<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.runnable<sp/>=<sp/>runnable;</highlight></codeline>
+<codeline lineno="307"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.user_data<sp/>=<sp/>user_data;</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LISA_LOGD(TAG,<sp/>&quot;evs_event_post_runnable_delay<sp/>user_data<sp/>ptr:<sp/>%p&quot;,<sp/>user_data);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__event_8c_1ab80ffb98c16e5dd09df636c1d8d18d62" kindref="member">evs_event_send_msg_delay</ref>(s_event,<sp/>&amp;<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/>delay);</highlight></codeline>
+<codeline lineno="310"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"></highlight></codeline>
+<codeline lineno="312"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__event_8c_1a51911446a330c36586750b6628bd0c7e" kindref="member">evs_event_destroy</ref>(<ref refid="evs__event_8h_1a5c1738331aad650b9caf6d8504acd78b" kindref="member">evs_event_t</ref><sp/>*s_event)</highlight></codeline>
+<codeline lineno="313"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a9660ecf634f79a78e250d239e65e042f" kindref="member">lisa_mutex_lock</ref>(s_event-&gt;mutex,<sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>);</highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;is_wait)<sp/>{</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1a34b360e9b1b97158ad7716f8daeab229" kindref="member">lisa_semaphore_give</ref>(s_event-&gt;semaphore);</highlight></codeline>
+<codeline lineno="317"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="318"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(s_event-&gt;mutex);</highlight></codeline>
+<codeline lineno="319"><highlight class="normal"></highlight></codeline>
+<codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a9660ecf634f79a78e250d239e65e042f" kindref="member">lisa_mutex_lock</ref>(s_event-&gt;mutex,<sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>);</highlight></codeline>
+<codeline lineno="321"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;thread<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="322"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__thread_8h_1ab48e9735297312ef608ab7b530202116" kindref="member">lisa_thread_delete</ref>(s_event-&gt;thread);</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="324"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref><sp/>*msg_node,<sp/>*tmp_node;</highlight></codeline>
+<codeline lineno="325"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="queue_8h_1afeca7f301bcbd06a17821aa00e9d14d5" kindref="member">SLIST_FOREACH_SAFE</ref>(msg_node,<sp/>&amp;s_event-&gt;msg_nodes,<sp/>next,<sp/>tmp_node)</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="327"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="queue_8h_1a9c7950d61593ab9198524fca81b17ab0" kindref="member">SLIST_REMOVE</ref>(&amp;(s_event-&gt;msg_nodes),<sp/>msg_node,<sp/><ref refid="structevs__event__message__node__t" kindref="compound">evs_event_message_node_t</ref>,<sp/>next);</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(msg_node-&gt;<ref refid="structevs__event__message__node__t_1aa0ff43298fe9a76fd209315690ac63f6" kindref="member">msg_wrap</ref>);</highlight></codeline>
+<codeline lineno="329"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(msg_node);</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="331"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref><sp/>msg_wrap;</highlight></codeline>
+<codeline lineno="332"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(&amp;msg_wrap,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref>));</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(<ref refid="lisa__queue_8h_1a6eca6f1949589209d8bbec5a7f358d9d" kindref="member">lisa_queue_pop</ref>(s_event-&gt;queue,<sp/>&amp;msg_wrap,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structevs__event__message__wrap__t" kindref="compound">evs_event_message_wrap_t</ref>),<sp/>0)<sp/>==</highlight></codeline>
+<codeline lineno="334"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__err_8h_1a27cae2bb75a3f5a73d194ed9e797fb5e" kindref="member">LISA_OK</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="335"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(msg_wrap.<ref refid="structevs__event__message__wrap__t_1ad1264e79ef0262fcb1ec2fe1e595dd35" kindref="member">msg</ref>);</highlight></codeline>
+<codeline lineno="336"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="337"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__queue_8h_1a8033c2673c75cbcbff014a9fa157f22a" kindref="member">lisa_queue_delete</ref>(s_event-&gt;queue);</highlight></codeline>
+<codeline lineno="338"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(s_event-&gt;mutex);</highlight></codeline>
+<codeline lineno="339"><highlight class="normal"></highlight></codeline>
+<codeline lineno="340"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;mutex<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="341"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a96deb120a00d808298618c4e82783e19" kindref="member">lisa_mutex_delete</ref>(s_event-&gt;mutex);</highlight></codeline>
+<codeline lineno="342"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="343"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(s_event-&gt;semaphore<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__semaphore_8h_1abcf7f3307fa4370aa8ddc1510c2be481" kindref="member">lisa_semaphore_delete</ref>(s_event-&gt;semaphore);</highlight></codeline>
+<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1a828d15dfa876f6dae9a46e724335d2d9" kindref="member">evs_free</ref>(s_event);</highlight></codeline>
+<codeline lineno="347"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs/utils/evs_event.c"/>
+  </compounddef>
+</doxygen>

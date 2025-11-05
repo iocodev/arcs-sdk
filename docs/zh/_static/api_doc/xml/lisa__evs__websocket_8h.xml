@@ -1,0 +1,660 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__evs__websocket_8h" kind="file" language="C++">
+    <compoundname>lisa_evs_websocket.h</compoundname>
+    <includes local="no">stdbool.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes refid="lisa__evs__error_8h" local="yes">lisa_evs_error.h</includes>
+    <includes refid="lisa__log_8h" local="yes">lisa_log.h</includes>
+    <includes refid="lisa__mem_8h" local="yes">lisa_mem.h</includes>
+    <includes refid="lisa__mutex_8h" local="yes">lisa_mutex.h</includes>
+    <includes refid="lisa__queue_8h" local="yes">lisa_queue.h</includes>
+    <includes refid="lisa__semaphore_8h" local="yes">lisa_semaphore.h</includes>
+    <includes refid="lisa__thread_8h" local="yes">lisa_thread.h</includes>
+    <includes refid="lisa__time_8h" local="yes">lisa_time.h</includes>
+    <includes refid="lisa__typedef_8h" local="yes">lisa_typedef.h</includes>
+    <includes refid="lisa__websocket_8h" local="yes">lisa_websocket.h</includes>
+    <includedby refid="lisa__evs_8c" local="yes">components/lisa_evs/lisa_evs/lisa_evs.c</includedby>
+    <includedby refid="lisa__evs__sync_8c" local="yes">components/lisa_evs/lisa_evs/lisa_evs_sync.c</includedby>
+    <includedby refid="lisa__evs__rec_8c" local="yes">components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</includedby>
+    <includedby refid="lisa__evs__ws_8c" local="yes">components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c</includedby>
+    <includedby refid="lisa__evs__app_8h" local="yes">components/lisa_evs/lisa_evs_app/lisa_evs_app.h</includedby>
+    <incdepgraph>
+      <node id="2">
+        <label>stdbool.h</label>
+      </node>
+      <node id="13">
+        <label>lisa_err.h</label>
+        <link refid="lisa__err_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>lisa_websocket.h</label>
+        <link refid="lisa__websocket_8h"/>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h</label>
+        <link refid="lisa__evs__websocket_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>assert.h</label>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="18">
+        <label>lisa_time.h</label>
+        <link refid="lisa__time_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>lisa_queue.h</label>
+        <link refid="lisa__queue_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>stddef.h</label>
+      </node>
+      <node id="17">
+        <label>lisa_thread.h</label>
+        <link refid="lisa__thread_8h"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>syslog.h</label>
+      </node>
+      <node id="20">
+        <label>string.h</label>
+      </node>
+      <node id="5">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>lisa_mutex.h</label>
+        <link refid="lisa__mutex_8h"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>lisa_semaphore.h</label>
+        <link refid="lisa__semaphore_8h"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>lisa_typedef.h</label>
+        <link refid="lisa__typedef_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>log_print.h</label>
+      </node>
+      <node id="4">
+        <label>lisa_evs_error.h</label>
+        <link refid="lisa__evs__error_8h"/>
+      </node>
+      <node id="12">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="9">
+        <label>lisa_mem.h</label>
+        <link refid="lisa__mem_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h</label>
+        <link refid="lisa__evs__websocket_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs/lisa_evs.c</label>
+        <link refid="lisa__evs_8c"/>
+      </node>
+      <node id="3">
+        <label>components/lisa_evs/lisa_evs/lisa_evs_sync.c</label>
+        <link refid="lisa__evs__sync_8c"/>
+      </node>
+      <node id="5">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c</label>
+        <link refid="lisa__evs__ws_8c"/>
+      </node>
+      <node id="7">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+      <node id="4">
+        <label>components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</label>
+        <link refid="lisa__evs__rec_8c"/>
+      </node>
+      <node id="6">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.h</label>
+        <link refid="lisa__evs__app_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structwebsocket__context__s" prot="public">websocket_context_s</innerclass>
+    <innerclass refid="structlisa__evs__ws__s" prot="public">lisa_evs_ws_s</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lisa__evs__websocket_8h_1a060a34fe8229a960f4250e93b346144d" prot="public" static="no">
+        <name>MAX_TOKEN_SIZE</name>
+        <initializer>(128)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="18" column="9" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__evs__websocket_8h_1ac5909bb0104d939f058f6790a3fc377c" prot="public" static="no">
+        <name>MAX_DID_SIZE</name>
+        <initializer>(128)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="19" column="9" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adf" prot="public" static="no" strong="no">
+        <type></type>
+        <name>ws_connect_status_e</name>
+        <enumvalue id="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adfabe377551e3e73f640b37f0ce54f4f35f" prot="public">
+          <name>WS_STATUS_NO_CONNECTED</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adfaefd2bf9b750846bf213e9af040667771" prot="public">
+          <name>WS_STATUS_CONNECTING</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adfa66400a4f75f115bc8fad2afca51a8d21" prot="public">
+          <name>WS_STATUS_CONNECTED</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="21" column="14" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" bodystart="21" bodyend="25"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="lisa__evs__websocket_8h_1a82019d73ea42b2b0c28dc5a680961755" prot="public" static="no">
+        <type>struct <ref refid="structwebsocket__context__s" kindref="compound">websocket_context_s</ref></type>
+        <definition>typedef struct websocket_context_s websocket_context_t</definition>
+        <argsstring></argsstring>
+        <name>websocket_context_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="40" column="21"/>
+      </memberdef>
+      <memberdef kind="typedef" id="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" prot="public" static="no">
+        <type>struct <ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_s</ref></type>
+        <definition>typedef struct lisa_evs_ws_s lisa_evs_ws_t</definition>
+        <argsstring></argsstring>
+        <name>lisa_evs_ws_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="51" column="15"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1adbdca1ec5ffa3767847bd75668fdd8b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+        <definition>lisa_evs_ws_t* lisa_evs_websocket_create</definition>
+        <argsstring>(const struct lisa_evs_cb *const evs_cb)</argsstring>
+        <name>lisa_evs_websocket_create</name>
+        <param>
+          <type>const struct <ref refid="structlisa__evs__cb" kindref="compound">lisa_evs_cb</ref> *const</type>
+          <declname>evs_cb</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="53" column="15" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="193" bodyend="259" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="53" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1a8e30c454609cfa3f42ce4ce792755002" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_evs_websocket_connect</definition>
+        <argsstring>(lisa_evs_ws_t *handle, const uint8_t *const device_id, const uint8_t *const token)</argsstring>
+        <name>lisa_evs_websocket_connect</name>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>device_id</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>token</declname>
+        </param>
+        <briefdescription>
+<para>连接函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>device_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>设备ID </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>token</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>access token </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="61" column="5" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="309" bodyend="361" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="61" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1a56a729d8e49e8ddebe2703e52a14f951" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_evs_websocket_send_text</definition>
+        <argsstring>(lisa_evs_ws_t *handle, const uint8_t *const msg, int len, const uint8_t *const req_id)</argsstring>
+        <name>lisa_evs_websocket_send_text</name>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>msg</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>req_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="62" column="5" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="394" bodyend="409" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="62" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1afb52474feb237d2af01c1b846ce9ab4f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_evs_websocket_send_audio</definition>
+        <argsstring>(lisa_evs_ws_t *handle, const uint8_t *const audio, int len)</argsstring>
+        <name>lisa_evs_websocket_send_audio</name>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>audio</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="63" column="5" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="411" bodyend="443" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="63" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1a00ed29c516a882ce38d79eeb44a62472" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_evs_websocket_send_image</definition>
+        <argsstring>(lisa_evs_ws_t *handle, const uint8_t *const image, int len)</argsstring>
+        <name>lisa_evs_websocket_send_image</name>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>const uint8_t *const</type>
+          <declname>image</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="64" column="5" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="445" bodyend="461" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="64" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1ad9661468b8e65047e7eaf0c409a5ce55" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_evs_websocket_disconnect</definition>
+        <argsstring>(lisa_evs_ws_t *handle)</argsstring>
+        <name>lisa_evs_websocket_disconnect</name>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+<para>断开连接函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>handle</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>句柄 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="70" column="5" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="363" bodyend="379" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="70" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1aae1fec8fbfe1317f8498e7e6dcde0734" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_evs_websocket_begin_audio</definition>
+        <argsstring>(lisa_evs_ws_t *handle, bool speex_enable)</argsstring>
+        <name>lisa_evs_websocket_begin_audio</name>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>speex_enable</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="71" column="6" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="387" bodyend="392" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="71" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1a78289082f650caa9744537a27983caf1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_evs_websocket_begin_image</definition>
+        <argsstring>(lisa_evs_ws_t *handle)</argsstring>
+        <name>lisa_evs_websocket_begin_image</name>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="72" column="6" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="463" bodyend="467" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="72" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1a461dca6aa647c99ada4112dd686077de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_evs_websocket_end_audio</definition>
+        <argsstring>(lisa_evs_ws_t *handle)</argsstring>
+        <name>lisa_evs_websocket_end_audio</name>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="73" column="6" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="381" bodyend="385" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="73" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1a2e4e8a9fc143e5426de44778190f0cbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_evs_websocket_end_image</definition>
+        <argsstring>(lisa_evs_ws_t *handle)</argsstring>
+        <name>lisa_evs_websocket_end_image</name>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="74" column="6" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="469" bodyend="473" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="74" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1a641c56070b910cd56c494f0b58e496c2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_evs_websocket_reset_size</definition>
+        <argsstring>(lisa_evs_ws_t *handle)</argsstring>
+        <name>lisa_evs_websocket_reset_size</name>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="76" column="6" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="304" bodyend="307" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="76" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__websocket_8h_1ae6c822b28f9f6ea1dfe1bee651b0bcc7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_evs_websocket_destroy</definition>
+        <argsstring>(lisa_evs_ws_t *handle)</argsstring>
+        <name>lisa_evs_websocket_destroy</name>
+        <param>
+          <type><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" line="77" column="6" bodyfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c" bodystart="261" bodyend="302" declfile="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h" declline="77" declcolumn="6"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LISA_EVS_SDK_WEBSOCKET_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_EVS_SDK_WEBSOCKET_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__evs__error_8h" kindref="compound">lisa_evs_error.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__log_8h" kindref="compound">lisa_log.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__mem_8h" kindref="compound">lisa_mem.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__mutex_8h" kindref="compound">lisa_mutex.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__queue_8h" kindref="compound">lisa_queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__semaphore_8h" kindref="compound">lisa_semaphore.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__thread_8h" kindref="compound">lisa_thread.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__time_8h" kindref="compound">lisa_time.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__typedef_8h" kindref="compound">lisa_typedef.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__websocket_8h" kindref="compound">lisa_websocket.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="lisa__evs__websocket_8h_1a060a34fe8229a960f4250e93b346144d" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MAX_TOKEN_SIZE<sp/>(128)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="lisa__evs__websocket_8h_1ac5909bb0104d939f058f6790a3fc377c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MAX_DID_SIZE<sp/>(128)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21" refid="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adf" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="22" refid="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adfabe377551e3e73f640b37f0ce54f4f35f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adfabe377551e3e73f640b37f0ce54f4f35f" kindref="member">WS_STATUS_NO_CONNECTED</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="23" refid="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adfaefd2bf9b750846bf213e9af040667771" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adfaefd2bf9b750846bf213e9af040667771" kindref="member">WS_STATUS_CONNECTING</ref>,</highlight></codeline>
+<codeline lineno="24" refid="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adfa66400a4f75f115bc8fad2afca51a8d21" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adfa66400a4f75f115bc8fad2afca51a8d21" kindref="member">WS_STATUS_CONNECTED</ref>,</highlight></codeline>
+<codeline lineno="25"><highlight class="normal">}<sp/><ref refid="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adf" kindref="member">ws_connect_status_e</ref>;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="structwebsocket__context__s" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structwebsocket__context__s" kindref="compound">websocket_context_s</ref><sp/>{</highlight></codeline>
+<codeline lineno="28" refid="structwebsocket__context__s_1a2df89191ceaaa81478de3c9d0504a164" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref><sp/>*<ref refid="structwebsocket__context__s_1a2df89191ceaaa81478de3c9d0504a164" kindref="member">m_pid_send</ref>;</highlight></codeline>
+<codeline lineno="29" refid="structwebsocket__context__s_1a976e2f963a0b537b2387cfdc23b89286" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref><sp/>*<ref refid="structwebsocket__context__s_1a976e2f963a0b537b2387cfdc23b89286" kindref="member">m_pid_recv</ref>;</highlight></codeline>
+<codeline lineno="30" refid="structwebsocket__context__s_1aedfd27088e4e06fbb3713402b8f8e792" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__mutex__t" kindref="compound">lisa_mutex_t</ref><sp/>*<ref refid="structwebsocket__context__s_1aedfd27088e4e06fbb3713402b8f8e792" kindref="member">m_mutex</ref>;</highlight></codeline>
+<codeline lineno="31" refid="structwebsocket__context__s_1a952dab18bbd36a6586268cb79f46e1b4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__mutex__t" kindref="compound">lisa_mutex_t</ref><sp/>*<ref refid="structwebsocket__context__s_1a952dab18bbd36a6586268cb79f46e1b4" kindref="member">m_rv_mutex</ref>;</highlight></codeline>
+<codeline lineno="32" refid="structwebsocket__context__s_1ad4a4cba009197db3b396e78623fb8dc5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__ws__t" kindref="compound">lisa_ws_t</ref><sp/>*<ref refid="structwebsocket__context__s_1ad4a4cba009197db3b396e78623fb8dc5" kindref="member">lisa_ws_ins</ref>;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>evs_audioencoder_t<sp/>*m_encoder;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="structwebsocket__context__s_1a4b67c807f18f30be0d292729c619e9e3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/><ref refid="structwebsocket__context__s_1a4b67c807f18f30be0d292729c619e9e3" kindref="member">m_device_id</ref>[<ref refid="lisa__evs__websocket_8h_1ac5909bb0104d939f058f6790a3fc377c" kindref="member">MAX_DID_SIZE</ref>];</highlight></codeline>
+<codeline lineno="36" refid="structwebsocket__context__s_1a19769343a8f69ee4ae818a29d19d006e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/><ref refid="structwebsocket__context__s_1a19769343a8f69ee4ae818a29d19d006e" kindref="member">m_token</ref>[<ref refid="lisa__evs__websocket_8h_1a060a34fe8229a960f4250e93b346144d" kindref="member">MAX_TOKEN_SIZE</ref>];</highlight></codeline>
+<codeline lineno="37" refid="structwebsocket__context__s_1ab76f7423137f5e5c8c4ae1960b3b9932" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__websocket_8h_1a2900a607b630243d7af2fbe873ef6adf" kindref="member">ws_connect_status_e</ref><sp/><ref refid="structwebsocket__context__s_1ab76f7423137f5e5c8c4ae1960b3b9932" kindref="member">m_connected</ref>;</highlight></codeline>
+<codeline lineno="38" refid="structwebsocket__context__s_1ad0e457d37dd98d733013ec38255d88d6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structwebsocket__context__s_1ad0e457d37dd98d733013ec38255d88d6" kindref="member">m_break_conn</ref>;<sp/><sp/></highlight><highlight class="comment">//是否主动断开连接</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="structwebsocket__context__s_1af8c1e217870ffbb9eb36191257a5ebce" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*<ref refid="structwebsocket__context__s_1af8c1e217870ffbb9eb36191257a5ebce" kindref="member">m_tx_msg_queue</ref>;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal">}<sp/><ref refid="lisa__evs__websocket_8h_1a82019d73ea42b2b0c28dc5a680961755" kindref="member">websocket_context_t</ref>;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="structlisa__evs__ws__s" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_s</ref><sp/>{</highlight></codeline>
+<codeline lineno="43" refid="structlisa__evs__ws__s_1a033d5b1815b865f2b8fd5c7e9b3df15b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__ws__s_1a033d5b1815b865f2b8fd5c7e9b3df15b" kindref="member">m_enable</ref>;<sp/><sp/></highlight><highlight class="comment">//<sp/>ws<sp/>enable</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44" refid="structlisa__evs__ws__s_1a5fc669c9d1d45d17f6e7a1b36e3b45c7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlisa__evs__cb" kindref="compound">lisa_evs_cb</ref><sp/>*<ref refid="structlisa__evs__ws__s_1a5fc669c9d1d45d17f6e7a1b36e3b45c7" kindref="member">m_callback</ref>;</highlight></codeline>
+<codeline lineno="45" refid="structlisa__evs__ws__s_1a419b1e8c57f15420c3fab4fc37dd330a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structwebsocket__context__s" kindref="compound">websocket_context_s</ref><sp/>*<ref refid="structlisa__evs__ws__s_1a419b1e8c57f15420c3fab4fc37dd330a" kindref="member">m_context</ref>;</highlight></codeline>
+<codeline lineno="46" refid="structlisa__evs__ws__s_1a6a81aa6cbca4d5328f3e0648ee04e3d8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*<ref refid="structlisa__evs__ws__s_1a6a81aa6cbca4d5328f3e0648ee04e3d8" kindref="member">m_send_audio_buf</ref>;</highlight></codeline>
+<codeline lineno="47" refid="structlisa__evs__ws__s_1af0ea78939f9f185f58307776c7caa593" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__ws__s_1af0ea78939f9f185f58307776c7caa593" kindref="member">m_buffer_size</ref>;</highlight></codeline>
+<codeline lineno="48" refid="structlisa__evs__ws__s_1ac55145aec14ef18132553b0a4a1ca28e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__ws__s_1ac55145aec14ef18132553b0a4a1ca28e" kindref="member">m_audio_send_enable</ref>;</highlight></codeline>
+<codeline lineno="49" refid="structlisa__evs__ws__s_1a66e9b6095f8d82e7bbeb5357edc390f5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__ws__s_1a66e9b6095f8d82e7bbeb5357edc390f5" kindref="member">m_speex_enable</ref>;</highlight></codeline>
+<codeline lineno="50" refid="structlisa__evs__ws__s_1a1297575232248eb8be8474d3a72abf99" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__ws__s_1a1297575232248eb8be8474d3a72abf99" kindref="member">m_image_send_enable</ref>;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal">}<sp/><ref refid="lisa__evs__websocket_8h_1aad98b270c8c635c885f2301950a4d4a0" kindref="member">lisa_evs_ws_t</ref>;</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lisa__evs__websocket_8h_1adbdca1ec5ffa3767847bd75668fdd8b1" kindref="member">lisa_evs_websocket_create</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__cb" kindref="compound">lisa_evs_cb</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>evs_cb);</highlight></codeline>
+<codeline lineno="61"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a8e30c454609cfa3f42ce4ce792755002" kindref="member">lisa_evs_websocket_connect</ref>(<ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>device_id,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>token);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a56a729d8e49e8ddebe2703e52a14f951" kindref="member">lisa_evs_websocket_send_text</ref>(<ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>len,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>req_id);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1afb52474feb237d2af01c1b846ce9ab4f" kindref="member">lisa_evs_websocket_send_audio</ref>(<ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>audio,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>len);</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a00ed29c516a882ce38d79eeb44a62472" kindref="member">lisa_evs_websocket_send_image</ref>(<ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>image,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>len);</highlight></codeline>
+<codeline lineno="70"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1ad9661468b8e65047e7eaf0c409a5ce55" kindref="member">lisa_evs_websocket_disconnect</ref>(<ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1aae1fec8fbfe1317f8498e7e6dcde0734" kindref="member">lisa_evs_websocket_begin_audio</ref>(<ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>speex_enable);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a78289082f650caa9744537a27983caf1" kindref="member">lisa_evs_websocket_begin_image</ref>(<ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>);</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a461dca6aa647c99ada4112dd686077de" kindref="member">lisa_evs_websocket_end_audio</ref>(<ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a2e4e8a9fc143e5426de44778190f0cbc" kindref="member">lisa_evs_websocket_end_image</ref>(<ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>);</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1a641c56070b910cd56c494f0b58e496c2" kindref="member">lisa_evs_websocket_reset_size</ref>(<ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__websocket_8h_1ae6c822b28f9f6ea1dfe1bee651b0bcc7" kindref="member">lisa_evs_websocket_destroy</ref>(<ref refid="structlisa__evs__ws__s" kindref="compound">lisa_evs_ws_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h"/>
+  </compounddef>
+</doxygen>

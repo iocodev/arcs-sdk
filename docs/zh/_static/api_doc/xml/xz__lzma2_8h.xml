@@ -1,0 +1,785 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="xz__lzma2_8h" kind="file" language="C++">
+    <compoundname>xz_lzma2.h</compoundname>
+    <includedby refid="xz__dec__lzma2_8c" local="yes">components/lisa_evs/lisa_evs/xz/xz_dec_lzma2.c</includedby>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs/xz/xz_dec_lzma2.c</label>
+        <link refid="xz__dec__lzma2_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/xz/xz_lzma2.h</label>
+        <link refid="xz__lzma2_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="xz__lzma2_8h_1a41c53be1dc32cfb1a4d53b141a60815c" prot="public" static="no">
+        <name>RC_SHIFT_BITS</name>
+        <initializer>8</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="15" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a1a1ca7b414fb34f9886d03df2a3bdc81" prot="public" static="no">
+        <name>RC_TOP_BITS</name>
+        <initializer>24</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="16" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a43771f3c7667e9d8a2bba4f0f0c35a0d" prot="public" static="no">
+        <name>RC_TOP_VALUE</name>
+        <initializer>(1 &lt;&lt; <ref refid="xz__lzma2_8h_1a1a1ca7b414fb34f9886d03df2a3bdc81" kindref="member">RC_TOP_BITS</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="17" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a38bbe381d456abee5209c427f2625586" prot="public" static="no">
+        <name>RC_BIT_MODEL_TOTAL_BITS</name>
+        <initializer>11</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="18" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1aeafdaaf760f1363a9cd15f25b9679b27" prot="public" static="no">
+        <name>RC_BIT_MODEL_TOTAL</name>
+        <initializer>(1 &lt;&lt; <ref refid="xz__lzma2_8h_1a38bbe381d456abee5209c427f2625586" kindref="member">RC_BIT_MODEL_TOTAL_BITS</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="19" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a411055e99baf222f4ba1d3ad8c2a84cc" prot="public" static="no">
+        <name>RC_MOVE_BITS</name>
+        <initializer>5</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="20" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a745eda4922193007c4b894dd75330549" prot="public" static="no">
+        <name>POS_STATES_MAX</name>
+        <initializer>(1 &lt;&lt; 4)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="27" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1ab09b5cfbb756f1b30c59bf321716fd2e" prot="public" static="no">
+        <name>STATES</name>
+        <initializer>12</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="58" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1ae303e2388293410797ababce2713a272" prot="public" static="no">
+        <name>LIT_STATES</name>
+        <initializer>7</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="61" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a10b5f469b05969cb31c55a66e0de8803" prot="public" static="no">
+        <name>LITERAL_CODER_SIZE</name>
+        <initializer>0x300</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="106" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1aec4bc6b32a64f98d6ff9c04034a42cb9" prot="public" static="no">
+        <name>LITERAL_CODERS_MAX</name>
+        <initializer>(1 &lt;&lt; 4)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="109" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a0446368a60f0eed3d573bb60c115fe36" prot="public" static="no">
+        <name>MATCH_LEN_MIN</name>
+        <initializer>2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="112" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1ab1cd94a55a8eb66c6e40dd0c18f9840d" prot="public" static="no">
+        <name>LEN_LOW_BITS</name>
+        <initializer>3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="121" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a090242ace12ca4570533bb3188d940ae" prot="public" static="no">
+        <name>LEN_LOW_SYMBOLS</name>
+        <initializer>(1 &lt;&lt; <ref refid="xz__lzma2_8h_1ab1cd94a55a8eb66c6e40dd0c18f9840d" kindref="member">LEN_LOW_BITS</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="122" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a643cc8be6c5192ff525b14194327bd79" prot="public" static="no">
+        <name>LEN_MID_BITS</name>
+        <initializer>3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="123" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a41b4c58d4c4c3bfe41a7b73329e581d0" prot="public" static="no">
+        <name>LEN_MID_SYMBOLS</name>
+        <initializer>(1 &lt;&lt; <ref refid="xz__lzma2_8h_1a643cc8be6c5192ff525b14194327bd79" kindref="member">LEN_MID_BITS</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="124" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1ae09b9993a1717f3f867dc50e8f07665a" prot="public" static="no">
+        <name>LEN_HIGH_BITS</name>
+        <initializer>8</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="125" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="125" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1aaae9f1f1f03f4a686f03d127d8df4b83" prot="public" static="no">
+        <name>LEN_HIGH_SYMBOLS</name>
+        <initializer>(1 &lt;&lt; <ref refid="xz__lzma2_8h_1ae09b9993a1717f3f867dc50e8f07665a" kindref="member">LEN_HIGH_BITS</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="126" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="126" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a07c07c3a78ddd32b8688a98be11fcb3d" prot="public" static="no">
+        <name>LEN_SYMBOLS</name>
+        <initializer>(<ref refid="xz__lzma2_8h_1a090242ace12ca4570533bb3188d940ae" kindref="member">LEN_LOW_SYMBOLS</ref> + <ref refid="xz__lzma2_8h_1a41b4c58d4c4c3bfe41a7b73329e581d0" kindref="member">LEN_MID_SYMBOLS</ref> + <ref refid="xz__lzma2_8h_1aaae9f1f1f03f4a686f03d127d8df4b83" kindref="member">LEN_HIGH_SYMBOLS</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="127" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="127" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a035b46ae64c71e0a6a2cbadb2919e95c" prot="public" static="no">
+        <name>MATCH_LEN_MAX</name>
+        <initializer>(<ref refid="xz__lzma2_8h_1a0446368a60f0eed3d573bb60c115fe36" kindref="member">MATCH_LEN_MIN</ref> + <ref refid="xz__lzma2_8h_1a07c07c3a78ddd32b8688a98be11fcb3d" kindref="member">LEN_SYMBOLS</ref> - 1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="133" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a3afda544104deb6878935b33cb3fb027" prot="public" static="no">
+        <name>DIST_STATES</name>
+        <initializer>4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="141" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="141" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a36b6c4eaec443dc813e12e1aaadfb97c" prot="public" static="no">
+        <name>DIST_SLOT_BITS</name>
+        <initializer>6</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="158" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a903523e973d201db2ab82a5284b0b40f" prot="public" static="no">
+        <name>DIST_SLOTS</name>
+        <initializer>(1 &lt;&lt; <ref refid="xz__lzma2_8h_1a36b6c4eaec443dc813e12e1aaadfb97c" kindref="member">DIST_SLOT_BITS</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="159" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1ae5011f8df31787b3fab5dab429f1f7ff" prot="public" static="no">
+        <name>DIST_MODEL_START</name>
+        <initializer>4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="168" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="168" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1aa61c0222da66043346632577d364896c" prot="public" static="no">
+        <name>DIST_MODEL_END</name>
+        <initializer>14</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="180" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="180" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a02121326061ce76c4f1f2119f90bcd39" prot="public" static="no">
+        <name>FULL_DISTANCES_BITS</name>
+        <initializer>(<ref refid="xz__lzma2_8h_1aa61c0222da66043346632577d364896c" kindref="member">DIST_MODEL_END</ref> / 2)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="183" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="183" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a638ba3ec1c265efcd7bb1812534186f6" prot="public" static="no">
+        <name>FULL_DISTANCES</name>
+        <initializer>(1 &lt;&lt; <ref refid="xz__lzma2_8h_1a02121326061ce76c4f1f2119f90bcd39" kindref="member">FULL_DISTANCES_BITS</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="184" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="184" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a2ae9aed5395d2113810e0c5067064605" prot="public" static="no">
+        <name>ALIGN_BITS</name>
+        <initializer>4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="190" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="190" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a65d1ea18e1cbfa27d9d1952f05e31e60" prot="public" static="no">
+        <name>ALIGN_SIZE</name>
+        <initializer>(1 &lt;&lt; <ref refid="xz__lzma2_8h_1a2ae9aed5395d2113810e0c5067064605" kindref="member">ALIGN_BITS</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="191" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="191" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a9acfa53ba535d32d76682f5d3e893c05" prot="public" static="no">
+        <name>ALIGN_MASK</name>
+        <initializer>(<ref refid="xz__lzma2_8h_1a65d1ea18e1cbfa27d9d1952f05e31e60" kindref="member">ALIGN_SIZE</ref> - 1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="192" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="192" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a700ff914933d3c5ce26979f15d6acd61" prot="public" static="no">
+        <name>PROBS_TOTAL</name>
+        <initializer>(1846 + <ref refid="xz__lzma2_8h_1aec4bc6b32a64f98d6ff9c04034a42cb9" kindref="member">LITERAL_CODERS_MAX</ref> * <ref refid="xz__lzma2_8h_1a10b5f469b05969cb31c55a66e0de8803" kindref="member">LITERAL_CODER_SIZE</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="195" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="195" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xz__lzma2_8h_1a28973becc878febad71571123f7df2c9" prot="public" static="no">
+        <name>REPS</name>
+        <initializer>4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="202" column="9" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" prot="public" static="no" strong="no">
+        <type></type>
+        <name>lzma_state</name>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa329acd23c8dc5f34d0c0e53af15085fd" prot="public">
+          <name>STATE_LIT_LIT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa115b1e2b360e158cb7d3c631ccede599" prot="public">
+          <name>STATE_MATCH_LIT_LIT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffab6fc76816462abc0d32a67b6425096a0" prot="public">
+          <name>STATE_REP_LIT_LIT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffafc65cec4ca318674887819a5793e08f9" prot="public">
+          <name>STATE_SHORTREP_LIT_LIT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffaee2138fc0ec5c0ec4a53b242abe42d94" prot="public">
+          <name>STATE_MATCH_LIT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffad1f20f62503a5d344f330de13e5058fd" prot="public">
+          <name>STATE_REP_LIT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa87d1a021319ca028b0f12a314bf6f5be" prot="public">
+          <name>STATE_SHORTREP_LIT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffac2f5a351c6ef702f8e437f2d09560901" prot="public">
+          <name>STATE_LIT_MATCH</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa46fc414004067bfe9815d59830ea6899" prot="public">
+          <name>STATE_LIT_LONGREP</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa94e39eb15020a995adf7c0ac88da66ca" prot="public">
+          <name>STATE_LIT_SHORTREP</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa283c69c3b97f4e19d223a8788da4481b" prot="public">
+          <name>STATE_NONLIT_MATCH</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa8e0ac7814bb7d3d71fc2751cd9837f4f" prot="public">
+          <name>STATE_NONLIT_REP</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="42" column="16" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="42" bodyend="55"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="xz__lzma2_8h_1a174cabaa1b58f162409f077cfa915fbd" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void lzma_state_literal</definition>
+        <argsstring>(enum lzma_state *state)</argsstring>
+        <name>lzma_state_literal</name>
+        <param>
+          <type>enum <ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" kindref="member">lzma_state</ref> *</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="64" column="20" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="64" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="xz__lzma2_8h_1a48cf7241fd1b4f5975a34f03a7dd901c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void lzma_state_match</definition>
+        <argsstring>(enum lzma_state *state)</argsstring>
+        <name>lzma_state_match</name>
+        <param>
+          <type>enum <ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" kindref="member">lzma_state</ref> *</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="75" column="20" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="75" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="xz__lzma2_8h_1abb08aed1c03c7026e9de25a8536841a8" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void lzma_state_long_rep</definition>
+        <argsstring>(enum lzma_state *state)</argsstring>
+        <name>lzma_state_long_rep</name>
+        <param>
+          <type>enum <ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" kindref="member">lzma_state</ref> *</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="81" column="20" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="81" bodyend="84"/>
+      </memberdef>
+      <memberdef kind="function" id="xz__lzma2_8h_1ab5a010057d815e5bdc53417d7570819b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void lzma_state_short_rep</definition>
+        <argsstring>(enum lzma_state *state)</argsstring>
+        <name>lzma_state_short_rep</name>
+        <param>
+          <type>enum <ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" kindref="member">lzma_state</ref> *</type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="87" column="20" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="87" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="xz__lzma2_8h_1a04908c911b7d6e27084458b7830b7c45" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool lzma_state_is_literal</definition>
+        <argsstring>(enum lzma_state state)</argsstring>
+        <name>lzma_state_is_literal</name>
+        <param>
+          <type>enum <ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" kindref="member">lzma_state</ref></type>
+          <declname>state</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="93" column="20" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="93" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="xz__lzma2_8h_1ae2b4a15f65406c268c9b2f0023d0b6b4" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>static uint32_t lzma_get_dist_state</definition>
+        <argsstring>(uint32_t len)</argsstring>
+        <name>lzma_get_dist_state</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" line="147" column="24" bodyfile="components/lisa_evs/lisa_evs/xz/xz_lzma2.h" bodystart="147" bodyend="151"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>LZMA2<sp/>definitions</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/>Authors:<sp/>Lasse<sp/>Collin<sp/>&lt;lasse.collin@tukaani.org&gt;</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Igor<sp/>Pavlov<sp/>&lt;http://7-zip.org/&gt;</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/>This<sp/>file<sp/>has<sp/>been<sp/>put<sp/>into<sp/>the<sp/>public<sp/>domain.</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>You<sp/>can<sp/>do<sp/>whatever<sp/>you<sp/>want<sp/>with<sp/>this<sp/>file.</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>XZ_LZMA2_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>XZ_LZMA2_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Range<sp/>coder<sp/>constants<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="xz__lzma2_8h_1a41c53be1dc32cfb1a4d53b141a60815c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>RC_SHIFT_BITS<sp/>8</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="xz__lzma2_8h_1a1a1ca7b414fb34f9886d03df2a3bdc81" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>RC_TOP_BITS<sp/>24</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="xz__lzma2_8h_1a43771f3c7667e9d8a2bba4f0f0c35a0d" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>RC_TOP_VALUE<sp/>(1<sp/>&lt;&lt;<sp/>RC_TOP_BITS)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="xz__lzma2_8h_1a38bbe381d456abee5209c427f2625586" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>RC_BIT_MODEL_TOTAL_BITS<sp/>11</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="xz__lzma2_8h_1aeafdaaf760f1363a9cd15f25b9679b27" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>RC_BIT_MODEL_TOTAL<sp/>(1<sp/>&lt;&lt;<sp/>RC_BIT_MODEL_TOTAL_BITS)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="xz__lzma2_8h_1a411055e99baf222f4ba1d3ad8c2a84cc" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>RC_MOVE_BITS<sp/>5</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>Maximum<sp/>number<sp/>of<sp/>position<sp/>states.<sp/>A<sp/>position<sp/>state<sp/>is<sp/>the<sp/>lowest<sp/>pb</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>number<sp/>of<sp/>bits<sp/>of<sp/>the<sp/>current<sp/>uncompressed<sp/>offset.<sp/>In<sp/>some<sp/>places<sp/>there</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>are<sp/>different<sp/>sets<sp/>of<sp/>probabilities<sp/>for<sp/>different<sp/>position<sp/>states.</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="xz__lzma2_8h_1a745eda4922193007c4b894dd75330549" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>POS_STATES_MAX<sp/>(1<sp/>&lt;&lt;<sp/>4)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>This<sp/>enum<sp/>is<sp/>used<sp/>to<sp/>track<sp/>which<sp/>LZMA<sp/>symbols<sp/>have<sp/>occurred<sp/>most<sp/>recently</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*<sp/>and<sp/>in<sp/>which<sp/>order.<sp/>This<sp/>information<sp/>is<sp/>used<sp/>to<sp/>predict<sp/>the<sp/>next<sp/>symbol.</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*<sp/>Symbols:</highlight></codeline>
+<codeline lineno="34"><highlight class="comment"><sp/>*<sp/><sp/>-<sp/>Literal:<sp/>One<sp/>8-bit<sp/>byte</highlight></codeline>
+<codeline lineno="35"><highlight class="comment"><sp/>*<sp/><sp/>-<sp/>Match:<sp/>Repeat<sp/>a<sp/>chunk<sp/>of<sp/>data<sp/>at<sp/>some<sp/>distance</highlight></codeline>
+<codeline lineno="36"><highlight class="comment"><sp/>*<sp/><sp/>-<sp/>Long<sp/>repeat:<sp/>Multi-byte<sp/>match<sp/>at<sp/>a<sp/>recently<sp/>seen<sp/>distance</highlight></codeline>
+<codeline lineno="37"><highlight class="comment"><sp/>*<sp/><sp/>-<sp/>Short<sp/>repeat:<sp/>One-byte<sp/>repeat<sp/>at<sp/>a<sp/>recently<sp/>seen<sp/>distance</highlight></codeline>
+<codeline lineno="38"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="39"><highlight class="comment"><sp/>*<sp/>The<sp/>symbol<sp/>names<sp/>are<sp/>in<sp/>from<sp/>STATE_oldest_older_previous.<sp/>REP<sp/>means</highlight></codeline>
+<codeline lineno="40"><highlight class="comment"><sp/>*<sp/>either<sp/>short<sp/>or<sp/>long<sp/>repeated<sp/>match,<sp/>and<sp/>NONLIT<sp/>means<sp/>any<sp/>non-literal.</highlight></codeline>
+<codeline lineno="41"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" kindref="member">lzma_state</ref><sp/>{</highlight></codeline>
+<codeline lineno="43" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa329acd23c8dc5f34d0c0e53af15085fd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa329acd23c8dc5f34d0c0e53af15085fd" kindref="member">STATE_LIT_LIT</ref>,</highlight></codeline>
+<codeline lineno="44" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa115b1e2b360e158cb7d3c631ccede599" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa115b1e2b360e158cb7d3c631ccede599" kindref="member">STATE_MATCH_LIT_LIT</ref>,</highlight></codeline>
+<codeline lineno="45" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffab6fc76816462abc0d32a67b6425096a0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffab6fc76816462abc0d32a67b6425096a0" kindref="member">STATE_REP_LIT_LIT</ref>,</highlight></codeline>
+<codeline lineno="46" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffafc65cec4ca318674887819a5793e08f9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffafc65cec4ca318674887819a5793e08f9" kindref="member">STATE_SHORTREP_LIT_LIT</ref>,</highlight></codeline>
+<codeline lineno="47" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffaee2138fc0ec5c0ec4a53b242abe42d94" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffaee2138fc0ec5c0ec4a53b242abe42d94" kindref="member">STATE_MATCH_LIT</ref>,</highlight></codeline>
+<codeline lineno="48" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffad1f20f62503a5d344f330de13e5058fd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffad1f20f62503a5d344f330de13e5058fd" kindref="member">STATE_REP_LIT</ref>,</highlight></codeline>
+<codeline lineno="49" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa87d1a021319ca028b0f12a314bf6f5be" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa87d1a021319ca028b0f12a314bf6f5be" kindref="member">STATE_SHORTREP_LIT</ref>,</highlight></codeline>
+<codeline lineno="50" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffac2f5a351c6ef702f8e437f2d09560901" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffac2f5a351c6ef702f8e437f2d09560901" kindref="member">STATE_LIT_MATCH</ref>,</highlight></codeline>
+<codeline lineno="51" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa46fc414004067bfe9815d59830ea6899" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa46fc414004067bfe9815d59830ea6899" kindref="member">STATE_LIT_LONGREP</ref>,</highlight></codeline>
+<codeline lineno="52" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa94e39eb15020a995adf7c0ac88da66ca" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa94e39eb15020a995adf7c0ac88da66ca" kindref="member">STATE_LIT_SHORTREP</ref>,</highlight></codeline>
+<codeline lineno="53" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa283c69c3b97f4e19d223a8788da4481b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa283c69c3b97f4e19d223a8788da4481b" kindref="member">STATE_NONLIT_MATCH</ref>,</highlight></codeline>
+<codeline lineno="54" refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa8e0ac7814bb7d3d71fc2751cd9837f4f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa8e0ac7814bb7d3d71fc2751cd9837f4f" kindref="member">STATE_NONLIT_REP</ref></highlight></codeline>
+<codeline lineno="55"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Total<sp/>number<sp/>of<sp/>states<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58" refid="xz__lzma2_8h_1ab09b5cfbb756f1b30c59bf321716fd2e" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>STATES<sp/>12</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>The<sp/>lowest<sp/>7<sp/>states<sp/>indicate<sp/>that<sp/>the<sp/>previous<sp/>state<sp/>was<sp/>a<sp/>literal.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61" refid="xz__lzma2_8h_1ae303e2388293410797ababce2713a272" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LIT_STATES<sp/>7</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Indicate<sp/>that<sp/>the<sp/>latest<sp/>symbol<sp/>was<sp/>a<sp/>literal.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64" refid="xz__lzma2_8h_1a174cabaa1b58f162409f077cfa915fbd" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="xz__lzma2_8h_1a174cabaa1b58f162409f077cfa915fbd" kindref="member">lzma_state_literal</ref>(</highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" kindref="member">lzma_state</ref><sp/>*state)</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(*state<sp/>&lt;=<sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffafc65cec4ca318674887819a5793e08f9" kindref="member">STATE_SHORTREP_LIT_LIT</ref>)</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*state<sp/>=<sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa329acd23c8dc5f34d0c0e53af15085fd" kindref="member">STATE_LIT_LIT</ref>;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(*state<sp/>&lt;=<sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa94e39eb15020a995adf7c0ac88da66ca" kindref="member">STATE_LIT_SHORTREP</ref>)</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*state<sp/>-=<sp/>3;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*state<sp/>-=<sp/>6;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Indicate<sp/>that<sp/>the<sp/>latest<sp/>symbol<sp/>was<sp/>a<sp/>match.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75" refid="xz__lzma2_8h_1a48cf7241fd1b4f5975a34f03a7dd901c" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="xz__lzma2_8h_1a48cf7241fd1b4f5975a34f03a7dd901c" kindref="member">lzma_state_match</ref>(</highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" kindref="member">lzma_state</ref><sp/>*state)</highlight></codeline>
+<codeline lineno="76"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*state<sp/>=<sp/>*state<sp/>&lt;<sp/><ref refid="xz__lzma2_8h_1ae303e2388293410797ababce2713a272" kindref="member">LIT_STATES</ref><sp/>?<sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffac2f5a351c6ef702f8e437f2d09560901" kindref="member">STATE_LIT_MATCH</ref><sp/>:<sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa283c69c3b97f4e19d223a8788da4481b" kindref="member">STATE_NONLIT_MATCH</ref>;</highlight></codeline>
+<codeline lineno="78"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Indicate<sp/>that<sp/>the<sp/>latest<sp/>state<sp/>was<sp/>a<sp/>long<sp/>repeated<sp/>match.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81" refid="xz__lzma2_8h_1abb08aed1c03c7026e9de25a8536841a8" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="xz__lzma2_8h_1abb08aed1c03c7026e9de25a8536841a8" kindref="member">lzma_state_long_rep</ref>(</highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" kindref="member">lzma_state</ref><sp/>*state)</highlight></codeline>
+<codeline lineno="82"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*state<sp/>=<sp/>*state<sp/>&lt;<sp/><ref refid="xz__lzma2_8h_1ae303e2388293410797ababce2713a272" kindref="member">LIT_STATES</ref><sp/>?<sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa46fc414004067bfe9815d59830ea6899" kindref="member">STATE_LIT_LONGREP</ref><sp/>:<sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa8e0ac7814bb7d3d71fc2751cd9837f4f" kindref="member">STATE_NONLIT_REP</ref>;</highlight></codeline>
+<codeline lineno="84"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Indicate<sp/>that<sp/>the<sp/>latest<sp/>symbol<sp/>was<sp/>a<sp/>short<sp/>match.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87" refid="xz__lzma2_8h_1ab5a010057d815e5bdc53417d7570819b" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="xz__lzma2_8h_1ab5a010057d815e5bdc53417d7570819b" kindref="member">lzma_state_short_rep</ref>(</highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" kindref="member">lzma_state</ref><sp/>*state)</highlight></codeline>
+<codeline lineno="88"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*state<sp/>=<sp/>*state<sp/>&lt;<sp/><ref refid="xz__lzma2_8h_1ae303e2388293410797ababce2713a272" kindref="member">LIT_STATES</ref><sp/>?<sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa94e39eb15020a995adf7c0ac88da66ca" kindref="member">STATE_LIT_SHORTREP</ref><sp/>:<sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ffa8e0ac7814bb7d3d71fc2751cd9837f4f" kindref="member">STATE_NONLIT_REP</ref>;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Test<sp/>if<sp/>the<sp/>previous<sp/>symbol<sp/>was<sp/>a<sp/>literal.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="93" refid="xz__lzma2_8h_1a04908c911b7d6e27084458b7830b7c45" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="xz__lzma2_8h_1a04908c911b7d6e27084458b7830b7c45" kindref="member">lzma_state_is_literal</ref>(</highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="xz__lzma2_8h_1a66d27020bb36ece5831c0515c2c1c7ff" kindref="member">lzma_state</ref><sp/>state)</highlight></codeline>
+<codeline lineno="94"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>state<sp/>&lt;<sp/><ref refid="xz__lzma2_8h_1ae303e2388293410797ababce2713a272" kindref="member">LIT_STATES</ref>;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Each<sp/>literal<sp/>coder<sp/>is<sp/>divided<sp/>in<sp/>three<sp/>sections:</highlight></codeline>
+<codeline lineno="99"><highlight class="comment"><sp/>*<sp/><sp/><sp/>-<sp/>0x001-0x0FF:<sp/>Without<sp/>match<sp/>byte</highlight></codeline>
+<codeline lineno="100"><highlight class="comment"><sp/>*<sp/><sp/><sp/>-<sp/>0x101-0x1FF:<sp/>With<sp/>match<sp/>byte;<sp/>match<sp/>bit<sp/>is<sp/>0</highlight></codeline>
+<codeline lineno="101"><highlight class="comment"><sp/>*<sp/><sp/><sp/>-<sp/>0x201-0x2FF:<sp/>With<sp/>match<sp/>byte;<sp/>match<sp/>bit<sp/>is<sp/>1</highlight></codeline>
+<codeline lineno="102"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="103"><highlight class="comment"><sp/>*<sp/>Match<sp/>byte<sp/>is<sp/>used<sp/>when<sp/>the<sp/>previous<sp/>LZMA<sp/>symbol<sp/>was<sp/>something<sp/>else<sp/>than</highlight></codeline>
+<codeline lineno="104"><highlight class="comment"><sp/>*<sp/>a<sp/>literal<sp/>(that<sp/>is,<sp/>it<sp/>was<sp/>some<sp/>kind<sp/>of<sp/>match).</highlight></codeline>
+<codeline lineno="105"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106" refid="xz__lzma2_8h_1a10b5f469b05969cb31c55a66e0de8803" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LITERAL_CODER_SIZE<sp/>0x300</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Maximum<sp/>number<sp/>of<sp/>literal<sp/>coders<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="109" refid="xz__lzma2_8h_1aec4bc6b32a64f98d6ff9c04034a42cb9" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LITERAL_CODERS_MAX<sp/>(1<sp/>&lt;&lt;<sp/>4)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Minimum<sp/>length<sp/>of<sp/>a<sp/>match<sp/>is<sp/>two<sp/>bytes.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="112" refid="xz__lzma2_8h_1a0446368a60f0eed3d573bb60c115fe36" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MATCH_LEN_MIN<sp/>2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Match<sp/>length<sp/>is<sp/>encoded<sp/>with<sp/>4,<sp/>5,<sp/>or<sp/>10<sp/>bits.</highlight></codeline>
+<codeline lineno="115"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="116"><highlight class="comment"><sp/>*<sp/>Length<sp/><sp/><sp/>Bits</highlight></codeline>
+<codeline lineno="117"><highlight class="comment"><sp/>*<sp/><sp/>2-9<sp/><sp/><sp/><sp/><sp/><sp/>4<sp/>=<sp/>Choice=0<sp/>+<sp/>3<sp/>bits</highlight></codeline>
+<codeline lineno="118"><highlight class="comment"><sp/>*<sp/>10-17<sp/><sp/><sp/><sp/><sp/>5<sp/>=<sp/>Choice=1<sp/>+<sp/>Choice2=0<sp/>+<sp/>3<sp/>bits</highlight></codeline>
+<codeline lineno="119"><highlight class="comment"><sp/>*<sp/>18-273<sp/><sp/><sp/>10<sp/>=<sp/>Choice=1<sp/>+<sp/>Choice2=1<sp/>+<sp/>8<sp/>bits</highlight></codeline>
+<codeline lineno="120"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="121" refid="xz__lzma2_8h_1ab1cd94a55a8eb66c6e40dd0c18f9840d" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LEN_LOW_BITS<sp/>3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="122" refid="xz__lzma2_8h_1a090242ace12ca4570533bb3188d940ae" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LEN_LOW_SYMBOLS<sp/>(1<sp/>&lt;&lt;<sp/>LEN_LOW_BITS)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="123" refid="xz__lzma2_8h_1a643cc8be6c5192ff525b14194327bd79" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LEN_MID_BITS<sp/>3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="124" refid="xz__lzma2_8h_1a41b4c58d4c4c3bfe41a7b73329e581d0" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LEN_MID_SYMBOLS<sp/>(1<sp/>&lt;&lt;<sp/>LEN_MID_BITS)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="125" refid="xz__lzma2_8h_1ae09b9993a1717f3f867dc50e8f07665a" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LEN_HIGH_BITS<sp/>8</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="126" refid="xz__lzma2_8h_1aaae9f1f1f03f4a686f03d127d8df4b83" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LEN_HIGH_SYMBOLS<sp/>(1<sp/>&lt;&lt;<sp/>LEN_HIGH_BITS)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="127" refid="xz__lzma2_8h_1a07c07c3a78ddd32b8688a98be11fcb3d" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LEN_SYMBOLS<sp/>(LEN_LOW_SYMBOLS<sp/>+<sp/>LEN_MID_SYMBOLS<sp/>+<sp/>LEN_HIGH_SYMBOLS)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="130"><highlight class="comment"><sp/>*<sp/>Maximum<sp/>length<sp/>of<sp/>a<sp/>match<sp/>is<sp/>273<sp/>which<sp/>is<sp/>a<sp/>result<sp/>of<sp/>the<sp/>encoding</highlight></codeline>
+<codeline lineno="131"><highlight class="comment"><sp/>*<sp/>described<sp/>above.</highlight></codeline>
+<codeline lineno="132"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="133" refid="xz__lzma2_8h_1a035b46ae64c71e0a6a2cbadb2919e95c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MATCH_LEN_MAX<sp/>(MATCH_LEN_MIN<sp/>+<sp/>LEN_SYMBOLS<sp/>-<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="136"><highlight class="comment"><sp/>*<sp/>Different<sp/>sets<sp/>of<sp/>probabilities<sp/>are<sp/>used<sp/>for<sp/>match<sp/>distances<sp/>that<sp/>have</highlight></codeline>
+<codeline lineno="137"><highlight class="comment"><sp/>*<sp/>very<sp/>short<sp/>match<sp/>length:<sp/>Lengths<sp/>of<sp/>2,<sp/>3,<sp/>and<sp/>4<sp/>bytes<sp/>have<sp/>a<sp/>separate</highlight></codeline>
+<codeline lineno="138"><highlight class="comment"><sp/>*<sp/>set<sp/>of<sp/>probabilities<sp/>for<sp/>each<sp/>length.<sp/>The<sp/>matches<sp/>with<sp/>longer<sp/>length</highlight></codeline>
+<codeline lineno="139"><highlight class="comment"><sp/>*<sp/>use<sp/>a<sp/>shared<sp/>set<sp/>of<sp/>probabilities.</highlight></codeline>
+<codeline lineno="140"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="141" refid="xz__lzma2_8h_1a3afda544104deb6878935b33cb3fb027" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIST_STATES<sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="144"><highlight class="comment"><sp/>*<sp/>Get<sp/>the<sp/>index<sp/>of<sp/>the<sp/>appropriate<sp/>probability<sp/>array<sp/>for<sp/>decoding</highlight></codeline>
+<codeline lineno="145"><highlight class="comment"><sp/>*<sp/>the<sp/>distance<sp/>slot.</highlight></codeline>
+<codeline lineno="146"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147" refid="xz__lzma2_8h_1ae2b4a15f65406c268c9b2f0023d0b6b4" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/>uint32_t<sp/><ref refid="xz__lzma2_8h_1ae2b4a15f65406c268c9b2f0023d0b6b4" kindref="member">lzma_get_dist_state</ref>(uint32_t<sp/>len)</highlight></codeline>
+<codeline lineno="148"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>len<sp/>&lt;<sp/><ref refid="xz__lzma2_8h_1a3afda544104deb6878935b33cb3fb027" kindref="member">DIST_STATES</ref><sp/>+<sp/><ref refid="xz__lzma2_8h_1a0446368a60f0eed3d573bb60c115fe36" kindref="member">MATCH_LEN_MIN</ref></highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>?<sp/>len<sp/>-<sp/><ref refid="xz__lzma2_8h_1a0446368a60f0eed3d573bb60c115fe36" kindref="member">MATCH_LEN_MIN</ref><sp/>:<sp/><ref refid="xz__lzma2_8h_1a3afda544104deb6878935b33cb3fb027" kindref="member">DIST_STATES</ref><sp/>-<sp/>1;</highlight></codeline>
+<codeline lineno="151"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="154"><highlight class="comment"><sp/>*<sp/>The<sp/>highest<sp/>two<sp/>bits<sp/>of<sp/>a<sp/>32-bit<sp/>match<sp/>distance<sp/>are<sp/>encoded<sp/>using<sp/>six<sp/>bits.</highlight></codeline>
+<codeline lineno="155"><highlight class="comment"><sp/>*<sp/>This<sp/>six-bit<sp/>value<sp/>is<sp/>called<sp/>a<sp/>distance<sp/>slot.<sp/>This<sp/>way<sp/>encoding<sp/>a<sp/>32-bit</highlight></codeline>
+<codeline lineno="156"><highlight class="comment"><sp/>*<sp/>value<sp/>takes<sp/>6-36<sp/>bits,<sp/>larger<sp/>values<sp/>taking<sp/>more<sp/>bits.</highlight></codeline>
+<codeline lineno="157"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="158" refid="xz__lzma2_8h_1a36b6c4eaec443dc813e12e1aaadfb97c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIST_SLOT_BITS<sp/>6</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="159" refid="xz__lzma2_8h_1a903523e973d201db2ab82a5284b0b40f" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIST_SLOTS<sp/>(1<sp/>&lt;&lt;<sp/>DIST_SLOT_BITS)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Match<sp/>distances<sp/>up<sp/>to<sp/>127<sp/>are<sp/>fully<sp/>encoded<sp/>using<sp/>probabilities.<sp/>Since</highlight></codeline>
+<codeline lineno="162"><highlight class="comment"><sp/>*<sp/>the<sp/>highest<sp/>two<sp/>bits<sp/>(distance<sp/>slot)<sp/>are<sp/>always<sp/>encoded<sp/>using<sp/>six<sp/>bits,</highlight></codeline>
+<codeline lineno="163"><highlight class="comment"><sp/>*<sp/>the<sp/>distances<sp/>0-3<sp/>don&apos;t<sp/>need<sp/>any<sp/>additional<sp/>bits<sp/>to<sp/>encode,<sp/>since<sp/>the</highlight></codeline>
+<codeline lineno="164"><highlight class="comment"><sp/>*<sp/>distance<sp/>slot<sp/>itself<sp/>is<sp/>the<sp/>same<sp/>as<sp/>the<sp/>actual<sp/>distance.<sp/>DIST_MODEL_START</highlight></codeline>
+<codeline lineno="165"><highlight class="comment"><sp/>*<sp/>indicates<sp/>the<sp/>first<sp/>distance<sp/>slot<sp/>where<sp/>at<sp/>least<sp/>one<sp/>additional<sp/>bit<sp/>is</highlight></codeline>
+<codeline lineno="166"><highlight class="comment"><sp/>*<sp/>needed.</highlight></codeline>
+<codeline lineno="167"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="168" refid="xz__lzma2_8h_1ae5011f8df31787b3fab5dab429f1f7ff" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIST_MODEL_START<sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="171"><highlight class="comment"><sp/>*<sp/>Match<sp/>distances<sp/>greater<sp/>than<sp/>127<sp/>are<sp/>encoded<sp/>in<sp/>three<sp/>pieces:</highlight></codeline>
+<codeline lineno="172"><highlight class="comment"><sp/>*<sp/><sp/><sp/>-<sp/>distance<sp/>slot:<sp/>the<sp/>highest<sp/>two<sp/>bits</highlight></codeline>
+<codeline lineno="173"><highlight class="comment"><sp/>*<sp/><sp/><sp/>-<sp/>direct<sp/>bits:<sp/>2-26<sp/>bits<sp/>below<sp/>the<sp/>highest<sp/>two<sp/>bits</highlight></codeline>
+<codeline lineno="174"><highlight class="comment"><sp/>*<sp/><sp/><sp/>-<sp/>alignment<sp/>bits:<sp/>four<sp/>lowest<sp/>bits</highlight></codeline>
+<codeline lineno="175"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="176"><highlight class="comment"><sp/>*<sp/>Direct<sp/>bits<sp/>don&apos;t<sp/>use<sp/>any<sp/>probabilities.</highlight></codeline>
+<codeline lineno="177"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="178"><highlight class="comment"><sp/>*<sp/>The<sp/>distance<sp/>slot<sp/>value<sp/>of<sp/>14<sp/>is<sp/>for<sp/>distances<sp/>128-191.</highlight></codeline>
+<codeline lineno="179"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="180" refid="xz__lzma2_8h_1aa61c0222da66043346632577d364896c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIST_MODEL_END<sp/>14</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"></highlight></codeline>
+<codeline lineno="182"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Distance<sp/>slots<sp/>that<sp/>indicate<sp/>a<sp/>distance<sp/>&lt;=<sp/>127.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="183" refid="xz__lzma2_8h_1a02121326061ce76c4f1f2119f90bcd39" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>FULL_DISTANCES_BITS<sp/>(DIST_MODEL_END<sp/>/<sp/>2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="184" refid="xz__lzma2_8h_1a638ba3ec1c265efcd7bb1812534186f6" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>FULL_DISTANCES<sp/>(1<sp/>&lt;&lt;<sp/>FULL_DISTANCES_BITS)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"></highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="187"><highlight class="comment"><sp/>*<sp/>For<sp/>match<sp/>distances<sp/>greater<sp/>than<sp/>127,<sp/>only<sp/>the<sp/>highest<sp/>two<sp/>bits<sp/>and<sp/>the</highlight></codeline>
+<codeline lineno="188"><highlight class="comment"><sp/>*<sp/>lowest<sp/>four<sp/>bits<sp/>(alignment)<sp/>is<sp/>encoded<sp/>using<sp/>probabilities.</highlight></codeline>
+<codeline lineno="189"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="190" refid="xz__lzma2_8h_1a2ae9aed5395d2113810e0c5067064605" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ALIGN_BITS<sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="191" refid="xz__lzma2_8h_1a65d1ea18e1cbfa27d9d1952f05e31e60" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ALIGN_SIZE<sp/>(1<sp/>&lt;&lt;<sp/>ALIGN_BITS)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="192" refid="xz__lzma2_8h_1a9acfa53ba535d32d76682f5d3e893c05" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ALIGN_MASK<sp/>(ALIGN_SIZE<sp/>-<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"></highlight></codeline>
+<codeline lineno="194"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Total<sp/>number<sp/>of<sp/>all<sp/>probability<sp/>variables<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="195" refid="xz__lzma2_8h_1a700ff914933d3c5ce26979f15d6acd61" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PROBS_TOTAL<sp/>(1846<sp/>+<sp/>LITERAL_CODERS_MAX<sp/>*<sp/>LITERAL_CODER_SIZE)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="198"><highlight class="comment"><sp/>*<sp/>LZMA<sp/>remembers<sp/>the<sp/>four<sp/>most<sp/>recent<sp/>match<sp/>distances.<sp/>Reusing<sp/>these</highlight></codeline>
+<codeline lineno="199"><highlight class="comment"><sp/>*<sp/>distances<sp/>tends<sp/>to<sp/>take<sp/>less<sp/>space<sp/>than<sp/>re-encoding<sp/>the<sp/>actual</highlight></codeline>
+<codeline lineno="200"><highlight class="comment"><sp/>*<sp/>distance<sp/>value.</highlight></codeline>
+<codeline lineno="201"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="202" refid="xz__lzma2_8h_1a28973becc878febad71571123f7df2c9" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REPS<sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="203"><highlight class="normal"></highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs/xz/xz_lzma2.h"/>
+  </compounddef>
+</doxygen>

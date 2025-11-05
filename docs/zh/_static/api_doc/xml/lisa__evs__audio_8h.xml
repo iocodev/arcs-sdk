@@ -1,0 +1,233 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__evs__audio_8h" kind="file" language="C++">
+    <compoundname>lisa_evs_audio.h</compoundname>
+    <includedby refid="lisa__evs_8h" local="yes">components/lisa_evs/lisa_evs/include/lisa_evs.h</includedby>
+    <invincdepgraph>
+      <node id="3">
+        <label>components/lisa_evs/lisa_evs/lisa_evs.c</label>
+        <link refid="lisa__evs_8c"/>
+      </node>
+      <node id="6">
+        <label>components/lisa_evs/lisa_evs/proc/lisa_evs_proc.c</label>
+        <link refid="lisa__evs__proc_8c"/>
+      </node>
+      <node id="5">
+        <label>components/lisa_evs/lisa_evs/proc/lisa_evs_proc.h</label>
+        <link refid="lisa__evs__proc_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/include/lisa_evs_audio.h</label>
+        <link refid="lisa__evs__audio_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>components/lisa_evs/lisa_evs/lisa_evs_sync.c</label>
+        <link refid="lisa__evs__sync_8c"/>
+      </node>
+      <node id="7">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c</label>
+        <link refid="lisa__evs__ws_8c"/>
+      </node>
+      <node id="9">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+      <node id="8">
+        <label>components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</label>
+        <link refid="lisa__evs__rec_8c"/>
+      </node>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs/include/lisa_evs.h</label>
+        <link refid="lisa__evs_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structlisa__evs__playback__state__s" prot="public">lisa_evs_playback_state_s</innerclass>
+    <innerclass refid="structlisa__evs__play__info__s" prot="public">lisa_evs_play_info_s</innerclass>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2" prot="public" static="no" strong="no">
+        <type></type>
+        <name>lisa_evs_play_state_e</name>
+        <enumvalue id="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2ae4d6605f293a00c8d0291acf84f8159a" prot="public">
+          <name>LISA_EVS_PLAYSTATE_IDLE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2a3b293f08721d66f0b3f00c16972c2d68" prot="public">
+          <name>LISA_EVS_PLAYSTATE_PLAYING</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2ac04bd08508685af7584cc6bf8d0342a5" prot="public">
+          <name>LISA_EVS_PLAYSTATE_PAUSED</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2a052908455bd5ed3d37905c3f668e1388" prot="public">
+          <name>LISA_EVS_PLAYSTATE_STOPED</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2afa8afad55591b062883f8ebb708d2a19" prot="public">
+          <name>LISA_EVS_PLAYSTATE_FINISHED</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2a6e0f6a6624546360564e344c7a6a693a" prot="public">
+          <name>LISA_EVS_PLAYSTATE_ERROR</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>播放状态 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_audio.h" line="8" column="1" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs_audio.h" bodystart="7" bodyend="15"/>
+      </memberdef>
+      <memberdef kind="enum" id="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89f" prot="public" static="no" strong="no">
+        <type></type>
+        <name>lisa_evs_play_res_type_e</name>
+        <enumvalue id="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89faeb75cb5d9d0eed557a2b3060ba334ed9" prot="public">
+          <name>LISA_EVS_RES_TTS</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89fa7f29c4f36ae2a17d0caa1b7c971c3e6b" prot="public">
+          <name>LISA_EVS_RES_PLAYBACK</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89fa0921b83d4d5724ffe52d418053b0ee52" prot="public">
+          <name>LISA_EVS_RES_RING</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>资源类型 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_audio.h" line="21" column="1" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs_audio.h" bodystart="20" bodyend="25"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="lisa__evs__audio_8h_1a4415d90dc975983b65f6e7270a4be386" prot="public" static="no">
+        <type>struct <ref refid="structlisa__evs__playback__state__s" kindref="compound">lisa_evs_playback_state_s</ref></type>
+        <definition>typedef struct lisa_evs_playback_state_s lisa_evs_playback_state_t</definition>
+        <argsstring></argsstring>
+        <name>lisa_evs_playback_state_t</name>
+        <briefdescription>
+<para>播放模块信息 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_audio.h" line="36" column="27"/>
+      </memberdef>
+      <memberdef kind="typedef" id="lisa__evs__audio_8h_1ab15c8167d6d608fe80c6f0919ef193c3" prot="public" static="no">
+        <type>struct <ref refid="structlisa__evs__play__info__s" kindref="compound">lisa_evs_play_info_s</ref></type>
+        <definition>typedef struct lisa_evs_play_info_s lisa_evs_play_info_t</definition>
+        <argsstring></argsstring>
+        <name>lisa_evs_play_info_t</name>
+        <briefdescription>
+<para>上传iFLYOS的播放相关信息 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_audio.h" line="53" column="22"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LISA_EVS_SDK_AUDIO_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_EVS_SDK_AUDIO_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2" refkind="member"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="9" refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2ae4d6605f293a00c8d0291acf84f8159a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2ae4d6605f293a00c8d0291acf84f8159a" kindref="member">LISA_EVS_PLAYSTATE_IDLE</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="10" refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2a3b293f08721d66f0b3f00c16972c2d68" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2a3b293f08721d66f0b3f00c16972c2d68" kindref="member">LISA_EVS_PLAYSTATE_PLAYING</ref>,</highlight></codeline>
+<codeline lineno="11" refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2ac04bd08508685af7584cc6bf8d0342a5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2ac04bd08508685af7584cc6bf8d0342a5" kindref="member">LISA_EVS_PLAYSTATE_PAUSED</ref>,</highlight></codeline>
+<codeline lineno="12" refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2a052908455bd5ed3d37905c3f668e1388" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2a052908455bd5ed3d37905c3f668e1388" kindref="member">LISA_EVS_PLAYSTATE_STOPED</ref>,</highlight></codeline>
+<codeline lineno="13" refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2afa8afad55591b062883f8ebb708d2a19" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2afa8afad55591b062883f8ebb708d2a19" kindref="member">LISA_EVS_PLAYSTATE_FINISHED</ref>,</highlight></codeline>
+<codeline lineno="14" refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2a6e0f6a6624546360564e344c7a6a693a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2a6e0f6a6624546360564e344c7a6a693a" kindref="member">LISA_EVS_PLAYSTATE_ERROR</ref></highlight></codeline>
+<codeline lineno="15"><highlight class="normal">}<sp/><ref refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2" kindref="member">lisa_evs_play_state_e</ref>;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89f" refkind="member"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="22" refid="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89faeb75cb5d9d0eed557a2b3060ba334ed9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89faeb75cb5d9d0eed557a2b3060ba334ed9" kindref="member">LISA_EVS_RES_TTS</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="23" refid="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89fa7f29c4f36ae2a17d0caa1b7c971c3e6b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89fa7f29c4f36ae2a17d0caa1b7c971c3e6b" kindref="member">LISA_EVS_RES_PLAYBACK</ref>,</highlight></codeline>
+<codeline lineno="24" refid="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89fa0921b83d4d5724ffe52d418053b0ee52" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89fa0921b83d4d5724ffe52d418053b0ee52" kindref="member">LISA_EVS_RES_RING</ref>,</highlight></codeline>
+<codeline lineno="25"><highlight class="normal">}<sp/><ref refid="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89f" kindref="member">lisa_evs_play_res_type_e</ref>;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30" refid="structlisa__evs__playback__state__s" refkind="compound"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlisa__evs__playback__state__s" kindref="compound">lisa_evs_playback_state_s</ref></highlight></codeline>
+<codeline lineno="31"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="32" refid="structlisa__evs__playback__state__s_1ad92c5710558a09eb1cf7001c0ac9c4e7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structlisa__evs__playback__state__s_1ad92c5710558a09eb1cf7001c0ac9c4e7" kindref="member">version</ref>[12];</highlight></codeline>
+<codeline lineno="33" refid="structlisa__evs__playback__state__s_1afdd6f92ced8c0679fc2b8afa17f77385" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structlisa__evs__playback__state__s_1afdd6f92ced8c0679fc2b8afa17f77385" kindref="member">resource_id</ref>[65];</highlight></codeline>
+<codeline lineno="34" refid="structlisa__evs__playback__state__s_1a64cc19a0b0772679c3dfcf1a3e78dc84" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2" kindref="member">lisa_evs_play_state_e</ref><sp/><ref refid="structlisa__evs__playback__state__s_1a64cc19a0b0772679c3dfcf1a3e78dc84" kindref="member">state</ref>;</highlight></codeline>
+<codeline lineno="35" refid="structlisa__evs__playback__state__s_1a9ff8c69d95ef9e69f1d71b2f9a1eed7d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__playback__state__s_1a9ff8c69d95ef9e69f1d71b2f9a1eed7d" kindref="member">offset</ref>;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal">}<sp/><ref refid="lisa__evs__audio_8h_1a4415d90dc975983b65f6e7270a4be386" kindref="member">lisa_evs_playback_state_t</ref>;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41" refid="structlisa__evs__play__info__s" refkind="compound"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlisa__evs__play__info__s" kindref="compound">lisa_evs_play_info_s</ref></highlight></codeline>
+<codeline lineno="42"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="44" refid="structlisa__evs__play__info__s_1a6b2ec8d999e201df3a73b85b63c6ee30" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1a336f3fe79c994be951fee27556c5a89f" kindref="member">lisa_evs_play_res_type_e</ref><sp/><ref refid="structlisa__evs__play__info__s_1a6b2ec8d999e201df3a73b85b63c6ee30" kindref="member">type</ref>;</highlight></codeline>
+<codeline lineno="46" refid="structlisa__evs__play__info__s_1a057ffbbcba991e0ce0485ba9d9760297" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__audio_8h_1af3317aa79ae7c13edb4a8222fdddcdf2" kindref="member">lisa_evs_play_state_e</ref><sp/><ref refid="structlisa__evs__play__info__s_1a057ffbbcba991e0ce0485ba9d9760297" kindref="member">state</ref>;</highlight></codeline>
+<codeline lineno="48" refid="structlisa__evs__play__info__s_1ad0cae493536bae6601560bc6ea0cda80" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*<ref refid="structlisa__evs__play__info__s_1ad0cae493536bae6601560bc6ea0cda80" kindref="member">resource_id</ref>;</highlight></codeline>
+<codeline lineno="50" refid="structlisa__evs__play__info__s_1a2854354d57ffd149fdb8b9e152122698" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__play__info__s_1a2854354d57ffd149fdb8b9e152122698" kindref="member">offset</ref>;</highlight></codeline>
+<codeline lineno="52" refid="structlisa__evs__play__info__s_1a9cb865414e0ab8b8eb83b5c0170cf3bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*<ref refid="structlisa__evs__play__info__s_1a9cb865414e0ab8b8eb83b5c0170cf3bd" kindref="member">failure_code</ref>;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal">}<sp/><ref refid="lisa__evs__audio_8h_1ab15c8167d6d608fe80c6f0919ef193c3" kindref="member">lisa_evs_play_info_t</ref>;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//<sp/>LISA_EVS_SDK_AUDIO_H</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs/include/lisa_evs_audio.h"/>
+  </compounddef>
+</doxygen>

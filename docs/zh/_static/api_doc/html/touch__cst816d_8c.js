@@ -1,0 +1,25 @@
+var touch__cst816d_8c =
+[
+    [ "CST816D_TOUCH_UP", "touch__cst816d_8c.html#aec8b01a2075f2e6c56152a42354eab12", null ],
+    [ "delay_ms", "touch__cst816d_8c.html#ae36aca5baf9b6b7d74992aef00686d67", null ],
+    [ "IIC0_SLAVE_ADDRESS", "touch__cst816d_8c.html#a456f8fd148ce2be6f88316b944ecbd47", null ],
+    [ "cst816d_check_chipid", "touch__cst816d_8c.html#a19a6aa304f6f1abafc483bc72b9a120b", null ],
+    [ "cst816d_gpio_int_cb", "touch__cst816d_8c.html#a89cd13efdbe699de407b1e1a01c97352", null ],
+    [ "cst816d_i2c_cb", "touch__cst816d_8c.html#ac160dfcb87cc5b7bfa1b4c32b6714bee", null ],
+    [ "cst816d_read_coordinates", "touch__cst816d_8c.html#a83b91b3025f0ebde9e1531f8e9f166a5", null ],
+    [ "cst816d_set_enable", "touch__cst816d_8c.html#a26d5f7731dcb0cf603687e3e640460e7", null ],
+    [ "cst816d_set_int_callback", "touch__cst816d_8c.html#a792177039ae658f8f3ebce5490955291", null ],
+    [ "cst816d_set_inverted_x", "touch__cst816d_8c.html#a55a393dc26d31f04f15053ffe00dca5c", null ],
+    [ "cst816d_set_inverted_y", "touch__cst816d_8c.html#a60749631879793c429829d6ef15b34ac", null ],
+    [ "cst816d_set_swap_xy", "touch__cst816d_8c.html#a150684305b568789885af441cb22a1e7", null ],
+    [ "cst816d_touch_init", "touch__cst816d_8c.html#adb5ef916a6df17cfccf48cfdf356ce9b", null ],
+    [ "callback", "touch__cst816d_8c.html#abda0f37dcac959823ce934ab3326e329", null ],
+    [ "cst816d_driver_api", "touch__cst816d_8c.html#a7670a70ed5d994e64470bf670716cb4f", null ],
+    [ "gGpioADev", "touch__cst816d_8c.html#a0c810758857467b261c0d329c4c6fc42", null ],
+    [ "gGpioBDev", "touch__cst816d_8c.html#a459cb5985ebad769253bbfbd0b3d3f6b", null ],
+    [ "gI2CDev", "touch__cst816d_8c.html#ad112d0cf9aa1aacc86c6523660812416", null ],
+    [ "I2C_M_Event", "touch__cst816d_8c.html#ad4bb9e57810c8cd8004a3ee97544e62f", null ],
+    [ "initialized", "touch__cst816d_8c.html#aedeffc7d23da25d52b9a50045189fe2b", null ],
+    [ "touch_cst816d", "touch__cst816d_8c.html#a64cff1f2bebaee0e7540191560cf8ebb", null ],
+    [ "touch_int_pin", "touch__cst816d_8c.html#ae62217d9275d483dd15d497ea3ad2b1e", null ]
+];

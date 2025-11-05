@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__kv__utils_8h" kind="file" language="C++">
+    <compoundname>lisa_kv_utils.h</compoundname>
+    <includes local="yes">sysheap.h</includes>
+    <includedby refid="ef_2lisa__kv_8c" local="yes">components/lisa_porting/kv/ef/lisa_kv.c</includedby>
+    <includedby refid="fs_2lisa__kv_8c" local="yes">components/lisa_porting/kv/fs/lisa_kv.c</includedby>
+    <incdepgraph>
+      <node id="2">
+        <label>sysheap.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/kv/priv/lisa_kv_utils.h</label>
+        <link refid="lisa__kv__utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/lisa_porting/kv/ef/lisa_kv.c</label>
+        <link refid="ef_2lisa__kv_8c"/>
+      </node>
+      <node id="3">
+        <label>components/lisa_porting/kv/fs/lisa_kv.c</label>
+        <link refid="fs_2lisa__kv_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/kv/priv/lisa_kv_utils.h</label>
+        <link refid="lisa__kv__utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lisa__kv__utils_8h_1a000dd19b89804cc14c28de302a00a248" prot="public" static="no">
+        <name>LISA_KV_MALLOC</name>
+        <param><defname>size</defname></param>
+        <initializer>exram_malloc(4, <ref refid="server_2disk__mem__urpc_8c_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/priv/lisa_kv_utils.h" line="6" column="9" bodyfile="components/lisa_porting/kv/priv/lisa_kv_utils.h" bodystart="6" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" prot="public" static="no">
+        <name>LISA_KV_FREE</name>
+        <param><defname>ptr</defname></param>
+        <initializer>exram_free(ptr)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/priv/lisa_kv_utils.h" line="7" column="9" bodyfile="components/lisa_porting/kv/priv/lisa_kv_utils.h" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LISA_KV_UTILS_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_KV_UTILS_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;sysheap.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6" refid="lisa__kv__utils_8h_1a000dd19b89804cc14c28de302a00a248" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_KV_MALLOC(size)<sp/>exram_malloc(4,<sp/>size)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_KV_FREE(ptr)<sp/>exram_free(ptr)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_porting/kv/priv/lisa_kv_utils.h"/>
+  </compounddef>
+</doxygen>

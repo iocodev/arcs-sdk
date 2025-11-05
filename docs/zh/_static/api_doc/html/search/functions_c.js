@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['ocr_5fmessage_5fcb_6620',['ocr_message_cb',['../algo__lsf__client_8c.html#aa0a5f70a03c1d6a3bf66e8894c0438b1',1,'algo_lsf_client.c']]],
+  ['opendir_6621',['opendir',['../dirent_8c.html#a1632d8c06c14f295c6d9407b7fec67af',1,'opendir(const char *name):&#160;dirent.c'],['../dirent_8h.html#a1632d8c06c14f295c6d9407b7fec67af',1,'opendir(const char *name):&#160;dirent.c'],['../dirent__empty_8c.html#a1632d8c06c14f295c6d9407b7fec67af',1,'opendir(const char *name):&#160;dirent_empty.c']]],
+  ['ordinary_6622',['ordinary',['../regcomp_8c.html#a0f3fe3420aee4171c65cc22e1001d1dd',1,'regcomp.c']]],
+  ['os_5fmem_5falloc_6623',['os_mem_alloc',['../lis__algo_8h.html#ac6c29850e732b8594757e57351974771',1,'lis_algo.h']]],
+  ['os_5fmem_5fcalloc_6624',['os_mem_calloc',['../lis__algo_8h.html#af86f3e4bdd3a4d7e2842d04eaf0b898a',1,'lis_algo.h']]],
+  ['os_5fmem_5ffree_6625',['os_mem_free',['../lis__algo_8h.html#a599354a351511bd8005974a09d409b0a',1,'lis_algo.h']]],
+  ['os_5fmem_5frealloc_6626',['os_mem_realloc',['../lis__algo_8h.html#ada610116452731344f6a0da47f6dd78b',1,'lis_algo.h']]],
+  ['othercase_6627',['othercase',['../regcomp_8c.html#ad229d7831511757090aa9ae325742cf9',1,'regcomp.c']]],
+  ['output_6628',['output',['../playmp3_8c.html#ac3c330636663a22ed78be1f9c66b35dc',1,'playmp3.c']]],
+  ['ov2640_5fdetect_6629',['ov2640_detect',['../ov2640_8h.html#af33af74afe1da83a8d36131d3339e1e0',1,'ov2640_detect(int slv_addr, sensor_id_t *id):&#160;ov2640.c'],['../ov2640_8c.html#af33af74afe1da83a8d36131d3339e1e0',1,'ov2640_detect(int slv_addr, sensor_id_t *id):&#160;ov2640.c']]],
+  ['ov2640_5finit_6630',['ov2640_init',['../ov2640_8h.html#a30a063fa2d3c62d754ae84ad657c0ed9',1,'ov2640_init(sensor_t *sensor):&#160;ov2640.c'],['../ov2640_8c.html#a30a063fa2d3c62d754ae84ad657c0ed9',1,'ov2640_init(sensor_t *sensor):&#160;ov2640.c']]],
+  ['ov3660_5fdetect_6631',['ov3660_detect',['../ov3660_8h.html#a542fdf1b908125acb046e40e15eb3302',1,'ov3660_detect(int slv_addr, sensor_id_t *id):&#160;ov3660.c'],['../ov3660_8c.html#a542fdf1b908125acb046e40e15eb3302',1,'ov3660_detect(int slv_addr, sensor_id_t *id):&#160;ov3660.c']]],
+  ['ov3660_5finit_6632',['ov3660_init',['../ov3660_8h.html#a9db6e29838de426f364e2c8756e15faf',1,'ov3660_init(sensor_t *sensor):&#160;ov3660.c'],['../ov3660_8c.html#a9db6e29838de426f364e2c8756e15faf',1,'ov3660_init(sensor_t *sensor):&#160;ov3660.c']]],
+  ['ov5640_5fdetect_6633',['ov5640_detect',['../ov5640_8h.html#aaac78d4ffeda263ece08a7b3594481d8',1,'ov5640_detect(int slv_addr, sensor_id_t *id):&#160;ov5640.c'],['../ov5640_8c.html#aaac78d4ffeda263ece08a7b3594481d8',1,'ov5640_detect(int slv_addr, sensor_id_t *id):&#160;ov5640.c']]],
+  ['ov5640_5finit_6634',['ov5640_init',['../ov5640_8h.html#a70bd98c8d5202a435e2f23bb98c6a23c',1,'ov5640_init(sensor_t *sensor):&#160;ov5640.c'],['../ov5640_8c.html#a70bd98c8d5202a435e2f23bb98c6a23c',1,'ov5640_init(sensor_t *sensor):&#160;ov5640.c']]],
+  ['ov7670_5fdetect_6635',['ov7670_detect',['../ov7670_8h.html#a97e875307ad8e3c24e4af66b3bb58bd9',1,'ov7670_detect(int slv_addr, sensor_id_t *id):&#160;ov7670.c'],['../ov7670_8c.html#a97e875307ad8e3c24e4af66b3bb58bd9',1,'ov7670_detect(int slv_addr, sensor_id_t *id):&#160;ov7670.c']]],
+  ['ov7670_5fframe_5fcontrol_6636',['ov7670_frame_control',['../ov7670_8c.html#a2341a4eb1a92833f75fd651870be73f6',1,'ov7670.c']]],
+  ['ov7670_5finit_6637',['ov7670_init',['../ov7670_8h.html#a7fa3f0839cd4b63b09643e5b4afe1b99',1,'ov7670_init(sensor_t *sensor):&#160;ov7670.c'],['../ov7670_8c.html#a7fa3f0839cd4b63b09643e5b4afe1b99',1,'ov7670_init(sensor_t *sensor):&#160;ov7670.c']]],
+  ['ov7670_5fwrite_5farray_6638',['ov7670_write_array',['../ov7670_8c.html#a0f41eef4aab389589d636a09ac28a2c7',1,'ov7670.c']]],
+  ['ov7725_5fdetect_6639',['ov7725_detect',['../ov7725_8h.html#ac6f4c54d8671f195cde24532a3918ea0',1,'ov7725_detect(int slv_addr, sensor_id_t *id):&#160;ov7725.c'],['../ov7725_8c.html#ac6f4c54d8671f195cde24532a3918ea0',1,'ov7725_detect(int slv_addr, sensor_id_t *id):&#160;ov7725.c']]],
+  ['ov7725_5finit_6640',['ov7725_init',['../ov7725_8h.html#a4ba8f8457402dab6b0a79cb15eda36ec',1,'ov7725_init(sensor_t *sensor):&#160;ov7725.c'],['../ov7725_8c.html#a4ba8f8457402dab6b0a79cb15eda36ec',1,'ov7725_init(sensor_t *sensor):&#160;ov7725.c']]],
+  ['ov9655_5fdetect_6641',['ov9655_detect',['../ov9655_8h.html#a661c9d46dcc6432a8d982702a4875e09',1,'ov9655_detect(int slv_addr, sensor_id_t *id):&#160;ov9655.c'],['../ov9655_8c.html#a661c9d46dcc6432a8d982702a4875e09',1,'ov9655_detect(int slv_addr, sensor_id_t *id):&#160;ov9655.c']]],
+  ['ov9655_5finit_6642',['ov9655_init',['../ov9655_8h.html#a6ea6c3f135584cdb75bac46deb1657ef',1,'ov9655_init(sensor_t *sensor):&#160;ov9655.c'],['../ov9655_8c.html#a6ea6c3f135584cdb75bac46deb1657ef',1,'ov9655_init(sensor_t *sensor):&#160;ov9655.c']]]
+];

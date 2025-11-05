@@ -1,0 +1,592 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="display__axs15231b_8c" kind="file" language="C++">
+    <compoundname>display_axs15231b.c</compoundname>
+    <includes local="no">string.h</includes>
+    <includes refid="lisa__display_8h" local="yes">lisa_display.h</includes>
+    <includes local="yes">log_print.h</includes>
+    <includes local="yes">cache.h</includes>
+    <includes local="yes">FreeRTOS.h</includes>
+    <includes local="yes">semphr.h</includes>
+    <includes refid="display__common_8h" local="yes">display_common.h</includes>
+    <includes refid="display__trans__ctx_8h" local="yes">display_trans_ctx.h</includes>
+    <incdepgraph>
+      <node id="12">
+        <label>stdbool.h</label>
+      </node>
+      <node id="8">
+        <label>cache.h</label>
+      </node>
+      <node id="13">
+        <label>Driver_GPIO.h</label>
+      </node>
+      <node id="15">
+        <label>display_brightness.h</label>
+        <link refid="display__brightness_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>stdint.h</label>
+      </node>
+      <node id="6">
+        <label>stdlib.h</label>
+      </node>
+      <node id="4">
+        <label>stddef.h</label>
+      </node>
+      <node id="2">
+        <label>string.h</label>
+      </node>
+      <node id="10">
+        <label>semphr.h</label>
+      </node>
+      <node id="3">
+        <label>lisa_display.h</label>
+        <link refid="lisa__display_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>display_trans_ctx.h</label>
+        <link refid="display__trans__ctx_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>log_print.h</label>
+      </node>
+      <node id="14">
+        <label>systick.h</label>
+      </node>
+      <node id="1">
+        <label>components/display/display_axs15231b.c</label>
+        <link refid="display__axs15231b_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="11">
+        <label>display_common.h</label>
+        <link refid="display__common_8h"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="display__axs15231b_8c_1ae18ca1daf565f2ed3daafb12204b4a03" prot="public" static="no">
+        <name>CONFIG_DISPLAY_AXS51231B_X_OFFSET</name>
+        <initializer>0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="149" column="10"/>
+      </memberdef>
+      <memberdef kind="define" id="display__axs15231b_8c_1a51d511b81918ee6a4df351d941756bb2" prot="public" static="no">
+        <name>CONFIG_DISPLAY_AXS51231B_Y_OFFSET</name>
+        <initializer>0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="153" column="10"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" prot="public" static="yes" mutable="no">
+        <type>struct <ref refid="structdisplay__obj" kindref="compound">display_obj</ref></type>
+        <definition>struct display_obj g_display_obj</definition>
+        <argsstring></argsstring>
+        <name>g_display_obj</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="1" column="0" bodyfile="components/display/display_axs15231b.c" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="display__axs15231b_8c_1af79cfaa8726356f4e59d2709ed400a5d" prot="public" static="yes" mutable="no">
+        <type>const struct <ref refid="structdisplay__driver__api" kindref="compound">display_driver_api</ref></type>
+        <definition>const struct display_driver_api axs15231b_driver_api</definition>
+        <argsstring></argsstring>
+        <name>axs15231b_driver_api</name>
+        <initializer>= {
+	.display_blanking_on = <ref refid="display__axs15231b_8c_1a3ec6efcc315f2b2feda6bfd0898986fb" kindref="member">axs15231b_display_blanking_on</ref>,
+	.display_blanking_off = <ref refid="display__axs15231b_8c_1a959dcfd967d89a69c815d3fd6e53ce73" kindref="member">axs15231b_display_blanking_off</ref>,
+	.display_get_capabilities = <ref refid="display__axs15231b_8c_1aaae19f099ee47839b30669d58656269a" kindref="member">axs15231b_display_get_capabilities</ref>,
+	.display_set_brightness = <ref refid="display__axs15231b_8c_1aa22397d105d7fc9a296c56be0ad7cd07" kindref="member">axs15231b_display_set_brightness</ref>,
+	.display_write = <ref refid="display__axs15231b_8c_1a33cef2f06254d7c7a9df11ff5e73d0cf" kindref="member">axs15231b_display_write</ref>,
+	.display_set_orientation = <ref refid="display__axs15231b_8c_1a47e32d72d558f37ee5ccb278084955f5" kindref="member">axs15231b_display_set_orientation</ref>,
+	.display_sleep = <ref refid="display__axs15231b_8c_1a68573b0ef4acda57488407ac34ea2e47" kindref="member">axs15231b_display_sleep</ref>,
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="196" column="5" bodyfile="components/display/display_axs15231b.c" bodystart="206" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="display__axs15231b_8c_1a2175ed5f32ba932eaf68588b56922d75" prot="public" static="no" mutable="no">
+        <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref></type>
+        <definition>const struct display_device display_axs15231b</definition>
+        <argsstring></argsstring>
+        <name>display_axs15231b</name>
+        <initializer>= {
+	.name = &quot;axs15231b&quot;,
+	.device_init = <ref refid="display__axs15231b_8c_1a28e208f94974e8b6ec6500b1846b8158" kindref="member">axs15231b_display_init</ref>,
+	.api = &amp;<ref refid="touch__axs15231b_8c_1a6d90c6f481c34c3ffa0f94cab9bb8eac" kindref="member">axs15231b_driver_api</ref>,
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="196" column="5" bodyfile="components/display/display_axs15231b.c" bodystart="216" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="display__axs15231b_8c_1a4f73c51e9fbe9e648850fb3b4a35a0f1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void lcd_axs15231b_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lcd_axs15231b_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+<para>屏幕模组内置FLASH上电已自动完成LCD初始化</para>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="34" column="13" bodyfile="components/display/display_axs15231b.c" bodystart="34" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="display__axs15231b_8c_1a28e208f94974e8b6ec6500b1846b8158" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int axs15231b_display_init</definition>
+        <argsstring>(display_hw_config_t *config)</argsstring>
+        <name>axs15231b_display_init</name>
+        <param>
+          <type><ref refid="structdisplay__hw__config__t" kindref="compound">display_hw_config_t</ref> *</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="54" column="5" bodyfile="components/display/display_axs15231b.c" bodystart="54" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="display__axs15231b_8c_1a959dcfd967d89a69c815d3fd6e53ce73" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int axs15231b_display_blanking_off</definition>
+        <argsstring>(void)</argsstring>
+        <name>axs15231b_display_blanking_off</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="92" column="5" bodyfile="components/display/display_axs15231b.c" bodystart="92" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="display__axs15231b_8c_1a3ec6efcc315f2b2feda6bfd0898986fb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int axs15231b_display_blanking_on</definition>
+        <argsstring>(void)</argsstring>
+        <name>axs15231b_display_blanking_on</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="100" column="5" bodyfile="components/display/display_axs15231b.c" bodystart="100" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="display__axs15231b_8c_1aaae19f099ee47839b30669d58656269a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void axs15231b_display_get_capabilities</definition>
+        <argsstring>(struct display_capabilities *capabilities)</argsstring>
+        <name>axs15231b_display_get_capabilities</name>
+        <param>
+          <type>struct <ref refid="structdisplay__capabilities" kindref="compound">display_capabilities</ref> *</type>
+          <declname>capabilities</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="108" column="6" bodyfile="components/display/display_axs15231b.c" bodystart="108" bodyend="119"/>
+      </memberdef>
+      <memberdef kind="function" id="display__axs15231b_8c_1aa22397d105d7fc9a296c56be0ad7cd07" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int axs15231b_display_set_brightness</definition>
+        <argsstring>(const uint8_t brightness)</argsstring>
+        <name>axs15231b_display_set_brightness</name>
+        <param>
+          <type>const uint8_t</type>
+          <declname>brightness</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="121" column="5" bodyfile="components/display/display_axs15231b.c" bodystart="121" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="display__axs15231b_8c_1a33cef2f06254d7c7a9df11ff5e73d0cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int axs15231b_display_write</definition>
+        <argsstring>(const uint16_t x, const uint16_t y, const struct display_buffer_descriptor *desc, const void *buf)</argsstring>
+        <name>axs15231b_display_write</name>
+        <param>
+          <type>const uint16_t</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>const uint16_t</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structdisplay__buffer__descriptor" kindref="compound">display_buffer_descriptor</ref> *</type>
+          <declname>desc</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>buf</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="128" column="5" bodyfile="components/display/display_axs15231b.c" bodystart="128" bodyend="186"/>
+      </memberdef>
+      <memberdef kind="function" id="display__axs15231b_8c_1a47e32d72d558f37ee5ccb278084955f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int axs15231b_display_set_orientation</definition>
+        <argsstring>(const enum display_orientation orientation)</argsstring>
+        <name>axs15231b_display_set_orientation</name>
+        <param>
+          <type>const enum <ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855" kindref="member">display_orientation</ref></type>
+          <declname>orientation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="188" column="5" bodyfile="components/display/display_axs15231b.c" bodystart="188" bodyend="194"/>
+      </memberdef>
+      <memberdef kind="function" id="display__axs15231b_8c_1a68573b0ef4acda57488407ac34ea2e47" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int axs15231b_display_sleep</definition>
+        <argsstring>(const uint8_t onoff)</argsstring>
+        <name>axs15231b_display_sleep</name>
+        <param>
+          <type>const uint8_t</type>
+          <declname>onoff</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/display_axs15231b.c" line="196" column="5" bodyfile="components/display/display_axs15231b.c" bodystart="196" bodyend="204"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__display_8h" kindref="compound">lisa_display.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#include<sp/>&quot;lisa_log.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;log_print.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;cache.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;FreeRTOS.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;semphr.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__common_8h" kindref="compound">display_common.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__trans__ctx_8h" kindref="compound">display_trans_ctx.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="dma__irq__proxy_8h" kindref="compound">dma_irq_proxy.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__obj" kindref="compound">display_obj</ref><sp/><ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>_axs15231b_trans_cmd_prepare(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>lcd_cmd)</highlight></codeline>
+<codeline lineno="17"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/>lcd_cmd<sp/>&amp;=<sp/>0xFF;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/>lcd_cmd<sp/>&lt;&lt;=<sp/>8;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/>lcd_cmd<sp/>|=<sp/>(<ref refid="display__common_8h_1a8b7bba7c3a16414242e33cdfbf71f117" kindref="member">DISPLAY_COMN_OPCODE_WRITE_CMD</ref><sp/>&lt;&lt;<sp/>24);<sp/></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>lcd_cmd;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>_axs15231b_trans_img_prepare(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>lcd_cmd)</highlight></codeline>
+<codeline lineno="26"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>lcd_cmd<sp/>&amp;=<sp/>0xFF;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/>lcd_cmd<sp/>&lt;&lt;=<sp/>8;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>lcd_cmd<sp/>|=<sp/>(<ref refid="display__common_8h_1ad890115274334a744a53326caf819976" kindref="member">DISPLAY_COMM_OPCODE_WRITE_IMG</ref><sp/>&lt;&lt;<sp/>24);<sp/></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>lcd_cmd;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="display__axs15231b_8c_1a4f73c51e9fbe9e648850fb3b4a35a0f1" kindref="member">lcd_axs15231b_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="35"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>reset</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__common_8c_1a1bec7def142f2e68158e1783bf7924b6" kindref="member">disp_comm_rst_set</ref>();</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__common_8h_1ae36aca5baf9b6b7d74992aef00686d67" kindref="member">delay_ms</ref>(10);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__common_8c_1a88b6fdaa9e766939c125a2148c4b3415" kindref="member">disp_comm_rst_clr</ref>();</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__common_8h_1ae36aca5baf9b6b7d74992aef00686d67" kindref="member">delay_ms</ref>(10);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__common_8c_1a1bec7def142f2e68158e1783bf7924b6" kindref="member">disp_comm_rst_set</ref>();</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__common_8h_1ae36aca5baf9b6b7d74992aef00686d67" kindref="member">delay_ms</ref>(10);</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>SLEEP<sp/>OUT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__trans__ctx_8c_1a824032316ba4d0c81679c8725fd99cc0" kindref="member">display_trans_cmd_data</ref>(_axs15231b_trans_cmd_prepare(<ref refid="display__common_8h_1a1b2914c691915bd49a1d6bd1d46d9579" kindref="member">DISPLAY_COMM_CMD_SLEEP_OUT</ref>),<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__common_8h_1ae36aca5baf9b6b7d74992aef00686d67" kindref="member">delay_ms</ref>(10);</highlight></codeline>
+<codeline lineno="52"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="display__axs15231b_8c_1a28e208f94974e8b6ec6500b1846b8158" kindref="member">axs15231b_display_init</ref>(<ref refid="structdisplay__hw__config__t" kindref="compound">display_hw_config_t</ref><sp/>*config)</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a7ceab2a845a9a881647705759ece82d4" kindref="member">initialized</ref>){</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref><sp/>=<sp/>xSemaphoreCreateMutex();</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;[%s]<sp/>Failed<sp/>to<sp/>create<sp/>g_mutex&quot;</highlight><highlight class="normal">,<sp/>__FUNCTION__);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>init<sp/>rst</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__common_8c_1abe0adecfbff17f959904470549440f69" kindref="member">disp_comm_rst_init</ref>(&amp;config-&gt;<ref refid="structdisplay__hw__config__t_1a38b0414e2c696f968c6a44b1358cc061" kindref="member">reset</ref>);</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>init<sp/>pwm</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__brightness_8c_1a344f3b423a5bf66b4bdb542e3f841417" kindref="member">disp_comm_brightness_init</ref>(&amp;config-&gt;<ref refid="structdisplay__hw__config__t_1a4e726de2a212d212535f9c2cdc577d1e" kindref="member">blacklight</ref>);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>CONFIG_LISA_DISPLAY_TE_SYNC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.te_sem<sp/>=<sp/>xSemaphoreCreateBinary();</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.te_sem<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;[%s]<sp/>Failed<sp/>to<sp/>create<sp/>TE<sp/>semaphore&quot;</highlight><highlight class="normal">,<sp/>__FUNCTION__);</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>disp_comm_te_init(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.te_sem,<sp/>&amp;config-&gt;<ref refid="structdisplay__hw__config__t_1a3b6474fafffebe1f4c5b51c29512418a" kindref="member">te</ref>);</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__trans__ctx_8c_1a340b6add3d678f1e1e912920f3152272" kindref="member">display_trans_ctx_init</ref>(16,<sp/>32,<sp/>0,<sp/>&amp;config-&gt;<ref refid="structdisplay__hw__config__t_1aea294cb8d0730914ce9b25c8f053ddcd" kindref="member">trans_config</ref>);</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__axs15231b_8c_1a4f73c51e9fbe9e648850fb3b4a35a0f1" kindref="member">lcd_axs15231b_init</ref>();</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a126e19535198919262acee2f7085bfe3" kindref="member">orientation</ref><sp/>=<sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855adb3975e2caf6c28374e20a5e0ac26ed2" kindref="member">DISPLAY_ORIENTATION_NORMAL</ref>;</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a7ceab2a845a9a881647705759ece82d4" kindref="member">initialized</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="display__axs15231b_8c_1a959dcfd967d89a69c815d3fd6e53ce73" kindref="member">axs15231b_display_blanking_off</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="93"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__trans__ctx_8c_1a824032316ba4d0c81679c8725fd99cc0" kindref="member">display_trans_cmd_data</ref>(_axs15231b_trans_cmd_prepare(<ref refid="display__common_8h_1ad9ba348da85fefcc8d75e8da11bff78e" kindref="member">DISPLAY_COMM_CMD_DISP_ON</ref>),<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref>);</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="98"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="display__axs15231b_8c_1a3ec6efcc315f2b2feda6bfd0898986fb" kindref="member">axs15231b_display_blanking_on</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="101"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__trans__ctx_8c_1a824032316ba4d0c81679c8725fd99cc0" kindref="member">display_trans_cmd_data</ref>(_axs15231b_trans_cmd_prepare(<ref refid="display__common_8h_1ac0c88a99cf937a1f9a9e8b37e127bb47" kindref="member">DISPLAY_COMM_CMD_DISP_OFF</ref>),<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref>);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="display__axs15231b_8c_1aaae19f099ee47839b30669d58656269a" kindref="member">axs15231b_display_get_capabilities</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__capabilities" kindref="compound">display_capabilities</ref><sp/>*capabilities)</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(capabilities,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(*capabilities));</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>capabilities-&gt;<ref refid="structdisplay__capabilities_1a09fa14e2c53126d5602cb7b51e21145f" kindref="member">x_resolution</ref><sp/>=<sp/>CONFIG_DISPLAY_AXS15231B_WIDTH;</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>capabilities-&gt;<ref refid="structdisplay__capabilities_1a2cacb194139aaff90fd56b469f6de4a9" kindref="member">y_resolution</ref><sp/>=<sp/>CONFIG_DISPLAY_AXS15231B_HEIGHT;</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>capabilities-&gt;<ref refid="structdisplay__capabilities_1aed51c9efdc76972fecfa8a733c2a8d0c" kindref="member">current_pixel_format</ref><sp/>=<sp/><ref refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9cac0ae1813354b024a4806f5012c5c4e16" kindref="member">PIXEL_FORMAT_RGB_565</ref>;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>capabilities-&gt;<ref refid="structdisplay__capabilities_1a18986f5d2c385766d5ad3d68edd85887" kindref="member">current_orientation</ref><sp/>=<sp/><ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a126e19535198919262acee2f7085bfe3" kindref="member">orientation</ref>;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>capabilities-&gt;<ref refid="structdisplay__capabilities_1a07548bdd9671dd696b38a5bcf1599412" kindref="member">supported_pixel_formats</ref><sp/>=<sp/><ref refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9cac0ae1813354b024a4806f5012c5c4e16" kindref="member">PIXEL_FORMAT_RGB_565</ref>;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref>);</highlight></codeline>
+<codeline lineno="119"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="display__axs15231b_8c_1aa22397d105d7fc9a296c56be0ad7cd07" kindref="member">axs15231b_display_set_brightness</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>brightness)</highlight></codeline>
+<codeline lineno="122"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__brightness_8c_1a171938c16aaf548956b1a70f6704b1b2" kindref="member">disp_comm_brightness_set</ref>(brightness);</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="126"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="display__axs15231b_8c_1a33cef2f06254d7c7a9df11ff5e73d0cf" kindref="member">axs15231b_display_write</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>x,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>y,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__buffer__descriptor" kindref="compound">display_buffer_descriptor</ref><sp/>*desc,</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>)</highlight></codeline>
+<codeline lineno="130"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGI(&quot;[%s:%d]<sp/>buf=%p<sp/>x=%d,<sp/>y=%d,<sp/>w=%d,<sp/>h=%d,<sp/>image_size=%d&quot;,<sp/>__func__,<sp/>__LINE__,<sp/>buf,<sp/>x,<sp/>y,<sp/>desc-&gt;width,<sp/>desc-&gt;height,<sp/>image_size);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>CONFIG_LISA_DISPLAY_TE_SYNC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(disp_comm_te_wait(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.te_sem,<sp/>100)<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;[%s]<sp/>Failed<sp/>to<sp/>take<sp/>TE<sp/>semaphore&quot;</highlight><highlight class="normal">,<sp/>__FUNCTION__);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref>);</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>CONFIG_DCACHE_ENABLE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dcache_clean_range((uint32_t)<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>(uint32_t)<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref><sp/>+<sp/>(uint32_t)desc-&gt;<ref refid="structdisplay__buffer__descriptor_1aee9f34a6944b8e28622ab06d6907d40a" kindref="member">buf_size</ref>);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>CONFIG_DISPLAY_AXS51231B_X_OFFSET</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>#define<sp/>CONFIG_DISPLAY_AXS51231B_X_OFFSET<sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>CONFIG_DISPLAY_AXS51231B_Y_OFFSET</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>#define<sp/>CONFIG_DISPLAY_AXS51231B_Y_OFFSET<sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisp__mem__area__input" kindref="compound">disp_mem_area_input</ref><sp/>area_input<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.<ref refid="structdisp__mem__area__input_1a2a0222086c273325418e5a5e7f7d8580" kindref="member">panel_w</ref><sp/>=<sp/>CONFIG_DISPLAY_AXS15231B_WIDTH,</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.panel_h<sp/>=<sp/>CONFIG_DISPLAY_AXS15231B_HEIGHT,</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.x_offset<sp/>=<sp/><ref refid="display__axs15231b_8c_1ae18ca1daf565f2ed3daafb12204b4a03" kindref="member">CONFIG_DISPLAY_AXS51231B_X_OFFSET</ref>,</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.y_offset<sp/>=<sp/><ref refid="display__axs15231b_8c_1a51d511b81918ee6a4df351d941756bb2" kindref="member">CONFIG_DISPLAY_AXS51231B_Y_OFFSET</ref>,</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.x<sp/>=<sp/><ref refid="structdisp__mem__area__input_1a0361e570337e0a7796dc4e37791cf78a" kindref="member">x</ref>,</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.y<sp/>=<sp/><ref refid="structdisp__mem__area__input_1acbeee6d98e4ff944e9aa25e3924e7747" kindref="member">y</ref>,</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.w<sp/>=<sp/>desc-&gt;<ref refid="structdisplay__buffer__descriptor_1aa35cf372266199308211d28dae789be3" kindref="member">width</ref>,</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.h<sp/>=<sp/>desc-&gt;<ref refid="structdisplay__buffer__descriptor_1a572c6560903553b6853360fd29631b95" kindref="member">height</ref>,</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.orient<sp/>=<sp/><ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a126e19535198919262acee2f7085bfe3" kindref="member">orientation</ref>,</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__common_8h_1a153c605a8b112db4c1313142133a180d" kindref="member">disp_mem_coord</ref><sp/>coord_x;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__common_8h_1a153c605a8b112db4c1313142133a180d" kindref="member">disp_mem_coord</ref><sp/>coord_y;</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__common_8c_1aea4b42f87b4779caa0b4201d543a3a79" kindref="member">disp_comm_set_mem_area</ref>(&amp;area_input,<sp/>coord_x,<sp/>coord_y);</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__trans__ctx_8c_1a824032316ba4d0c81679c8725fd99cc0" kindref="member">display_trans_cmd_data</ref>(_axs15231b_trans_cmd_prepare(<ref refid="display__common_8h_1aa93c06f77853cf90e477a24b793499c6" kindref="member">DISPLAY_COMM_CMD_CASET</ref>),<sp/>coord_x,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(coord_x));</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__trans__ctx_8c_1a824032316ba4d0c81679c8725fd99cc0" kindref="member">display_trans_cmd_data</ref>(_axs15231b_trans_cmd_prepare(<ref refid="display__common_8h_1ac09ef601bd581765114809429d3c60b2" kindref="member">DISPLAY_COMM_CMD_RASET</ref>),<sp/>coord_y,</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(coord_y));</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"></highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="display__trans__ctx_8h_1ac4b3acd3a557537a6bf905ffff729143" kindref="member">display_trans_orient</ref><sp/>rotated<sp/>=<sp/><ref refid="display__trans__ctx_8h_1ac4b3acd3a557537a6bf905ffff729143a7661c50bd07c8382548fb9a32eb8cbce" kindref="member">DISPLAY_TRANS_ORIENT_NORMAL</ref>;</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a126e19535198919262acee2f7085bfe3" kindref="member">orientation</ref><sp/>==<sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855a632483591b572c0945df3f65cb4e52bc" kindref="member">DISPLAY_ORIENTATION_ROTATED_90</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>rotated<sp/>=<sp/><ref refid="display__trans__ctx_8h_1ac4b3acd3a557537a6bf905ffff729143a9ea3e2a42368ea47f67f674c32c14693" kindref="member">DISPLAY_TRANS_ORIENT_ROTATED_90</ref>;</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a126e19535198919262acee2f7085bfe3" kindref="member">orientation</ref><sp/>==<sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855af81128a85915f41c22bc0581f51455b4" kindref="member">DISPLAY_ORIENTATION_ROTATED_270</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>rotated<sp/>=<sp/><ref refid="display__trans__ctx_8h_1ac4b3acd3a557537a6bf905ffff729143aa5aa2c6277ebd019f2163f993b5f4fe2" kindref="member">DISPLAY_TRANS_ORIENT_ROTATED_270</ref>;</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="display__trans__ctx_8c_1a8bf4f50fd6c103e4cd6513b828c27690" kindref="member">display_trans_image</ref>(_axs15231b_trans_img_prepare(<ref refid="display__common_8h_1a11bec60dba05b0592334e6b94d855b8a" kindref="member">DISPLAY_COMM_CMD_RAMWR</ref>),<sp/>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>desc-&gt;<ref refid="structdisplay__buffer__descriptor_1aa35cf372266199308211d28dae789be3" kindref="member">width</ref>,<sp/>desc-&gt;<ref refid="structdisplay__buffer__descriptor_1a572c6560903553b6853360fd29631b95" kindref="member">height</ref>,<sp/>rotated);</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref>);</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="186"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="display__axs15231b_8c_1a47e32d72d558f37ee5ccb278084955f5" kindref="member">axs15231b_display_set_orientation</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855" kindref="member">display_orientation</ref><sp/>orientation)</highlight></codeline>
+<codeline lineno="189"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a126e19535198919262acee2f7085bfe3" kindref="member">orientation</ref><sp/>=<sp/>orientation;</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="display__axs15231b_8c_1a50bfd81593bca00aef124dda36146e6a" kindref="member">g_display_obj</ref>.<ref refid="structdisplay__obj_1a898b3e9ad31a58bdef611f8096495d64" kindref="member">mutex</ref>);</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="194"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"></highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="display__axs15231b_8c_1a68573b0ef4acda57488407ac34ea2e47" kindref="member">axs15231b_display_sleep</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>onoff)</highlight></codeline>
+<codeline lineno="197"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(onoff){</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__trans__ctx_8c_1a824032316ba4d0c81679c8725fd99cc0" kindref="member">display_trans_cmd_data</ref>(<ref refid="display__common_8h_1a9476ecd91ec324fdf9ce5f17b671d8c8" kindref="member">DISPLAY_COMM_CMD_SLEEP_IN</ref>,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">else</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="display__trans__ctx_8c_1a824032316ba4d0c81679c8725fd99cc0" kindref="member">display_trans_cmd_data</ref>(<ref refid="display__common_8h_1a1b2914c691915bd49a1d6bd1d46d9579" kindref="member">DISPLAY_COMM_CMD_SLEEP_OUT</ref>,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="204"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__driver__api" kindref="compound">display_driver_api</ref><sp/><ref refid="display__axs15231b_8c_1af79cfaa8726356f4e59d2709ed400a5d" kindref="member">axs15231b_driver_api</ref><sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.<ref refid="structdisplay__driver__api_1a69438a86dbc4f65b0ac46b3a36161c79" kindref="member">display_blanking_on</ref><sp/>=<sp/><ref refid="display__axs15231b_8c_1a3ec6efcc315f2b2feda6bfd0898986fb" kindref="member">axs15231b_display_blanking_on</ref>,</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.display_blanking_off<sp/>=<sp/><ref refid="display__axs15231b_8c_1a959dcfd967d89a69c815d3fd6e53ce73" kindref="member">axs15231b_display_blanking_off</ref>,</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.display_get_capabilities<sp/>=<sp/><ref refid="display__axs15231b_8c_1aaae19f099ee47839b30669d58656269a" kindref="member">axs15231b_display_get_capabilities</ref>,</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.display_set_brightness<sp/>=<sp/><ref refid="display__axs15231b_8c_1aa22397d105d7fc9a296c56be0ad7cd07" kindref="member">axs15231b_display_set_brightness</ref>,</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.display_write<sp/>=<sp/><ref refid="display__axs15231b_8c_1a33cef2f06254d7c7a9df11ff5e73d0cf" kindref="member">axs15231b_display_write</ref>,</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.display_set_orientation<sp/>=<sp/><ref refid="display__axs15231b_8c_1a47e32d72d558f37ee5ccb278084955f5" kindref="member">axs15231b_display_set_orientation</ref>,</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.display_sleep<sp/>=<sp/><ref refid="display__axs15231b_8c_1a68573b0ef4acda57488407ac34ea2e47" kindref="member">axs15231b_display_sleep</ref>,</highlight></codeline>
+<codeline lineno="214"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight></codeline>
+<codeline lineno="216"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/><ref refid="display__axs15231b_8c_1a2175ed5f32ba932eaf68588b56922d75" kindref="member">display_axs15231b</ref><sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.<ref refid="structdisplay__device_1a13f65d5ad3b9605f8f0b7ae429eb4409" kindref="member">name</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;axs15231b&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.device_init<sp/>=<sp/><ref refid="display__axs15231b_8c_1a28e208f94974e8b6ec6500b1846b8158" kindref="member">axs15231b_display_init</ref>,</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.api<sp/>=<sp/>&amp;<ref refid="display__axs15231b_8c_1af79cfaa8726356f4e59d2709ed400a5d" kindref="member">axs15231b_driver_api</ref>,</highlight></codeline>
+<codeline lineno="220"><highlight class="normal">};</highlight></codeline>
+    </programlisting>
+    <location file="components/display/display_axs15231b.c"/>
+  </compounddef>
+</doxygen>

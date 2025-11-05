@@ -1,0 +1,1459 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="virtqueue_8h" kind="file" language="C++">
+    <compoundname>virtqueue.h</compoundname>
+    <includes local="no">stdbool.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes refid="virtio__ring_8h" local="yes">virtio_ring.h</includes>
+    <includes refid="list_8h" local="yes">utils/list.h</includes>
+    <includedby refid="acomp__stream_8h" local="yes">components/acomp/comm/stream/acomp_stream.h</includedby>
+    <includedby refid="acomp__stream_8c" local="yes">components/acomp/comm/stream/acomp_stream.c</includedby>
+    <includedby refid="virtio__port_8c" local="yes">components/acomp/comm/virtio/virtio_port.c</includedby>
+    <includedby refid="virtqueue_8c" local="yes">components/acomp/comm/virtio/virtqueue.c</includedby>
+    <incdepgraph>
+      <node id="5">
+        <label>utils/list.h</label>
+        <link refid="list_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stdbool.h</label>
+      </node>
+      <node id="4">
+        <label>virtio_ring.h</label>
+        <link refid="virtio__ring_8h"/>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/acomp/comm/virtio/virtqueue.h</label>
+        <link refid="virtqueue_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>stddef.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="6">
+        <label>components/acomp/acomp.c</label>
+        <link refid="acomp_8c"/>
+      </node>
+      <node id="11">
+        <label>components/acomp/comm/virtio/virtqueue.c</label>
+        <link refid="virtqueue_8c"/>
+      </node>
+      <node id="1">
+        <label>components/acomp/comm/virtio/virtqueue.h</label>
+        <link refid="virtqueue_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>components/acomp/wsp/acomp_wsp.c</label>
+        <link refid="acomp__wsp_8c"/>
+      </node>
+      <node id="5">
+        <label>components/acomp/wsp/acomp_wsp.h</label>
+        <link refid="acomp__wsp_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>components/acomp/comm/stream/acomp_stream.c</label>
+        <link refid="acomp__stream_8c"/>
+      </node>
+      <node id="2">
+        <label>components/acomp/comm/stream/acomp_stream.h</label>
+        <link refid="acomp__stream_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>components/acomp/comm/virtio/virtio_port.c</label>
+        <link refid="virtio__port_8c"/>
+      </node>
+      <node id="7">
+        <label>components/acomp/acomp_sample.c</label>
+        <link refid="acomp__sample_8c"/>
+      </node>
+      <node id="9">
+        <label>components/acomp/comm/stream/acomp_stream_ipc.c</label>
+        <link refid="acomp__stream__ipc_8c"/>
+      </node>
+      <node id="4">
+        <label>components/acomp/comm/stream/acomp_stream_ipc.h</label>
+        <link refid="acomp__stream__ipc_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structvirtqueue" prot="public">virtqueue</innerclass>
+    <innerclass refid="structvring__alloc__info" prot="public">vring_alloc_info</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="virtqueue_8h_1a7fd19f36973d75946f521e3690a99094" prot="public" static="no">
+        <name>VQ_ERROR_BASE</name>
+        <initializer>(-3000)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="43" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1ab331e515b282e3b4abf6147bfa1189e2" prot="public" static="no">
+        <name>ERROR_VRING_FULL</name>
+        <initializer>(<ref refid="virtqueue_8h_1a7fd19f36973d75946f521e3690a99094" kindref="member">VQ_ERROR_BASE</ref> - 1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="44" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a87d76d31ec763a6df40f7818ec4ab111" prot="public" static="no">
+        <name>ERROR_INVLD_DESC_IDX</name>
+        <initializer>(<ref refid="virtqueue_8h_1a7fd19f36973d75946f521e3690a99094" kindref="member">VQ_ERROR_BASE</ref> - 2)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="45" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a898feeda630c9b7df4e8fd2943e6ea96" prot="public" static="no">
+        <name>ERROR_EMPTY_RING</name>
+        <initializer>(<ref refid="virtqueue_8h_1a7fd19f36973d75946f521e3690a99094" kindref="member">VQ_ERROR_BASE</ref> - 3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="46" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1abd3e116ab912ee607e7e7a1cc3e50d04" prot="public" static="no">
+        <name>ERROR_NO_MEM</name>
+        <initializer>(<ref refid="virtqueue_8h_1a7fd19f36973d75946f521e3690a99094" kindref="member">VQ_ERROR_BASE</ref> - 4)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="47" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a6895d32c2bb967c15110d5dcf2d2c23c" prot="public" static="no">
+        <name>ERROR_VRING_MAX_DESC</name>
+        <initializer>(<ref refid="virtqueue_8h_1a7fd19f36973d75946f521e3690a99094" kindref="member">VQ_ERROR_BASE</ref> - 5)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="48" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a7c246656db8d0fef7300a1e29b74773d" prot="public" static="no">
+        <name>ERROR_VRING_ALIGN</name>
+        <initializer>(<ref refid="virtqueue_8h_1a7fd19f36973d75946f521e3690a99094" kindref="member">VQ_ERROR_BASE</ref> - 6)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="49" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a21bbe10cfe8f0486c992ccb598c1df0b" prot="public" static="no">
+        <name>ERROR_VRING_NO_BUFF</name>
+        <initializer>(<ref refid="virtqueue_8h_1a7fd19f36973d75946f521e3690a99094" kindref="member">VQ_ERROR_BASE</ref> - 7)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="50" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a77977af423174be3e3c18b54d2cce5f2" prot="public" static="no">
+        <name>ERROR_VQUEUE_INVLD_PARAM</name>
+        <initializer>(<ref refid="virtqueue_8h_1a7fd19f36973d75946f521e3690a99094" kindref="member">VQ_ERROR_BASE</ref> - 8)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="51" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" prot="public" static="no">
+        <name>VQUEUE_SUCCESS</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="53" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a5ee0ade44faf147d30628d474e24cdfe" prot="public" static="no">
+        <name>VQUEUE_DEBUG</name>
+        <initializer>(<ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="54" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1ade7a5c28ce2c8fd5e229445b63007f1b" prot="public" static="no">
+        <name>RL_USE_DCACHE</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="55" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" prot="public" static="no">
+        <name>VQ_NULL</name>
+        <initializer>((void *)0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="60" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a288b0ed9c3be7c6b0235d7826a3ec8fe" prot="public" static="no">
+        <name>VQ_RING_DESC_CHAIN_END</name>
+        <initializer>(32768)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="67" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1acd83a42c9720b1efc48bab936665f141" prot="public" static="no">
+        <name>VIRTQUEUE_FLAG_INDIRECT</name>
+        <initializer>(0x0001U)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="68" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1abf03124a9434188b828d52372a3abd1c" prot="public" static="no">
+        <name>VIRTQUEUE_FLAG_EVENT_IDX</name>
+        <initializer>(0x0002U)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="69" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1af19c66d5509d20d5a64e9edb875ce7d5" prot="public" static="no">
+        <name>VIRTQUEUE_MAX_NAME_SZ</name>
+        <initializer>(32) /* mind the alignment */</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="70" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1ab01a363ce20422c5d9065269fbf3eccf" prot="public" static="no">
+        <name>VIRTIO_RING_F_INDIRECT_DESC</name>
+        <initializer>(1 &lt;&lt; 28)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="73" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1abaad7d994ac1bb57a3bd2d058cff5c7a" prot="public" static="no">
+        <name>VIRTIO_RING_F_EVENT_IDX</name>
+        <initializer>(1 &lt;&lt; 29)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="76" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" prot="public" static="no">
+        <name>VQUEUE_FLUSH</name>
+        <param><defname>x</defname></param>
+        <param><defname>s</defname></param>
+        <initializer><ref refid="virtio__port_8c_1ae9fef35c64af8c821db23be6887951b1" kindref="member">env_cache_flush</ref>(x, s)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="79" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" prot="public" static="no">
+        <name>VQUEUE_INVALIDATE</name>
+        <param><defname>x</defname></param>
+        <param><defname>s</defname></param>
+        <initializer><ref refid="virtio__port_8c_1a1c23c04ff06c637c9bc913592893588a" kindref="member">env_cache_invalidate</ref>(x, s)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="80" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a90f5357471eef05e94b5cd1f5bb08e95" prot="public" static="no">
+        <name>VQASSERT_BOOL</name>
+        <param><defname>_vq</defname></param>
+        <param><defname>_exp</defname></param>
+        <param><defname>_msg</defname></param>
+        <initializer>    do                                                              \
+    {                                                               \
+        if (!(_exp))                                                \
+        {                                                           \
+            env_print(&quot;%s: %s - &quot;(_msg), __func__, (_vq)-&gt;vq_name); \
+            while (1)                                               \
+            {                                                       \
+            };                                                      \
+        }                                                           \
+    } while (0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="172" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="172" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1ab39963d34c5493a5f1f66e936afedc8c" prot="public" static="no">
+        <name>VQASSERT</name>
+        <param><defname>_vq</defname></param>
+        <param><defname>_exp</defname></param>
+        <param><defname>_msg</defname></param>
+        <initializer><ref refid="virtqueue_8h_1a90f5357471eef05e94b5cd1f5bb08e95" kindref="member">VQASSERT_BOOL</ref>(_vq, (_exp) != 0, _msg)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="183" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="183" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a9b5fe21c6d40bcebb20417a41fefcc15" prot="public" static="no">
+        <name>VQ_RING_ASSERT_VALID_IDX</name>
+        <param><defname>_vq</defname></param>
+        <param><defname>_idx</defname></param>
+        <initializer><ref refid="virtqueue_8h_1ab39963d34c5493a5f1f66e936afedc8c" kindref="member">VQASSERT</ref>((_vq), (_idx) &lt; (_vq)-&gt;vq_nentries, &quot;invalid ring index&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="185" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="185" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" prot="public" static="no">
+        <name>VQ_PARAM_CHK</name>
+        <param><defname>condition</defname></param>
+        <param><defname>status_var</defname></param>
+        <param><defname>status_err</defname></param>
+        <initializer>    if ((status_var == 0) &amp;&amp; (condition))               \
+    {                                                   \
+        status_var = status_err;                        \
+    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="187" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="187" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a10eca1bcba62d8a2df2430af148b52d5" prot="public" static="no">
+        <name>VQUEUE_BUSY</name>
+        <param><defname>vq</defname></param>
+        <param><defname>dir</defname></param>
+        <initializer>    if ((vq)-&gt;dir == <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>)                                          \
+    {                                                                \
+        (vq)-&gt;dir = <ref refid="lisa__typedef_8h_1a41f9c5fb8b08eb5dc3edce4dcb37fee7" kindref="member">true</ref>;                                            \
+    }                                                                \
+    else                                                             \
+    {                                                                \
+        <ref refid="virtqueue_8h_1ab39963d34c5493a5f1f66e936afedc8c" kindref="member">VQASSERT</ref>(vq, (vq)-&gt;dir == <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>, &quot;VirtQueue already in use&quot;) \
+    }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="193" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="193" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="virtqueue_8h_1a2d71dca0fd7079f4545a4de1d1c0e49b" prot="public" static="no">
+        <name>VQUEUE_IDLE</name>
+        <param><defname>vq</defname></param>
+        <param><defname>dir</defname></param>
+        <initializer>((vq)-&gt;dir = <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="203" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="203" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644e" prot="public" static="no" strong="no">
+        <type></type>
+        <name>vq_postpone_t</name>
+        <enumvalue id="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644eabbf3bc812be42c94997001db6e6dfd5c" prot="public">
+          <name>VQ_POSTPONE_SHORT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644ea13475601b5ae422b7662c4084e776ee8" prot="public">
+          <name>VQ_POSTPONE_LONG</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644ea3bbc222bf18a7008059e4cde804519b0" prot="public">
+          <name>VQ_POSTPONE_EMPTIED</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="91" column="1" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="90" bodyend="95"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="virtqueue_8h_1a9c639bd343606632b938f16f4adf516a" prot="public" static="no">
+        <type>uint8_t</type>
+        <definition>typedef uint8_t boolean</definition>
+        <argsstring></argsstring>
+        <name>boolean</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="37" column="17" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="virtqueue_8h_1aeaec9b56a5bf350949147fd3106f2f7a" prot="public" static="no">
+        <type>void</type>
+        <definition>typedef void vq_callback(struct virtqueue *vq)</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>vq_callback</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="168" column="14" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="168" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="virtqueue_8h_1ae4758c2579c68913a172c390a87fdc91" prot="public" static="no">
+        <type>void</type>
+        <definition>typedef void vq_notify(struct virtqueue *vq)</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>vq_notify</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="169" column="14" bodyfile="components/acomp/comm/virtio/virtqueue.h" bodystart="169" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="virtqueue_8h_1a502a41a0ac8850f9a4c4160cabe9169f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_create</definition>
+        <argsstring>(uint16_t id, const char *name, struct vring_alloc_info *ring, void(*callback_fc)(struct virtqueue *vq), void(*notify_fc)(struct virtqueue *vq), struct virtqueue **v_queue)</argsstring>
+        <name>virtqueue_create</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structvring__alloc__info" kindref="compound">vring_alloc_info</ref> *</type>
+          <declname>ring</declname>
+        </param>
+        <param>
+          <type>void(*)(struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *vq)</type>
+          <declname>callback_fc</declname>
+        </param>
+        <param>
+          <type>void(*)(struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *vq)</type>
+          <declname>notify_fc</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> **</type>
+          <declname>v_queue</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_create - Creates new VirtIO queue</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- VirtIO queue ID , must be unique </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Name of VirtIO queue </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to <ref refid="structvring__alloc__info" kindref="compound">vring_alloc_info</ref> control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>callback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to callback function, invoked when message is available on VirtIO queue </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>notify</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to notify function, used to notify other side that there is job available for it </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>v_queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Created VirtIO queue.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="225" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="120" bodyend="169" declfile="components/acomp/comm/virtio/virtqueue.h" declline="225" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1a6f78fc9e32079a0ac4bfcd877572155d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_add_buffer</definition>
+        <argsstring>(struct virtqueue *vq, uint16_t head_idx)</argsstring>
+        <name>virtqueue_add_buffer</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>head_idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><ref refid="virtqueue_8c_1a6f78fc9e32079a0ac4bfcd877572155d" kindref="member">virtqueue_add_buffer()</ref> - Enqueues new buffer in vring for consumption by other side.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>head_idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Index of buffer to be added to the avail ring</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="233" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="181" bodyend="203" declfile="components/acomp/comm/virtio/virtqueue.h" declline="233" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1ad1f04995f606a14132b4c24edb20c4cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_fill_used_buffers</definition>
+        <argsstring>(struct virtqueue *vq, void *buffer, uint32_t len)</argsstring>
+        <name>virtqueue_fill_used_buffers</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_fill_used_buffers - Fill used buffer ring</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Buffer to add </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Length of buffer</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="235" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="434" bodyend="454" declfile="components/acomp/comm/virtio/virtqueue.h" declline="235" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1a935b75ab96aa13e98761770fe30fc8d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_fill_avail_buffers</definition>
+        <argsstring>(struct virtqueue *vq, void *buffer, uint32_t len)</argsstring>
+        <name>virtqueue_fill_avail_buffers</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_fill_avail_buffers - Enqueues single buffer in vring, updates avail</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Address of buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Length of buffer</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="237" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="214" bodyend="248" declfile="components/acomp/comm/virtio/virtqueue.h" declline="237" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1a9a3a71caf1e9f0fdbabd8cf494297493" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* virtqueue_get_buffer</definition>
+        <argsstring>(struct virtqueue *vq, uint32_t *len, uint16_t *idx)</argsstring>
+        <name>virtqueue_get_buffer</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_get_buffer - Returns used buffers from VirtIO queue</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Length of consumed buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Index to buffer descriptor pool</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Pointer to used buffer </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="239" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="259" bodyend="300" declfile="components/acomp/comm/virtio/virtqueue.h" declline="239" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1a9844f0d6b8eb05ae5f17026d5a1287ab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* virtqueue_get_available_buffer</definition>
+        <argsstring>(struct virtqueue *vq, uint16_t *avail_idx, uint32_t *len)</argsstring>
+        <name>virtqueue_get_available_buffer</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>avail_idx</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_get_available_buffer - Returns buffer available for use in the VirtIO queue</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>avail_idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to index used in vring desc table </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Length of buffer</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Pointer to available buffer </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="241" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="367" bodyend="400" declfile="components/acomp/comm/virtio/virtqueue.h" declline="241" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1ab1f9df1de2ff20da9abc0301e3579d2a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_add_consumed_buffer</definition>
+        <argsstring>(struct virtqueue *vq, uint16_t head_idx, uint32_t len)</argsstring>
+        <name>virtqueue_add_consumed_buffer</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>head_idx</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_add_consumed_buffer - Returns consumed buffer back to VirtIO queue</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>head_idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Index of vring desc containing used buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Length of buffer</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="243" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="411" bodyend="423" declfile="components/acomp/comm/virtio/virtqueue.h" declline="243" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1aa6ce2767400e2490f1b32ad627e96cad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void virtqueue_disable_cb</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_disable_cb</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_enable_cb - Disables callback generation</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="245" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="476" bodyend="495" declfile="components/acomp/comm/virtio/virtqueue.h" declline="245" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1a3d531b9713d7f134c5b16ddf9f122bd5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_enable_cb</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_enable_cb</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_enable_cb - Enables callback generation</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="247" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="463" bodyend="468" declfile="components/acomp/comm/virtio/virtqueue.h" declline="247" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1a59a8292576171bc5724834a98fcbf8a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void virtqueue_kick</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_kick</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_kick - Notifies other side that there is buffer available for it.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="249" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="502" bodyend="516" declfile="components/acomp/comm/virtio/virtqueue.h" declline="249" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1a4c6e4afa4624a4cbace73062e793ac29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void virtqueue_free</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_free</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_free - Frees VirtIO queue resources</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="254" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="342" bodyend="354" declfile="components/acomp/comm/virtio/virtqueue.h" declline="254" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1a3bc3f4d3de6d8a5fabf2fcb1fdff8ab4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void virtqueue_dump</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_dump</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_dump Dumps important virtqueue fields , use for debugging purposes</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="257" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="523" bodyend="542" declfile="components/acomp/comm/virtio/virtqueue.h" declline="257" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1a3fec990e5acf2ffb656d1fe786fd6e64" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void virtqueue_notification</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_notification</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_interrupt </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="259" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="757" bodyend="766" declfile="components/acomp/comm/virtio/virtqueue.h" declline="259" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1a1eedfd879771d88b39ef33429071a971" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t virtqueue_get_desc_size</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_get_desc_size</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_get_desc_size - Returns vring descriptor size</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Descriptor length </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="261" column="10" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="552" bodyend="581" declfile="components/acomp/comm/virtio/virtqueue.h" declline="261" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1a45d24916b6f99e70d889e805c447c011" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t virtqueue_get_buffer_length</definition>
+        <argsstring>(struct virtqueue *vq, uint16_t idx)</argsstring>
+        <name>virtqueue_get_buffer_length</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_get_buffer_length - Returns size of a buffer</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Index to buffer descriptor pool</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Buffer length </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="263" column="10" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="310" bodyend="315" declfile="components/acomp/comm/virtio/virtqueue.h" declline="263" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8h_1ab998c62d0d61cb623cb09be850c2dfc8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void vq_ring_init</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>vq_ring_init</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>vq_ring_init </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.h" line="265" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="627" bodyend="640" declfile="components/acomp/comm/virtio/virtqueue.h" declline="265" declcolumn="6"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>VIRTQUEUE_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VIRTQUEUE_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="comment">/*-</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(c)<sp/>2011,<sp/>Bryan<sp/>Venteicher<sp/>&lt;bryanv@FreeBSD.org&gt;</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(c)<sp/>2016<sp/>Freescale<sp/>Semiconductor,<sp/>Inc.</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>2016-2019<sp/>NXP</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(C)<sp/>2025<sp/>LISTENAI,<sp/>Inc.</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>All<sp/>rights<sp/>reserved.</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>Redistribution<sp/>and<sp/>use<sp/>in<sp/>source<sp/>and<sp/>binary<sp/>forms,<sp/>with<sp/>or<sp/>without</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>modification,<sp/>are<sp/>permitted<sp/>provided<sp/>that<sp/>the<sp/>following<sp/>conditions</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/>are<sp/>met:</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/>1.<sp/>Redistributions<sp/>of<sp/>source<sp/>code<sp/>must<sp/>retain<sp/>the<sp/>above<sp/>copyright</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/>notice<sp/>unmodified,<sp/>this<sp/>list<sp/>of<sp/>conditions,<sp/>and<sp/>the<sp/>following</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/>disclaimer.</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>2.<sp/>Redistributions<sp/>in<sp/>binary<sp/>form<sp/>must<sp/>reproduce<sp/>the<sp/>above<sp/>copyright</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/>notice,<sp/>this<sp/>list<sp/>of<sp/>conditions<sp/>and<sp/>the<sp/>following<sp/>disclaimer<sp/>in<sp/>the</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/>documentation<sp/>and/or<sp/>other<sp/>materials<sp/>provided<sp/>with<sp/>the<sp/>distribution.</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>THIS<sp/>SOFTWARE<sp/>IS<sp/>PROVIDED<sp/>BY<sp/>THE<sp/>AUTHOR<sp/>``AS<sp/>IS&apos;&apos;<sp/>AND<sp/>ANY<sp/>EXPRESS<sp/>OR</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>IMPLIED<sp/>WARRANTIES,<sp/>INCLUDING,<sp/>BUT<sp/>NOT<sp/>LIMITED<sp/>TO,<sp/>THE<sp/>IMPLIED<sp/>WARRANTIES</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>OF<sp/>MERCHANTABILITY<sp/>AND<sp/>FITNESS<sp/>FOR<sp/>A<sp/>PARTICULAR<sp/>PURPOSE<sp/>ARE<sp/>DISCLAIMED.</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>IN<sp/>NO<sp/>EVENT<sp/>SHALL<sp/>THE<sp/>AUTHOR<sp/>BE<sp/>LIABLE<sp/>FOR<sp/>ANY<sp/>DIRECT,<sp/>INDIRECT,</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>INCIDENTAL,<sp/>SPECIAL,<sp/>EXEMPLARY,<sp/>OR<sp/>CONSEQUENTIAL<sp/>DAMAGES<sp/>(INCLUDING,<sp/>BUT</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/>NOT<sp/>LIMITED<sp/>TO,<sp/>PROCUREMENT<sp/>OF<sp/>SUBSTITUTE<sp/>GOODS<sp/>OR<sp/>SERVICES;<sp/>LOSS<sp/>OF<sp/>USE,</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*<sp/>DATA,<sp/>OR<sp/>PROFITS;<sp/>OR<sp/>BUSINESS<sp/>INTERRUPTION)<sp/>HOWEVER<sp/>CAUSED<sp/>AND<sp/>ON<sp/>ANY</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*<sp/>THEORY<sp/>OF<sp/>LIABILITY,<sp/>WHETHER<sp/>IN<sp/>CONTRACT,<sp/>STRICT<sp/>LIABILITY,<sp/>OR<sp/>TORT</highlight></codeline>
+<codeline lineno="29"><highlight class="comment"><sp/>*<sp/>(INCLUDING<sp/>NEGLIGENCE<sp/>OR<sp/>OTHERWISE)<sp/>ARISING<sp/>IN<sp/>ANY<sp/>WAY<sp/>OUT<sp/>OF<sp/>THE<sp/>USE<sp/>OF</highlight></codeline>
+<codeline lineno="30"><highlight class="comment"><sp/>*<sp/>THIS<sp/>SOFTWARE,<sp/>EVEN<sp/>IF<sp/>ADVISED<sp/>OF<sp/>THE<sp/>POSSIBILITY<sp/>OF<sp/>SUCH<sp/>DAMAGE.</highlight></codeline>
+<codeline lineno="31"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="32"><highlight class="comment"><sp/>*<sp/>$FreeBSD$</highlight></codeline>
+<codeline lineno="33"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37" refid="virtqueue_8h_1a9c639bd343606632b938f16f4adf516a" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>uint8_t<sp/><ref refid="virtqueue_8h_1a9c639bd343606632b938f16f4adf516a" kindref="member">boolean</ref>;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="virtio__ring_8h" kindref="compound">virtio_ring.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="list_8h" kindref="compound">utils/list.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="comment">/*Error<sp/>Codes*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="virtqueue_8h_1a7fd19f36973d75946f521e3690a99094" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQ_ERROR_BASE<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(-3000)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44" refid="virtqueue_8h_1ab331e515b282e3b4abf6147bfa1189e2" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ERROR_VRING_FULL<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(VQ_ERROR_BASE<sp/>-<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45" refid="virtqueue_8h_1a87d76d31ec763a6df40f7818ec4ab111" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ERROR_INVLD_DESC_IDX<sp/><sp/><sp/><sp/><sp/>(VQ_ERROR_BASE<sp/>-<sp/>2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46" refid="virtqueue_8h_1a898feeda630c9b7df4e8fd2943e6ea96" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ERROR_EMPTY_RING<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(VQ_ERROR_BASE<sp/>-<sp/>3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="virtqueue_8h_1abd3e116ab912ee607e7e7a1cc3e50d04" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ERROR_NO_MEM<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(VQ_ERROR_BASE<sp/>-<sp/>4)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48" refid="virtqueue_8h_1a6895d32c2bb967c15110d5dcf2d2c23c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ERROR_VRING_MAX_DESC<sp/><sp/><sp/><sp/><sp/>(VQ_ERROR_BASE<sp/>-<sp/>5)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49" refid="virtqueue_8h_1a7c246656db8d0fef7300a1e29b74773d" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ERROR_VRING_ALIGN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(VQ_ERROR_BASE<sp/>-<sp/>6)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50" refid="virtqueue_8h_1a21bbe10cfe8f0486c992ccb598c1df0b" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ERROR_VRING_NO_BUFF<sp/><sp/><sp/><sp/><sp/><sp/>(VQ_ERROR_BASE<sp/>-<sp/>7)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51" refid="virtqueue_8h_1a77977af423174be3e3c18b54d2cce5f2" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ERROR_VQUEUE_INVLD_PARAM<sp/>(VQ_ERROR_BASE<sp/>-<sp/>8)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53" refid="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQUEUE_SUCCESS<sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54" refid="virtqueue_8h_1a5ee0ade44faf147d30628d474e24cdfe" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQUEUE_DEBUG<sp/><sp/><sp/>(false)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="virtqueue_8h_1ade7a5c28ce2c8fd5e229445b63007f1b" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>RL_USE_DCACHE<sp/><sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>This<sp/>is<sp/>temporary<sp/>macro<sp/>to<sp/>replace<sp/>C<sp/>NULL<sp/>support.</highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*<sp/>At<sp/>the<sp/>moment<sp/>all<sp/>the<sp/>RTL<sp/>specific<sp/>functions<sp/>are<sp/>present<sp/>in<sp/>env.</highlight></codeline>
+<codeline lineno="59"><highlight class="comment"><sp/>*<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60" refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQ_NULL<sp/>((void<sp/>*)0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>The<sp/>maximum<sp/>virtqueue<sp/>size<sp/>is<sp/>2^15.<sp/>Use<sp/>that<sp/>value<sp/>as<sp/>the<sp/>end<sp/>of</highlight></codeline>
+<codeline lineno="63"><highlight class="comment"><sp/>*<sp/>descriptor<sp/>chain<sp/>terminator<sp/>since<sp/>it<sp/>will<sp/>never<sp/>be<sp/>a<sp/>valid<sp/>index</highlight></codeline>
+<codeline lineno="64"><highlight class="comment"><sp/>*<sp/>in<sp/>the<sp/>descriptor<sp/>table.<sp/>This<sp/>is<sp/>used<sp/>to<sp/>verify<sp/>we<sp/>are<sp/>correctly</highlight></codeline>
+<codeline lineno="65"><highlight class="comment"><sp/>*<sp/>handling<sp/>vq_free_cnt.</highlight></codeline>
+<codeline lineno="66"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="67" refid="virtqueue_8h_1a288b0ed9c3be7c6b0235d7826a3ec8fe" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQ_RING_DESC_CHAIN_END<sp/><sp/><sp/>(32768)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68" refid="virtqueue_8h_1acd83a42c9720b1efc48bab936665f141" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VIRTQUEUE_FLAG_INDIRECT<sp/><sp/>(0x0001U)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69" refid="virtqueue_8h_1abf03124a9434188b828d52372a3abd1c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VIRTQUEUE_FLAG_EVENT_IDX<sp/>(0x0002U)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70" refid="virtqueue_8h_1af19c66d5509d20d5a64e9edb875ce7d5" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VIRTQUEUE_MAX_NAME_SZ<sp/><sp/><sp/><sp/>(32)<sp/></highlight><highlight class="comment">/*<sp/>mind<sp/>the<sp/>alignment<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Support<sp/>for<sp/>indirect<sp/>buffer<sp/>descriptors.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73" refid="virtqueue_8h_1ab01a363ce20422c5d9065269fbf3eccf" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VIRTIO_RING_F_INDIRECT_DESC<sp/>(1<sp/>&lt;&lt;<sp/>28)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Support<sp/>to<sp/>suppress<sp/>interrupt<sp/>until<sp/>specific<sp/>index<sp/>is<sp/>reached.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="76" refid="virtqueue_8h_1abaad7d994ac1bb57a3bd2d058cff5c7a" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VIRTIO_RING_F_EVENT_IDX<sp/>(1<sp/>&lt;&lt;<sp/>29)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(RL_USE_DCACHE)<sp/>&amp;&amp;<sp/>(RL_USE_DCACHE<sp/>==<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79" refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQUEUE_FLUSH(x,<sp/>s)<sp/><sp/><sp/><sp/><sp/><sp/>env_cache_flush(x,<sp/>s)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80" refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQUEUE_INVALIDATE(x,<sp/>s)<sp/>env_cache_invalidate(x,<sp/>s)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQUEUE_FLUSH(x,<sp/>s)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQUEUE_INVALIDATE(x,<sp/>s)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>RL_USE_DCACHE<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="87"><highlight class="comment"><sp/>*<sp/>Hint<sp/>on<sp/>how<sp/>long<sp/>the<sp/>next<sp/>interrupt<sp/>should<sp/>be<sp/>postponed.<sp/>This<sp/>is</highlight></codeline>
+<codeline lineno="88"><highlight class="comment"><sp/>*<sp/>only<sp/>used<sp/>when<sp/>the<sp/>EVENT_IDX<sp/>feature<sp/>is<sp/>negotiated.</highlight></codeline>
+<codeline lineno="89"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="90" refid="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644e" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="92" refid="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644eabbf3bc812be42c94997001db6e6dfd5c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644eabbf3bc812be42c94997001db6e6dfd5c" kindref="member">VQ_POSTPONE_SHORT</ref>,</highlight></codeline>
+<codeline lineno="93" refid="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644ea13475601b5ae422b7662c4084e776ee8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644ea13475601b5ae422b7662c4084e776ee8" kindref="member">VQ_POSTPONE_LONG</ref>,</highlight></codeline>
+<codeline lineno="94" refid="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644ea3bbc222bf18a7008059e4cde804519b0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644ea3bbc222bf18a7008059e4cde804519b0" kindref="member">VQ_POSTPONE_EMPTIED</ref><sp/></highlight><highlight class="comment">/*<sp/>Until<sp/>all<sp/>available<sp/>desc<sp/>are<sp/>used.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal">}<sp/><ref refid="virtqueue_8h_1a7916a5a4ed97b7c37365d3e87a64644e" kindref="member">vq_postpone_t</ref>;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>local<sp/>virtqueue<sp/>representation,<sp/>not<sp/>in<sp/>shared<sp/>memory<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="98" refid="structvirtqueue" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvirtqueue" kindref="compound">virtqueue</ref></highlight></codeline>
+<codeline lineno="99"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>32bit<sp/>aligned<sp/>{<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="101" refid="structvirtqueue_1ab0dcf12cb2e7608f107a44e44ca4b2bf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue_1ab0dcf12cb2e7608f107a44e44ca4b2bf" kindref="member">vq_name</ref>[<ref refid="virtqueue_8h_1af19c66d5509d20d5a64e9edb875ce7d5" kindref="member">VIRTQUEUE_MAX_NAME_SZ</ref>];</highlight></codeline>
+<codeline lineno="102" refid="structvirtqueue_1add9695870f12880669e27978ece86877" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structvirtqueue_1add9695870f12880669e27978ece86877" kindref="member">vq_flags</ref>;</highlight></codeline>
+<codeline lineno="103" refid="structvirtqueue_1a17c68b9eb84455baffd0ba0d53d286a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structvirtqueue_1a17c68b9eb84455baffd0ba0d53d286a1" kindref="member">vq_alignment</ref>;</highlight></codeline>
+<codeline lineno="104" refid="structvirtqueue_1a987c65a4b868631199647c2ba031ef49" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structvirtqueue_1a987c65a4b868631199647c2ba031ef49" kindref="member">vq_ring_size</ref>;</highlight></codeline>
+<codeline lineno="105" refid="structvirtqueue_1ac173a62a4e1e6e13551307e3326d037d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structvirtqueue_1ac173a62a4e1e6e13551307e3326d037d" kindref="member">vq_ring_mem</ref>;</highlight></codeline>
+<codeline lineno="106" refid="structvirtqueue_1a3b15b8a9ec2faace15f7da6cfafa76b8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>void<sp/>(*<ref refid="structvirtqueue_1a3b15b8a9ec2faace15f7da6cfafa76b8" kindref="member">callback_fc</ref>)(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="107" refid="structvirtqueue_1a1787348a3f7bbacc36e375641938ecc0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>void<sp/>(*<ref refid="structvirtqueue_1a1787348a3f7bbacc36e375641938ecc0" kindref="member">notify_fc</ref>)(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="108" refid="structvirtqueue_1a555644a744dc1aee6c36feb4c0fed341" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structvirtqueue_1a555644a744dc1aee6c36feb4c0fed341" kindref="member">vq_max_indirect_size</ref>;</highlight></codeline>
+<codeline lineno="109" refid="structvirtqueue_1af103c7e3aff2fd64512841c65a423337" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structvirtqueue_1af103c7e3aff2fd64512841c65a423337" kindref="member">vq_indirect_mem_size</ref>;</highlight></codeline>
+<codeline lineno="110" refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvring" kindref="compound">vring</ref><sp/><ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>;</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>}<sp/>32bit<sp/>aligned<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>16bit<sp/>aligned<sp/>{<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="114" refid="structvirtqueue_1a7e95451b434f978023eb1ac8a2409321" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structvirtqueue_1a7e95451b434f978023eb1ac8a2409321" kindref="member">vq_queue_index</ref>;</highlight></codeline>
+<codeline lineno="115" refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref>;</highlight></codeline>
+<codeline lineno="116" refid="structvirtqueue_1ae3d3f572ff3010f33b204c704b4938d8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structvirtqueue_1ae3d3f572ff3010f33b204c704b4938d8" kindref="member">vq_free_cnt</ref>;</highlight></codeline>
+<codeline lineno="117" refid="structvirtqueue_1aa21909ae706690f6a5ce5c6d905b5359" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structvirtqueue_1aa21909ae706690f6a5ce5c6d905b5359" kindref="member">vq_queued_cnt</ref>;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="120"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>Head<sp/>of<sp/>the<sp/>free<sp/>chain<sp/>in<sp/>the<sp/>descriptor<sp/>table.<sp/>If</highlight></codeline>
+<codeline lineno="121"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>there<sp/>are<sp/>no<sp/>free<sp/>descriptors,<sp/>this<sp/>will<sp/>be<sp/>set<sp/>to</highlight></codeline>
+<codeline lineno="122"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>VQ_RING_DESC_CHAIN_END.</highlight></codeline>
+<codeline lineno="123"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="124" refid="structvirtqueue_1ac685007325a80119a8d1efe762c6e59c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structvirtqueue_1ac685007325a80119a8d1efe762c6e59c" kindref="member">vq_desc_head_idx</ref>;</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="127"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>Last<sp/>consumed<sp/>descriptor<sp/>in<sp/>the<sp/>used<sp/>table,</highlight></codeline>
+<codeline lineno="128"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>trails<sp/>vq_ring.used-&gt;idx.</highlight></codeline>
+<codeline lineno="129"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="130" refid="structvirtqueue_1aafc488c3ee4b0bd26fd6c8f6b95509fe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structvirtqueue_1aafc488c3ee4b0bd26fd6c8f6b95509fe" kindref="member">vq_used_cons_idx</ref>;</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="133"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>Last<sp/>consumed<sp/>descriptor<sp/>in<sp/>the<sp/>available<sp/>table<sp/>-</highlight></codeline>
+<codeline lineno="134"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>used<sp/>by<sp/>the<sp/>consumer<sp/>side.</highlight></codeline>
+<codeline lineno="135"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="136" refid="structvirtqueue_1aa2c8d43186244cbc1484e23c99f04902" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structvirtqueue_1aa2c8d43186244cbc1484e23c99f04902" kindref="member">vq_available_idx</ref>;</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>}<sp/>16bit<sp/>aligned<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139" refid="structvirtqueue_1afa07114ebececd2e27d519b267b5e6fd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">boolean</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue_1afa07114ebececd2e27d519b267b5e6fd" kindref="member">avail_read</ref>;<sp/><sp/></highlight><highlight class="comment">/*<sp/>8bit<sp/>wide<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="140" refid="structvirtqueue_1a8b4194a51909a193cae5d32864c4fd37" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">boolean</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue_1a8b4194a51909a193cae5d32864c4fd37" kindref="member">avail_write</ref>;<sp/></highlight><highlight class="comment">/*<sp/>8bit<sp/>wide<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="141" refid="structvirtqueue_1adb42979b1b03f9dbc00226cb53df17c6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">boolean</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue_1adb42979b1b03f9dbc00226cb53df17c6" kindref="member">used_read</ref>;<sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>8bit<sp/>wide<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="142" refid="structvirtqueue_1a781251a26fb4f1e9501956a41a732082" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">boolean</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue_1a781251a26fb4f1e9501956a41a732082" kindref="member">used_write</ref>;<sp/><sp/></highlight><highlight class="comment">/*<sp/>8bit<sp/>wide<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144" refid="structvirtqueue_1ac48fec59392d44a60372d715f96f4d6a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structvirtqueue_1ac48fec59392d44a60372d715f96f4d6a" kindref="member">padd</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>aligned<sp/>to<sp/>32bits<sp/>after<sp/>this:<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146" refid="structvirtqueue_1acbe65522adbb62106533c293c759f588" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structvirtqueue_1acbe65522adbb62106533c293c759f588" kindref="member">priv</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>private<sp/>pointer,<sp/>upper<sp/>layer<sp/>instance<sp/>pointer<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(RL_USE_ENVIRONMENT_CONTEXT)<sp/>&amp;&amp;<sp/>(RL_USE_ENVIRONMENT_CONTEXT<sp/>==<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*env;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>private<sp/>pointer<sp/>to<sp/>environment<sp/>layer<sp/>internal<sp/>context<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>struct<sp/>to<sp/>hold<sp/>vring<sp/>specific<sp/>information<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="153" refid="structvring__alloc__info" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvring__alloc__info" kindref="compound">vring_alloc_info</ref></highlight></codeline>
+<codeline lineno="154"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="155" refid="structvring__alloc__info_1a9be000b102aca8a2a829f90f1acf76f0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structvring__alloc__info_1a9be000b102aca8a2a829f90f1acf76f0" kindref="member">phy_addr</ref>;</highlight></codeline>
+<codeline lineno="156" refid="structvring__alloc__info_1a781143b24c8e4ef9c2b2cf58c2ffd5f3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structvring__alloc__info_1a781143b24c8e4ef9c2b2cf58c2ffd5f3" kindref="member">align</ref>;</highlight></codeline>
+<codeline lineno="157" refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" kindref="member">num_descs</ref>;</highlight></codeline>
+<codeline lineno="158" refid="structvring__alloc__info_1a31a174d5a45ca70cb31579e79e40c0f4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structvring__alloc__info_1a31a174d5a45ca70cb31579e79e40c0f4" kindref="member">pad</ref>;</highlight></codeline>
+<codeline lineno="159"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(RL_USE_STATIC_API)<sp/>&amp;&amp;<sp/>(RL_USE_STATIC_API<sp/>==<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">vq_static_context</highlight></codeline>
+<codeline lineno="163"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>vq;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="167"><highlight class="normal"></highlight></codeline>
+<codeline lineno="168" refid="virtqueue_8h_1aeaec9b56a5bf350949147fd3106f2f7a" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8h_1aeaec9b56a5bf350949147fd3106f2f7a" kindref="member">vq_callback</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="169" refid="virtqueue_8h_1ae4758c2579c68913a172c390a87fdc91" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8h_1ae4758c2579c68913a172c390a87fdc91" kindref="member">vq_notify</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>(VQUEUE_DEBUG<sp/>==<sp/>true)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="172" refid="virtqueue_8h_1a90f5357471eef05e94b5cd1f5bb08e95" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQASSERT_BOOL(_vq,<sp/>_exp,<sp/>_msg)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="173"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>do<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="174"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="175"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>if<sp/>(!(_exp))<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="176"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="177"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>env_print(&quot;%s:<sp/>%s<sp/>-<sp/>&quot;(_msg),<sp/>__func__,<sp/>(_vq)-&gt;vq_name);<sp/>\</highlight></codeline>
+<codeline lineno="178"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>while<sp/>(1)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="179"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="180"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="181"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="182"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>}<sp/>while<sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="183" refid="virtqueue_8h_1ab39963d34c5493a5f1f66e936afedc8c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQASSERT(_vq,<sp/>_exp,<sp/>_msg)<sp/>VQASSERT_BOOL(_vq,<sp/>(_exp)<sp/>!=<sp/>0,<sp/>_msg)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185" refid="virtqueue_8h_1a9b5fe21c6d40bcebb20417a41fefcc15" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQ_RING_ASSERT_VALID_IDX(_vq,<sp/>_idx)<sp/>VQASSERT((_vq),<sp/>(_idx)<sp/>&lt;<sp/>(_vq)-&gt;vq_nentries,<sp/>&quot;invalid<sp/>ring<sp/>index&quot;)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187" refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQ_PARAM_CHK(condition,<sp/>status_var,<sp/>status_err)<sp/>\</highlight></codeline>
+<codeline lineno="188"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>if<sp/>((status_var<sp/>==<sp/>0)<sp/>&amp;&amp;<sp/>(condition))<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="189"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="190"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>status_var<sp/>=<sp/>status_err;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="191"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>}</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight></codeline>
+<codeline lineno="193" refid="virtqueue_8h_1a10eca1bcba62d8a2df2430af148b52d5" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQUEUE_BUSY(vq,<sp/>dir)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="194"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>if<sp/>((vq)-&gt;dir<sp/>==<sp/>false)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="195"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="196"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(vq)-&gt;dir<sp/>=<sp/>true;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="197"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>}<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="198"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>else<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="199"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="200"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>VQASSERT(vq,<sp/>(vq)-&gt;dir<sp/>==<sp/>false,<sp/>&quot;VirtQueue<sp/>already<sp/>in<sp/>use&quot;)<sp/>\</highlight></codeline>
+<codeline lineno="201"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>}</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="202"><highlight class="normal"></highlight></codeline>
+<codeline lineno="203" refid="virtqueue_8h_1a2d71dca0fd7079f4545a4de1d1c0e49b" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQUEUE_IDLE(vq,<sp/>dir)<sp/>((vq)-&gt;dir<sp/>=<sp/>false)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>KASSERT(cond,<sp/>str)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="208"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQASSERT(_vq,<sp/>_exp,<sp/>_msg)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="209"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQ_RING_ASSERT_VALID_IDX(_vq,<sp/>_idx)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="210"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQ_PARAM_CHK(condition,<sp/>status_var,<sp/>status_err)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQUEUE_BUSY(vq,<sp/>dir)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="212"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>VQUEUE_IDLE(vq,<sp/>dir)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="213"><highlight class="normal"></highlight></codeline>
+<codeline lineno="214"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight></codeline>
+<codeline lineno="216"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(RL_USE_STATIC_API)<sp/>&amp;&amp;<sp/>(RL_USE_STATIC_API<sp/>==<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="217"><highlight class="normal">int32_t<sp/>virtqueue_create_static(uint16_t<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*name,</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__alloc__info" kindref="compound">vring_alloc_info</ref><sp/>*ring,</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*<ref refid="structvirtqueue_1a3b15b8a9ec2faace15f7da6cfafa76b8" kindref="member">callback_fc</ref>)(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq),</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*<ref refid="structvirtqueue_1a1787348a3f7bbacc36e375641938ecc0" kindref="member">notify_fc</ref>)(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq),</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>**v_queue,</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/>vq_static_context<sp/>*vq_ctxt);</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="225"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8h_1a502a41a0ac8850f9a4c4160cabe9169f" kindref="member">virtqueue_create</ref>(uint16_t<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*name,</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__alloc__info" kindref="compound">vring_alloc_info</ref><sp/>*ring,</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*<ref refid="structvirtqueue_1a3b15b8a9ec2faace15f7da6cfafa76b8" kindref="member">callback_fc</ref>)(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq),</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*<ref refid="structvirtqueue_1a1787348a3f7bbacc36e375641938ecc0" kindref="member">notify_fc</ref>)(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq),</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>**v_queue);</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="232"><highlight class="normal"></highlight></codeline>
+<codeline lineno="233"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8h_1a6f78fc9e32079a0ac4bfcd877572155d" kindref="member">virtqueue_add_buffer</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>head_idx);</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"></highlight></codeline>
+<codeline lineno="235"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8h_1ad1f04995f606a14132b4c24edb20c4cf" kindref="member">virtqueue_fill_used_buffers</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>uint32_t<sp/>len);</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"></highlight></codeline>
+<codeline lineno="237"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8h_1a935b75ab96aa13e98761770fe30fc8d6" kindref="member">virtqueue_fill_avail_buffers</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>uint32_t<sp/>len);</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"></highlight></codeline>
+<codeline lineno="239"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="virtqueue_8h_1a9a3a71caf1e9f0fdbabd8cf494297493" kindref="member">virtqueue_get_buffer</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint32_t<sp/>*len,<sp/>uint16_t<sp/>*idx);</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"></highlight></codeline>
+<codeline lineno="241"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="virtqueue_8h_1a9844f0d6b8eb05ae5f17026d5a1287ab" kindref="member">virtqueue_get_available_buffer</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>*avail_idx,<sp/>uint32_t<sp/>*len);</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight></codeline>
+<codeline lineno="243"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8h_1ab1f9df1de2ff20da9abc0301e3579d2a" kindref="member">virtqueue_add_consumed_buffer</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>head_idx,<sp/>uint32_t<sp/>len);</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight></codeline>
+<codeline lineno="245"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8h_1aa6ce2767400e2490f1b32ad627e96cad" kindref="member">virtqueue_disable_cb</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"></highlight></codeline>
+<codeline lineno="247"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8h_1a3d531b9713d7f134c5b16ddf9f122bd5" kindref="member">virtqueue_enable_cb</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"></highlight></codeline>
+<codeline lineno="249"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8h_1a59a8292576171bc5724834a98fcbf8a0" kindref="member">virtqueue_kick</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"></highlight></codeline>
+<codeline lineno="251"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(RL_USE_STATIC_API)<sp/>&amp;&amp;<sp/>(RL_USE_STATIC_API<sp/>==<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="252"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>virtqueue_free_static(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="254"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8h_1a4c6e4afa4624a4cbace73062e793ac29" kindref="member">virtqueue_free</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="256"><highlight class="normal"></highlight></codeline>
+<codeline lineno="257"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8h_1a3bc3f4d3de6d8a5fabf2fcb1fdff8ab4" kindref="member">virtqueue_dump</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"></highlight></codeline>
+<codeline lineno="259"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8h_1a3fec990e5acf2ffb656d1fe786fd6e64" kindref="member">virtqueue_notification</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal">uint32_t<sp/><ref refid="virtqueue_8h_1a1eedfd879771d88b39ef33429071a971" kindref="member">virtqueue_get_desc_size</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"></highlight></codeline>
+<codeline lineno="263"><highlight class="normal">uint32_t<sp/><ref refid="virtqueue_8h_1a45d24916b6f99e70d889e805c447c011" kindref="member">virtqueue_get_buffer_length</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>idx);</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"></highlight></codeline>
+<codeline lineno="265"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8h_1ab998c62d0d61cb623cb09be850c2dfc8" kindref="member">vq_ring_init</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"></highlight></codeline>
+<codeline lineno="267"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>VIRTQUEUE_H_<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
+    </programlisting>
+    <location file="components/acomp/comm/virtio/virtqueue.h"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,114 @@
+variables:
+  OSS_BASE_PATH: "oss://listenai-firmware-delivery/ARCS/sdk/${CI_PROJECT_ID}/tags"
+  OSS_RELEASE_URL: "http://listenai-firmware-delivery.oss-cn-beijing.aliyuncs.com/ARCS/sdk/${CI_PROJECT_ID}/tags/${CI_COMMIT_TAG}/${CI_COMMIT_TAG}.tar.xz"
+  OSS_RELEASE_ASSERT_NAME: "${CI_COMMIT_TAG}.tar.xz"
+
+.prepare:
+  code-sync:
+      - git config --global credential.helper store
+      - echo "https://$CI_USER_NAME:$CI_USER_TOKEN@cloud.listenai.com" > ~/.git-credentials
+      - git config --global --add safe.directory '*'
+      - git config --global --add safe.directory ${CI_PROJECT_DIR}
+      - ./tools/scripts/clean_git_repos.py -y
+      - git submodule update --init --recursive
+  oss-upload:
+    - wget --no-check-certificate -nv -O "./ossutil.zip" https://gosspublic.alicdn.com/ossutil/1.7.19/ossutil-v1.7.19-linux-amd64.zip
+    - unzip -o "./ossutil.zip" -d "./"
+    - cp "./ossutil-v1.7.19-linux-amd64/ossutil" "./"
+    - chmod 755 "./ossutil"
+  build-env:
+    - export NUCLEI_TOOLCHAIN_PATH=/nuclei/gcc
+    - curl -o ${CI_PROJECT_DIR}/listenai-tools.tar.gz http://listenai-firmware-delivery.oss-cn-beijing.aliyuncs.com/ARCS/tools/dev-tools/linux-amd64/listenai-tools-20250110.tar.gz
+    - tar -xzvf ${CI_PROJECT_DIR}/listenai-tools.tar.gz
+    - export LISTENAI_TOOLS_PATH=${CI_PROJECT_DIR}/listenai-tools
+    - export ARCS_BUILDER="${CI_PROJECT_ID}-ci"
+  lscloud_release:
+    - wget --no-check-certificate -nv -O "${CI_PROJECT_DIR}/release-cli" https://gitlab.com/api/v4/projects/16573099/packages/generic/release-cli/v0.18.0/release-cli-linux-amd64
+    - chmod 755 "${CI_PROJECT_DIR}/release-cli"
+
+  lscloud_get_existing_release_description:
+    - |
+      EXISTING_DESCRIPTION=$(curl --silent --header "PRIVATE-TOKEN: ${RELEASE_TOKEN}" \
+        "https://cloud.listenai.com/api/v4/projects/${CI_PROJECT_ID}/releases/${CI_COMMIT_TAG}" | \
+        python -c "import sys, json; print(json.load(sys.stdin).get('description', ''))")
+
+  lscloud_delete_exist_release:
+    - |
+      curl --request DELETE \
+        --header "PRIVATE-TOKEN: ${RELEASE_TOKEN}" \
+        "https://cloud.listenai.com/api/v4/projects/${CI_PROJECT_ID}/releases/${CI_COMMIT_TAG}"
+
+deploy_sdk:
+  image: $DOCKER_SOURCE/arcs-sdk-ubuntu:v18.04-0.3.1
+  stage: deploy
+  interruptible: true
+  tags:
+    - generic
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  cache:
+    key: submodules-cache-${CI_PROJECT_ID}
+    paths:
+      - arcs-base
+      - modules
+      - .git/modules
+    policy: pull
+
+  script:
+    - !reference [.prepare, code-sync]
+    - !reference [.prepare, build-env]
+    # 导出sdk到~/arcs-${CI_COMMIT_TAG}
+    - mkdir -p ~/arcs-${CI_COMMIT_TAG}
+    - python3 .gitlab/scripts/deploy.py -s ./ -d ~/arcs-${CI_COMMIT_TAG}/sdk-${CI_COMMIT_TAG} -i .gitlab/.deployignore
+    # 对导出的SDK进行编译测试
+    - cd ~/arcs-${CI_COMMIT_TAG}/sdk-${CI_COMMIT_TAG}
+    - |
+      directories=()
+      while IFS= read -r cmake_file; do
+          if grep -q "find_package(listenai-cmake" "$cmake_file"; then
+              project_dir=$(dirname "$cmake_file")
+              directories+=("$project_dir")
+          fi
+      done < <(find "${CI_PROJECT_DIR}" -type f -name "CMakeLists.txt")
+      for dir in "${directories[@]}"; do
+          ./build.sh -S "$dir" -C | tee -a ~/build.log
+      done
+    - rm -rf build
+    # 准备资源文件
+    - cd ~/arcs-${CI_COMMIT_TAG}
+    - ${CI_PROJECT_DIR}/tools/res_download.sh
+    - ls -al
+    - mv res/emmc_respack.bin res/algo_emmc.bin
+    - mv res/respak.bin res/algo.bin
+    - mv res/scanpen.bin res/ap.bin
+    # 打包SDK
+    - cd ~
+    - tar -cJf ${CI_COMMIT_TAG}.tar.xz arcs-${CI_COMMIT_TAG}
+    # 上传打包后的SDK到OSS
+    - !reference [.prepare, oss-upload]
+    - ./ossutil cp -r ${CI_COMMIT_TAG}.tar.xz ${OSS_BASE_PATH}/${CI_COMMIT_TAG}/ -u -i ${ACCESS_KEY} -k ${ACCESS_KEY_SECRET} -e ${OSS_ENDPOINT}
+
+release_lscloud:
+  image: $DOCKER_SOURCE/python:3.12
+  stage: release
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  script:
+    # 发布到lscloud
+    - !reference [.prepare, lscloud_release]
+    - !reference [.prepare, lscloud_get_existing_release_description]
+    - !reference [.prepare, lscloud_delete_exist_release]
+    - >
+      ${CI_PROJECT_DIR}/release-cli --server-url https://cloud.listenai.com --private-token ${RELEASE_TOKEN} --project-id=${CI_PROJECT_ID} create
+      --description "$EXISTING_DESCRIPTION"
+      --tag-name ${CI_COMMIT_TAG} --ref $CI_COMMIT_SHA
+      --assets-link '{"name":"'"$OSS_RELEASE_ASSERT_NAME"'","url":"'"$OSS_RELEASE_URL"'"}'
+    - chmod +x ${CI_PROJECT_DIR}/.gitlab/wx_notify.sh
+    - >
+      ${CI_PROJECT_DIR}/.gitlab/wx_notify.sh
+      ${WX_ROBOT_KEY}
+      ${CI_COMMIT_TAG}
+      "https://cloud.listenai.com/CSKG836746/arcs-sdk/toycloud-cp/-/releases/${CI_COMMIT_TAG}"
+      ${OSS_RELEASE_URL}
+  tags:
+    - generic

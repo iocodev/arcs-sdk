@@ -1,0 +1,26 @@
+var touch__bl6133_8c =
+[
+    [ "bl6133_TOUCH_MAX_NUMBER", "touch__bl6133_8c.html#a3f475b57845ea29c7880fd008c60ee16", null ],
+    [ "delay_ms", "touch__bl6133_8c.html#ae36aca5baf9b6b7d74992aef00686d67", null ],
+    [ "IIC0_SLAVE_ADDRESS", "touch__bl6133_8c.html#a456f8fd148ce2be6f88316b944ecbd47", null ],
+    [ "BL6XXX_TOUCH_EVENT_DOWN", "touch__bl6133_8c.html#a109bfaad92bd6d348dab484aec11edbba0676f6d16a4ac653cb18404791c21a63", null ],
+    [ "BL6XXX_TOUCH_EVENT_UP", "touch__bl6133_8c.html#a109bfaad92bd6d348dab484aec11edbbaeb15bc6189b753e447c1fc00f37c8ca6", null ],
+    [ "BL6XXX_TOUCH_EVENT_CONTACT_OR_MOVE", "touch__bl6133_8c.html#a109bfaad92bd6d348dab484aec11edbba2ee60fb610e04bd10b67f6b532662ed7", null ],
+    [ "BL6XXX_TOUCH_EVENT_NONE", "touch__bl6133_8c.html#a109bfaad92bd6d348dab484aec11edbbafd61d74fc71b576aaa447da09da54dad", null ],
+    [ "bl6133_read_coordinates", "touch__bl6133_8c.html#a7bb5ee8a29fbb3f9347a744b6947663b", null ],
+    [ "bl6133_set_enable", "touch__bl6133_8c.html#a36cb3831b179c1d527062d295526fb2f", null ],
+    [ "bl6133_set_int_callback", "touch__bl6133_8c.html#a85d5e3945ed6beef0b34a624c2555ecc", null ],
+    [ "bl6133_touch_init", "touch__bl6133_8c.html#a26e605bc0b0b17fb6ba925928544a91f", null ],
+    [ "bl6133_touch_read_reg", "touch__bl6133_8c.html#a311a8fc912fd6c82d7cc1b76fe36bb94", null ],
+    [ "GPIO_EventCallback", "touch__bl6133_8c.html#ab9089fca2fd3ae0932fc797edd61c7bd", null ],
+    [ "I2C_M_EventCallback", "touch__bl6133_8c.html#a431e116661df9032e875a003a99e164b", null ],
+    [ "bl6133_driver_api", "touch__bl6133_8c.html#a9bd605c6ab1b6d02419d0d72ce93f952", null ],
+    [ "callback", "touch__bl6133_8c.html#abda0f37dcac959823ce934ab3326e329", null ],
+    [ "gGpioADev", "touch__bl6133_8c.html#a0c810758857467b261c0d329c4c6fc42", null ],
+    [ "gGpioBDev", "touch__bl6133_8c.html#a459cb5985ebad769253bbfbd0b3d3f6b", null ],
+    [ "gI2CDev", "touch__bl6133_8c.html#ad112d0cf9aa1aacc86c6523660812416", null ],
+    [ "I2C_M_Event", "touch__bl6133_8c.html#ad4bb9e57810c8cd8004a3ee97544e62f", null ],
+    [ "initialized", "touch__bl6133_8c.html#aedeffc7d23da25d52b9a50045189fe2b", null ],
+    [ "touch_bl6133", "touch__bl6133_8c.html#a82115289e69e7ab2d33b8097c05fc6b2", null ],
+    [ "touch_int_pin", "touch__bl6133_8c.html#ae62217d9275d483dd15d497ea3ad2b1e", null ]
+];

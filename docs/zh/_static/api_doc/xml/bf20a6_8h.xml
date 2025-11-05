@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="bf20a6_8h" kind="file" language="C++">
+    <compoundname>bf20a6.h</compoundname>
+    <includes refid="sensor_8h" local="yes">sensor.h</includes>
+    <includedby refid="bf20a6_8c" local="yes">components/camera/sensors/src/bf20a6.c</includedby>
+    <incdepgraph>
+      <node id="4">
+        <label>stdbool.h</label>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/camera/sensors/inc/bf20a6.h</label>
+        <link refid="bf20a6_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>log_print.h</label>
+      </node>
+      <node id="5">
+        <label>systick.h</label>
+      </node>
+      <node id="2">
+        <label>sensor.h</label>
+        <link refid="sensor_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/camera/sensors/src/bf20a6.c</label>
+        <link refid="bf20a6_8c"/>
+      </node>
+      <node id="1">
+        <label>components/camera/sensors/inc/bf20a6.h</label>
+        <link refid="bf20a6_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="bf20a6_8h_1af3ba9899eee44e6eacfa57b722776b95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int bf20a6_detect</definition>
+        <argsstring>(int slv_addr, sensor_id_t *id)</argsstring>
+        <name>bf20a6_detect</name>
+        <param>
+          <type>int</type>
+          <declname>slv_addr</declname>
+        </param>
+        <param>
+          <type><ref refid="structsensor__id__t" kindref="compound">sensor_id_t</ref> *</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Detect sensor pid. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>slv_addr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SCCB address </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Detection result </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>0: Can&apos;t detect this sensor Nonzero: This sensor has been detected </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/bf20a6.h" line="16" column="5" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="345" bodyend="359" declfile="components/camera/sensors/inc/bf20a6.h" declline="16" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8h_1aaf20e8e427324e8da01f8ebe8d0707df" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int bf20a6_init</definition>
+        <argsstring>(sensor_t *sensor)</argsstring>
+        <name>bf20a6_init</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <briefdescription>
+<para>initialize sensor function pointers </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sensor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>pointer of sensor </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Always 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/bf20a6.h" line="25" column="5" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="361" bodyend="405" declfile="components/camera/sensors/inc/bf20a6.h" declline="25" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>__BF20A6_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__BF20A6_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="sensor_8h" kindref="compound">sensor.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8h_1af3ba9899eee44e6eacfa57b722776b95" kindref="member">bf20a6_detect</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>slv_addr,<sp/><ref refid="structsensor__id__t" kindref="compound">sensor_id_t</ref><sp/>*</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8h_1aaf20e8e427324e8da01f8ebe8d0707df" kindref="member">bf20a6_init</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//<sp/>__BF20A6_H__</highlight></codeline>
+    </programlisting>
+    <location file="components/camera/sensors/inc/bf20a6.h"/>
+  </compounddef>
+</doxygen>

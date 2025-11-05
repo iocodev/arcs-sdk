@@ -1,0 +1,808 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="ov3660__settings_8h" kind="file" language="C++">
+    <compoundname>ov3660_settings.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">stdbool.h</includes>
+    <includes refid="ov3660__regs_8h" local="yes">ov3660_regs.h</includes>
+    <includedby refid="ov3660_8c" local="yes">components/camera/sensors/src/ov3660.c</includedby>
+    <incdepgraph>
+      <node id="3">
+        <label>stdbool.h</label>
+      </node>
+      <node id="1">
+        <label>components/camera/sensors/inc/ov3660_settings.h</label>
+        <link refid="ov3660__settings_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="4">
+        <label>ov3660_regs.h</label>
+        <link refid="ov3660__regs_8h"/>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/camera/sensors/src/ov3660.c</label>
+        <link refid="ov3660_8c"/>
+      </node>
+      <node id="1">
+        <label>components/camera/sensors/inc/ov3660_settings.h</label>
+        <link refid="ov3660__settings_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="ov3660__settings_8h_1aa6b18bc4804083b25168141378727530" prot="public" static="no">
+        <name>REG_DLY</name>
+        <initializer>0xffff</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov3660_settings.h" line="21" column="9" bodyfile="components/camera/sensors/inc/ov3660_settings.h" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="ov3660__settings_8h_1aa14890212f557984fe4a63f9a87fa8f1" prot="public" static="no">
+        <name>REGLIST_TAIL</name>
+        <initializer>0x0000</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov3660_settings.h" line="22" column="9" bodyfile="components/camera/sensors/inc/ov3660_settings.h" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="ov3660__settings_8h_1abda8d38cab18d7687000374bbba818e4" prot="public" static="yes" mutable="no">
+        <type>const <ref refid="structratio__settings__t" kindref="compound">ratio_settings_t</ref></type>
+        <definition>const ratio_settings_t ratio_table[]</definition>
+        <argsstring>[]</argsstring>
+        <name>ratio_table</name>
+        <initializer>= {
+    
+    { 2048, 1536,   0,   0, 2079, 1547, 16, 6, 2300, 1564 }, 
+    { 1920, 1280,  64, 128, 2015, 1419, 16, 6, 2172, 1436 }, 
+    { 2048, 1280,   0, 128, 2079, 1419, 16, 6, 2300, 1436 }, 
+    { 1920, 1152,  64, 192, 2015, 1355, 16, 6, 2172, 1372 }, 
+    { 1920, 1080,  64, 242, 2015, 1333, 16, 6, 2172, 1322 }, 
+    { 2048,  880,   0, 328, 2079, 1219, 16, 6, 2300, 1236 }, 
+    { 1920, 1536,  64,   0, 2015, 1547, 16, 6, 2172, 1564 }, 
+    { 1536, 1536, 256,   0, 1823, 1547, 16, 6, 2044, 1564 }, 
+    {  864, 1536, 592,   0, 1487, 1547, 16, 6, 2044, 1564 }  
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov3660_settings.h" line="8" column="31" bodyfile="components/camera/sensors/inc/ov3660_settings.h" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="ov3660__settings_8h_1af5b440acd2f1b9822f93f60ff4f57b9f" prot="public" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t sensor_default_regs[][2]</definition>
+        <argsstring>[][2]</argsstring>
+        <name>sensor_default_regs</name>
+        <initializer>= {
+    { 0x3008 , 0x82},  
+    { 0xffff , 10}, 
+
+    {0x3103, 0x13},
+    { 0x3008 , 0x42},
+    {0x3017, 0xff},
+    {0x3018, 0xff},
+    { 0x302c , 0xc3},
+    { 0x4740 , 0x21},
+
+    {0x3611, 0x01},
+    {0x3612, 0x2d},
+
+    {0x3032, 0x00},
+    {0x3614, 0x80},
+    {0x3618, 0x00},
+    {0x3619, 0x75},
+    {0x3622, 0x80},
+    {0x3623, 0x00},
+    {0x3624, 0x03},
+    {0x3630, 0x52},
+    {0x3632, 0x07},
+    {0x3633, 0xd2},
+    {0x3704, 0x80},
+    {0x3708, 0x66},
+    {0x3709, 0x12},
+    {0x370b, 0x12},
+    {0x3717, 0x00},
+    {0x371b, 0x60},
+    {0x371c, 0x00},
+    {0x3901, 0x13},
+
+    {0x3600, 0x08},
+    {0x3620, 0x43},
+    {0x3702, 0x20},
+    {0x3739, 0x48},
+    {0x3730, 0x20},
+    {0x370c, 0x0c},
+
+    {0x3a18, 0x00},
+    {0x3a19, 0xf8},
+
+    {0x3000, 0x10},
+    {0x3004, 0xef},
+
+    {0x6700, 0x05},
+    {0x6701, 0x19},
+    {0x6702, 0xfd},
+    {0x6703, 0xd1},
+    {0x6704, 0xff},
+    {0x6705, 0xff},
+
+    {0x3c01, 0x80},
+    {0x3c00, 0x04},
+    {0x3a08, 0x00}, {0x3a09, 0x62}, 
+    {0x3a0e, 0x08}, 
+    {0x3a0a, 0x00}, {0x3a0b, 0x52}, 
+    {0x3a0d, 0x09}, 
+
+    {0x3a00, 0x3a},
+    {0x3a14, 0x09},
+    {0x3a15, 0x30},
+    {0x3a02, 0x09},
+    {0x3a03, 0x30},
+
+    { 0x440e , 0x08},
+    {0x4520, 0x0b},
+    {0x460b, 0x37},
+    {0x4713, 0x02},
+    {0x471c, 0xd0},
+    {0x5086, 0x00},
+
+    {0x5002, 0x00},
+    {0x501f, 0x00},
+
+    { 0x3008 , 0x02},
+
+    {0x5180, 0xff},
+    {0x5181, 0xf2},
+    {0x5182, 0x00},
+    {0x5183, 0x14},
+    {0x5184, 0x25},
+    {0x5185, 0x24},
+    {0x5186, 0x16},
+    {0x5187, 0x16},
+    {0x5188, 0x16},
+    {0x5189, 0x68},
+    {0x518a, 0x60},
+    {0x518b, 0xe0},
+    {0x518c, 0xb2},
+    {0x518d, 0x42},
+    {0x518e, 0x35},
+    {0x518f, 0x56},
+    {0x5190, 0x56},
+    {0x5191, 0xf8},
+    {0x5192, 0x04},
+    {0x5193, 0x70},
+    {0x5194, 0xf0},
+    {0x5195, 0xf0},
+    {0x5196, 0x03},
+    {0x5197, 0x01},
+    {0x5198, 0x04},
+    {0x5199, 0x12},
+    {0x519a, 0x04},
+    {0x519b, 0x00},
+    {0x519c, 0x06},
+    {0x519d, 0x82},
+    {0x519e, 0x38},
+
+    {0x5381, 0x1d},
+    {0x5382, 0x60},
+    {0x5383, 0x03},
+    {0x5384, 0x0c},
+    {0x5385, 0x78},
+    {0x5386, 0x84},
+    {0x5387, 0x7d},
+    {0x5388, 0x6b},
+    {0x5389, 0x12},
+    {0x538a, 0x01},
+    {0x538b, 0x98},
+
+    {0x5480, 0x01},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    {0x5000, 0xa7},
+    {0x5800, 0x0C},
+    {0x5801, 0x09},
+    {0x5802, 0x0C},
+    {0x5803, 0x0C},
+    {0x5804, 0x0D},
+    {0x5805, 0x17},
+    {0x5806, 0x06},
+    {0x5807, 0x05},
+    {0x5808, 0x04},
+    {0x5809, 0x06},
+    {0x580a, 0x09},
+    {0x580b, 0x0E},
+    {0x580c, 0x05},
+    {0x580d, 0x01},
+    {0x580e, 0x01},
+    {0x580f, 0x01},
+    {0x5810, 0x05},
+    {0x5811, 0x0D},
+    {0x5812, 0x05},
+    {0x5813, 0x01},
+    {0x5814, 0x01},
+    {0x5815, 0x01},
+    {0x5816, 0x05},
+    {0x5817, 0x0D},
+    {0x5818, 0x08},
+    {0x5819, 0x06},
+    {0x581a, 0x05},
+    {0x581b, 0x07},
+    {0x581c, 0x0B},
+    {0x581d, 0x0D},
+    {0x581e, 0x12},
+    {0x581f, 0x0D},
+    {0x5820, 0x0E},
+    {0x5821, 0x10},
+    {0x5822, 0x10},
+    {0x5823, 0x1E},
+    {0x5824, 0x53},
+    {0x5825, 0x15},
+    {0x5826, 0x05},
+    {0x5827, 0x14},
+    {0x5828, 0x54},
+    {0x5829, 0x25},
+    {0x582a, 0x33},
+    {0x582b, 0x33},
+    {0x582c, 0x34},
+    {0x582d, 0x16},
+    {0x582e, 0x24},
+    {0x582f, 0x41},
+    {0x5830, 0x50},
+    {0x5831, 0x42},
+    {0x5832, 0x15},
+    {0x5833, 0x25},
+    {0x5834, 0x34},
+    {0x5835, 0x33},
+    {0x5836, 0x24},
+    {0x5837, 0x26},
+    {0x5838, 0x54},
+    {0x5839, 0x25},
+    {0x583a, 0x15},
+    {0x583b, 0x25},
+    {0x583c, 0x53},
+    {0x583d, 0xCF},
+
+    {0x3a0f, 0x30},
+    {0x3a10, 0x28},
+    {0x3a1b, 0x30},
+    {0x3a1e, 0x28},
+    {0x3a11, 0x60},
+    {0x3a1f, 0x14},
+
+    {0x5302, 0x28},
+    {0x5303, 0x20},
+
+    {0x5306, 0x1c}, 
+    {0x5307, 0x28}, 
+
+    {0x4002, 0xc5},
+    {0x4003, 0x81},
+    {0x4005, 0x12},
+
+    {0x5688, 0x11},
+    {0x5689, 0x11},
+    {0x568a, 0x11},
+    {0x568b, 0x11},
+    {0x568c, 0x11},
+    {0x568d, 0x11},
+    {0x568e, 0x11},
+    {0x568f, 0x11},
+
+    {0x5580, 0x06},
+    {0x5588, 0x00},
+    {0x5583, 0x40},
+    {0x5584, 0x2c},
+
+    { 0x5001 , 0x83}, 
+    { 0x0000 , 0x00}, 
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov3660_settings.h" line="24" column="23" bodyfile="components/camera/sensors/inc/ov3660_settings.h" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="ov3660__settings_8h_1a6fb4ed9db9102e2a69bd4d941bf09816" prot="public" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t sensor_fmt_jpeg[][2]</definition>
+        <argsstring>[][2]</argsstring>
+        <name>sensor_fmt_jpeg</name>
+        <initializer>= {
+    { 0x501F , 0x00}, 
+    { 0x4300 , 0x30}, 
+    {0x3002, 0x00},
+    {0x3006, 0xff},
+    {0x471c, 0x50},
+    { 0x0000 , 0x00}, 
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov3660_settings.h" line="263" column="23" bodyfile="components/camera/sensors/inc/ov3660_settings.h" bodystart="263" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="ov3660__settings_8h_1ad3204cc73a74b2335cfd3c22b004492e" prot="public" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t sensor_fmt_raw[][2]</definition>
+        <argsstring>[][2]</argsstring>
+        <name>sensor_fmt_raw</name>
+        <initializer>= {
+    { 0x4300 , 0x00}, 
+    { 0x0000 , 0x00}
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov3660_settings.h" line="272" column="23" bodyfile="components/camera/sensors/inc/ov3660_settings.h" bodystart="272" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="ov3660__settings_8h_1ab9aad2f72aa6e0c6ebb6eccd2e9059ad" prot="public" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t sensor_fmt_grayscale[][2]</definition>
+        <argsstring>[][2]</argsstring>
+        <name>sensor_fmt_grayscale</name>
+        <initializer>= {
+    { 0x501F , 0x00}, 
+    { 0x4300 , 0x10}, 
+    { 0x0000 , 0x00}
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov3660_settings.h" line="277" column="23" bodyfile="components/camera/sensors/inc/ov3660_settings.h" bodystart="277" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="ov3660__settings_8h_1a9a6720b49b993a138ff22223d8e7e7f8" prot="public" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t sensor_fmt_yuv422[][2]</definition>
+        <argsstring>[][2]</argsstring>
+        <name>sensor_fmt_yuv422</name>
+        <initializer>= {
+    { 0x501F , 0x00}, 
+    { 0x4300 , 0x30}, 
+    { 0x0000 , 0x00}
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov3660_settings.h" line="283" column="23" bodyfile="components/camera/sensors/inc/ov3660_settings.h" bodystart="283" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="ov3660__settings_8h_1a2bcb3d1e0d4d23a34112518995473d82" prot="public" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t sensor_fmt_rgb565[][2]</definition>
+        <argsstring>[][2]</argsstring>
+        <name>sensor_fmt_rgb565</name>
+        <initializer>= {
+    { 0x501F , 0x01}, 
+    { 0x4300 , 0x61}, 
+    { 0x0000 , 0x00}
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov3660_settings.h" line="289" column="23" bodyfile="components/camera/sensors/inc/ov3660_settings.h" bodystart="289" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="ov3660__settings_8h_1a59f724404f5150a04c825713b43f34e5" prot="public" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t sensor_saturation_levels[9][11]</definition>
+        <argsstring>[9][11]</argsstring>
+        <name>sensor_saturation_levels</name>
+        <initializer>= {
+    {0x1d, 0x60, 0x03, 0x07, 0x48, 0x4f, 0x4b, 0x40, 0x0b, 0x01, 0x98},
+    {0x1d, 0x60, 0x03, 0x08, 0x54, 0x5c, 0x58, 0x4b, 0x0d, 0x01, 0x98},
+    {0x1d, 0x60, 0x03, 0x0a, 0x60, 0x6a, 0x64, 0x56, 0x0e, 0x01, 0x98},
+    {0x1d, 0x60, 0x03, 0x0b, 0x6c, 0x77, 0x70, 0x60, 0x10, 0x01, 0x98},
+    {0x1d, 0x60, 0x03, 0x0c, 0x78, 0x84, 0x7d, 0x6b, 0x12, 0x01, 0x98},
+    {0x1d, 0x60, 0x03, 0x0d, 0x84, 0x91, 0x8a, 0x76, 0x14, 0x01, 0x98},
+    {0x1d, 0x60, 0x03, 0x0e, 0x90, 0x9e, 0x96, 0x80, 0x16, 0x01, 0x98},
+    {0x1d, 0x60, 0x03, 0x10, 0x9c, 0xac, 0xa2, 0x8b, 0x17, 0x01, 0x98},
+    {0x1d, 0x60, 0x03, 0x11, 0xa8, 0xb9, 0xaf, 0x96, 0x19, 0x01, 0x98},
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov3660_settings.h" line="295" column="22" bodyfile="components/camera/sensors/inc/ov3660_settings.h" bodystart="295" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="ov3660__settings_8h_1a60ff8097b9ea7b2452ad138f68a4cf20" prot="public" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t sensor_special_effects[7][4]</definition>
+        <argsstring>[7][4]</argsstring>
+        <name>sensor_special_effects</name>
+        <initializer>= {
+    {0x06, 0x40, 0x2c, 0x08},
+    {0x46, 0x40, 0x28, 0x08},
+    {0x1e, 0x80, 0x80, 0x08},
+    {0x1e, 0x80, 0xc0, 0x08},
+    {0x1e, 0x60, 0x60, 0x08},
+    {0x1e, 0xa0, 0x40, 0x08},
+    {0x1e, 0x40, 0xa0, 0x08},
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/ov3660_settings.h" line="307" column="22" bodyfile="components/camera/sensors/inc/ov3660_settings.h" bodystart="307" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>_OV3660_SETTINGS_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>_OV3660_SETTINGS_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ov3660__regs_8h" kindref="compound">ov3660_regs.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8" refid="ov3660__settings_8h_1abda8d38cab18d7687000374bbba818e4" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structratio__settings__t" kindref="compound">ratio_settings_t</ref><sp/><ref refid="ov3660__settings_8h_1abda8d38cab18d7687000374bbba818e4" kindref="member">ratio_table</ref>[]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/>mw,<sp/><sp/><sp/>mh,<sp/><sp/>sx,<sp/><sp/>sy,<sp/><sp/><sp/>ex,<sp/><sp/><sp/>ey,<sp/>ox,<sp/>oy,<sp/><sp/><sp/>tx,<sp/><sp/><sp/>ty</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>2048,<sp/>1536,<sp/><sp/><sp/>0,<sp/><sp/><sp/>0,<sp/>2079,<sp/>1547,<sp/>16,<sp/>6,<sp/>2300,<sp/>1564<sp/>},<sp/></highlight><highlight class="comment">//4x3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>1920,<sp/>1280,<sp/><sp/>64,<sp/>128,<sp/>2015,<sp/>1419,<sp/>16,<sp/>6,<sp/>2172,<sp/>1436<sp/>},<sp/></highlight><highlight class="comment">//3x2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>2048,<sp/>1280,<sp/><sp/><sp/>0,<sp/>128,<sp/>2079,<sp/>1419,<sp/>16,<sp/>6,<sp/>2300,<sp/>1436<sp/>},<sp/></highlight><highlight class="comment">//16x10</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>1920,<sp/>1152,<sp/><sp/>64,<sp/>192,<sp/>2015,<sp/>1355,<sp/>16,<sp/>6,<sp/>2172,<sp/>1372<sp/>},<sp/></highlight><highlight class="comment">//5x3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>1920,<sp/>1080,<sp/><sp/>64,<sp/>242,<sp/>2015,<sp/>1333,<sp/>16,<sp/>6,<sp/>2172,<sp/>1322<sp/>},<sp/></highlight><highlight class="comment">//16x9</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>2048,<sp/><sp/>880,<sp/><sp/><sp/>0,<sp/>328,<sp/>2079,<sp/>1219,<sp/>16,<sp/>6,<sp/>2300,<sp/>1236<sp/>},<sp/></highlight><highlight class="comment">//21x9</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>1920,<sp/>1536,<sp/><sp/>64,<sp/><sp/><sp/>0,<sp/>2015,<sp/>1547,<sp/>16,<sp/>6,<sp/>2172,<sp/>1564<sp/>},<sp/></highlight><highlight class="comment">//5x4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>1536,<sp/>1536,<sp/>256,<sp/><sp/><sp/>0,<sp/>1823,<sp/>1547,<sp/>16,<sp/>6,<sp/>2044,<sp/>1564<sp/>},<sp/></highlight><highlight class="comment">//1x1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>864,<sp/>1536,<sp/>592,<sp/><sp/><sp/>0,<sp/>1487,<sp/>1547,<sp/>16,<sp/>6,<sp/>2044,<sp/>1564<sp/>}<sp/><sp/></highlight><highlight class="comment">//9x16</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21" refid="ov3660__settings_8h_1aa6b18bc4804083b25168141378727530" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REG_DLY<sp/>0xffff</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22" refid="ov3660__settings_8h_1aa14890212f557984fe4a63f9a87fa8f1" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REGLIST_TAIL<sp/>0x0000</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="ov3660__settings_8h_1af5b440acd2f1b9822f93f60ff4f57b9f" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/><ref refid="ov3660__settings_8h_1af5b440acd2f1b9822f93f60ff4f57b9f" kindref="member">sensor_default_regs</ref>[][2]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a97c498b8c164e32b6c47ccb7a313b283" kindref="member">SYSTEM_CTROL0</ref>,<sp/>0x82},<sp/><sp/></highlight><highlight class="comment">//<sp/>software<sp/>reset</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="ov3660__settings_8h_1aa6b18bc4804083b25168141378727530" kindref="member">REG_DLY</ref>,<sp/>10},<sp/></highlight><highlight class="comment">//<sp/>delay<sp/>10ms</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3103,<sp/>0x13},</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a97c498b8c164e32b6c47ccb7a313b283" kindref="member">SYSTEM_CTROL0</ref>,<sp/>0x42},</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3017,<sp/>0xff},</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3018,<sp/>0xff},</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1ae7d09dd0c4b72e461a0fa482b0ea14a0" kindref="member">DRIVE_CAPABILITY</ref>,<sp/>0xc3},</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1ac4272155efa332b824ab84e907b16d47" kindref="member">CLOCK_POL_CONTROL</ref>,<sp/>0x21},</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3611,<sp/>0x01},</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3612,<sp/>0x2d},</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3032,<sp/>0x00},</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3614,<sp/>0x80},</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3618,<sp/>0x00},</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3619,<sp/>0x75},</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3622,<sp/>0x80},</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3623,<sp/>0x00},</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3624,<sp/>0x03},</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3630,<sp/>0x52},</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3632,<sp/>0x07},</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3633,<sp/>0xd2},</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3704,<sp/>0x80},</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3708,<sp/>0x66},</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3709,<sp/>0x12},</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x370b,<sp/>0x12},</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3717,<sp/>0x00},</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x371b,<sp/>0x60},</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x371c,<sp/>0x00},</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3901,<sp/>0x13},</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3600,<sp/>0x08},</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3620,<sp/>0x43},</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3702,<sp/>0x20},</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3739,<sp/>0x48},</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3730,<sp/>0x20},</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x370c,<sp/>0x0c},</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a18,<sp/>0x00},</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a19,<sp/>0xf8},</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3000,<sp/>0x10},</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3004,<sp/>0xef},</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x6700,<sp/>0x05},</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x6701,<sp/>0x19},</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x6702,<sp/>0xfd},</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x6703,<sp/>0xd1},</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x6704,<sp/>0xff},</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x6705,<sp/>0xff},</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3c01,<sp/>0x80},</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3c00,<sp/>0x04},</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a08,<sp/>0x00},<sp/>{0x3a09,<sp/>0x62},<sp/></highlight><highlight class="comment">//50Hz<sp/>Band<sp/>Width<sp/>Step<sp/>(10bit)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a0e,<sp/>0x08},<sp/></highlight><highlight class="comment">//50Hz<sp/>Max<sp/>Bands<sp/>in<sp/>One<sp/>Frame<sp/>(6<sp/>bit)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a0a,<sp/>0x00},<sp/>{0x3a0b,<sp/>0x52},<sp/></highlight><highlight class="comment">//60Hz<sp/>Band<sp/>Width<sp/>Step<sp/>(10bit)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a0d,<sp/>0x09},<sp/></highlight><highlight class="comment">//60Hz<sp/>Max<sp/>Bands<sp/>in<sp/>One<sp/>Frame<sp/>(6<sp/>bit)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a00,<sp/>0x3a},</highlight><highlight class="comment">//night<sp/>mode<sp/>off</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a14,<sp/>0x09},</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a15,<sp/>0x30},</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a02,<sp/>0x09},</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a03,<sp/>0x30},</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a34ed42cc9a9dffaae93fe5c1b23cc7a1" kindref="member">COMPRESSION_CTRL0E</ref>,<sp/>0x08},</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x4520,<sp/>0x0b},</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x460b,<sp/>0x37},</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x4713,<sp/>0x02},</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x471c,<sp/>0xd0},</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5086,<sp/>0x00},</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5002,<sp/>0x00},</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x501f,<sp/>0x00},</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a97c498b8c164e32b6c47ccb7a313b283" kindref="member">SYSTEM_CTROL0</ref>,<sp/>0x02},</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5180,<sp/>0xff},</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5181,<sp/>0xf2},</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5182,<sp/>0x00},</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5183,<sp/>0x14},</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5184,<sp/>0x25},</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5185,<sp/>0x24},</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5186,<sp/>0x16},</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5187,<sp/>0x16},</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5188,<sp/>0x16},</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5189,<sp/>0x68},</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x518a,<sp/>0x60},</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x518b,<sp/>0xe0},</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x518c,<sp/>0xb2},</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x518d,<sp/>0x42},</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x518e,<sp/>0x35},</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x518f,<sp/>0x56},</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5190,<sp/>0x56},</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5191,<sp/>0xf8},</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5192,<sp/>0x04},</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5193,<sp/>0x70},</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5194,<sp/>0xf0},</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5195,<sp/>0xf0},</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5196,<sp/>0x03},</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5197,<sp/>0x01},</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5198,<sp/>0x04},</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5199,<sp/>0x12},</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x519a,<sp/>0x04},</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x519b,<sp/>0x00},</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x519c,<sp/>0x06},</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x519d,<sp/>0x82},</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x519e,<sp/>0x38},</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5381,<sp/>0x1d},</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5382,<sp/>0x60},</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5383,<sp/>0x03},</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5384,<sp/>0x0c},</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5385,<sp/>0x78},</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5386,<sp/>0x84},</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5387,<sp/>0x7d},</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5388,<sp/>0x6b},</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5389,<sp/>0x12},</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x538a,<sp/>0x01},</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x538b,<sp/>0x98},</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5480,<sp/>0x01},</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x5481,<sp/>0x05},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x5482,<sp/>0x09},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x5483,<sp/>0x10},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x5484,<sp/>0x3a},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x5485,<sp/>0x4c},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x5486,<sp/>0x5a},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x5487,<sp/>0x68},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x5488,<sp/>0x74},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x5489,<sp/>0x80},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x548a,<sp/>0x8e},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x548b,<sp/>0xa4},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x548c,<sp/>0xb4},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x548d,<sp/>0xc8},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x548e,<sp/>0xde},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x548f,<sp/>0xf0},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/>{0x5490,<sp/>0x15},</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5000,<sp/>0xa7},</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5800,<sp/>0x0C},</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5801,<sp/>0x09},</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5802,<sp/>0x0C},</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5803,<sp/>0x0C},</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5804,<sp/>0x0D},</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5805,<sp/>0x17},</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5806,<sp/>0x06},</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5807,<sp/>0x05},</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5808,<sp/>0x04},</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5809,<sp/>0x06},</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x580a,<sp/>0x09},</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x580b,<sp/>0x0E},</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x580c,<sp/>0x05},</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x580d,<sp/>0x01},</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x580e,<sp/>0x01},</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x580f,<sp/>0x01},</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5810,<sp/>0x05},</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5811,<sp/>0x0D},</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5812,<sp/>0x05},</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5813,<sp/>0x01},</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5814,<sp/>0x01},</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5815,<sp/>0x01},</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5816,<sp/>0x05},</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5817,<sp/>0x0D},</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5818,<sp/>0x08},</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5819,<sp/>0x06},</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x581a,<sp/>0x05},</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x581b,<sp/>0x07},</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x581c,<sp/>0x0B},</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x581d,<sp/>0x0D},</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x581e,<sp/>0x12},</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x581f,<sp/>0x0D},</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5820,<sp/>0x0E},</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5821,<sp/>0x10},</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5822,<sp/>0x10},</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5823,<sp/>0x1E},</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5824,<sp/>0x53},</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5825,<sp/>0x15},</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5826,<sp/>0x05},</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5827,<sp/>0x14},</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5828,<sp/>0x54},</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5829,<sp/>0x25},</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x582a,<sp/>0x33},</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x582b,<sp/>0x33},</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x582c,<sp/>0x34},</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x582d,<sp/>0x16},</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x582e,<sp/>0x24},</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x582f,<sp/>0x41},</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5830,<sp/>0x50},</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5831,<sp/>0x42},</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5832,<sp/>0x15},</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5833,<sp/>0x25},</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5834,<sp/>0x34},</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5835,<sp/>0x33},</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5836,<sp/>0x24},</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5837,<sp/>0x26},</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5838,<sp/>0x54},</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5839,<sp/>0x25},</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x583a,<sp/>0x15},</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x583b,<sp/>0x25},</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x583c,<sp/>0x53},</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x583d,<sp/>0xCF},</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"></highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a0f,<sp/>0x30},</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a10,<sp/>0x28},</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a1b,<sp/>0x30},</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a1e,<sp/>0x28},</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a11,<sp/>0x60},</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3a1f,<sp/>0x14},</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"></highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5302,<sp/>0x28},</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5303,<sp/>0x20},</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"></highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5306,<sp/>0x1c},<sp/></highlight><highlight class="comment">//de-noise<sp/>offset<sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5307,<sp/>0x28},<sp/></highlight><highlight class="comment">//de-noise<sp/>offset<sp/>2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="240"><highlight class="normal"></highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x4002,<sp/>0xc5},</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x4003,<sp/>0x81},</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x4005,<sp/>0x12},</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5688,<sp/>0x11},</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5689,<sp/>0x11},</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x568a,<sp/>0x11},</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x568b,<sp/>0x11},</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x568c,<sp/>0x11},</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x568d,<sp/>0x11},</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x568e,<sp/>0x11},</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x568f,<sp/>0x11},</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"></highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5580,<sp/>0x06},</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5588,<sp/>0x00},</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5583,<sp/>0x40},</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x5584,<sp/>0x2c},</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"></highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a5d03f6bb59d3177e2fae96f39fdbce37" kindref="member">ISP_CONTROL_01</ref>,<sp/>0x83},<sp/></highlight><highlight class="comment">//<sp/>turn<sp/>color<sp/>matrix,<sp/>awb<sp/>and<sp/>SDE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="ov3660__settings_8h_1aa14890212f557984fe4a63f9a87fa8f1" kindref="member">REGLIST_TAIL</ref>,<sp/>0x00},<sp/></highlight><highlight class="comment">//<sp/>tail</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"></highlight></codeline>
+<codeline lineno="263" refid="ov3660__settings_8h_1a6fb4ed9db9102e2a69bd4d941bf09816" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/><ref refid="ov3660__settings_8h_1a6fb4ed9db9102e2a69bd4d941bf09816" kindref="member">sensor_fmt_jpeg</ref>[][2]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a6aeaf28d98a00fb5fab0ba5b6c8bb180" kindref="member">FORMAT_CTRL</ref>,<sp/>0x00},<sp/></highlight><highlight class="comment">//<sp/>YUV422</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a4cc62519451b5ac5606de70ca5ed4fc0" kindref="member">FORMAT_CTRL00</ref>,<sp/>0x30},<sp/></highlight><highlight class="comment">//<sp/>YUYV</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3002,<sp/>0x00},</highlight><highlight class="comment">//0x1c<sp/>to<sp/>0x00<sp/>!!!</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x3006,<sp/>0xff},</highlight><highlight class="comment">//0xc3<sp/>to<sp/>0xff<sp/>!!!</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x471c,<sp/>0x50},</highlight><highlight class="comment">//0xd0<sp/>to<sp/>0x50<sp/>!!!</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="ov3660__settings_8h_1aa14890212f557984fe4a63f9a87fa8f1" kindref="member">REGLIST_TAIL</ref>,<sp/>0x00},<sp/></highlight><highlight class="comment">//<sp/>tail</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="270"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"></highlight></codeline>
+<codeline lineno="272" refid="ov3660__settings_8h_1ad3204cc73a74b2335cfd3c22b004492e" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/><ref refid="ov3660__settings_8h_1ad3204cc73a74b2335cfd3c22b004492e" kindref="member">sensor_fmt_raw</ref>[][2]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a4cc62519451b5ac5606de70ca5ed4fc0" kindref="member">FORMAT_CTRL00</ref>,<sp/>0x00},<sp/></highlight><highlight class="comment">//<sp/>RAW</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="ov3660__settings_8h_1aa14890212f557984fe4a63f9a87fa8f1" kindref="member">REGLIST_TAIL</ref>,<sp/>0x00}</highlight></codeline>
+<codeline lineno="275"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"></highlight></codeline>
+<codeline lineno="277" refid="ov3660__settings_8h_1ab9aad2f72aa6e0c6ebb6eccd2e9059ad" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/><ref refid="ov3660__settings_8h_1ab9aad2f72aa6e0c6ebb6eccd2e9059ad" kindref="member">sensor_fmt_grayscale</ref>[][2]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a6aeaf28d98a00fb5fab0ba5b6c8bb180" kindref="member">FORMAT_CTRL</ref>,<sp/>0x00},<sp/></highlight><highlight class="comment">//<sp/>YUV422</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a4cc62519451b5ac5606de70ca5ed4fc0" kindref="member">FORMAT_CTRL00</ref>,<sp/>0x10},<sp/></highlight><highlight class="comment">//<sp/>Y8</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="ov3660__settings_8h_1aa14890212f557984fe4a63f9a87fa8f1" kindref="member">REGLIST_TAIL</ref>,<sp/>0x00}</highlight></codeline>
+<codeline lineno="281"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"></highlight></codeline>
+<codeline lineno="283" refid="ov3660__settings_8h_1a9a6720b49b993a138ff22223d8e7e7f8" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/><ref refid="ov3660__settings_8h_1a9a6720b49b993a138ff22223d8e7e7f8" kindref="member">sensor_fmt_yuv422</ref>[][2]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a6aeaf28d98a00fb5fab0ba5b6c8bb180" kindref="member">FORMAT_CTRL</ref>,<sp/>0x00},<sp/></highlight><highlight class="comment">//<sp/>YUV422</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a4cc62519451b5ac5606de70ca5ed4fc0" kindref="member">FORMAT_CTRL00</ref>,<sp/>0x30},<sp/></highlight><highlight class="comment">//<sp/>YUYV</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="ov3660__settings_8h_1aa14890212f557984fe4a63f9a87fa8f1" kindref="member">REGLIST_TAIL</ref>,<sp/>0x00}</highlight></codeline>
+<codeline lineno="287"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"></highlight></codeline>
+<codeline lineno="289" refid="ov3660__settings_8h_1a2bcb3d1e0d4d23a34112518995473d82" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/><ref refid="ov3660__settings_8h_1a2bcb3d1e0d4d23a34112518995473d82" kindref="member">sensor_fmt_rgb565</ref>[][2]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a6aeaf28d98a00fb5fab0ba5b6c8bb180" kindref="member">FORMAT_CTRL</ref>,<sp/>0x01},<sp/></highlight><highlight class="comment">//<sp/>RGB</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="nt99141__regs_8h_1a4cc62519451b5ac5606de70ca5ed4fc0" kindref="member">FORMAT_CTRL00</ref>,<sp/>0x61},<sp/></highlight><highlight class="comment">//<sp/>RGB565<sp/>(BGR)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="ov3660__settings_8h_1aa14890212f557984fe4a63f9a87fa8f1" kindref="member">REGLIST_TAIL</ref>,<sp/>0x00}</highlight></codeline>
+<codeline lineno="293"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="294"><highlight class="normal"></highlight></codeline>
+<codeline lineno="295" refid="ov3660__settings_8h_1a59f724404f5150a04c825713b43f34e5" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/><ref refid="ov3660__settings_8h_1a59f724404f5150a04c825713b43f34e5" kindref="member">sensor_saturation_levels</ref>[9][11]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1d,<sp/>0x60,<sp/>0x03,<sp/>0x07,<sp/>0x48,<sp/>0x4f,<sp/>0x4b,<sp/>0x40,<sp/>0x0b,<sp/>0x01,<sp/>0x98},</highlight><highlight class="comment">//-4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1d,<sp/>0x60,<sp/>0x03,<sp/>0x08,<sp/>0x54,<sp/>0x5c,<sp/>0x58,<sp/>0x4b,<sp/>0x0d,<sp/>0x01,<sp/>0x98},</highlight><highlight class="comment">//-3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1d,<sp/>0x60,<sp/>0x03,<sp/>0x0a,<sp/>0x60,<sp/>0x6a,<sp/>0x64,<sp/>0x56,<sp/>0x0e,<sp/>0x01,<sp/>0x98},</highlight><highlight class="comment">//-2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1d,<sp/>0x60,<sp/>0x03,<sp/>0x0b,<sp/>0x6c,<sp/>0x77,<sp/>0x70,<sp/>0x60,<sp/>0x10,<sp/>0x01,<sp/>0x98},</highlight><highlight class="comment">//-1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1d,<sp/>0x60,<sp/>0x03,<sp/>0x0c,<sp/>0x78,<sp/>0x84,<sp/>0x7d,<sp/>0x6b,<sp/>0x12,<sp/>0x01,<sp/>0x98},</highlight><highlight class="comment">//0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1d,<sp/>0x60,<sp/>0x03,<sp/>0x0d,<sp/>0x84,<sp/>0x91,<sp/>0x8a,<sp/>0x76,<sp/>0x14,<sp/>0x01,<sp/>0x98},</highlight><highlight class="comment">//+1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="302"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1d,<sp/>0x60,<sp/>0x03,<sp/>0x0e,<sp/>0x90,<sp/>0x9e,<sp/>0x96,<sp/>0x80,<sp/>0x16,<sp/>0x01,<sp/>0x98},</highlight><highlight class="comment">//+2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="303"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1d,<sp/>0x60,<sp/>0x03,<sp/>0x10,<sp/>0x9c,<sp/>0xac,<sp/>0xa2,<sp/>0x8b,<sp/>0x17,<sp/>0x01,<sp/>0x98},</highlight><highlight class="comment">//+3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1d,<sp/>0x60,<sp/>0x03,<sp/>0x11,<sp/>0xa8,<sp/>0xb9,<sp/>0xaf,<sp/>0x96,<sp/>0x19,<sp/>0x01,<sp/>0x98},</highlight><highlight class="comment">//+4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="305"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="306"><highlight class="normal"></highlight></codeline>
+<codeline lineno="307" refid="ov3660__settings_8h_1a60ff8097b9ea7b2452ad138f68a4cf20" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/><ref refid="ov3660__settings_8h_1a60ff8097b9ea7b2452ad138f68a4cf20" kindref="member">sensor_special_effects</ref>[7][4]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x06,<sp/>0x40,<sp/>0x2c,<sp/>0x08},</highlight><highlight class="comment">//Normal</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x46,<sp/>0x40,<sp/>0x28,<sp/>0x08},</highlight><highlight class="comment">//Negative</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1e,<sp/>0x80,<sp/>0x80,<sp/>0x08},</highlight><highlight class="comment">//Grayscale</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1e,<sp/>0x80,<sp/>0xc0,<sp/>0x08},</highlight><highlight class="comment">//Red<sp/>Tint</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1e,<sp/>0x60,<sp/>0x60,<sp/>0x08},</highlight><highlight class="comment">//Green<sp/>Tint</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1e,<sp/>0xa0,<sp/>0x40,<sp/>0x08},</highlight><highlight class="comment">//Blue<sp/>Tint</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/>{0x1e,<sp/>0x40,<sp/>0xa0,<sp/>0x08},</highlight><highlight class="comment">//Sepia</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="315"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"></highlight></codeline>
+<codeline lineno="317"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/camera/sensors/inc/ov3660_settings.h"/>
+  </compounddef>
+</doxygen>

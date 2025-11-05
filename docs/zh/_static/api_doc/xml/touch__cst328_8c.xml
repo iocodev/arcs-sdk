@@ -1,0 +1,530 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="touch__cst328_8c" kind="file" language="C++">
+    <compoundname>touch_cst328.c</compoundname>
+    <includes local="no">string.h</includes>
+    <includes refid="touch__cst328_8h" local="yes">touch_cst328.h</includes>
+    <includes refid="lisa__log_8h" local="yes">lisa_log.h</includes>
+    <includes local="yes">systick.h</includes>
+    <includes local="yes">IOMuxManager.h</includes>
+    <includes local="yes">Driver_GPIO.h</includes>
+    <includes local="yes">Driver_I2C.h</includes>
+    <includes local="yes">arcs_ap.h</includes>
+    <incdepgraph>
+      <node id="8">
+        <label>stdbool.h</label>
+      </node>
+      <node id="12">
+        <label>assert.h</label>
+      </node>
+      <node id="15">
+        <label>Driver_GPIO.h</label>
+      </node>
+      <node id="5">
+        <label>stdint.h</label>
+      </node>
+      <node id="6">
+        <label>stdlib.h</label>
+      </node>
+      <node id="17">
+        <label>arcs_ap.h</label>
+      </node>
+      <node id="4">
+        <label>stddef.h</label>
+      </node>
+      <node id="11">
+        <label>syslog.h</label>
+      </node>
+      <node id="2">
+        <label>string.h</label>
+      </node>
+      <node id="9">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>log_print.h</label>
+      </node>
+      <node id="1">
+        <label>components/touch/touch_cst328.c</label>
+        <link refid="touch__cst328_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>touch_cst328.h</label>
+        <link refid="touch__cst328_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>Driver_I2C.h</label>
+      </node>
+      <node id="13">
+        <label>systick.h</label>
+      </node>
+      <node id="7">
+        <label>lisa_touch.h</label>
+        <link refid="lisa__touch_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>IOMuxManager.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="touch__cst328_8c_1ae36aca5baf9b6b7d74992aef00686d67" prot="public" static="no">
+        <name>delay_ms</name>
+        <initializer>SysTick_Delay_Ms</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="19" column="9" bodyfile="components/touch/touch_cst328.c" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="touch__cst328_8c_1ad112d0cf9aa1aacc86c6523660812416" prot="public" static="yes" mutable="no">
+        <type>void *</type>
+        <definition>void* gI2CDev</definition>
+        <argsstring></argsstring>
+        <name>gI2CDev</name>
+        <initializer>= <ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="9" column="13" bodyfile="components/touch/touch_cst328.c" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" prot="public" static="yes" mutable="no">
+        <type>void *</type>
+        <definition>void* gGpioADev</definition>
+        <argsstring></argsstring>
+        <name>gGpioADev</name>
+        <initializer>= <ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="10" column="13" bodyfile="components/touch/touch_cst328.c" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="touch__cst328_8c_1ad4bb9e57810c8cd8004a3ee97544e62f" prot="public" static="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>volatile uint32_t I2C_M_Event</definition>
+        <argsstring></argsstring>
+        <name>I2C_M_Event</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="11" column="26" bodyfile="components/touch/touch_cst328.c" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="touch__cst328_8c_1aedeffc7d23da25d52b9a50045189fe2b" prot="public" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool initialized</definition>
+        <argsstring></argsstring>
+        <name>initialized</name>
+        <initializer>= <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="16" column="13" bodyfile="components/touch/touch_cst328.c" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="touch__cst328_8c_1ae62217d9275d483dd15d497ea3ad2b1e" prot="public" static="yes" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t touch_int_pin</definition>
+        <argsstring></argsstring>
+        <name>touch_int_pin</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="17" column="16" bodyfile="components/touch/touch_cst328.c" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="touch__cst328_8c_1abda0f37dcac959823ce934ab3326e329" prot="public" static="yes" mutable="no">
+        <type><ref refid="lisa__touch_8h_1a7d8aac6d509b9dbc198f1f17f3d74c07" kindref="member">lisa_touch_callback_t</ref></type>
+        <definition>lisa_touch_callback_t callback</definition>
+        <argsstring></argsstring>
+        <name>callback</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="21" column="30" bodyfile="components/touch/touch_cst328.c" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="touch__cst328_8c_1a04828d370eb8b250fc092c41b925e448" prot="public" static="yes" mutable="no">
+        <type>const struct <ref refid="structtouch__driver__api" kindref="compound">touch_driver_api</ref></type>
+        <definition>const struct touch_driver_api cst328_driver_api</definition>
+        <argsstring></argsstring>
+        <name>cst328_driver_api</name>
+        <initializer>= {
+    .read_coordinates = <ref refid="touch__cst328_8c_1ab473647998875654231f571084b9be13" kindref="member">cst328_read_coordinates</ref>,
+    .set_int_callback = <ref refid="touch__cst328_8c_1a3d26c225f57f04a2d6612198ed8511da" kindref="member">cst328_set_int_callback</ref>,
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="132" column="6" bodyfile="components/touch/touch_cst328.c" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="touch__cst328_8c_1ab93631790ae1b2f354c210da7e31b8d8" prot="public" static="no" mutable="no">
+        <type>const struct <ref refid="structtouch__device" kindref="compound">touch_device</ref></type>
+        <definition>const struct touch_device touch_cst328</definition>
+        <argsstring></argsstring>
+        <name>touch_cst328</name>
+        <initializer>= {
+    .name = &quot;cst328&quot;,
+    .device_init = <ref refid="touch__cst328_8c_1aef22107079480602f5ba98625f0100e2" kindref="member">cst328_touch_init</ref>,
+    .api = &amp;<ref refid="touch__cst328_8c_1a04828d370eb8b250fc092c41b925e448" kindref="member">cst328_driver_api</ref>,
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="132" column="6" bodyfile="components/touch/touch_cst328.c" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="touch__cst328_8c_1a52a56f70b35ad29a8dd24c88a9cff20a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void cst328_i2c_cb</definition>
+        <argsstring>(uint32_t event, void *workspace)</argsstring>
+        <name>cst328_i2c_cb</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>event</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>workspace</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="23" column="13" bodyfile="components/touch/touch_cst328.c" bodystart="23" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="touch__cst328_8c_1a510fe9341117c39ef36d1c34e1211043" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void cst328_gpio_int_cb</definition>
+        <argsstring>(uint32_t event, void *workspace)</argsstring>
+        <name>cst328_gpio_int_cb</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>event</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>workspace</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="28" column="13" bodyfile="components/touch/touch_cst328.c" bodystart="28" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="touch__cst328_8c_1acb30e9b421ee0737a677bd08fc58cf69" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int cst328_touch_read_reg</definition>
+        <argsstring>(uint16_t reg, uint8_t *data, uint32_t len)</argsstring>
+        <name>cst328_touch_read_reg</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>reg</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="37" column="12" bodyfile="components/touch/touch_cst328.c" bodystart="37" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="touch__cst328_8c_1aef22107079480602f5ba98625f0100e2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int cst328_touch_init</definition>
+        <argsstring>(const touch_hw_config_t *config)</argsstring>
+        <name>cst328_touch_init</name>
+        <param>
+          <type>const <ref refid="structtouch__hw__config__t" kindref="compound">touch_hw_config_t</ref> *</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="62" column="12" bodyfile="components/touch/touch_cst328.c" bodystart="62" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="touch__cst328_8c_1ab473647998875654231f571084b9be13" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int cst328_read_coordinates</definition>
+        <argsstring>(uint16_t *x, uint16_t *y, bool *pressed)</argsstring>
+        <name>cst328_read_coordinates</name>
+        <param>
+          <type>uint16_t *</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>bool *</type>
+          <declname>pressed</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="108" column="12" bodyfile="components/touch/touch_cst328.c" bodystart="108" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="touch__cst328_8c_1a3d26c225f57f04a2d6612198ed8511da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void cst328_set_int_callback</definition>
+        <argsstring>(lisa_touch_callback_t cb)</argsstring>
+        <name>cst328_set_int_callback</name>
+        <param>
+          <type><ref refid="lisa__touch_8h_1a7d8aac6d509b9dbc198f1f17f3d74c07" kindref="member">lisa_touch_callback_t</ref></type>
+          <declname>cb</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/touch_cst328.c" line="132" column="6" bodyfile="components/touch/touch_cst328.c" bodystart="132" bodyend="140"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="touch__cst328_8h" kindref="compound">touch_cst328.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__log_8h" kindref="compound">lisa_log.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;systick.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;IOMuxManager.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Driver_GPIO.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Driver_I2C.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;arcs_ap.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="touch__cst328_8c_1ad112d0cf9aa1aacc86c6523660812416" kindref="member">gI2CDev</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" kindref="member">gGpioADev</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint32_t<sp/><ref refid="touch__cst328_8c_1ad4bb9e57810c8cd8004a3ee97544e62f" kindref="member">I2C_M_Event</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="core__spinlock_8h" kindref="compound">core_spinlock.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><ref refid="core__spinlock_8h_1a60ad5e6445c0fedbca0f2ad524cc01c1" kindref="member">SPINLOCK_DEFINE</ref>(_i2c_spinlock);</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="touch__cst328_8c_1aedeffc7d23da25d52b9a50045189fe2b" kindref="member">initialized</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint8_t<sp/><ref refid="touch__cst328_8c_1ae62217d9275d483dd15d497ea3ad2b1e" kindref="member">touch_int_pin</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>delay_ms<sp/>SysTick_Delay_Ms</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="lisa__touch_8h_1a7d8aac6d509b9dbc198f1f17f3d74c07" kindref="member">lisa_touch_callback_t</ref><sp/><ref refid="touch__cst328_8c_1abda0f37dcac959823ce934ab3326e329" kindref="member">callback</ref>;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="touch__cst328_8c_1a52a56f70b35ad29a8dd24c88a9cff20a" kindref="member">cst328_i2c_cb</ref>(uint32_t<sp/>event,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*workspace)</highlight></codeline>
+<codeline lineno="24"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1ad4bb9e57810c8cd8004a3ee97544e62f" kindref="member">I2C_M_Event</ref><sp/>|=<sp/>event;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="touch__cst328_8c_1a510fe9341117c39ef36d1c34e1211043" kindref="member">cst328_gpio_int_cb</ref>(uint32_t<sp/>event,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*workspace)</highlight></codeline>
+<codeline lineno="29"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(event<sp/>&amp;<sp/>(1UL<sp/>&lt;&lt;<sp/><ref refid="touch__cst328_8c_1ae62217d9275d483dd15d497ea3ad2b1e" kindref="member">touch_int_pin</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="touch__cst328_8c_1abda0f37dcac959823ce934ab3326e329" kindref="member">callback</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1abda0f37dcac959823ce934ab3326e329" kindref="member">callback</ref>();</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="35"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="touch__cst328_8c_1acb30e9b421ee0737a677bd08fc58cf69" kindref="member">cst328_touch_read_reg</ref>(uint16_t<sp/>reg,<sp/>uint8_t<sp/>*data,<sp/>uint32_t<sp/>len)</highlight></codeline>
+<codeline lineno="38"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1a97db625164f5ae163b0ba7b8c8c5fe1f" kindref="member">spinlock_acquire</ref>(&amp;_i2c_spinlock);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/>enable_IRQ(IRQ_I2C1_VECTOR);</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_Control(<ref refid="touch__cst328_8c_1ad112d0cf9aa1aacc86c6523660812416" kindref="member">gI2CDev</ref>,<sp/>CSK_I2C_BUS_CLEAR,<sp/>0);</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1ad4bb9e57810c8cd8004a3ee97544e62f" kindref="member">I2C_M_Event</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_MasterTransmit(<ref refid="touch__cst328_8c_1ad112d0cf9aa1aacc86c6523660812416" kindref="member">gI2CDev</ref>,<sp/><ref refid="touch__cst328_8h_1a26db1703d69ae76bad4e1b53226aad7e" kindref="member">CST328_I2C_SLAVE_ADDRESS</ref>,<sp/>(uint8_t<sp/>*)&amp;reg,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(reg),<sp/>0);</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(!(<ref refid="touch__cst328_8c_1ad4bb9e57810c8cd8004a3ee97544e62f" kindref="member">I2C_M_Event</ref><sp/>&amp;<sp/>CSK_I2C_EVENT_TRANSFER_DONE))<sp/>{</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1ad4bb9e57810c8cd8004a3ee97544e62f" kindref="member">I2C_M_Event</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_MasterReceive(<ref refid="touch__cst328_8c_1ad112d0cf9aa1aacc86c6523660812416" kindref="member">gI2CDev</ref>,<sp/><ref refid="touch__cst328_8h_1a26db1703d69ae76bad4e1b53226aad7e" kindref="member">CST328_I2C_SLAVE_ADDRESS</ref>,<sp/>data,<sp/>len,<sp/>0);</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(!(<ref refid="touch__cst328_8c_1ad4bb9e57810c8cd8004a3ee97544e62f" kindref="member">I2C_M_Event</ref><sp/>&amp;<sp/>CSK_I2C_EVENT_TRANSFER_DONE))<sp/>{</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>disable_IRQ(IRQ_I2C1_VECTOR);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1ad08f317ceb1dd01260218c759aea1d3b" kindref="member">spinlock_release</ref>(&amp;_i2c_spinlock);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="touch__cst328_8c_1aef22107079480602f5ba98625f0100e2" kindref="member">cst328_touch_init</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structtouch__hw__config__t" kindref="compound">touch_hw_config_t</ref><sp/>*config)</highlight></codeline>
+<codeline lineno="63"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>reset_pin<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="touch__cst328_8c_1aedeffc7d23da25d52b9a50045189fe2b" kindref="member">initialized</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>reset_pin<sp/>=<sp/>config-&gt;<ref refid="structtouch__hw__config__t_1a9d041d60ae40c3204e488138ce0e7ce1" kindref="member">gpio_pins</ref>.<ref refid="structtouch__hw__config__t_1a863cab88b1b20a08814c434d43df0d6c" kindref="member">reset</ref>.reset_pin;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1ae62217d9275d483dd15d497ea3ad2b1e" kindref="member">touch_int_pin</ref><sp/>=<sp/>config-&gt;<ref refid="structtouch__hw__config__t_1a9d041d60ae40c3204e488138ce0e7ce1" kindref="member">gpio_pins</ref>.<ref refid="structtouch__hw__config__t_1a4c282186b5bd234fd5de7b2ce7df4f32" kindref="member">intr</ref>.int_pin;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>I2C</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1ad112d0cf9aa1aacc86c6523660812416" kindref="member">gI2CDev</ref><sp/>=<sp/>(config)<sp/>?<sp/>config-&gt;<ref refid="structtouch__hw__config__t_1adbe48a994d229020df79a115d952d842" kindref="member">i2c_dev</ref><sp/>:<sp/>I2C0();</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1a97db625164f5ae163b0ba7b8c8c5fe1f" kindref="member">spinlock_acquire</ref>(&amp;_i2c_spinlock);</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_Initialize(<ref refid="touch__cst328_8c_1ad112d0cf9aa1aacc86c6523660812416" kindref="member">gI2CDev</ref>,<sp/><ref refid="touch__cst328_8c_1a52a56f70b35ad29a8dd24c88a9cff20a" kindref="member">cst328_i2c_cb</ref>,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_PowerControl(<ref refid="touch__cst328_8c_1ad112d0cf9aa1aacc86c6523660812416" kindref="member">gI2CDev</ref>,<sp/>CSK_POWER_FULL);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_Control(<ref refid="touch__cst328_8c_1ad112d0cf9aa1aacc86c6523660812416" kindref="member">gI2CDev</ref>,<sp/>CSK_I2C_TRANSMIT_MODE,<sp/>0);</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_Control(<ref refid="touch__cst328_8c_1ad112d0cf9aa1aacc86c6523660812416" kindref="member">gI2CDev</ref>,<sp/>CSK_I2C_BUS_SPEED,<sp/>CSK_I2C_BUS_SPEED_STANDARD);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_Control(<ref refid="touch__cst328_8c_1ad112d0cf9aa1aacc86c6523660812416" kindref="member">gI2CDev</ref>,<sp/>CSK_I2C_BUS_CLEAR,<sp/>0);</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>disable_IRQ(IRQ_I2C1_VECTOR);</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1ad08f317ceb1dd01260218c759aea1d3b" kindref="member">spinlock_release</ref>(&amp;_i2c_spinlock);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" kindref="member">gGpioADev</ref><sp/>=<sp/>config-&gt;<ref refid="structtouch__hw__config__t_1a9d041d60ae40c3204e488138ce0e7ce1" kindref="member">gpio_pins</ref>.<ref refid="structtouch__hw__config__t_1a863cab88b1b20a08814c434d43df0d6c" kindref="member">reset</ref>.reset_pad<sp/>==<sp/>CSK_IOMUX_PAD_A<sp/>?<sp/>GPIOA()<sp/>:<sp/>GPIOB();</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>RESET</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_SetDir(<ref refid="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" kindref="member">gGpioADev</ref>,<sp/>(1UL<sp/>&lt;&lt;<sp/>reset_pin),<sp/>CSK_GPIO_DIR_OUTPUT);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_PinWrite(<ref refid="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" kindref="member">gGpioADev</ref>,<sp/>(1UL<sp/>&lt;&lt;<sp/>reset_pin),<sp/>1);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1ae36aca5baf9b6b7d74992aef00686d67" kindref="member">delay_ms</ref>(10);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_PinWrite(<ref refid="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" kindref="member">gGpioADev</ref>,<sp/>(1UL<sp/>&lt;&lt;<sp/>reset_pin),<sp/>0);</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1ae36aca5baf9b6b7d74992aef00686d67" kindref="member">delay_ms</ref>(10);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_PinWrite(<ref refid="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" kindref="member">gGpioADev</ref>,<sp/>(1UL<sp/>&lt;&lt;<sp/>reset_pin),<sp/>1);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1ae36aca5baf9b6b7d74992aef00686d67" kindref="member">delay_ms</ref>(200);</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>INT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_Control(<ref refid="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" kindref="member">gGpioADev</ref>,<sp/>CSK_GPIO_DEBOUNCE_DISABLE<sp/>|<sp/>CSK_GPIO_SET_INTR_POSITIVE_EDGE<sp/>|<sp/>CSK_GPIO_INTR_ENABLE,</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(1UL<sp/>&lt;&lt;<sp/><ref refid="touch__cst328_8c_1ae62217d9275d483dd15d497ea3ad2b1e" kindref="member">touch_int_pin</ref>));</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_SetDir(<ref refid="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" kindref="member">gGpioADev</ref>,<sp/>(1UL<sp/>&lt;&lt;<sp/><ref refid="touch__cst328_8c_1ae62217d9275d483dd15d497ea3ad2b1e" kindref="member">touch_int_pin</ref>),<sp/>CSK_GPIO_DIR_INPUT);</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_SetCallback(<ref refid="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" kindref="member">gGpioADev</ref>,<sp/>(1UL<sp/>&lt;&lt;<sp/><ref refid="touch__cst328_8c_1ae62217d9275d483dd15d497ea3ad2b1e" kindref="member">touch_int_pin</ref>),<sp/><ref refid="touch__cst328_8c_1a510fe9341117c39ef36d1c34e1211043" kindref="member">cst328_gpio_int_cb</ref>,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1aedeffc7d23da25d52b9a50045189fe2b" kindref="member">initialized</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="touch__cst328_8c_1ab473647998875654231f571084b9be13" kindref="member">cst328_read_coordinates</ref>(uint16_t<sp/>*x,<sp/>uint16_t<sp/>*y,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>*pressed)</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint16_t<sp/>last_x<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint16_t<sp/>last_y<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>read_buf[4]<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1acb30e9b421ee0737a677bd08fc58cf69" kindref="member">cst328_touch_read_reg</ref>(<ref refid="touch__cst328_8h_1a699be806503baebe383824d6cf1c4462" kindref="member">CST328_TOUCH_INFO_REG</ref>,<sp/>read_buf,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(read_buf));</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/>*pressed<sp/>=<sp/>((read_buf[0]<sp/>&amp;<sp/>0x0F)<sp/>==<sp/><ref refid="touch__cst328_8h_1a6658be98cd199f67c9b96b6e89198a87" kindref="member">CST328_STATUS_PRESSED</ref>)<sp/>?<sp/><ref refid="lisa__typedef_8h_1a41f9c5fb8b08eb5dc3edce4dcb37fee7" kindref="member">true</ref><sp/>:<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>*x<sp/>=<sp/>(read_buf[1]<sp/>&lt;&lt;<sp/>4)<sp/>|<sp/>((read_buf[3]<sp/>&gt;&gt;<sp/>4)<sp/>&amp;<sp/>0x0F);<sp/></highlight><highlight class="comment">//<sp/>Calculate<sp/>X<sp/>coordinate<sp/>(combining<sp/>high<sp/>and<sp/>low<sp/>bits)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/>*y<sp/>=<sp/>(read_buf[2]<sp/>&lt;&lt;<sp/>4)<sp/>|<sp/>(read_buf[3]<sp/>&amp;<sp/>0x0F);<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Calculate<sp/>Y<sp/>coordinate<sp/>(combining<sp/>high<sp/>and<sp/>low<sp/>bits)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(*pressed)<sp/>{</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>last_x<sp/>=<sp/>*x;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>last_y<sp/>=<sp/>*y;</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*x<sp/>=<sp/>last_x;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*y<sp/>=<sp/>last_y;</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;cst328_read_coordinates<sp/>x:<sp/>%d,<sp/>y:<sp/>%d,<sp/>pressed:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>*x,<sp/>*y,<sp/>*pressed);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="touch__cst328_8c_1a3d26c225f57f04a2d6612198ed8511da" kindref="member">cst328_set_int_callback</ref>(<ref refid="lisa__touch_8h_1a7d8aac6d509b9dbc198f1f17f3d74c07" kindref="member">lisa_touch_callback_t</ref><sp/>cb)</highlight></codeline>
+<codeline lineno="133"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>INT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_Control(<ref refid="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" kindref="member">gGpioADev</ref>,<sp/>CSK_GPIO_DEBOUNCE_DISABLE<sp/>|<sp/>CSK_GPIO_SET_INTR_NEGATIVE_EDGE<sp/>|<sp/>CSK_GPIO_INTR_ENABLE,</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(1UL<sp/>&lt;&lt;<sp/><ref refid="touch__cst328_8c_1ae62217d9275d483dd15d497ea3ad2b1e" kindref="member">touch_int_pin</ref>));</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_SetDir(<ref refid="touch__cst328_8c_1a0c810758857467b261c0d329c4c6fc42" kindref="member">gGpioADev</ref>,<sp/>(1UL<sp/>&lt;&lt;<sp/><ref refid="touch__cst328_8c_1ae62217d9275d483dd15d497ea3ad2b1e" kindref="member">touch_int_pin</ref>),<sp/>CSK_GPIO_DIR_INPUT);</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="touch__cst328_8c_1abda0f37dcac959823ce934ab3326e329" kindref="member">callback</ref><sp/>=<sp/>cb;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structtouch__driver__api" kindref="compound">touch_driver_api</ref><sp/><ref refid="touch__cst328_8c_1a04828d370eb8b250fc092c41b925e448" kindref="member">cst328_driver_api</ref><sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>.<ref refid="structtouch__driver__api_1a6b8a51742356d8494cf09760877aa14a" kindref="member">read_coordinates</ref><sp/>=<sp/><ref refid="touch__cst328_8c_1ab473647998875654231f571084b9be13" kindref="member">cst328_read_coordinates</ref>,</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>.set_int_callback<sp/>=<sp/><ref refid="touch__cst328_8c_1a3d26c225f57f04a2d6612198ed8511da" kindref="member">cst328_set_int_callback</ref>,</highlight></codeline>
+<codeline lineno="145"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structtouch__device" kindref="compound">touch_device</ref><sp/><ref refid="touch__cst328_8c_1ab93631790ae1b2f354c210da7e31b8d8" kindref="member">touch_cst328</ref><sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/>.<ref refid="structtouch__device_1a8c881df44a64ccacf642534e4f4008c1" kindref="member">name</ref><sp/>=<sp/></highlight><highlight class="stringliteral">&quot;cst328&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>.device_init<sp/>=<sp/><ref refid="touch__cst328_8c_1aef22107079480602f5ba98625f0100e2" kindref="member">cst328_touch_init</ref>,</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/>.api<sp/>=<sp/>&amp;<ref refid="touch__cst328_8c_1a04828d370eb8b250fc092c41b925e448" kindref="member">cst328_driver_api</ref>,</highlight></codeline>
+<codeline lineno="151"><highlight class="normal">};</highlight></codeline>
+    </programlisting>
+    <location file="components/touch/touch_cst328.c"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,26 @@
+var virtqueue_8c =
+[
+    [ "virtqueue_add_buffer", "virtqueue_8c.html#a6f78fc9e32079a0ac4bfcd877572155d", null ],
+    [ "virtqueue_add_consumed_buffer", "virtqueue_8c.html#ab1f9df1de2ff20da9abc0301e3579d2a", null ],
+    [ "virtqueue_create", "virtqueue_8c.html#a502a41a0ac8850f9a4c4160cabe9169f", null ],
+    [ "virtqueue_disable_cb", "virtqueue_8c.html#aa6ce2767400e2490f1b32ad627e96cad", null ],
+    [ "virtqueue_dump", "virtqueue_8c.html#a3bc3f4d3de6d8a5fabf2fcb1fdff8ab4", null ],
+    [ "virtqueue_enable_cb", "virtqueue_8c.html#a3d531b9713d7f134c5b16ddf9f122bd5", null ],
+    [ "virtqueue_fill_avail_buffers", "virtqueue_8c.html#a935b75ab96aa13e98761770fe30fc8d6", null ],
+    [ "virtqueue_fill_used_buffers", "virtqueue_8c.html#ad1f04995f606a14132b4c24edb20c4cf", null ],
+    [ "virtqueue_free", "virtqueue_8c.html#a4c6e4afa4624a4cbace73062e793ac29", null ],
+    [ "virtqueue_get_available_buffer", "virtqueue_8c.html#a9844f0d6b8eb05ae5f17026d5a1287ab", null ],
+    [ "virtqueue_get_buffer", "virtqueue_8c.html#a9a3a71caf1e9f0fdbabd8cf494297493", null ],
+    [ "virtqueue_get_buffer_length", "virtqueue_8c.html#a45d24916b6f99e70d889e805c447c011", null ],
+    [ "virtqueue_get_desc_size", "virtqueue_8c.html#a1eedfd879771d88b39ef33429071a971", null ],
+    [ "virtqueue_kick", "virtqueue_8c.html#a59a8292576171bc5724834a98fcbf8a0", null ],
+    [ "virtqueue_notification", "virtqueue_8c.html#a3fec990e5acf2ffb656d1fe786fd6e64", null ],
+    [ "virtqueue_nused", "virtqueue_8c.html#a0e0b9b637f6ea20766f70730d017d91a", null ],
+    [ "vq_ring_add_buffer", "virtqueue_8c.html#aae24dc3adbe768eb13794a46cabc9726", null ],
+    [ "vq_ring_enable_interrupt", "virtqueue_8c.html#a225b5574f4ea2cba950c6949c13b2e06", null ],
+    [ "vq_ring_init", "virtqueue_8c.html#ab998c62d0d61cb623cb09be850c2dfc8", null ],
+    [ "vq_ring_must_notify_host", "virtqueue_8c.html#a003db8d706e46e38fb7f3744c511b865", null ],
+    [ "vq_ring_notify_host", "virtqueue_8c.html#a8670651296d5e67706a84620c8b8bf35", null ],
+    [ "vq_ring_update_avail", "virtqueue_8c.html#a46b845f7d95352498ac26ace3c3186ec", null ],
+    [ "vq_ring_update_used", "virtqueue_8c.html#aa9b560959e9c7bd01b4d595ce97c1576", null ]
+];

@@ -1,0 +1,954 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="ring__buffer_8c" kind="file" language="C++">
+    <compoundname>ring_buffer.c</compoundname>
+    <includes local="no">string.h</includes>
+    <includes local="no">errno.h</includes>
+    <includes refid="ring__buffer_8h" local="yes">ring_buffer.h</includes>
+    <incdepgraph>
+      <node id="6">
+        <label>stdbool.h</label>
+      </node>
+      <node id="5">
+        <label>stdint.h</label>
+      </node>
+      <node id="3">
+        <label>errno.h</label>
+      </node>
+      <node id="1">
+        <label>components/ringbuf/ring_buffer.c</label>
+        <link refid="ring__buffer_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>ring_buffer.h</label>
+        <link refid="ring__buffer_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>string.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structring__element" prot="public">ring_element</innerclass>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="group__ring__buffer__apis_1gae15934b40fd208a63eba98b2382e8ad1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t ring_buf_put_claim</definition>
+        <argsstring>(struct ring_buf *buf, uint8_t **data, uint32_t size)</argsstring>
+        <name>ring_buf_put_claim</name>
+        <param>
+          <type>struct <ref refid="structring__buf" kindref="compound">ring_buf</ref> *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint8_t **</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>Allocate buffer for writing data to a ring buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>With this routine, memory copying can be reduced since internal ring buffer can be used directly by the user. Once data is written to allocated area number of bytes written must be confirmed (see <ref refid="group__ring__buffer__apis_1ga465feaf6cf5312e75060ecf65db963ad" kindref="member">ring_buf_put_finish</ref>).</para>
+<para><simplesect kind="warning"><para>Use cases involving multiple writers to the ring buffer must prevent concurrent write operations, either by preventing all writers from being preempted or by using a mutex to govern writes to the ring buffer.</para>
+</simplesect>
+<simplesect kind="warning"><para>Ring buffer instance should not mix byte access and item access (calls prefixed with ring_buf_item_).</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="out">data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the address. It is set to a location within ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Requested allocation size (in bytes).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Size of allocated buffer which can be smaller than requested if there is not enough free space or buffer wraps. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ringbuf/ring_buffer.c" line="12" column="10" bodyfile="components/ringbuf/ring_buffer.c" bodystart="12" bodyend="34"/>
+      </memberdef>
+      <memberdef kind="function" id="group__ring__buffer__apis_1ga465feaf6cf5312e75060ecf65db963ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int ring_buf_put_finish</definition>
+        <argsstring>(struct ring_buf *buf, uint32_t size)</argsstring>
+        <name>ring_buf_put_finish</name>
+        <param>
+          <type>struct <ref refid="structring__buf" kindref="compound">ring_buf</ref> *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>Indicate number of bytes written to allocated buffers. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The number of bytes must be equal to or lower than the sum corresponding to all preceding <ref refid="group__ring__buffer__apis_1gae15934b40fd208a63eba98b2382e8ad1" kindref="member">ring_buf_put_claim</ref> invocations (or even 0). Surplus bytes will be returned to the available free buffer space.</para>
+<para><simplesect kind="warning"><para>Use cases involving multiple writers to the ring buffer must prevent concurrent write operations, either by preventing all writers from being preempted or by using a mutex to govern writes to the ring buffer.</para>
+</simplesect>
+<simplesect kind="warning"><para>Ring buffer instance should not mix byte access and item access (calls prefixed with ring_buf_item_).</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of valid bytes in the allocated buffers.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Successful operation. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>-EINVAL</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Provided <emphasis>size</emphasis> exceeds free space in the ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ringbuf/ring_buffer.c" line="36" column="5" bodyfile="components/ringbuf/ring_buffer.c" bodystart="36" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="group__ring__buffer__apis_1ga6c7e76e3ca798e994f738d114cb9a7e3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t ring_buf_put</definition>
+        <argsstring>(struct ring_buf *buf, const uint8_t *data, uint32_t size)</argsstring>
+        <name>ring_buf_put</name>
+        <param>
+          <type>struct <ref refid="structring__buf" kindref="compound">ring_buf</ref> *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>Write (copy) data to a ring buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This routine writes data to a ring buffer <emphasis>buf</emphasis>.</para>
+<para><simplesect kind="warning"><para>Use cases involving multiple writers to the ring buffer must prevent concurrent write operations, either by preventing all writers from being preempted or by using a mutex to govern writes to the ring buffer.</para>
+</simplesect>
+<simplesect kind="warning"><para>Ring buffer instance should not mix byte access and item access (calls prefixed with ring_buf_item_).</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of data. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Data size (in bytes).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>Number</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>of bytes written. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ringbuf/ring_buffer.c" line="57" column="10" bodyfile="components/ringbuf/ring_buffer.c" bodystart="57" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="group__ring__buffer__apis_1ga7ab4fea7b19b1ffa58a7d3a581396b1c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t ring_buf_get_claim</definition>
+        <argsstring>(struct ring_buf *buf, uint8_t **data, uint32_t size)</argsstring>
+        <name>ring_buf_get_claim</name>
+        <param>
+          <type>struct <ref refid="structring__buf" kindref="compound">ring_buf</ref> *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint8_t **</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>Get address of a valid data in a ring buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>With this routine, memory copying can be reduced since internal ring buffer can be used directly by the user. Once data is processed it must be freed using <ref refid="group__ring__buffer__apis_1ga36177459f4e352b52a6f2046a33c3aa1" kindref="member">ring_buf_get_finish</ref>.</para>
+<para><simplesect kind="warning"><para>Use cases involving multiple reads of the ring buffer must prevent concurrent read operations, either by preventing all readers from being preempted or by using a mutex to govern reads to the ring buffer.</para>
+</simplesect>
+<simplesect kind="warning"><para>Ring buffer instance should not mix byte access and item access (calls prefixed with ring_buf_item_).</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="out">data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the address. It is set to a location within ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Requested size (in bytes).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Number of valid bytes in the provided buffer which can be smaller than requested if there is not enough free space or buffer wraps. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ringbuf/ring_buffer.c" line="78" column="10" bodyfile="components/ringbuf/ring_buffer.c" bodystart="78" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="group__ring__buffer__apis_1ga36177459f4e352b52a6f2046a33c3aa1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int ring_buf_get_finish</definition>
+        <argsstring>(struct ring_buf *buf, uint32_t size)</argsstring>
+        <name>ring_buf_get_finish</name>
+        <param>
+          <type>struct <ref refid="structring__buf" kindref="compound">ring_buf</ref> *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>Indicate number of bytes read from claimed buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The number of bytes must be equal or lower than the sum corresponding to all preceding <ref refid="group__ring__buffer__apis_1ga7ab4fea7b19b1ffa58a7d3a581396b1c" kindref="member">ring_buf_get_claim</ref> invocations (or even 0). Surplus bytes will remain available in the buffer.</para>
+<para><simplesect kind="warning"><para>Use cases involving multiple reads of the ring buffer must prevent concurrent read operations, either by preventing all readers from being preempted or by using a mutex to govern reads to the ring buffer.</para>
+</simplesect>
+<simplesect kind="warning"><para>Ring buffer instance should not mix byte access and item mode (calls prefixed with ring_buf_item_).</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of bytes that can be freed.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Successful operation. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>-EINVAL</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Provided <emphasis>size</emphasis> exceeds valid bytes in the ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ringbuf/ring_buffer.c" line="102" column="5" bodyfile="components/ringbuf/ring_buffer.c" bodystart="102" bodyend="121"/>
+      </memberdef>
+      <memberdef kind="function" id="group__ring__buffer__apis_1ga209bef22c47f3938a36d7eb6c3b3dbc7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t ring_buf_get</definition>
+        <argsstring>(struct ring_buf *buf, uint8_t *data, uint32_t size)</argsstring>
+        <name>ring_buf_get</name>
+        <param>
+          <type>struct <ref refid="structring__buf" kindref="compound">ring_buf</ref> *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>Read data from a ring buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This routine reads data from a ring buffer <emphasis>buf</emphasis>.</para>
+<para><simplesect kind="warning"><para>Use cases involving multiple reads of the ring buffer must prevent concurrent read operations, either by preventing all readers from being preempted or by using a mutex to govern reads to the ring buffer.</para>
+</simplesect>
+<simplesect kind="warning"><para>Ring buffer instance should not mix byte access and item mode (calls prefixed with ring_buf_item_).</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of the output buffer. Can be NULL to discard data. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Data size (in bytes).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>Number</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>of bytes written to the output buffer. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ringbuf/ring_buffer.c" line="123" column="10" bodyfile="components/ringbuf/ring_buffer.c" bodystart="123" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="function" id="group__ring__buffer__apis_1ga8ba75a313b2ad7d55e390fa3f1fcadc1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t ring_buf_peek</definition>
+        <argsstring>(struct ring_buf *buf, uint8_t *data, uint32_t size)</argsstring>
+        <name>ring_buf_peek</name>
+        <param>
+          <type>struct <ref refid="structring__buf" kindref="compound">ring_buf</ref> *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+<para>Peek at data from a ring buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This routine reads data from a ring buffer <emphasis>buf</emphasis> without removal.</para>
+<para><simplesect kind="warning"><para>Use cases involving multiple reads of the ring buffer must prevent concurrent read operations, either by preventing all readers from being preempted or by using a mutex to govern reads to the ring buffer.</para>
+</simplesect>
+<simplesect kind="warning"><para>Ring buffer instance should not mix byte access and item mode (calls prefixed with ring_buf_item_).</para>
+</simplesect>
+<simplesect kind="warning"><para>Multiple calls to peek will result in the same data being &apos;peeked&apos; multiple times. To remove data, use either <ref refid="group__ring__buffer__apis_1ga209bef22c47f3938a36d7eb6c3b3dbc7" kindref="member">ring_buf_get</ref> or <ref refid="group__ring__buffer__apis_1ga7ab4fea7b19b1ffa58a7d3a581396b1c" kindref="member">ring_buf_get_claim</ref> followed by <ref refid="group__ring__buffer__apis_1ga36177459f4e352b52a6f2046a33c3aa1" kindref="member">ring_buf_get_finish</ref> with a non-zero <computeroutput>size</computeroutput>.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of the output buffer. Cannot be NULL. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Data size (in bytes).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>Number</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>of bytes written to the output buffer. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ringbuf/ring_buffer.c" line="146" column="10" bodyfile="components/ringbuf/ring_buffer.c" bodystart="146" bodyend="169"/>
+      </memberdef>
+      <memberdef kind="function" id="group__ring__buffer__apis_1ga6cb71d7c1a36b6e142b251f08ed40599" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int ring_buf_item_put</definition>
+        <argsstring>(struct ring_buf *buf, uint16_t type, uint8_t value, uint32_t *data32, uint8_t size32)</argsstring>
+        <name>ring_buf_item_put</name>
+        <param>
+          <type>struct <ref refid="structring__buf" kindref="compound">ring_buf</ref> *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>data</declname>
+          <defname>data32</defname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>size32</declname>
+        </param>
+        <briefdescription>
+<para>Write a data item to a ring buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This routine writes a data item to ring buffer <emphasis>buf</emphasis>. The data item is an array of 32-bit words (from zero to 1020 bytes in length), coupled with a 16-bit type identifier and an 8-bit integer value.</para>
+<para><simplesect kind="warning"><para>Use cases involving multiple writers to the ring buffer must prevent concurrent write operations, either by preventing all writers from being preempted or by using a mutex to govern writes to the ring buffer.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Data item&apos;s type identifier (application specific). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Data item&apos;s integer value (application specific). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of data item. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size32</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Data item size (number of 32-bit words).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Data item was written. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>-EMSGSIZE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Ring buffer has insufficient free space. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ringbuf/ring_buffer.c" line="183" column="5" bodyfile="components/ringbuf/ring_buffer.c" bodystart="183" bodyend="219"/>
+      </memberdef>
+      <memberdef kind="function" id="group__ring__buffer__apis_1gae0c62af11cab8a661638e50b312b58f8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int ring_buf_item_get</definition>
+        <argsstring>(struct ring_buf *buf, uint16_t *type, uint8_t *value, uint32_t *data32, uint8_t *size32)</argsstring>
+        <name>ring_buf_item_get</name>
+        <param>
+          <type>struct <ref refid="structring__buf" kindref="compound">ring_buf</ref> *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>data</declname>
+          <defname>data32</defname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>size32</declname>
+        </param>
+        <briefdescription>
+<para>Read a data item from a ring buffer. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This routine reads a data item from ring buffer <emphasis>buf</emphasis>. The data item is an array of 32-bit words (up to 1020 bytes in length), coupled with a 16-bit type identifier and an 8-bit integer value.</para>
+<para><simplesect kind="warning"><para>Use cases involving multiple reads of the ring buffer must prevent concurrent read operations, either by preventing all readers from being preempted or by using a mutex to govern reads to the ring buffer.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Address of ring buffer. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Area to store the data item&apos;s type identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Area to store the data item&apos;s integer value. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Area to store the data item. Can be NULL to discard data. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>size32</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Size of the data item storage area (number of 32-bit chunks).</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Data item was fetched; <emphasis>size32</emphasis> now contains the number of 32-bit words read into data area <emphasis>data</emphasis>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>-EAGAIN</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Ring buffer is empty. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>-EMSGSIZE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Data area <emphasis>data</emphasis> is too small; <emphasis>size32</emphasis> now contains the number of 32-bit words needed. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ringbuf/ring_buffer.c" line="221" column="5" bodyfile="components/ringbuf/ring_buffer.c" bodystart="221" bodyend="265"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*<sp/>ring_buffer.c:<sp/>Simple<sp/>ring<sp/>buffer<sp/>API<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(c)<sp/>2015<sp/>Intel<sp/>Corporation</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>SPDX-License-Identifier:<sp/>Apache-2.0</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;errno.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ring__buffer_8h" kindref="compound">ring_buffer.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal">uint32_t<sp/><ref refid="group__ring__buffer__apis_1gae15934b40fd208a63eba98b2382e8ad1" kindref="member">ring_buf_put_claim</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint8_t<sp/>**data,<sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="13"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>free_space,<sp/>wrap_size;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int32_t<sp/>base;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>base<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_base;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>wrap_size<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_head<sp/>-<sp/>base;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="ring__buffer_8h_1ac6c45889010c1bd68631771b64f18101" kindref="member">unlikely</ref>(wrap_size<sp/>&gt;=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size))<sp/>{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>put_base<sp/>is<sp/>not<sp/>yet<sp/>adjusted<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>wrap_size<sp/>-=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>base<sp/>+=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>wrap_size<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size<sp/>-<sp/>wrap_size;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>free_space<sp/>=<sp/><ref refid="group__ring__buffer__apis_1ga0db0b939d2be3d3fb0688f55780379bb" kindref="member">ring_buf_space_get</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>);</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/><ref refid="regcomp_8c_1a3acffbd305ee72dcd4593c0d8af64a4f" kindref="member">MIN</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/>free_space);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/><ref refid="regcomp_8c_1a3acffbd305ee72dcd4593c0d8af64a4f" kindref="member">MIN</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/>wrap_size);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*data<sp/>=<sp/>&amp;<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;buffer[<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_head<sp/>-<sp/>base];</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_head<sp/>+=<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="group__ring__buffer__apis_1ga465feaf6cf5312e75060ecf65db963ad" kindref="member">ring_buf_put_finish</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>finish_space,<sp/>wrap_size;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>finish_space<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_head<sp/>-<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_tail;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="ring__buffer_8h_1ac6c45889010c1bd68631771b64f18101" kindref="member">unlikely</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>&gt;<sp/>finish_space))<sp/>{</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-EINVAL;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_tail<sp/>+=<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_head<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_tail;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>wrap_size<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_tail<sp/>-<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_base;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="ring__buffer_8h_1ac6c45889010c1bd68631771b64f18101" kindref="member">unlikely</ref>(wrap_size<sp/>&gt;=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size))<sp/>{</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>we<sp/>wrapped:<sp/>adjust<sp/>put_base<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;put_base<sp/>+=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size;</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal">uint32_t<sp/><ref refid="group__ring__buffer__apis_1ga6c7e76e3ca798e994f738d114cb9a7e3" kindref="member">ring_buf_put</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*data,<sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="58"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*dst;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>partial_size;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>total_size<sp/>=<sp/>0U;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">do</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>partial_size<sp/>=<sp/><ref refid="group__ring__buffer__apis_1gae15934b40fd208a63eba98b2382e8ad1" kindref="member">ring_buf_put_claim</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>&amp;dst,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(dst,<sp/>data,<sp/>partial_size);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>total_size<sp/>+=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>-=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>data<sp/>+=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>&amp;&amp;<sp/>partial_size);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>=<sp/><ref refid="group__ring__buffer__apis_1ga465feaf6cf5312e75060ecf65db963ad" kindref="member">ring_buf_put_finish</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>total_size);</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__ASSERT_NO_MSG(<ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>==<sp/>0);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>total_size;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal">uint32_t<sp/><ref refid="group__ring__buffer__apis_1ga7ab4fea7b19b1ffa58a7d3a581396b1c" kindref="member">ring_buf_get_claim</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint8_t<sp/>**data,<sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="79"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>available_size,<sp/>wrap_size;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int32_t<sp/>base;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>base<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_base;</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>wrap_size<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_head<sp/>-<sp/>base;</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="ring__buffer_8h_1ac6c45889010c1bd68631771b64f18101" kindref="member">unlikely</ref>(wrap_size<sp/>&gt;=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size))<sp/>{</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>get_base<sp/>is<sp/>not<sp/>yet<sp/>adjusted<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>wrap_size<sp/>-=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>base<sp/>+=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>wrap_size<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size<sp/>-<sp/>wrap_size;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>available_size<sp/>=<sp/><ref refid="group__ring__buffer__apis_1gade647873dd72c04a54f51b8d9d335107" kindref="member">ring_buf_size_get</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/><ref refid="regcomp_8c_1a3acffbd305ee72dcd4593c0d8af64a4f" kindref="member">MIN</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/>available_size);</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/><ref refid="regcomp_8c_1a3acffbd305ee72dcd4593c0d8af64a4f" kindref="member">MIN</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/>wrap_size);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*data<sp/>=<sp/>&amp;<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;buffer[<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_head<sp/>-<sp/>base];</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_head<sp/>+=<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="group__ring__buffer__apis_1ga36177459f4e352b52a6f2046a33c3aa1" kindref="member">ring_buf_get_finish</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="103"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>finish_space,<sp/>wrap_size;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>finish_space<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_head<sp/>-<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_tail;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="ring__buffer_8h_1ac6c45889010c1bd68631771b64f18101" kindref="member">unlikely</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>&gt;<sp/>finish_space))<sp/>{</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-EINVAL;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_tail<sp/>+=<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_head<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_tail;</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>wrap_size<sp/>=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_tail<sp/>-<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_base;</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="ring__buffer_8h_1ac6c45889010c1bd68631771b64f18101" kindref="member">unlikely</ref>(wrap_size<sp/>&gt;=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size))<sp/>{</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>we<sp/>wrapped:<sp/>adjust<sp/>get_base<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;get_base<sp/>+=<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>-&gt;size;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal">uint32_t<sp/><ref refid="group__ring__buffer__apis_1ga209bef22c47f3938a36d7eb6c3b3dbc7" kindref="member">ring_buf_get</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint8_t<sp/>*data,<sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="124"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*src;</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>partial_size;</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>total_size<sp/>=<sp/>0U;</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">do</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>partial_size<sp/>=<sp/><ref refid="group__ring__buffer__apis_1ga7ab4fea7b19b1ffa58a7d3a581396b1c" kindref="member">ring_buf_get_claim</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>&amp;src,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(data)<sp/>{</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(data,<sp/>src,<sp/>partial_size);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>data<sp/>+=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>total_size<sp/>+=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>-=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>&amp;&amp;<sp/>partial_size);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>=<sp/><ref refid="group__ring__buffer__apis_1ga36177459f4e352b52a6f2046a33c3aa1" kindref="member">ring_buf_get_finish</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>total_size);</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__ASSERT_NO_MSG(<ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>==<sp/>0);</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>total_size;</highlight></codeline>
+<codeline lineno="144"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal">uint32_t<sp/><ref refid="group__ring__buffer__apis_1ga8ba75a313b2ad7d55e390fa3f1fcadc1" kindref="member">ring_buf_peek</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint8_t<sp/>*data,<sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="147"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*src;</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>partial_size;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>total_size<sp/>=<sp/>0U;</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/><ref refid="regcomp_8c_1a3acffbd305ee72dcd4593c0d8af64a4f" kindref="member">MIN</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/><ref refid="group__ring__buffer__apis_1gade647873dd72c04a54f51b8d9d335107" kindref="member">ring_buf_size_get</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>));</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">do</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>partial_size<sp/>=<sp/><ref refid="group__ring__buffer__apis_1ga7ab4fea7b19b1ffa58a7d3a581396b1c" kindref="member">ring_buf_get_claim</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>&amp;src,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__ASSERT_NO_MSG(data<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(data,<sp/>src,<sp/>partial_size);</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>data<sp/>+=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>total_size<sp/>+=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>-=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>&amp;&amp;<sp/>partial_size);</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>effectively<sp/>unclaim<sp/>total_size<sp/>bytes<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>=<sp/><ref refid="group__ring__buffer__apis_1ga36177459f4e352b52a6f2046a33c3aa1" kindref="member">ring_buf_get_finish</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__ASSERT_NO_MSG(<ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>==<sp/>0);</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"></highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>total_size;</highlight></codeline>
+<codeline lineno="169"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="177" refid="structring__element" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structring__element" kindref="compound">ring_element</ref><sp/>{</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><sp/><ref refid="structring__element_1ae2b27711712ad9588f4b8b1aa8911ee8" kindref="member">type</ref><sp/><sp/><sp/>:16;<sp/></highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><sp/><ref refid="structring__element_1a029cfe38e8924d67ce67f4cc10f3a6b8" kindref="member">length</ref><sp/>:8;<sp/><sp/></highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><sp/><ref refid="structring__element_1a42023cc565ca3fefa4a5c01860174dcc" kindref="member">value</ref><sp/><sp/>:8;<sp/><sp/></highlight></codeline>
+<codeline lineno="181"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"></highlight></codeline>
+<codeline lineno="183"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="group__ring__buffer__apis_1ga6cb71d7c1a36b6e142b251f08ed40599" kindref="member">ring_buf_item_put</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint16_t<sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>,<sp/>uint8_t<sp/>value,</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>*data32,<sp/>uint8_t<sp/>size32)</highlight></codeline>
+<codeline lineno="185"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*dst,<sp/>*data<sp/>=<sp/>(uint8_t<sp/>*)data32;</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structring__element" kindref="compound">ring_element</ref><sp/>*header;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>space,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/>partial_size,<sp/>total_size;</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"></highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>space<sp/>=<sp/><ref refid="group__ring__buffer__apis_1ga0db0b939d2be3d3fb0688f55780379bb" kindref="member">ring_buf_space_get</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>);</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/>size32<sp/>*<sp/>4;</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>+<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__element" kindref="compound">ring_element</ref>)<sp/>&gt;<sp/>space)<sp/>{</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-EMSGSIZE;</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="group__ring__buffer__apis_1gae15934b40fd208a63eba98b2382e8ad1" kindref="member">ring_buf_put_claim</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>&amp;dst,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__element" kindref="compound">ring_element</ref>));</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__ASSERT_NO_MSG(ret<sp/>==<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__element" kindref="compound">ring_element</ref>));</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"></highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>header<sp/>=<sp/>(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structring__element" kindref="compound">ring_element</ref><sp/>*)dst;</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>header-&gt;<ref refid="structring__element_1ae2b27711712ad9588f4b8b1aa8911ee8" kindref="member">type</ref><sp/>=<sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>;</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>header-&gt;<ref refid="structring__element_1a029cfe38e8924d67ce67f4cc10f3a6b8" kindref="member">length</ref><sp/>=<sp/>size32;</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>header-&gt;<ref refid="structring__element_1a42023cc565ca3fefa4a5c01860174dcc" kindref="member">value</ref><sp/>=<sp/><ref refid="structring__element_1a42023cc565ca3fefa4a5c01860174dcc" kindref="member">value</ref>;</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>total_size<sp/>=<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structring__element" kindref="compound">ring_element</ref>);</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">do</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>partial_size<sp/>=<sp/><ref refid="group__ring__buffer__apis_1gae15934b40fd208a63eba98b2382e8ad1" kindref="member">ring_buf_put_claim</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>&amp;dst,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(dst,<sp/>data,<sp/>partial_size);</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>-=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>total_size<sp/>+=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>data<sp/>+=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>&amp;&amp;<sp/>partial_size);</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__ASSERT_NO_MSG(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>==<sp/>0);</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="group__ring__buffer__apis_1ga465feaf6cf5312e75060ecf65db963ad" kindref="member">ring_buf_put_finish</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>total_size);</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__ASSERT_NO_MSG(ret<sp/>==<sp/>0);</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"></highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="219"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="group__ring__buffer__apis_1gae0c62af11cab8a661638e50b312b58f8" kindref="member">ring_buf_item_get</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint16_t<sp/>*<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>,<sp/>uint8_t<sp/>*<ref refid="structring__element_1a42023cc565ca3fefa4a5c01860174dcc" kindref="member">value</ref>,</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>*data32,<sp/>uint8_t<sp/>*size32)</highlight></codeline>
+<codeline lineno="223"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*src,<sp/>*data<sp/>=<sp/>(uint8_t<sp/>*)data32;</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structring__element" kindref="compound">ring_element</ref><sp/>*header;</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/>partial_size,<sp/>total_size;</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"></highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="group__ring__buffer__apis_1gabb7006d786b1ddc640b5fd2338d1d01c" kindref="member">ring_buf_is_empty</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-EAGAIN;</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"></highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="group__ring__buffer__apis_1ga7ab4fea7b19b1ffa58a7d3a581396b1c" kindref="member">ring_buf_get_claim</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>&amp;src,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__element" kindref="compound">ring_element</ref>));</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__ASSERT_NO_MSG(ret<sp/>==<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structring__element" kindref="compound">ring_element</ref>));</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"></highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>header<sp/>=<sp/>(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structring__element" kindref="compound">ring_element</ref><sp/>*)src;</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"></highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(data<sp/>&amp;&amp;<sp/>(header-&gt;<ref refid="structring__element_1a029cfe38e8924d67ce67f4cc10f3a6b8" kindref="member">length</ref><sp/>&gt;<sp/>*size32))<sp/>{</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*size32<sp/>=<sp/>header-&gt;<ref refid="structring__element_1a029cfe38e8924d67ce67f4cc10f3a6b8" kindref="member">length</ref>;</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="group__ring__buffer__apis_1ga36177459f4e352b52a6f2046a33c3aa1" kindref="member">ring_buf_get_finish</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-EMSGSIZE;</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"></highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*size32<sp/>=<sp/>header-&gt;<ref refid="structring__element_1a029cfe38e8924d67ce67f4cc10f3a6b8" kindref="member">length</ref>;</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref><sp/>=<sp/>header-&gt;<ref refid="structring__element_1ae2b27711712ad9588f4b8b1aa8911ee8" kindref="member">type</ref>;</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*<ref refid="structring__element_1a42023cc565ca3fefa4a5c01860174dcc" kindref="member">value</ref><sp/>=<sp/>header-&gt;<ref refid="structring__element_1a42023cc565ca3fefa4a5c01860174dcc" kindref="member">value</ref>;</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>total_size<sp/>=<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structring__element" kindref="compound">ring_element</ref>);</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"></highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/>*size32<sp/>*<sp/>4;</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"></highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">do</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>partial_size<sp/>=<sp/><ref refid="group__ring__buffer__apis_1ga7ab4fea7b19b1ffa58a7d3a581396b1c" kindref="member">ring_buf_get_claim</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>&amp;src,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(data)<sp/>{</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(data,<sp/>src,<sp/>partial_size);</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>data<sp/>+=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>total_size<sp/>+=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>-=<sp/>partial_size;</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>&amp;&amp;<sp/>partial_size);</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="group__ring__buffer__apis_1ga36177459f4e352b52a6f2046a33c3aa1" kindref="member">ring_buf_get_finish</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>total_size);</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__ASSERT_NO_MSG(ret<sp/>==<sp/>0);</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"></highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="265"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/ringbuf/ring_buffer.c"/>
+  </compounddef>
+</doxygen>

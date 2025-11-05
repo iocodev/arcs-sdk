@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__evs__uuid_8h" kind="file" language="C++">
+    <compoundname>lisa_evs_uuid.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includedby refid="lisa__evs__sync_8c" local="yes">components/lisa_evs/lisa_evs/lisa_evs_sync.c</includedby>
+    <includedby refid="lisa__evs__uuid_8c" local="yes">components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c</includedby>
+    <includedby refid="lisa__evs__app_8c" local="yes">components/lisa_evs/lisa_evs_app/lisa_evs_app.c</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h</label>
+        <link refid="lisa__evs__uuid_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h</label>
+        <link refid="lisa__evs__uuid_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs/lisa_evs_sync.c</label>
+        <link refid="lisa__evs__sync_8c"/>
+      </node>
+      <node id="3">
+        <label>components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c</label>
+        <link refid="lisa__evs__uuid_8c"/>
+      </node>
+      <node id="4">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structuuid__s" prot="public">uuid_s</innerclass>
+    <innerclass refid="structuuid__string__s" prot="public">uuid_string_s</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lisa__evs__uuid_8h_1a14d2b6b2719d16df127e80d78b0015cd" prot="public" static="no">
+        <name>UUID_STRING_LENGTH</name>
+        <initializer>(36)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" line="6" column="9" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" bodystart="6" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__evs__uuid_8h_1a5db91c4b658dc322b42959cb5c851020" prot="public" static="no">
+        <name>UUID_SIZE</name>
+        <initializer>(<ref refid="lisa__evs__uuid_8h_1a14d2b6b2719d16df127e80d78b0015cd" kindref="member">UUID_STRING_LENGTH</ref> + 1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" line="7" column="9" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="lisa__evs__uuid_8h_1a5e59449bdde24869af87e882be6ca580" prot="public" static="no">
+        <type>struct <ref refid="structuuid__s" kindref="compound">uuid_s</ref></type>
+        <definition>typedef struct uuid_s uuid_t</definition>
+        <argsstring></argsstring>
+        <name>uuid_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" line="11" column="8"/>
+      </memberdef>
+      <memberdef kind="typedef" id="lisa__evs__uuid_8h_1acd16ab783893c2c2b24e82013db6caf3" prot="public" static="no">
+        <type>struct <ref refid="structuuid__string__s" kindref="compound">uuid_string_s</ref></type>
+        <definition>typedef struct uuid_string_s uuid_string_t</definition>
+        <argsstring></argsstring>
+        <name>uuid_string_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" line="16" column="15"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__evs__uuid_8h_1afc722f8e06e0f55bbe1682dac52813c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_evs_uuid_generate_random</definition>
+        <argsstring>(uuid_t *uuid)</argsstring>
+        <name>lisa_evs_uuid_generate_random</name>
+        <param>
+          <type><ref refid="lisa__evs__uuid_8h_1a5e59449bdde24869af87e882be6ca580" kindref="member">uuid_t</ref> *</type>
+          <declname>uuid</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" line="18" column="5" bodyfile="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" bodystart="18" bodyend="30" declfile="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" declline="18" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__uuid_8h_1a61070e38e17fb23b316933a1c2427ce8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__evs__uuid_8h_1acd16ab783893c2c2b24e82013db6caf3" kindref="member">uuid_string_t</ref></type>
+        <definition>uuid_string_t lisa_evs_uuid_to_string</definition>
+        <argsstring>(uuid_t const *uuid)</argsstring>
+        <name>lisa_evs_uuid_to_string</name>
+        <param>
+          <type><ref refid="lisa__evs__uuid_8h_1a5e59449bdde24869af87e882be6ca580" kindref="member">uuid_t</ref> const *</type>
+          <declname>uuid</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" line="19" column="15" bodyfile="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" bodystart="32" bodyend="42" declfile="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" declline="19" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__uuid_8h_1a7f45b3c9ebdd2e6a997fd05c292bfdde" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_evs_uuid_generate_string</definition>
+        <argsstring>(uint8_t *out)</argsstring>
+        <name>lisa_evs_uuid_generate_string</name>
+        <param>
+          <type>uint8_t *</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" line="20" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" bodystart="44" bodyend="51" declfile="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h" declline="20" declcolumn="6"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LISA_EVS_UUID_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_EVS_UUID_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6" refid="lisa__evs__uuid_8h_1a14d2b6b2719d16df127e80d78b0015cd" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>UUID_STRING_LENGTH<sp/>(36)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="lisa__evs__uuid_8h_1a5db91c4b658dc322b42959cb5c851020" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>UUID_SIZE<sp/>(UUID_STRING_LENGTH<sp/>+<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="structuuid__s" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structuuid__s" kindref="compound">uuid_s</ref><sp/>{</highlight></codeline>
+<codeline lineno="10" refid="structuuid__s_1af4baf85f30e146fa749a56b3283eb4df" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structuuid__s_1af4baf85f30e146fa749a56b3283eb4df" kindref="member">uuid</ref>[16];</highlight></codeline>
+<codeline lineno="11"><highlight class="normal">}<sp/><ref refid="lisa__evs__uuid_8h_1a5e59449bdde24869af87e882be6ca580" kindref="member">uuid_t</ref>;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13" refid="structuuid__string__s" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structuuid__string__s" kindref="compound">uuid_string_s</ref><sp/>{</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="structuuid__string__s_1a729b5ea64aecd2f8f859a883eac0dd4e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structuuid__string__s_1a729b5ea64aecd2f8f859a883eac0dd4e" kindref="member">uuid</ref>[<ref refid="lisa__evs__uuid_8h_1a5db91c4b658dc322b42959cb5c851020" kindref="member">UUID_SIZE</ref>];</highlight></codeline>
+<codeline lineno="16"><highlight class="normal">}<sp/><ref refid="lisa__evs__uuid_8h_1acd16ab783893c2c2b24e82013db6caf3" kindref="member">uuid_string_t</ref>;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__uuid_8h_1afc722f8e06e0f55bbe1682dac52813c0" kindref="member">lisa_evs_uuid_generate_random</ref>(<ref refid="structuuid__s" kindref="compound">uuid_t</ref><sp/>*uuid);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><ref refid="structuuid__string__s" kindref="compound">uuid_string_t</ref><sp/><ref refid="lisa__evs__uuid_8h_1a61070e38e17fb23b316933a1c2427ce8" kindref="member">lisa_evs_uuid_to_string</ref>(<ref refid="structuuid__s" kindref="compound">uuid_t</ref><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*uuid);</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__uuid_8h_1a7f45b3c9ebdd2e6a997fd05c292bfdde" kindref="member">lisa_evs_uuid_generate_string</ref>(uint8_t<sp/>*out);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//<sp/>__LISA_EVS_UUID_H__</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs/include/lisa_evs_uuid.h"/>
+  </compounddef>
+</doxygen>

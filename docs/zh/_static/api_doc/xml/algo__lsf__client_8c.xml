@@ -1,0 +1,855 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="algo__lsf__client_8c" kind="file" language="C++">
+    <compoundname>algo_lsf_client.c</compoundname>
+    <includes local="no">stdio.h</includes>
+    <includes local="no">stdbool.h</includes>
+    <includes local="no">string.h</includes>
+    <includes local="yes">log_print.h</includes>
+    <includes local="yes">FreeRTOS.h</includes>
+    <includes local="yes">task.h</includes>
+    <includes refid="queue_8h" local="yes">queue.h</includes>
+    <includes local="yes">event_groups.h</includes>
+    <includes refid="ic__message_8h" local="yes">ic_message.h</includes>
+    <includes local="no">assert.h</includes>
+    <includes refid="lis__algo_8h" local="yes">lis_algo.h</includes>
+    <includes refid="lis__trans_8h" local="yes">lis_trans.h</includes>
+    <includes refid="lis__tts_8h" local="yes">lis_tts.h</includes>
+    <includes refid="lis__ocr_8h" local="yes">lis_ocr.h</includes>
+    <includes local="yes">sysutils.h</includes>
+    <includes local="yes">cache.h</includes>
+    <incdepgraph>
+      <node id="3">
+        <label>stdbool.h</label>
+      </node>
+      <node id="12">
+        <label>assert.h</label>
+      </node>
+      <node id="20">
+        <label>cache.h</label>
+      </node>
+      <node id="10">
+        <label>ic_message.h</label>
+        <link refid="ic__message_8h"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>stdint.h</label>
+      </node>
+      <node id="16">
+        <label>lis_trans.h</label>
+        <link refid="lis__trans_8h"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>lis_tts.h</label>
+        <link refid="lis__tts_8h"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>event_groups.h</label>
+      </node>
+      <node id="13">
+        <label>lis_algo.h</label>
+        <link refid="lis__algo_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>syslog.h</label>
+      </node>
+      <node id="8">
+        <label>queue.h</label>
+        <link refid="queue_8h"/>
+      </node>
+      <node id="4">
+        <label>string.h</label>
+      </node>
+      <node id="14">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>lis_ocr.h</label>
+        <link refid="lis__ocr_8h"/>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>log_print.h</label>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/algo/algo_lsf_client.c</label>
+        <link refid="algo__lsf__client_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>sysutils.h</label>
+      </node>
+      <node id="2">
+        <label>stdio.h</label>
+      </node>
+      <node id="6">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="7">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="algo__lsf__client_8c_1a04f075c48a293e173bf6b268e0393d13" prot="public" static="no">
+        <name>LOG_HEXDUMP</name>
+        <param><defname>data</defname></param>
+        <param><defname>len</defname></param>
+        <param><defname>line_len</defname></param>
+        <initializer>    do { \
+        for (int i = 0; i &lt; len; i++) { \
+            logDbg(&quot;%02x &quot;, data[i]); \
+            if ((i + 1) % line_len == 0) { \
+                logDbg(&quot;\n&quot;); \
+            } \
+        } \
+        logDbg(&quot;\n&quot;); \
+    } while (0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="19" column="9" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="algo__lsf__client_8c_1a684068cb3d72a1c6cdfc373511631761" prot="public" static="no">
+        <name>IC_MSG_QUEUE_SIZE</name>
+        <initializer>16</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="30" column="9" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="algo__lsf__client_8c_1a2dfd30fd075fc7551d4358eaaf36783b" prot="public" static="no">
+        <name>CLIENT_MESSAGE_TASK_STACKSIZE</name>
+        <initializer>(4 * 1024)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="51" column="9" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="algo__lsf__client_8c_1a7b0160b077bda8f8c7fe32f1e734dccc" prot="public" static="no">
+        <name>CLIENT_MESSAGE_TASK_PRIORITY</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="52" column="9" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="algo__lsf__client_8c_1a96a67860a65ef0a4f14449a170aa0ba1" prot="public" static="no">
+        <name>TYPE_CNT</name>
+        <initializer>4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="54" column="9" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972" prot="public" static="no" strong="no">
+        <type></type>
+        <name>algo_status_cp2ap_e</name>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972af563dcae3955903b907fcbab4c51f608" prot="public">
+          <name>e_algo_status_idle</name>
+          <initializer>= 0x0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a3f7c69fd165502d4b9f3346a0d809c10" prot="public">
+          <name>e_xtts_synth_begin</name>
+          <initializer>= 0x01</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a671a085df8f43b3271a9867a8e4ca066" prot="public">
+          <name>e_xtts_synth_doing</name>
+          <initializer>= 0x02</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a45f888537eeb006d7950ff7d53e05aee" prot="public">
+          <name>e_xtts_synth_end</name>
+          <initializer>= 0x03</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a97c746a6bd6cb85e7642debc902dfc65" prot="public">
+          <name>e_xtts_play_begin</name>
+          <initializer>= 0x04</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a3e45c353db227608fe5fb779427fe9af" prot="public">
+          <name>e_xtts_play_playing</name>
+          <initializer>= 0x05</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a314a42bf3b538e26d20c5acc484a9542" prot="public">
+          <name>e_xtts_play_end</name>
+          <initializer>= 0x06</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a1d1cd13c8aec9c1b1d41e306ff56f7d6" prot="public">
+          <name>e_xtts_synth_stop</name>
+          <initializer>= 0x07</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a21aab991b1bb36d41cd43e507ff3e4c3" prot="public">
+          <name>e_trans_begin</name>
+          <initializer>= 0x08</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a17547ec08c465550ed4cd8269db6d310" prot="public">
+          <name>e_trans_stop</name>
+          <initializer>= 0x09</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a3d4ca342c698a6d0a241cd1ae7e43a4d" prot="public">
+          <name>e_trans_end</name>
+          <initializer>= 0x0A</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a17783636d5bada24278e22de3572c4ba" prot="public">
+          <name>e_trans_result</name>
+          <initializer>= 0x0B</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972abfd8e8d03a85c2c3283385f8ab87037d" prot="public">
+          <name>e_ocr_scan_begin</name>
+          <initializer>= 0x0C</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a9a922988db5d539b61e38d5dc04268f7" prot="public">
+          <name>e_ocr_scan_end</name>
+          <initializer>= 0x0D</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972aa0bd090a44e57778248b01a3f71d82a9" prot="public">
+          <name>e_roi_start</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a3af035d1194ad7777132bab06d7f17ed" prot="public">
+          <name>e_roi_stop</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="32" column="14" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="32" bodyend="49"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="algo__lsf__client_8c_1a11b6808d4d3da250b22c4e713bfdb52d" prot="public" static="yes" mutable="no">
+        <type>QueueHandle_t</type>
+        <definition>QueueHandle_t rx_queue</definition>
+        <argsstring></argsstring>
+        <name>rx_queue</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="53" column="22" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="algo__lsf__client_8c_1a94f5756a6ac055ceeeefdba0434d1d15" prot="public" static="yes" mutable="no">
+        <type>EventGroupHandle_t</type>
+        <definition>EventGroupHandle_t func_evt[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>func_evt</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="55" column="27" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="algo__lsf__client_8c_1a173624a30dca78d78ffe3b3129e7cabe" prot="public" static="yes" mutable="no">
+        <type>int</type>
+        <definition>int algo_ic_msg_id[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>algo_ic_msg_id</name>
+        <initializer>= {<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a1996e67424507fa9845b3b20ef9717a3" kindref="member">IC_MESSAGE_ID_TRANS</ref>, <ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a318030eb0d3ee70a1358e585b443c3da" kindref="member">IC_MESSAGE_ID_TTS</ref>, <ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a8bd83d0d8e8dca4edfc20457fa8ba665" kindref="member">IC_MESSAGE_ID_OCR</ref>, <ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4ab641bf6976072258a589fa42543a55a5" kindref="member">IC_MESSAGE_ID_COMMON</ref>}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="56" column="12" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="algo__lsf__client_8c_1a44078c49c899d5f2d46857ba4d87d9a9" prot="public" static="yes" mutable="no">
+        <type>__psram_data__ func_ack_t</type>
+        <definition>__psram_data__ func_ack_t func_ack[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>func_ack</name>
+        <initializer>= {0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="57" column="34" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" prot="public" static="yes" mutable="no">
+        <type>__psram_data__ int</type>
+        <definition>__psram_data__ int g_algo_status[4]</definition>
+        <argsstring>[4]</argsstring>
+        <name>g_algo_status</name>
+        <initializer>= {0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="58" column="27" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="algo__lsf__client_8c_1a3ab67d51417ec1d45e74701098ba8f6e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lsf_cp2ap_func</definition>
+        <argsstring>(uint32_t type, uint8_t *send_data, uint32_t send_size, uint8_t *rx, uint32_t rx_size, TickType_t xTicksToWait)</argsstring>
+        <name>lsf_cp2ap_func</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>send_data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>send_size</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>rx</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>rx_size</declname>
+        </param>
+        <param>
+          <type>TickType_t</type>
+          <declname>xTicksToWait</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="60" column="5" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="60" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="algo__lsf__client_8c_1ac74f322dfca157801bc9578b5f3498e4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>static int32_t translation_message_cb</definition>
+        <argsstring>(ic_message_handle_info_t *handle, ic_message_msg_info_t *msg)</argsstring>
+        <name>translation_message_cb</name>
+        <param>
+          <type><ref refid="ic__message_8h_1a16aa9fb4a8c6967725869df11a2d99ae" kindref="member">ic_message_handle_info_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type><ref refid="ic__message_8h_1a7ec39502bdf199274a9f7db01ea6f081" kindref="member">ic_message_msg_info_t</ref> *</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="84" column="16" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="84" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="algo__lsf__client_8c_1aa0a5f70a03c1d6a3bf66e8894c0438b1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>static int32_t ocr_message_cb</definition>
+        <argsstring>(ic_message_handle_info_t *handle, ic_message_msg_info_t *msg)</argsstring>
+        <name>ocr_message_cb</name>
+        <param>
+          <type><ref refid="ic__message_8h_1a16aa9fb4a8c6967725869df11a2d99ae" kindref="member">ic_message_handle_info_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type><ref refid="ic__message_8h_1a7ec39502bdf199274a9f7db01ea6f081" kindref="member">ic_message_msg_info_t</ref> *</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="120" column="16" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="120" bodyend="159"/>
+      </memberdef>
+      <memberdef kind="function" id="algo__lsf__client_8c_1a46cb6509bb552bd2348d303417159bc4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>static int32_t xtts_message_cb</definition>
+        <argsstring>(ic_message_handle_info_t *handle, ic_message_msg_info_t *msg)</argsstring>
+        <name>xtts_message_cb</name>
+        <param>
+          <type><ref refid="ic__message_8h_1a16aa9fb4a8c6967725869df11a2d99ae" kindref="member">ic_message_handle_info_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type><ref refid="ic__message_8h_1a7ec39502bdf199274a9f7db01ea6f081" kindref="member">ic_message_msg_info_t</ref> *</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="161" column="16" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="161" bodyend="209"/>
+      </memberdef>
+      <memberdef kind="function" id="algo__lsf__client_8c_1a14c73b129552f8bb38a8294cfc530945" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void algo_lsf_ocr_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>algo_lsf_ocr_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="211" column="6" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="211" bodyend="218"/>
+      </memberdef>
+      <memberdef kind="function" id="algo__lsf__client_8c_1aa5c36aa77d7228552befab89d1d4ec35" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void algo_lsf_xtts_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>algo_lsf_xtts_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="220" column="6" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="220" bodyend="233"/>
+      </memberdef>
+      <memberdef kind="function" id="algo__lsf__client_8c_1ac6d53090979aec8d9a35fbe83f89290a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void algo_lsf_trans_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>algo_lsf_trans_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="235" column="6" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="235" bodyend="246"/>
+      </memberdef>
+      <memberdef kind="function" id="algo__lsf__client_8c_1a7b4c7eef2de30f638b95ef4aead4fe12" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void algo_lsf_client_start</definition>
+        <argsstring>(void)</argsstring>
+        <name>algo_lsf_client_start</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/algo_lsf_client.c" line="248" column="6" bodyfile="components/lis_algo/algo/algo_lsf_client.c" bodystart="248" bodyend="254"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;stdio.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;log_print.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;FreeRTOS.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;task.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="queue_8h" kindref="compound">queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;event_groups.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ic__message_8h" kindref="compound">ic_message.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;assert.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lis__algo_8h" kindref="compound">lis_algo.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lis__trans_8h" kindref="compound">lis_trans.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lis__tts_8h" kindref="compound">lis_tts.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lis__ocr_8h" kindref="compound">lis_ocr.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;sysutils.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;cache.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOG_HEXDUMP(data,<sp/>len,<sp/>line_len)<sp/>\</highlight></codeline>
+<codeline lineno="20"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>do<sp/>{<sp/>\</highlight></codeline>
+<codeline lineno="21"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>for<sp/>(int<sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>len;<sp/>i++)<sp/>{<sp/>\</highlight></codeline>
+<codeline lineno="22"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>logDbg(&quot;%02x<sp/>&quot;,<sp/>data[i]);<sp/>\</highlight></codeline>
+<codeline lineno="23"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>if<sp/>((i<sp/>+<sp/>1)<sp/>%<sp/>line_len<sp/>==<sp/>0)<sp/>{<sp/>\</highlight></codeline>
+<codeline lineno="24"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>logDbg(&quot;\n&quot;);<sp/>\</highlight></codeline>
+<codeline lineno="25"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/>\</highlight></codeline>
+<codeline lineno="26"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/>\</highlight></codeline>
+<codeline lineno="27"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>logDbg(&quot;\n&quot;);<sp/>\</highlight></codeline>
+<codeline lineno="28"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>}<sp/>while<sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>IC_MSG_QUEUE_SIZE<sp/>16</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972af563dcae3955903b907fcbab4c51f608" kindref="member">e_algo_status_idle</ref><sp/>=<sp/>0x0,</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a3f7c69fd165502d4b9f3346a0d809c10" kindref="member">e_xtts_synth_begin</ref><sp/>=<sp/>0x01,</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a671a085df8f43b3271a9867a8e4ca066" kindref="member">e_xtts_synth_doing</ref><sp/>=<sp/>0x02,</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a45f888537eeb006d7950ff7d53e05aee" kindref="member">e_xtts_synth_end</ref><sp/>=<sp/>0x03,</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a97c746a6bd6cb85e7642debc902dfc65" kindref="member">e_xtts_play_begin</ref><sp/>=<sp/>0x04,</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a3e45c353db227608fe5fb779427fe9af" kindref="member">e_xtts_play_playing</ref><sp/>=<sp/>0x05,</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a314a42bf3b538e26d20c5acc484a9542" kindref="member">e_xtts_play_end</ref><sp/>=<sp/>0x06,</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a1d1cd13c8aec9c1b1d41e306ff56f7d6" kindref="member">e_xtts_synth_stop</ref><sp/>=<sp/>0x07,</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a21aab991b1bb36d41cd43e507ff3e4c3" kindref="member">e_trans_begin</ref><sp/>=<sp/>0x08,</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a17547ec08c465550ed4cd8269db6d310" kindref="member">e_trans_stop</ref><sp/>=<sp/>0x09,</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a3d4ca342c698a6d0a241cd1ae7e43a4d" kindref="member">e_trans_end</ref><sp/>=<sp/>0x0A,</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a17783636d5bada24278e22de3572c4ba" kindref="member">e_trans_result</ref><sp/>=<sp/>0x0B,</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972abfd8e8d03a85c2c3283385f8ab87037d" kindref="member">e_ocr_scan_begin</ref><sp/>=<sp/>0x0C,</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a9a922988db5d539b61e38d5dc04268f7" kindref="member">e_ocr_scan_end</ref><sp/>=<sp/>0x0D,</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972aa0bd090a44e57778248b01a3f71d82a9" kindref="member">e_roi_start</ref>,</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a3af035d1194ad7777132bab06d7f17ed" kindref="member">e_roi_stop</ref>,</highlight></codeline>
+<codeline lineno="49"><highlight class="normal">}<sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972" kindref="member">algo_status_cp2ap_e</ref>;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CLIENT_MESSAGE_TASK_STACKSIZE<sp/><sp/>(4<sp/>*<sp/>1024)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CLIENT_MESSAGE_TASK_PRIORITY<sp/><sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>QueueHandle_t<sp/><ref refid="algo__lsf__client_8c_1a11b6808d4d3da250b22c4e713bfdb52d" kindref="member">rx_queue</ref>;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TYPE_CNT<sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>EventGroupHandle_t<sp/><ref refid="algo__lsf__client_8c_1a94f5756a6ac055ceeeefdba0434d1d15" kindref="member">func_evt</ref>[<ref refid="algo__lsf__client_8c_1a96a67860a65ef0a4f14449a170aa0ba1" kindref="member">TYPE_CNT</ref>];</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1a173624a30dca78d78ffe3b3129e7cabe" kindref="member">algo_ic_msg_id</ref>[<ref refid="algo__lsf__client_8c_1a96a67860a65ef0a4f14449a170aa0ba1" kindref="member">TYPE_CNT</ref>]<sp/>=<sp/>{<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a1996e67424507fa9845b3b20ef9717a3" kindref="member">IC_MESSAGE_ID_TRANS</ref>,<sp/><ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a318030eb0d3ee70a1358e585b443c3da" kindref="member">IC_MESSAGE_ID_TTS</ref>,<sp/><ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a8bd83d0d8e8dca4edfc20457fa8ba665" kindref="member">IC_MESSAGE_ID_OCR</ref>,<sp/><ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4ab641bf6976072258a589fa42543a55a5" kindref="member">IC_MESSAGE_ID_COMMON</ref>};</highlight><highlight class="comment">//<sp/>id<sp/>must<sp/>match<sp/>algo_func_type_e</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal">__psram_data__<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>func_ack_t<sp/><ref refid="algo__lsf__client_8c_1a44078c49c899d5f2d46857ba4d87d9a9" kindref="member">func_ack</ref>[<ref refid="algo__lsf__client_8c_1a96a67860a65ef0a4f14449a170aa0ba1" kindref="member">TYPE_CNT</ref>]<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="58"><highlight class="normal">__psram_data__<sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="algo__lsf__client_8c_1a96a67860a65ef0a4f14449a170aa0ba1" kindref="member">TYPE_CNT</ref>]<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1a3ab67d51417ec1d45e74701098ba8f6e" kindref="member">lsf_cp2ap_func</ref>(uint32_t<sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>,<sp/>uint8_t<sp/>*send_data,<sp/>uint32_t<sp/>send_size,<sp/>uint8_t<sp/>*rx,<sp/>uint32_t<sp/>rx_size,<sp/>TickType_t<sp/>xTicksToWait)</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>func_descriptors_t<sp/>*func<sp/>=<sp/>(func_descriptors_t*)send_data;<sp/></highlight><highlight class="comment">//<sp/>just<sp/>for<sp/>debug</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>if(func)<sp/>LOGD(&quot;name:%s,<sp/>func:%d,<sp/>enter&quot;,<sp/>((const<sp/>char<sp/>*[]){&quot;trans&quot;,<sp/>&quot;xtts&quot;,<sp/>&quot;ocr&quot;})[type],<sp/>func-&gt;func);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">((<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba9536f5ffbf3d3ea83f4dc41f6455dad8" kindref="member">TYPE_TRANS</ref><sp/>==<sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref><sp/>&amp;&amp;<sp/>func-&gt;func<sp/>==<sp/><ref refid="lis__algo_8h_1a541a19b85c271213cb698b0fa39d4e0fa4b7d45c701641b1e07b3b52a21a9ae2b" kindref="member">FUNC_TRANS_STATUS_E</ref>)<sp/>||</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba8e6eb63161413e4bbb207dfb29efe95f" kindref="member">TYPE_TTS</ref><sp/>==<sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref><sp/>&amp;&amp;<sp/>func-&gt;func<sp/>==<sp/><ref refid="lis__algo_8h_1a848b36eb0780d2ecf78551b48b30862ca230fde8f863acf584b53868a24e3e207" kindref="member">FUNC_XTTS_STATUS_E</ref>)<sp/>||</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba81115afdc3159abad78977743be74cf8" kindref="member">TYPE_OCR</ref><sp/>==<sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref><sp/>&amp;&amp;<sp/>func-&gt;func<sp/>==<sp/><ref refid="lis__algo_8h_1a2e6aa6491cfc6159748f662bd303fc4ea640a71ed7f8f44ea6fd735c52de1735a" kindref="member">OCR_IOCTL_GET</ref><sp/>&amp;&amp;<sp/>func-&gt;ocr.arg<sp/>==<sp/><ref refid="lis__algo_8h_1a26c4f437cc39a28b5a8cb6c3fbea566aa551aeb801aa95e07f4be2e528a043763" kindref="member">OCR_STATUS</ref>)</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>)<sp/>{</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>算法状态获取接口使用AP通知的方式，减少核间通讯频次</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>func_ack_t<sp/>*ack<sp/>=<sp/>(func_ack_t<sp/>*)rx;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ack-&gt;status<sp/>=<sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>];</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>1;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>HAL_FlushDCache_by_Addr((uint32_t<sp/>*)func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_descriptors_t));</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/>xEventGroupClearBits(<ref refid="algo__lsf__client_8c_1a94f5756a6ac055ceeeefdba0434d1d15" kindref="member">func_evt</ref>[<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>],<sp/>func-&gt;func);</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/><ref refid="ic__message_8c_1aae9f72db7feecc3b8266e9df9c1cff0b" kindref="member">ic_message_msg_send_by_id</ref>(<ref refid="algo__lsf__client_8c_1a173624a30dca78d78ffe3b3129e7cabe" kindref="member">algo_ic_msg_id</ref>[<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>],<sp/><ref refid="ic__message_8h_1af6172be2d030194033d0ab8336334902aebc17e62e89535e046c11adbaee15ea3" kindref="member">IC_MESSAGE_MSG_TYPE_CMD</ref>,<sp/>&amp;send_data,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(uint8_t*));</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8c_1abae23a35763724723338523880ae22d7" kindref="member">ASSERT</ref>(ret<sp/>==<sp/>0,<sp/></highlight><highlight class="stringliteral">&quot;send_data<sp/>failed,<sp/>ret=%d&quot;</highlight><highlight class="normal">,<sp/>ret);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//wait<sp/>ack</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>xEventGroupWaitBits(<ref refid="algo__lsf__client_8c_1a94f5756a6ac055ceeeefdba0434d1d15" kindref="member">func_evt</ref>[<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>],<sp/>func-&gt;func,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>memcpy(rx,<sp/>&amp;<ref refid="algo__lsf__client_8c_1a44078c49c899d5f2d46857ba4d87d9a9" kindref="member">func_ack</ref>[<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>],<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t));</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>if(func)<sp/>LOGD(&quot;name:%s,<sp/>func:%d,<sp/>exit\n&quot;,<sp/>((const<sp/>char<sp/>*[]){&quot;trans&quot;,<sp/>&quot;xtts&quot;,<sp/>&quot;ocr&quot;})[type],<sp/>func-&gt;func);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>1;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="algo__lsf__client_8c_1ac74f322dfca157801bc9578b5f3498e4" kindref="member">translation_message_cb</ref>(<ref refid="structic__message__handle__info" kindref="compound">ic_message_handle_info_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/><ref refid="structic__message__msg__info" kindref="compound">ic_message_msg_info_t</ref>*<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>){</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>data<sp/>=<sp/>*(uint32_t*)<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;msg;</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/>func_ack_t<sp/>*func<sp/>=<sp/>(func_ack_t*)data;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(func<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/>HAL_InvalidateDCache_by_Addr((uint32_t<sp/>*)func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t));</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGD(&quot;func_ack.func:%p,<sp/>func:%d,<sp/>status:%x&quot;,<sp/>func,<sp/>func-&gt;func,<sp/>func-&gt;status);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGD(&quot;trans<sp/>ack:%p,<sp/>func:%s,<sp/>status:%x&quot;,<sp/>func,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>((const<sp/>char<sp/>*[]){&quot;NULL&quot;,<sp/>&quot;start&quot;,<sp/>&quot;status&quot;,<sp/>&quot;result&quot;,<sp/>&quot;stop&quot;})[func-&gt;func],<sp/>func-&gt;status);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(func-&gt;func)<sp/>{</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a541a19b85c271213cb698b0fa39d4e0fa4b7d45c701641b1e07b3b52a21a9ae2b" kindref="member">FUNC_TRANS_STATUS_E</ref>:<sp/>{</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(func-&gt;status<sp/>==<sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a21aab991b1bb36d41cd43e507ff3e4c3" kindref="member">e_trans_begin</ref>)<sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba9536f5ffbf3d3ea83f4dc41f6455dad8" kindref="member">TYPE_TRANS</ref>]<sp/>=<sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7adf1a92c81dda5affdde8b27d29349b6b" kindref="member">LIS_TRANS_STATE_ING</ref>;</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(func-&gt;status<sp/>==<sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a17547ec08c465550ed4cd8269db6d310" kindref="member">e_trans_stop</ref>)<sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba9536f5ffbf3d3ea83f4dc41f6455dad8" kindref="member">TYPE_TRANS</ref>]<sp/>=<sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a46aaf405f19d3b71de701f8e07601276" kindref="member">LIS_TRANS_STATE_EARLY_OVER</ref>;</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(func-&gt;status<sp/>==<sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a3d4ca342c698a6d0a241cd1ae7e43a4d" kindref="member">e_trans_end</ref>)<sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba9536f5ffbf3d3ea83f4dc41f6455dad8" kindref="member">TYPE_TRANS</ref>]<sp/>=<sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7ac7a3916bcc397f0d8ac21f53be5faa72" kindref="member">LIS_TRANS_STATE_OVER</ref>;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(func-&gt;status<sp/>==<sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a17783636d5bada24278e22de3572c4ba" kindref="member">e_trans_result</ref>)<sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba9536f5ffbf3d3ea83f4dc41f6455dad8" kindref="member">TYPE_TRANS</ref>]<sp/>=<sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a42ae58a4e8cc8750f89bbdac9410f800" kindref="member">LIS_TRANS_STATE_RESULT</ref>;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;trans<sp/>ack<sp/>status:%x&quot;</highlight><highlight class="normal">,<sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba9536f5ffbf3d3ea83f4dc41f6455dad8" kindref="member">TYPE_TRANS</ref>]);</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a541a19b85c271213cb698b0fa39d4e0fa57e3955ef54e51b169b0d678ff6df9a2" kindref="member">FUNC_TRANS_START_E</ref>:</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a541a19b85c271213cb698b0fa39d4e0fae95e8883c473a88768fcfc3a9bddcb6b" kindref="member">FUNC_TRANS_STOP_E</ref>:{</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(&amp;<ref refid="algo__lsf__client_8c_1a44078c49c899d5f2d46857ba4d87d9a9" kindref="member">func_ack</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba9536f5ffbf3d3ea83f4dc41f6455dad8" kindref="member">TYPE_TRANS</ref>],<sp/>func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t));</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a541a19b85c271213cb698b0fa39d4e0fa47eba4714100988a9f2af1bd85779584" kindref="member">FUNC_TRANS_RESULT_E</ref>:<sp/>{</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;trans<sp/>ack<sp/>result:%s&quot;</highlight><highlight class="normal">,<sp/>func-&gt;result);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(&amp;<ref refid="algo__lsf__client_8c_1a44078c49c899d5f2d46857ba4d87d9a9" kindref="member">func_ack</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba9536f5ffbf3d3ea83f4dc41f6455dad8" kindref="member">TYPE_TRANS</ref>],<sp/>func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t));</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;Unknown<sp/>func:%d&quot;</highlight><highlight class="normal">,<sp/>func-&gt;func);</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/>xEventGroupSetBits(<ref refid="algo__lsf__client_8c_1a94f5756a6ac055ceeeefdba0434d1d15" kindref="member">func_evt</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba9536f5ffbf3d3ea83f4dc41f6455dad8" kindref="member">TYPE_TRANS</ref>],<sp/>func-&gt;func);</highlight></codeline>
+<codeline lineno="118"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="algo__lsf__client_8c_1aa0a5f70a03c1d6a3bf66e8894c0438b1" kindref="member">ocr_message_cb</ref>(<ref refid="structic__message__handle__info" kindref="compound">ic_message_handle_info_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/><ref refid="structic__message__msg__info" kindref="compound">ic_message_msg_info_t</ref>*<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>)</highlight></codeline>
+<codeline lineno="121"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>data<sp/>=<sp/>*(uint32_t*)<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;msg;</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>func_ack_t<sp/>*func<sp/>=<sp/>(func_ack_t*)data;</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(func<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>HAL_InvalidateDCache_by_Addr((uint32_t<sp/>*)func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t));</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGD(&quot;ocr<sp/>ack:%p,<sp/>func:%s,<sp/>status:%x&quot;,<sp/>func,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>((const<sp/>char<sp/>*[]){&quot;NULL&quot;,<sp/>&quot;start&quot;,<sp/>&quot;status&quot;,<sp/>&quot;set&quot;,<sp/>&quot;get&quot;,<sp/>&quot;stop&quot;,<sp/>&quot;result&quot;})[func-&gt;func],<sp/>func-&gt;status);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(func-&gt;func)<sp/>{</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a2e6aa6491cfc6159748f662bd303fc4ea170e0c6f407f73683bf5208e895b56ce" kindref="member">OCR_IOCTL_STATUS</ref>:<sp/>{</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba81115afdc3159abad78977743be74cf8" kindref="member">TYPE_OCR</ref>]<sp/>=<sp/>func-&gt;status;</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;ocr<sp/>ack<sp/>status:%x&quot;</highlight><highlight class="normal">,<sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba81115afdc3159abad78977743be74cf8" kindref="member">TYPE_OCR</ref>]);</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a2e6aa6491cfc6159748f662bd303fc4ea065a7af02e603299d7b3396a664a5fb3" kindref="member">OCR_IOCTL_START</ref>:</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a2e6aa6491cfc6159748f662bd303fc4ea268637c0802afa886e9bd06c1c0e25bc" kindref="member">OCR_IOCTL_SET</ref>:</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a2e6aa6491cfc6159748f662bd303fc4ea640a71ed7f8f44ea6fd735c52de1735a" kindref="member">OCR_IOCTL_GET</ref>:</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a2e6aa6491cfc6159748f662bd303fc4ea5664e9a302794f194ce1e6ee95b3e75b" kindref="member">OCR_IOCTL_SYS_START_UP</ref>:</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a2e6aa6491cfc6159748f662bd303fc4eaecc8006a8651516661b60e66123c4c87" kindref="member">OCR_IOCTL_STOP</ref>:<sp/>{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(&amp;<ref refid="algo__lsf__client_8c_1a44078c49c899d5f2d46857ba4d87d9a9" kindref="member">func_ack</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba81115afdc3159abad78977743be74cf8" kindref="member">TYPE_OCR</ref>],<sp/>func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t));</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a2e6aa6491cfc6159748f662bd303fc4ea4c5925e89884d05ec3bcb6a072f71b3b" kindref="member">OCR_IOCTL_RESULT</ref>:<sp/>{</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(&amp;<ref refid="algo__lsf__client_8c_1a44078c49c899d5f2d46857ba4d87d9a9" kindref="member">func_ack</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba81115afdc3159abad78977743be74cf8" kindref="member">TYPE_OCR</ref>],<sp/>func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t));</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;ocr<sp/>ack<sp/>result:%s&quot;</highlight><highlight class="normal">,<sp/>func-&gt;result);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a2e6aa6491cfc6159748f662bd303fc4ea55849bb589b1af89c662b88737ea56c5" kindref="member">OCR_IOCTL_RESULT_NOTIFY</ref>:<sp/>{</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;ocr<sp/>notify<sp/>result:%s&quot;</highlight><highlight class="normal">,<sp/>func-&gt;result);</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1a8991bae93717e773110ad98a2dec2619" kindref="member">lis_ocr_result_callback</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*rslt);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8c_1a8991bae93717e773110ad98a2dec2619" kindref="member">lis_ocr_result_callback</ref>(func-&gt;result);</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;Unknown<sp/>func:%d&quot;</highlight><highlight class="normal">,<sp/>func-&gt;func);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/>xEventGroupSetBits(<ref refid="algo__lsf__client_8c_1a94f5756a6ac055ceeeefdba0434d1d15" kindref="member">func_evt</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba81115afdc3159abad78977743be74cf8" kindref="member">TYPE_OCR</ref>],<sp/>func-&gt;func);</highlight></codeline>
+<codeline lineno="159"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="algo__lsf__client_8c_1a46cb6509bb552bd2348d303417159bc4" kindref="member">xtts_message_cb</ref>(<ref refid="structic__message__handle__info" kindref="compound">ic_message_handle_info_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/><ref refid="structic__message__msg__info" kindref="compound">ic_message_msg_info_t</ref>*<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>)</highlight></codeline>
+<codeline lineno="162"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>data<sp/>=<sp/>*(uint32_t*)<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;msg;</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/>func_ack_t<sp/>*func<sp/>=<sp/>(func_ack_t*)data;</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(func<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>HAL_InvalidateDCache_by_Addr((uint32_t<sp/>*)func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t));</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGD(&quot;xtts<sp/>ack:%p,<sp/>func:%s,<sp/>status:%x&quot;,<sp/>func,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>((const<sp/>char<sp/>*[]){&quot;NULL&quot;,<sp/>&quot;start&quot;,<sp/>&quot;status&quot;,<sp/>&quot;stop&quot;})[func-&gt;func],<sp/>func-&gt;status);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(func-&gt;func)<sp/>{</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a848b36eb0780d2ecf78551b48b30862ca230fde8f863acf584b53868a24e3e207" kindref="member">FUNC_XTTS_STATUS_E</ref>:<sp/>{</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGD(&quot;xtts<sp/>get&quot;);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(func-&gt;status)<sp/>{</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a3f7c69fd165502d4b9f3346a0d809c10" kindref="member">e_xtts_synth_begin</ref>:</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a671a085df8f43b3271a9867a8e4ca066" kindref="member">e_xtts_synth_doing</ref>:</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a97c746a6bd6cb85e7642debc902dfc65" kindref="member">e_xtts_play_begin</ref>:</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a3e45c353db227608fe5fb779427fe9af" kindref="member">e_xtts_play_playing</ref>:</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba8e6eb63161413e4bbb207dfb29efe95f" kindref="member">TYPE_TTS</ref>]<sp/>=<sp/><ref refid="lis__tts_8h_1a611f03227bb3b77442028c18faa30720abb4e300a89b27e02764402fdb973aa35" kindref="member">LIS_TTS_STATE_ING</ref>;</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a45f888537eeb006d7950ff7d53e05aee" kindref="member">e_xtts_synth_end</ref>:</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba8e6eb63161413e4bbb207dfb29efe95f" kindref="member">TYPE_TTS</ref>]<sp/>=<sp/><ref refid="lis__tts_8h_1a611f03227bb3b77442028c18faa30720a399d3272a6e4e3375d0528a9e02a362b" kindref="member">LIS_TTS_STATE_TTS_END</ref>;</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a314a42bf3b538e26d20c5acc484a9542" kindref="member">e_xtts_play_end</ref>:</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba8e6eb63161413e4bbb207dfb29efe95f" kindref="member">TYPE_TTS</ref>]<sp/>=<sp/><ref refid="lis__tts_8h_1a611f03227bb3b77442028c18faa30720a1d8b401593a5c023eed1119400e67e7e" kindref="member">LIS_TTS_STATE_OVER</ref>;</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1a2cb3d757beabf4a2adb63df1be86e972a1d1cd13c8aec9c1b1d41e306ff56f7d6" kindref="member">e_xtts_synth_stop</ref>:</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba8e6eb63161413e4bbb207dfb29efe95f" kindref="member">TYPE_TTS</ref>]<sp/>=<sp/><ref refid="lis__tts_8h_1a611f03227bb3b77442028c18faa30720a6136ad1a933c8b027722913024b7f0c8" kindref="member">LIS_TTS_STATE_EARLY_OVER</ref>;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba8e6eb63161413e4bbb207dfb29efe95f" kindref="member">TYPE_TTS</ref>]<sp/>=<sp/><ref refid="lis__tts_8h_1a611f03227bb3b77442028c18faa30720afa130cb447653ced411b99c7dff3fbb6" kindref="member">LIS_TTS_STATE_ERR</ref>;</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;xtts<sp/>unkown<sp/>st:%d&quot;</highlight><highlight class="normal">,<sp/>func-&gt;status);</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;xtts<sp/>ack<sp/>status:%x&quot;</highlight><highlight class="normal">,<sp/><ref refid="algo__lsf__client_8c_1afe36934e7c3dab6d35ec558effcac560" kindref="member">g_algo_status</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba8e6eb63161413e4bbb207dfb29efe95f" kindref="member">TYPE_TTS</ref>]);</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a848b36eb0780d2ecf78551b48b30862ca5447839aadbb3738e29f78124e1f5e1c" kindref="member">FUNC_XTTS_START_E</ref>:</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a848b36eb0780d2ecf78551b48b30862cafafeeb8021330cda9eb389d555ae8e89" kindref="member">FUNC_XTTS_STOP_E</ref>:</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1a848b36eb0780d2ecf78551b48b30862ca4805e82de10674e4bbadf8ab4e53524e" kindref="member">FUNC_XTTS_SET_PARAM_E</ref>:</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(&amp;<ref refid="algo__lsf__client_8c_1a44078c49c899d5f2d46857ba4d87d9a9" kindref="member">func_ack</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba8e6eb63161413e4bbb207dfb29efe95f" kindref="member">TYPE_TTS</ref>],<sp/>func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t));</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;Unknown<sp/>func:%d&quot;</highlight><highlight class="normal">,<sp/>func-&gt;func);</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/>xEventGroupSetBits(<ref refid="algo__lsf__client_8c_1a94f5756a6ac055ceeeefdba0434d1d15" kindref="member">func_evt</ref>[<ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba8e6eb63161413e4bbb207dfb29efe95f" kindref="member">TYPE_TTS</ref>],<sp/>func-&gt;func);</highlight></codeline>
+<codeline lineno="209"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1a14c73b129552f8bb38a8294cfc530945" kindref="member">algo_lsf_ocr_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="212"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>send_data<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="ic__message_8c_1ad29e06c5cc50ab69aa1910d8396179be" kindref="member">ic_message_register_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a8bd83d0d8e8dca4edfc20457fa8ba665" kindref="member">IC_MESSAGE_ID_OCR</ref>,<sp/><ref refid="algo__lsf__client_8c_1aa0a5f70a03c1d6a3bf66e8894c0438b1" kindref="member">ocr_message_cb</ref>,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal">(!<ref refid="ic__message_8c_1a7136b0a87d9a8c137b68022a37710711" kindref="member">ic_message_remote_is_connected</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a8bd83d0d8e8dca4edfc20457fa8ba665" kindref="member">IC_MESSAGE_ID_OCR</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vTaskDelay(1);</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="218"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"></highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1aa5c36aa77d7228552befab89d1d4ec35" kindref="member">algo_lsf_xtts_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="221"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>send_data<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="ic__message_8c_1ad29e06c5cc50ab69aa1910d8396179be" kindref="member">ic_message_register_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a318030eb0d3ee70a1358e585b443c3da" kindref="member">IC_MESSAGE_ID_TTS</ref>,<sp/><ref refid="algo__lsf__client_8c_1a46cb6509bb552bd2348d303417159bc4" kindref="member">xtts_message_cb</ref>,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">do</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/><ref refid="ic__message_8c_1aae9f72db7feecc3b8266e9df9c1cff0b" kindref="member">ic_message_msg_send_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a318030eb0d3ee70a1358e585b443c3da" kindref="member">IC_MESSAGE_ID_TTS</ref>,<sp/><ref refid="ic__message_8h_1af6172be2d030194033d0ab8336334902aebc17e62e89535e046c11adbaee15ea3" kindref="member">IC_MESSAGE_MSG_TYPE_CMD</ref>,<sp/>&amp;send_data,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(send_data));</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(1);</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"></highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="xtts__app_8c_1a4eec2f0db620e98a4423d3cfbb671883" kindref="member">xtts_app_task</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__app_8c_1a4eec2f0db620e98a4423d3cfbb671883" kindref="member">xtts_app_task</ref>();</highlight></codeline>
+<codeline lineno="233"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"></highlight></codeline>
+<codeline lineno="235"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1ac6d53090979aec8d9a35fbe83f89290a" kindref="member">algo_lsf_trans_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="236"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>send_data<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="ic__message_8c_1ad29e06c5cc50ab69aa1910d8396179be" kindref="member">ic_message_register_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a1996e67424507fa9845b3b20ef9717a3" kindref="member">IC_MESSAGE_ID_TRANS</ref>,<sp/><ref refid="algo__lsf__client_8c_1ac74f322dfca157801bc9578b5f3498e4" kindref="member">translation_message_cb</ref>,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"></highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">do</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/><ref refid="ic__message_8c_1aae9f72db7feecc3b8266e9df9c1cff0b" kindref="member">ic_message_msg_send_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a1996e67424507fa9845b3b20ef9717a3" kindref="member">IC_MESSAGE_ID_TRANS</ref>,<sp/><ref refid="ic__message_8h_1af6172be2d030194033d0ab8336334902aebc17e62e89535e046c11adbaee15ea3" kindref="member">IC_MESSAGE_MSG_TYPE_CMD</ref>,<sp/>&amp;send_data,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(send_data));</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(1);</highlight></codeline>
+<codeline lineno="246"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"></highlight></codeline>
+<codeline lineno="248"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="algo__lsf__client_8c_1a7b4c7eef2de30f638b95ef4aead4fe12" kindref="member">algo_lsf_client_start</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="249"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a11b6808d4d3da250b22c4e713bfdb52d" kindref="member">rx_queue</ref><sp/>=<sp/>xQueueCreate(<ref refid="algo__lsf__client_8c_1a684068cb3d72a1c6cdfc373511631761" kindref="member">IC_MSG_QUEUE_SIZE</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(uint32_t));</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal">(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/><ref refid="algo__lsf__client_8c_1a96a67860a65ef0a4f14449a170aa0ba1" kindref="member">TYPE_CNT</ref>;<sp/>i++)<sp/>{</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="algo__lsf__client_8c_1a94f5756a6ac055ceeeefdba0434d1d15" kindref="member">func_evt</ref>[i]<sp/>=<sp/>xEventGroupCreate();</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="254"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="components/lis_algo/algo/algo_lsf_client.c"/>
+  </compounddef>
+</doxygen>

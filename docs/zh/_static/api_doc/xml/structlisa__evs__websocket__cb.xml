@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structlisa__evs__websocket__cb" kind="struct" language="C++" prot="public">
+    <compoundname>lisa_evs_websocket_cb</compoundname>
+    <includes refid="lisa__evs__ws_8h" local="no">lisa_evs_ws.h</includes>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structlisa__evs__websocket__cb_1ae495a56dbf2cf4a6b12cf8e47459bcb2" prot="public" static="no" mutable="no">
+        <type>void(*</type>
+        <definition>void(* lisa_evs_websocket_cb::connected) ()</definition>
+        <argsstring>)()</argsstring>
+        <name>connected</name>
+        <briefdescription>
+<para>连接成功回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" line="15" column="1" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structlisa__evs__websocket__cb_1aa4021b7b09f9408099cef70b700e86dd" prot="public" static="no" mutable="no">
+        <type>void(*</type>
+        <definition>void(* lisa_evs_websocket_cb::connect_failed) (const uint8_t *const msg)</definition>
+        <argsstring>)(const uint8_t *const msg)</argsstring>
+        <name>connect_failed</name>
+        <briefdescription>
+<para>连接失败回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>msg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" line="20" column="1" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structlisa__evs__websocket__cb_1a2129169a5f1892ca07da4f20bdc37cfe" prot="public" static="no" mutable="no">
+        <type>void(*</type>
+        <definition>void(* lisa_evs_websocket_cb::disconnected) (const uint8_t *const msg)</definition>
+        <argsstring>)(const uint8_t *const msg)</argsstring>
+        <name>disconnected</name>
+        <briefdescription>
+<para>断开连接回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>msg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" line="25" column="1" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structlisa__evs__websocket__cb_1af71a813a3b5af35c04a4a12d77075496" prot="public" static="no" mutable="no">
+        <type>void(*</type>
+        <definition>void(* lisa_evs_websocket_cb::message) (const uint8_t *const action, const uint8_t *const msg, int len, const uint8_t *const req_id)</definition>
+        <argsstring>)(const uint8_t *const action, const uint8_t *const msg, int len, const uint8_t *const req_id)</argsstring>
+        <name>message</name>
+        <briefdescription>
+<para>收到消息回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>action</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>消息种类 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>msg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文本 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文本长度 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>req_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>请求id </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" line="33" column="1" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structlisa__evs__websocket__cb_1a9425f90b199ddfa96ed35de31ac79748" prot="public" static="no" mutable="no">
+        <type>void(*</type>
+        <definition>void(* lisa_evs_websocket_cb::send_failed) (ws_msg_type_e type, const uint8_t *const msg)</definition>
+        <argsstring>)(ws_msg_type_e type, const uint8_t *const msg)</argsstring>
+        <name>send_failed</name>
+        <briefdescription>
+<para>发送失败回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>类型（WS_TXT、WS_AUDIO、WS_IMAGE） </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>msg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>文本 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" line="39" column="1" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+<para>websocket 事件回调 </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" line="11" column="36" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs_ws.h" bodystart="11" bodyend="40"/>
+    <listofallmembers>
+      <member refid="structlisa__evs__websocket__cb_1aa4021b7b09f9408099cef70b700e86dd" prot="public" virt="non-virtual"><scope>lisa_evs_websocket_cb</scope><name>connect_failed</name></member>
+      <member refid="structlisa__evs__websocket__cb_1ae495a56dbf2cf4a6b12cf8e47459bcb2" prot="public" virt="non-virtual"><scope>lisa_evs_websocket_cb</scope><name>connected</name></member>
+      <member refid="structlisa__evs__websocket__cb_1a2129169a5f1892ca07da4f20bdc37cfe" prot="public" virt="non-virtual"><scope>lisa_evs_websocket_cb</scope><name>disconnected</name></member>
+      <member refid="structlisa__evs__websocket__cb_1af71a813a3b5af35c04a4a12d77075496" prot="public" virt="non-virtual"><scope>lisa_evs_websocket_cb</scope><name>message</name></member>
+      <member refid="structlisa__evs__websocket__cb_1a9425f90b199ddfa96ed35de31ac79748" prot="public" virt="non-virtual"><scope>lisa_evs_websocket_cb</scope><name>send_failed</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,309 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lite__adc_8h" kind="file" language="C++">
+    <compoundname>lite_adc.h</compoundname>
+    <includes local="no">FreeRTOS.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includedby refid="lisa__evs__app_8c" local="yes">components/lisa_evs/lisa_evs_app/lisa_evs_app.c</includedby>
+    <includedby refid="lite__adc_8c" local="yes">components/lite_adc/lite_adc.c</includedby>
+    <includedby refid="lite__adc__proxy_8c" local="yes">components/lite_adc/lite_adc_proxy.c</includedby>
+    <incdepgraph>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="2">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="1">
+        <label>components/lite_adc/lite_adc.h</label>
+        <link refid="lite__adc_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="4">
+        <label>components/lite_adc/lite_adc_proxy.c</label>
+        <link refid="lite__adc__proxy_8c"/>
+      </node>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+      <node id="3">
+        <label>components/lite_adc/lite_adc.c</label>
+        <link refid="lite__adc_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lite_adc/lite_adc.h</label>
+        <link refid="lite__adc_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lite__adc_8h_1aa9cfc9a31361e49250ada4acf984d667" prot="public" static="no">
+        <name>CONFIG_AUDIO_STEP_SAMPS</name>
+        <initializer>(256)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="9" column="9" bodyfile="components/lite_adc/lite_adc.h" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__adc_8h_1a59b73c7aac363eb3410c687f88289a78" prot="public" static="no">
+        <name>CONFIG_AUDIO_STEP_SAMPS_MS</name>
+        <initializer>(16)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="11" column="10" bodyfile="components/lite_adc/lite_adc.h" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__adc_8h_1ae38ef3caddaf7763fea2082a3a79c1d2" prot="public" static="no">
+        <name>MAPI_AADC_CTRL_REC_START</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="13" column="9" bodyfile="components/lite_adc/lite_adc.h" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__adc_8h_1a46f343b5c130d87b7040e7d1eb814d9f" prot="public" static="no">
+        <name>MAPI_AADC_CTRL_REC_STOP</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="14" column="9" bodyfile="components/lite_adc/lite_adc.h" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__adc_8h_1a406d4198b4c6b4302e4044fe5dd99bcc" prot="public" static="no">
+        <name>MAPI_AADC_CTRL_REC_PAUSE</name>
+        <initializer>(2)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="15" column="9" bodyfile="components/lite_adc/lite_adc.h" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__adc_8h_1ac1da638c03b0f961a222ee4cfa785ff2" prot="public" static="no">
+        <name>MAPI_AADC_CTRL_REC_RESUME</name>
+        <initializer>(3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="16" column="9" bodyfile="components/lite_adc/lite_adc.h" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__adc_8h_1a3d69c06104c5ef399328d36786c3f6fa" prot="public" static="no">
+        <name>MAPI_AADC_CTRL_REC_RESET</name>
+        <initializer>(4)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="17" column="9" bodyfile="components/lite_adc/lite_adc.h" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__adc_8h_1a2b47a19656bc6dfbad61488b86d22832" prot="public" static="no">
+        <name>MAPI_AADC_CTRL_GET_SAMPS</name>
+        <initializer>(5)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="18" column="9" bodyfile="components/lite_adc/lite_adc.h" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__adc_8h_1ab3a99595fe76818ca9afbdde2e8dde2f" prot="public" static="no">
+        <name>MAPI_AADC_CTRL_SET_GAIN</name>
+        <initializer>(6)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="19" column="9" bodyfile="components/lite_adc/lite_adc.h" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__adc_8h_1a9fb4a95110455046db14263b4014631b" prot="public" static="no">
+        <name>MAPI_AADC_CTRL_SET_HPF</name>
+        <initializer>(7)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="20" column="9" bodyfile="components/lite_adc/lite_adc.h" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="lite__adc_8h_1a903a39d3d75144065265c0171d8b05b7" prot="public" static="no">
+        <type>short</type>
+        <definition>typedef short aud_samp_t</definition>
+        <argsstring></argsstring>
+        <name>aud_samp_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="7" column="15" bodyfile="components/lite_adc/lite_adc.h" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lite__adc_8h_1a46faa5c0dccc23a35fe26eb93e2cecf8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_adc_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_adc_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="23" column="5" bodyfile="components/lite_adc/lite_adc.c" bodystart="216" bodyend="295" declfile="components/lite_adc/lite_adc.h" declline="23" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__adc_8h_1aab14284e9717d4e7a9807f10706bd4ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_adc_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_adc_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="24" column="5" bodyfile="components/lite_adc/lite_adc.c" bodystart="297" bodyend="307" declfile="components/lite_adc/lite_adc.h" declline="24" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__adc_8h_1a180161a739bba92ba8ce6d4e4ce1606a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_adc_available</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_adc_available</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="25" column="5" bodyfile="components/lite_adc/lite_adc.c" bodystart="110" bodyend="113" declfile="components/lite_adc/lite_adc.h" declline="25" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__adc_8h_1a71cbb674d3bc7f544565a268f3e8ab2e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_adc_ctrl</definition>
+        <argsstring>(uint32_t uarg, void *parg)</argsstring>
+        <name>lite_adc_ctrl</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>uarg</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>parg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="26" column="5" bodyfile="components/lite_adc/lite_adc.c" bodystart="120" bodyend="214" declfile="components/lite_adc/lite_adc.h" declline="26" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__adc_8h_1ab7ba9036ebffd816786af919c2e1b5f7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_adc_read</definition>
+        <argsstring>(void *dst, int size, TickType_t msec)</argsstring>
+        <name>lite_adc_read</name>
+        <param>
+          <type>void *</type>
+          <declname>dst</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>TickType_t</type>
+          <declname>msec</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc.h" line="27" column="5" bodyfile="components/lite_adc/lite_adc.c" bodystart="115" bodyend="118" declfile="components/lite_adc/lite_adc.h" declline="27" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LITE_ADC__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LITE_ADC__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;FreeRTOS.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="lite__adc_8h_1a903a39d3d75144065265c0171d8b05b7" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">short</highlight><highlight class="normal"><sp/><ref refid="lite__adc_8h_1a903a39d3d75144065265c0171d8b05b7" kindref="member">aud_samp_t</ref>;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>CONFIG_AUDIO_STEP_SAMPS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="lite__adc_8h_1aa9cfc9a31361e49250ada4acf984d667" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CONFIG_AUDIO_STEP_SAMPS<sp/><sp/><sp/><sp/><sp/>(256)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="lite__adc_8h_1a59b73c7aac363eb3410c687f88289a78" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CONFIG_AUDIO_STEP_SAMPS_MS<sp/><sp/>(16)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13" refid="lite__adc_8h_1ae38ef3caddaf7763fea2082a3a79c1d2" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MAPI_AADC_CTRL_REC_START<sp/><sp/><sp/><sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="lite__adc_8h_1a46f343b5c130d87b7040e7d1eb814d9f" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MAPI_AADC_CTRL_REC_STOP<sp/><sp/><sp/><sp/><sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="lite__adc_8h_1a406d4198b4c6b4302e4044fe5dd99bcc" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MAPI_AADC_CTRL_REC_PAUSE<sp/><sp/><sp/><sp/>(2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="lite__adc_8h_1ac1da638c03b0f961a222ee4cfa785ff2" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MAPI_AADC_CTRL_REC_RESUME<sp/><sp/><sp/>(3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="lite__adc_8h_1a3d69c06104c5ef399328d36786c3f6fa" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MAPI_AADC_CTRL_REC_RESET<sp/><sp/><sp/><sp/>(4)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="lite__adc_8h_1a2b47a19656bc6dfbad61488b86d22832" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MAPI_AADC_CTRL_GET_SAMPS<sp/><sp/><sp/><sp/>(5)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="lite__adc_8h_1ab3a99595fe76818ca9afbdde2e8dde2f" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MAPI_AADC_CTRL_SET_GAIN<sp/><sp/><sp/><sp/><sp/>(6)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="lite__adc_8h_1a9fb4a95110455046db14263b4014631b" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MAPI_AADC_CTRL_SET_HPF<sp/><sp/><sp/><sp/><sp/><sp/>(7)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc_8h_1a46faa5c0dccc23a35fe26eb93e2cecf8" kindref="member">lite_adc_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc_8h_1aab14284e9717d4e7a9807f10706bd4ec" kindref="member">lite_adc_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc_8h_1a180161a739bba92ba8ce6d4e4ce1606a" kindref="member">lite_adc_available</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc_8h_1a71cbb674d3bc7f544565a268f3e8ab2e" kindref="member">lite_adc_ctrl</ref>(uint32_t<sp/><ref refid="lite__adc__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*parg);</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc_8h_1ab7ba9036ebffd816786af919c2e1b5f7" kindref="member">lite_adc_read</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*dst,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/>TickType_t<sp/>msec);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/lite_adc/lite_adc.h"/>
+  </compounddef>
+</doxygen>

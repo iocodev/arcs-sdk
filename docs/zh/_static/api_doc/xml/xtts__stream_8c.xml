@@ -1,0 +1,755 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="xtts__stream_8c" kind="file" language="C++">
+    <compoundname>xtts_stream.c</compoundname>
+    <includes refid="xtts__stream_8h" local="yes">xtts_stream.h</includes>
+    <includes local="yes">ic_stream.h</includes>
+    <includes local="no">stdbool.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">stddef.h</includes>
+    <includes local="yes">FreeRTOS.h</includes>
+    <includes local="yes">semphr.h</includes>
+    <incdepgraph>
+      <node id="14">
+        <label>stdbool.h</label>
+      </node>
+      <node id="12">
+        <label>assert.h</label>
+      </node>
+      <node id="5">
+        <label>ic_message.h</label>
+        <link refid="ic__message_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>stdint.h</label>
+      </node>
+      <node id="6">
+        <label>lis_algo.h</label>
+        <link refid="lis__algo_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>stddef.h</label>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/algo/xttsservice/xtts_stream.c</label>
+        <link refid="xtts__stream_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>xtts_stream.h</label>
+        <link refid="xtts__stream_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>syslog.h</label>
+      </node>
+      <node id="15">
+        <label>semphr.h</label>
+      </node>
+      <node id="10">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>log_print.h</label>
+      </node>
+      <node id="13">
+        <label>ic_stream.h</label>
+      </node>
+      <node id="7">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="8">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" prot="public" static="no">
+        <name>LOGD</name>
+        <param><defname>format</defname></param>
+        <param><defname>...</defname></param>
+        <initializer>CLOG(format, ##__VA_ARGS__)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="17" column="10" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xtts__stream_8c_1a06465ea1eb7a7e997ece6043f9fcf9d8" prot="public" static="no">
+        <name>XTTSSTREAM_FRAME_COUNT</name>
+        <initializer>(3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="22" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xtts__stream_8c_1abda5c9c545c5d1a9b85f1658caf766aa" prot="public" static="no">
+        <name>XTTSSTREAM_BUF_BYTES</name>
+        <initializer>(160 * XTTSSTREAM_FRAME_HEIGHT * <ref refid="xtts__stream_8c_1a06465ea1eb7a7e997ece6043f9fcf9d8" kindref="member">XTTSSTREAM_FRAME_COUNT</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="24" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xtts__stream_8c_1a2a933f9f2a0d9ef6cbdea4d6cf815eb8" prot="public" static="no">
+        <name>XTTSSTREAM_PATTERN_BEGIN_OF_STREAM</name>
+        <initializer>(0x7b)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="52" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xtts__stream_8c_1ab78bbc9989a412d7f940563deb672c19" prot="public" static="no">
+        <name>XTTSSTREAM_PATTERN_END_OF_STREAM</name>
+        <initializer>(0x5a)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="53" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692" prot="public" static="no" strong="no">
+        <type></type>
+        <name>XTTSSTREAM_STATE</name>
+        <enumvalue id="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a07780a05cc6fb862d7013fe041c103a0" prot="public">
+          <name>XTTSSTREAM_STATE_NO_INIT</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a3783e40f0e97218cf492083df263a18e" prot="public">
+          <name>XTTSSTREAM_STATE_IDLE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a2439c06d9542a8afec453e3d87152575" prot="public">
+          <name>XTTSSTREAM_STATE_PREPARE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a03edc99ca30a91c1a71873850a379500" prot="public">
+          <name>XTTSSTREAM_STATE_NORMAL</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="40" column="22" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="40" bodyend="45"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="xtts__stream_8c_1abdf17ed1de7d5ad3281eda6d4d4c4349" prot="public" static="no" mutable="no">
+        <type>ICStream *</type>
+        <definition>ICStream* g_ic_stream_0</definition>
+        <argsstring></argsstring>
+        <name>g_ic_stream_0</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="26" column="17" bodyfile="components/lis_algo/algo/xttsservice/xtts_service.c" bodystart="64" bodyend="-1" declfile="components/lis_algo/algo/xttsservice/xtts_stream.c" declline="26" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="variable" id="xtts__stream_8c_1aa71a35f30476601f38646d85e52a9e2c" prot="public" static="yes" mutable="no">
+        <type>void *</type>
+        <definition>void* p_stream_frame_0</definition>
+        <argsstring></argsstring>
+        <name>p_stream_frame_0</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="27" column="13" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="xtts__stream_8c_1a388e0951028d53e57921ce18e792d5e9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int XttsStream_setFrameType</definition>
+        <argsstring>(void *pFrame, int frameType)</argsstring>
+        <name>XttsStream_setFrameType</name>
+        <param>
+          <type>void *</type>
+          <declname>pFrame</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>frameType</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="57" column="12" declfile="components/lis_algo/algo/xttsservice/xtts_stream.c" declline="57" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8c_1a8fab6302acdfdfec2a5282d172bbd3da" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int XttsStream_checkFrameType</definition>
+        <argsstring>(void *pFrame, int *out_frameType)</argsstring>
+        <name>XttsStream_checkFrameType</name>
+        <param>
+          <type>void *</type>
+          <declname>pFrame</declname>
+        </param>
+        <param>
+          <type>int *</type>
+          <declname>out_frameType</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="254" column="12" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="254" bodyend="294" declfile="components/lis_algo/algo/xttsservice/xtts_stream.c" declline="58" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8c_1aeb8cbbd747523ae1dc55881edcc2914c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+        <definition>XttsStream* XttsStream_ctor</definition>
+        <argsstring>(void *self_mem)</argsstring>
+        <name>XttsStream_ctor</name>
+        <param>
+          <type>void *</type>
+          <declname>self_mem</declname>
+        </param>
+        <briefdescription>
+<para>初始化, 传入已分配的内存 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="62" column="13" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="62" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8c_1a8cb778acaeeaf1dd1772330f49a9f813" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_register</definition>
+        <argsstring>(XttsStream_SignalEvent_t cb_event, uint32_t user_data)</argsstring>
+        <name>XttsStream_register</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1adf26a6492906228c163c99746ae21e7f" kindref="member">XttsStream_SignalEvent_t</ref></type>
+          <declname>cb_event</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>user_data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="73" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="73" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8c_1a8315081def7ace42833a84a2869b138a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_open</definition>
+        <argsstring>(XttsStream *self)</argsstring>
+        <name>XttsStream_open</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+          <declname>self</declname>
+        </param>
+        <briefdescription>
+<para>打开流 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="84" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="84" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8c_1a14c4f4af6ba3c191dc2b09b778c1c5c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_close</definition>
+        <argsstring>(XttsStream *self)</argsstring>
+        <name>XttsStream_close</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+          <declname>self</declname>
+        </param>
+        <briefdescription>
+<para>关闭流 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="101" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="101" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8c_1af40d0631e41352dfd969e27150915507" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void XttsStream_Consumer_acquireInterCoreFrame</definition>
+        <argsstring>(void)</argsstring>
+        <name>XttsStream_Consumer_acquireInterCoreFrame</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="119" column="13" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="119" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8c_1a290a7bf74ae2322d4c7a252955be4df3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void XttsStream_Consumer_releaseInterCoreFrame</definition>
+        <argsstring>(void)</argsstring>
+        <name>XttsStream_Consumer_releaseInterCoreFrame</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="147" column="13" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="147" bodyend="160"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8c_1af7b6f7c403bfa01bf665c82403ffcbd1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_Consumer_acquireFrame</definition>
+        <argsstring>(XttsStream *self, void **out_frame, int *out_frameType)</argsstring>
+        <name>XttsStream_Consumer_acquireFrame</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+          <declname>self</declname>
+        </param>
+        <param>
+          <type>void **</type>
+          <declname>out_frame</declname>
+        </param>
+        <param>
+          <type>int *</type>
+          <declname>out_frameType</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="164" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="164" bodyend="237"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8c_1aab88b2eb1cda5b0f9be48153b39cfeb1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_Consumer_releaseFrame</definition>
+        <argsstring>(XttsStream *self, void *frame)</argsstring>
+        <name>XttsStream_Consumer_releaseFrame</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+          <declname>self</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>frame</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.c" line="239" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="239" bodyend="251"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="xtts__stream_8h" kindref="compound">xtts_stream.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="comment">//------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;ic_stream.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stddef.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">//------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;FreeRTOS.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;semphr.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment">//------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#undef<sp/>LOGD</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOGD(format,<sp/>...)<sp/><sp/><sp/>CLOG(format,<sp/>##__VA_ARGS__)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="comment">//------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="comment">//<sp/>xtts<sp/>pcm数据帧</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="comment">//<sp/>空间大小4帧,<sp/>实际可用为(4-1=3)帧,<sp/>信号量按3帧</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>XTTSSTREAM_FRAME_COUNT<sp/><sp/><sp/><sp/><sp/><sp/>(3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="comment">//<sp/>160*2<sp/>bytes/frame</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>XTTSSTREAM_BUF_BYTES<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(160<sp/>*<sp/>XTTSSTREAM_FRAME_HEIGHT<sp/>*<sp/>XTTSSTREAM_FRAME_COUNT)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>ICStream<sp/>*<ref refid="xtts__stream_8c_1abdf17ed1de7d5ad3281eda6d4d4c4349" kindref="member">g_ic_stream_0</ref>;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="xtts__stream_8c_1aa71a35f30476601f38646d85e52a9e2c" kindref="member">p_stream_frame_0</ref>;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="comment">//<sp/>observer<sp/>------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="comment">//<sp/>只需要通知producer端:<sp/>接收consumer端的open/close事件</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="xtts__stream_8h_1adf26a6492906228c163c99746ae21e7f" kindref="member">XttsStream_SignalEvent_t</ref><sp/>_XttsStream_cb;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint32_t<sp/>_XttsStream_userData;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/></highlight><highlight class="comment">//<sp/>TODO:<sp/>增加acquire/release<sp/>barrier语义?<sp/>COMPILER_BARRIER?</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>_XttsStream_isConsumerOpen;<sp/></highlight><highlight class="comment">//<sp/>1:<sp/>open;<sp/>0:<sp/>close;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="comment">//<sp/>状态<sp/>------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692" kindref="member">XTTSSTREAM_STATE</ref><sp/>{</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a07780a05cc6fb862d7013fe041c103a0" kindref="member">XTTSSTREAM_STATE_NO_INIT</ref><sp/>=<sp/>0,<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>未初始化状态</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a3783e40f0e97218cf492083df263a18e" kindref="member">XTTSSTREAM_STATE_IDLE</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>会话空闲</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a2439c06d9542a8afec453e3d87152575" kindref="member">XTTSSTREAM_STATE_PREPARE</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>会话起头</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a03edc99ca30a91c1a71873850a379500" kindref="member">XTTSSTREAM_STATE_NORMAL</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>正常数据中</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>_XttsStream_producerState;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>_XttsStream_consumerState;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="comment">//<sp/>帧类型<sp/>------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>XTTSSTREAM_PATTERN_BEGIN_OF_STREAM<sp/><sp/>(0x7b)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>XTTSSTREAM_PATTERN_END_OF_STREAM<sp/><sp/><sp/><sp/>(0x5a)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="comment">//<sp/>utils<sp/>------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="xtts__stream_8c_1a388e0951028d53e57921ce18e792d5e9" kindref="member">XttsStream_setFrameType</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*pFrame,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameType);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="xtts__stream_8c_1a8fab6302acdfdfec2a5282d172bbd3da" kindref="member">XttsStream_checkFrameType</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*pFrame,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>*out_frameType);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="comment">//<sp/>API<sp/>------------------------------------------------</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*<sp/><ref refid="xtts__stream_8c_1aeb8cbbd747523ae1dc55881edcc2914c" kindref="member">XttsStream_ctor</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*self_mem)</highlight></codeline>
+<codeline lineno="63"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;[XttsStream::api]<sp/>XttsStream_ctor\r\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>_XttsStream_isConsumerOpen<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>_XttsStream_consumerState<sp/>=<sp/><ref refid="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a3783e40f0e97218cf492083df263a18e" kindref="member">XTTSSTREAM_STATE_IDLE</ref>;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*)<sp/>self_mem;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal">int32_t<sp/><ref refid="xtts__stream_8c_1a8cb778acaeeaf1dd1772330f49a9f813" kindref="member">XttsStream_register</ref>(<ref refid="xtts__stream_8h_1adf26a6492906228c163c99746ae21e7f" kindref="member">XttsStream_SignalEvent_t</ref><sp/>cb_event,<sp/>uint32_t<sp/>user_data)</highlight></codeline>
+<codeline lineno="74"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>记录<sp/>监听回调,<sp/>以便对端变化及时获知</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;[XttsStream::api]<sp/>XttsStream_register\r\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>_XttsStream_cb<sp/>=<sp/>cb_event;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>_XttsStream_userData<sp/>=<sp/>user_data;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="xtts__stream_8h_1ae75a823f1cce66ef24127265ab45f634" kindref="member">XTTSSTREAM_OK</ref>;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal">int32_t<sp/><ref refid="xtts__stream_8c_1a8315081def7ace42833a84a2869b138a" kindref="member">XttsStream_open</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*</highlight><highlight class="keyword">self</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="85"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>(void)<sp/></highlight><highlight class="keyword">self</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;[XttsStream::api]<sp/>XttsStream_open\r\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>consumer端:<sp/>标记设置<sp/>open</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>_XttsStream_isConsumerOpen<sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>open事件,<sp/>通知给producer端cb</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>!=<sp/>_XttsStream_cb)<sp/>{</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_XttsStream_cb(<ref refid="xtts__stream_8h_1ac1b9abe5db6b2e64deb73010a8cc84eb" kindref="member">XTTSSTREAM_EVENT_CONSUMER_OPEN</ref>,<sp/>0,<sp/>_XttsStream_userData);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal">int32_t<sp/><ref refid="xtts__stream_8c_1a14c4f4af6ba3c191dc2b09b778c1c5c8" kindref="member">XttsStream_close</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*</highlight><highlight class="keyword">self</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="102"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>(void)<sp/></highlight><highlight class="keyword">self</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;[XttsStream::api]<sp/>XttsStream_close\r\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>consumer端:<sp/>标记设置<sp/>close</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/>_XttsStream_isConsumerOpen<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>close事件,<sp/>通知给producer端cb</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>!=<sp/>_XttsStream_cb)<sp/>{</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_XttsStream_cb(<ref refid="xtts__stream_8h_1a1d8d7da43a3e9794f57c2a8cb0889796" kindref="member">XTTSSTREAM_EVENT_CONSUMER_CLOSE</ref>,<sp/>0,<sp/>_XttsStream_userData);</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="comment">//<sp/>TODO<sp/>传出参数<sp/>void<sp/>**out_frame</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="xtts__stream_8c_1af40d0631e41352dfd969e27150915507" kindref="member">XttsStream_Consumer_acquireInterCoreFrame</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="120"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>获取最新的共享状态</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>ICStream_Consumer_fetchRemote(<ref refid="xtts__stream_8c_1abdf17ed1de7d5ad3281eda6d4d4c4349" kindref="member">g_ic_stream_0</ref>);</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>先检查是否有数据帧</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ICStream_Consumer_isEmpty(<ref refid="xtts__stream_8c_1abdf17ed1de7d5ad3281eda6d4d4c4349" kindref="member">g_ic_stream_0</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>等待数据帧出现,<sp/>如果已经有,<sp/>则立即返回,<sp/>否则阻塞等待让出调度</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO:<sp/>通信机制出错码</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ICStream_Consumer_waitFrame(<ref refid="xtts__stream_8c_1abdf17ed1de7d5ad3281eda6d4d4c4349" kindref="member">g_ic_stream_0</ref>);</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>再获取最新的共享状态</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ICStream_Consumer_fetchRemote(<ref refid="xtts__stream_8c_1abdf17ed1de7d5ad3281eda6d4d4c4349" kindref="member">g_ic_stream_0</ref>);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>就算内存先看见指针更新,<sp/>还是要等对端通知,<sp/>以保持流程同步</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ICStream_Consumer_waitFrame(<ref refid="xtts__stream_8c_1abdf17ed1de7d5ad3281eda6d4d4c4349" kindref="member">g_ic_stream_0</ref>);</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>失败则返回出错码,<sp/>无关远程</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>ICStream_Consumer_acquireFrame(<ref refid="xtts__stream_8c_1abdf17ed1de7d5ad3281eda6d4d4c4349" kindref="member">g_ic_stream_0</ref>,<sp/>&amp;<sp/><ref refid="xtts__stream_8c_1aa71a35f30476601f38646d85e52a9e2c" kindref="member">p_stream_frame_0</ref>);</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8c_1abae23a35763724723338523880ae22d7" kindref="member">ASSERT</ref>(IC_OK<sp/>==<sp/>ret,<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="144"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight><highlight class="comment">//<sp/>TODO<sp/>传出参数<sp/>void<sp/>**out_frame</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="xtts__stream_8c_1a290a7bf74ae2322d4c7a252955be4df3" kindref="member">XttsStream_Consumer_releaseInterCoreFrame</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="148"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>失败则返回出错码,<sp/>无关远程</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>ICStream_Consumer_releaseFrame(<ref refid="xtts__stream_8c_1abdf17ed1de7d5ad3281eda6d4d4c4349" kindref="member">g_ic_stream_0</ref>,<sp/><ref refid="xtts__stream_8c_1aa71a35f30476601f38646d85e52a9e2c" kindref="member">p_stream_frame_0</ref>);</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8c_1abae23a35763724723338523880ae22d7" kindref="member">ASSERT</ref>(IC_OK<sp/>==<sp/>ret,<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>发布最新状态至共享,<sp/>通信机制出错码</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>ICStream_Consumer_commitRemote(<ref refid="xtts__stream_8c_1abdf17ed1de7d5ad3281eda6d4d4c4349" kindref="member">g_ic_stream_0</ref>);</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8c_1abae23a35763724723338523880ae22d7" kindref="member">ASSERT</ref>(IC_OK<sp/>==<sp/>ret,<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="160"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight><highlight class="comment">//<sp/>TODO:<sp/>return:<sp/>已关闭;<sp/>ok</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal">int32_t<sp/><ref refid="xtts__stream_8c_1af7b6f7c403bfa01bf665c82403ffcbd1" kindref="member">XttsStream_Consumer_acquireFrame</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*</highlight><highlight class="keyword">self</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>**out_frame,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>*out_frameType)</highlight></codeline>
+<codeline lineno="165"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO:<sp/>非mock直接接到核间流的信号量</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="167"><highlight class="normal"></highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/>BaseType_t<sp/>retOS;</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*frame;<sp/></highlight><highlight class="comment">//<sp/>TODO<sp/>多余</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameType;</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"></highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGV(&quot;[XttsStream::api]<sp/>XttsStream_Consumer_acquireFrame\r\n&quot;);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a3783e40f0e97218cf492083df263a18e" kindref="member">XTTSSTREAM_STATE_IDLE</ref><sp/>==<sp/>_XttsStream_consumerState)<sp/>{</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1af40d0631e41352dfd969e27150915507" kindref="member">XttsStream_Consumer_acquireInterCoreFrame</ref>();</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>frame<sp/>=<sp/><ref refid="xtts__stream_8c_1aa71a35f30476601f38646d85e52a9e2c" kindref="member">p_stream_frame_0</ref>;</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"></highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>必须是BOS,<sp/>略过这帧,<sp/>再拿1帧</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1a8fab6302acdfdfec2a5282d172bbd3da" kindref="member">XttsStream_checkFrameType</ref>(frame,<sp/>&amp;<sp/>frameType);</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO:<sp/>内部使用的frame类型<sp/>最好<sp/>与给外部的frame类型区分开,<sp/>目前是混用的</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8c_1abae23a35763724723338523880ae22d7" kindref="member">ASSERT</ref>(<ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a29ce485a93f0a1b6251ba4c40c338c6f" kindref="member">XTTSSTREAM_FRAMETYPE_BEGIN_OF_STREAM</ref><sp/>==<sp/>frameType,<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1a290a7bf74ae2322d4c7a252955be4df3" kindref="member">XttsStream_Consumer_releaseInterCoreFrame</ref>();</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_XttsStream_consumerState<sp/>=<sp/><ref refid="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a2439c06d9542a8afec453e3d87152575" kindref="member">XTTSSTREAM_STATE_PREPARE</ref>;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1af40d0631e41352dfd969e27150915507" kindref="member">XttsStream_Consumer_acquireInterCoreFrame</ref>();</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>frame<sp/>=<sp/><ref refid="xtts__stream_8c_1aa71a35f30476601f38646d85e52a9e2c" kindref="member">p_stream_frame_0</ref>;</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"></highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>必须是数据帧</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1a8fab6302acdfdfec2a5282d172bbd3da" kindref="member">XttsStream_checkFrameType</ref>(frame,<sp/>&amp;<sp/>frameType);</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8c_1abae23a35763724723338523880ae22d7" kindref="member">ASSERT</ref>(<ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a6ff0e3f0edda91355b462e82d52aa122" kindref="member">XTTSSTREAM_FRAMETYPE_NORMAL</ref><sp/>==<sp/>frameType,<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"></highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*out_frameType<sp/>=<sp/><ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a29ce485a93f0a1b6251ba4c40c338c6f" kindref="member">XTTSSTREAM_FRAMETYPE_BEGIN_OF_STREAM</ref>;</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*out_frame<sp/>=<sp/>frame;</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"></highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO<sp/>状态更新的位置有点怪,<sp/>似乎应该放在1帧已release后</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_XttsStream_consumerState<sp/>=<sp/><ref refid="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a03edc99ca30a91c1a71873850a379500" kindref="member">XTTSSTREAM_STATE_NORMAL</ref>;</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"></highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__ipc_8c_1abae23a35763724723338523880ae22d7" kindref="member">ASSERT</ref>(<ref refid="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a03edc99ca30a91c1a71873850a379500" kindref="member">XTTSSTREAM_STATE_NORMAL</ref><sp/>==<sp/>_XttsStream_consumerState,<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>case<sp/>状态:<sp/>XTTSSTREAM_STATE_NORMAL</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>wait:<sp/>信号量:<sp/>数据frame</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>audioFrame_acquire_frame</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>如果数据帧</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>frameType<sp/>=<sp/>XTTSSTREAM_FRAMETYPE_NORMAL;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>如果这是EOS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>nothing</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>frameType<sp/>=<sp/>XTTSSTREAM_FRAMETYPE_END_OF_STREAM;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>状态<sp/>=<sp/>XTTSSTREAM_STATE_IDLE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1af40d0631e41352dfd969e27150915507" kindref="member">XttsStream_Consumer_acquireInterCoreFrame</ref>();</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/>frame<sp/>=<sp/><ref refid="xtts__stream_8c_1aa71a35f30476601f38646d85e52a9e2c" kindref="member">p_stream_frame_0</ref>;</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"></highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1a8fab6302acdfdfec2a5282d172bbd3da" kindref="member">XttsStream_checkFrameType</ref>(frame,<sp/>&amp;<sp/>frameType);</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO:<sp/>内部使用的frame类型<sp/>最好<sp/>与给外部的frame类型区分开,<sp/>目前是混用的</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a6ff0e3f0edda91355b462e82d52aa122" kindref="member">XTTSSTREAM_FRAMETYPE_NORMAL</ref><sp/>==<sp/>frameType)<sp/>{</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*out_frameType<sp/>=<sp/><ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a6ff0e3f0edda91355b462e82d52aa122" kindref="member">XTTSSTREAM_FRAMETYPE_NORMAL</ref>;</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*out_frame<sp/>=<sp/>frame;</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"></highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>状态不变</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a25e01e943b237de5a52062fe37c0828c" kindref="member">XTTSSTREAM_FRAMETYPE_END_OF_STREAM</ref><sp/>==<sp/>frameType)<sp/>{</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*out_frameType<sp/>=<sp/><ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a25e01e943b237de5a52062fe37c0828c" kindref="member">XTTSSTREAM_FRAMETYPE_END_OF_STREAM</ref>;</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*out_frame<sp/>=<sp/>frame;</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"></highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>状态变idle</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_XttsStream_consumerState<sp/>=<sp/><ref refid="xtts__stream_8c_1a33f3fad180178e6e4ecb565240f67692a3783e40f0e97218cf492083df263a18e" kindref="member">XTTSSTREAM_STATE_IDLE</ref>;</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"></highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="237"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"></highlight></codeline>
+<codeline lineno="239"><highlight class="normal">int32_t<sp/><ref refid="xtts__stream_8c_1aab88b2eb1cda5b0f9be48153b39cfeb1" kindref="member">XttsStream_Consumer_releaseFrame</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*</highlight><highlight class="keyword">self</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*frame)</highlight></codeline>
+<codeline lineno="240"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>TODO:<sp/>非mock直接接到核间流的信号量</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/>BaseType_t<sp/>retOS;</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"></highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGV(&quot;[XttsStream::api]<sp/>XttsStream_Consumer_releaseFrame\r\n&quot;);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="247"><highlight class="normal"></highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1a290a7bf74ae2322d4c7a252955be4df3" kindref="member">XttsStream_Consumer_releaseInterCoreFrame</ref>();</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"></highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="251"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"></highlight></codeline>
+<codeline lineno="253"><highlight class="normal"></highlight><highlight class="comment">//<sp/>BOS/DATA/EOS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="254"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="xtts__stream_8c_1a8fab6302acdfdfec2a5282d172bbd3da" kindref="member">XttsStream_checkFrameType</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*pFrame,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>*out_frameType)</highlight></codeline>
+<codeline lineno="255"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>bos_found<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>eos_found<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"></highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGV(&quot;[XttsStream]<sp/>XttsStream_checkFrameType\r\n&quot;);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="260"><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>尝试查找BOS标记</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>*pUint8<sp/>=<sp/>(uint8_t<sp/>*)<sp/>pFrame;</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>8;<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(pUint8[i]<sp/>!=<sp/><ref refid="xtts__stream_8c_1a2a933f9f2a0d9ef6cbdea4d6cf815eb8" kindref="member">XTTSSTREAM_PATTERN_BEGIN_OF_STREAM</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>bos_found<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(bos_found)<sp/>{</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*out_frameType<sp/>=<sp/><ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a29ce485a93f0a1b6251ba4c40c338c6f" kindref="member">XTTSSTREAM_FRAMETYPE_BEGIN_OF_STREAM</ref>;</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;[XttsStream]<sp/>type:<sp/>BOS\r\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"></highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>尝试查找EOS标记</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/>pUint8<sp/>=<sp/>(uint8_t<sp/>*)<sp/>pFrame;</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/>8;<sp/>++i)<sp/>{</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(pUint8[i]<sp/>!=<sp/><ref refid="xtts__stream_8c_1ab78bbc9989a412d7f940563deb672c19" kindref="member">XTTSSTREAM_PATTERN_END_OF_STREAM</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>eos_found<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(eos_found)<sp/>{</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*out_frameType<sp/>=<sp/><ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a25e01e943b237de5a52062fe37c0828c" kindref="member">XTTSSTREAM_FRAMETYPE_END_OF_STREAM</ref>;</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;[XttsStream]<sp/>type:<sp/>EOS\r\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"></highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>只能是DATA帧</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/>*out_frameType<sp/>=<sp/><ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a6ff0e3f0edda91355b462e82d52aa122" kindref="member">XTTSSTREAM_FRAMETYPE_NORMAL</ref>;</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGD(&quot;[XttsStream]<sp/>type:<sp/>NORMAL\r\n&quot;);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="292"><highlight class="normal"></highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="294"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/lis_algo/algo/xttsservice/xtts_stream.c"/>
+  </compounddef>
+</doxygen>

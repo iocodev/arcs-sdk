@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="adb__sync__ext__disk_8h" kind="file" language="C++">
+    <compoundname>adb_sync_ext_disk.h</compoundname>
+    <includes local="yes">stdint.h</includes>
+    <includedby refid="adb__sync_8c" local="yes">components/tinyusb-appclass/adb/adb_sync.c</includedby>
+    <includedby refid="adb__sync__ext__disk_8c" local="yes">components/tinyusb-appclass/adb/adb_sync_ext_disk.c</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>components/tinyusb-appclass/adb/adb_sync_ext_disk.h</label>
+        <link refid="adb__sync__ext__disk_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>components/tinyusb-appclass/adb/adb_sync_ext_disk.c</label>
+        <link refid="adb__sync__ext__disk_8c"/>
+      </node>
+      <node id="1">
+        <label>components/tinyusb-appclass/adb/adb_sync_ext_disk.h</label>
+        <link refid="adb__sync__ext__disk_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/tinyusb-appclass/adb/adb_sync.c</label>
+        <link refid="adb__sync_8c"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structadb__sync__ext__disk__ctx" prot="public">adb_sync_ext_disk_ctx</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="adb__sync__ext__disk_8h_1a7b26b9c2d55d932336ecb854ad42e7a7" prot="public" static="no">
+        <name>ADB_SYNC_EXT_MOUNT_POINT</name>
+        <initializer>&quot;/RAW/&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" line="7" column="9" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="adb__sync__ext__disk_8h_1a244e210bd9ef3debc9c5552d401b6e16" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct <ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref> *</type>
+        <definition>struct adb_sync_ext_disk_ctx* adb_sync_ext_disk_ctx_init</definition>
+        <argsstring>(const char *name, uint32_t start_addr)</argsstring>
+        <name>adb_sync_ext_disk_ctx_init</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>start_addr</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" line="18" column="28" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="9" bodyend="51" declfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" declline="18" declcolumn="28"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8h_1aa9b2a2240f9875d7578ebe95eb0ca35f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_sync_ext_disk_ctx_free</definition>
+        <argsstring>(struct adb_sync_ext_disk_ctx *ctx)</argsstring>
+        <name>adb_sync_ext_disk_ctx_free</name>
+        <param>
+          <type>struct <ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref> *</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" line="19" column="6" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="74" bodyend="81" declfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" declline="19" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8h_1a884b892246761a26f609cccb3ce192de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int adb_sync_ext_disk_write</definition>
+        <argsstring>(struct adb_sync_ext_disk_ctx *ctx, const uint8_t *data, uint32_t len)</argsstring>
+        <name>adb_sync_ext_disk_write</name>
+        <param>
+          <type>struct <ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref> *</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" line="20" column="5" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="106" bodyend="133" declfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" declline="20" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8h_1a9b3183ce56058b136ef877428f88e676" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool adb_sync_is_ext_disk_access</definition>
+        <argsstring>(const char *path)</argsstring>
+        <name>adb_sync_is_ext_disk_access</name>
+        <param>
+          <type>const char *</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" line="21" column="6" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="154" bodyend="157" declfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" declline="21" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8h_1a5756b04d179989b38c5cacaf56c437bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int adb_sync_ext_disk_get_info_by_path</definition>
+        <argsstring>(char *path, char **name, uint32_t *addr, uint32_t *size)</argsstring>
+        <name>adb_sync_ext_disk_get_info_by_path</name>
+        <param>
+          <type>char *</type>
+          <declname>path</declname>
+        </param>
+        <param>
+          <type>char **</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>addr</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" line="22" column="5" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="159" bodyend="192" declfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" declline="22" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8h_1ac5e0bf1c7ea94177c35270aecac8ad66" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int adb_sync_ext_disk_read</definition>
+        <argsstring>(struct adb_sync_ext_disk_ctx *ctx, uint8_t *data, uint32_t len)</argsstring>
+        <name>adb_sync_ext_disk_read</name>
+        <param>
+          <type>struct <ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref> *</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" line="23" column="5" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="135" bodyend="152" declfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.h" declline="23" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__ADB_SYNC_EXT_DISK_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__ADB_SYNC_EXT_DISK_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;stdint.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>ADB_SYNC_EXT_MOUNT_POINT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="adb__sync__ext__disk_8h_1a7b26b9c2d55d932336ecb854ad42e7a7" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_SYNC_EXT_MOUNT_POINT<sp/>&quot;/RAW/&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="structadb__sync__ext__disk__ctx" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>{</highlight></codeline>
+<codeline lineno="11" refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="12" refid="structadb__sync__ext__disk__ctx_1a9937737f78e1b02b5fcbc2a53cc6d9be" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structadb__sync__ext__disk__ctx_1a9937737f78e1b02b5fcbc2a53cc6d9be" kindref="member">curr_sec</ref>;</highlight></codeline>
+<codeline lineno="13" refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>;</highlight></codeline>
+<codeline lineno="14" refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref>;</highlight></codeline>
+<codeline lineno="15" refid="structadb__sync__ext__disk__ctx_1aad46bc6124c10d3fb4e0669d18bd4e9c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>*<ref refid="structadb__sync__ext__disk__ctx_1aad46bc6124c10d3fb4e0669d18bd4e9c" kindref="member">buf</ref>;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>*<ref refid="adb__sync__ext__disk_8h_1a244e210bd9ef3debc9c5552d401b6e16" kindref="member">adb_sync_ext_disk_ctx_init</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>,<sp/>uint32_t<sp/>start_addr);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8h_1aa9b2a2240f9875d7578ebe95eb0ca35f" kindref="member">adb_sync_ext_disk_ctx_free</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>*ctx);</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8h_1a884b892246761a26f609cccb3ce192de" kindref="member">adb_sync_ext_disk_write</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>*ctx,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*data,<sp/>uint32_t<sp/>len);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8h_1a9b3183ce56058b136ef877428f88e676" kindref="member">adb_sync_is_ext_disk_access</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*path);</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8h_1a5756b04d179989b38c5cacaf56c437bc" kindref="member">adb_sync_ext_disk_get_info_by_path</ref>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*path,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>**<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>,<sp/>uint32_t<sp/>*<ref refid="img__stream_8h_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref>,<sp/>uint32_t<sp/>*<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8h_1ac5e0bf1c7ea94177c35270aecac8ad66" kindref="member">adb_sync_ext_disk_read</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>*ctx,<sp/>uint8_t<sp/>*data,<sp/>uint32_t<sp/>len);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.h"/>
+  </compounddef>
+</doxygen>

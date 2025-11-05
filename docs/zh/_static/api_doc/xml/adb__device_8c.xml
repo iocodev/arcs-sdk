@@ -1,0 +1,465 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="adb__device_8c" kind="file" language="C++">
+    <compoundname>adb_device.c</compoundname>
+    <includes refid="adb__utils_8h" local="yes">adb_utils.h</includes>
+    <includes refid="adb__device_8h" local="yes">adb_device.h</includes>
+    <includes local="yes">tusb.h</includes>
+    <includes local="yes">usbd_pvt.h</includes>
+    <includes local="no">string.h</includes>
+    <includes local="no">stdlib.h</includes>
+    <incdepgraph>
+      <node id="12">
+        <label>stdlib.h</label>
+      </node>
+      <node id="3">
+        <label>sysheap.h</label>
+      </node>
+      <node id="10">
+        <label>usbd_pvt.h</label>
+      </node>
+      <node id="1">
+        <label>components/tinyusb-appclass/adb/adb_device.c</label>
+        <link refid="adb__device_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>adb_device.h</label>
+        <link refid="adb__device_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>queue.h</label>
+        <link refid="queue_8h"/>
+      </node>
+      <node id="11">
+        <label>string.h</label>
+      </node>
+      <node id="8">
+        <label>semphr.h</label>
+      </node>
+      <node id="2">
+        <label>adb_utils.h</label>
+        <link refid="adb__utils_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>tusb.h</label>
+      </node>
+      <node id="6">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="9">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="adb__device_8c_1a7ce0df38eb467e59f209470c8f5ac4e6" prot="public" static="no">
+        <name>LOG_TAG</name>
+        <initializer>&quot;adb.dev&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="2" column="9" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="2" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="adb__device_8c_1aa728cb605c745bb45541e3be2b3c8264" prot="public" static="no">
+        <name>BULK_PACKET_SIZE</name>
+        <initializer>(TUD_OPT_HIGH_SPEED ? 512 : 64)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="12" column="9" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="adb__device_8c_1ae541efce5ee652db792959afca01d731" prot="public" static="yes" mutable="no">
+        <type><ref refid="structadb__interface__t" kindref="compound">adb_interface_t</ref></type>
+        <definition>adb_interface_t adb_itf</definition>
+        <argsstring></argsstring>
+        <name>adb_itf</name>
+        <initializer>= {0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="14" column="24" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="adb__device_8c_1aea9ad463e73933a4b41a9b25e0674985" prot="public" static="yes" mutable="no">
+        <type>void(*</type>
+        <definition>void(* adb_dev_recv_cb) (uint8_t *, uint32_t)</definition>
+        <argsstring>)(uint8_t *, uint32_t)</argsstring>
+        <name>adb_dev_recv_cb</name>
+        <initializer>= <ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="121" column="8" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="adb__device_8c_1a7baa37162b0058e4fc4bb2f96c16b415" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool adb_dev_send</definition>
+        <argsstring>(uint8_t *buf, uint32_t len)</argsstring>
+        <name>adb_dev_send</name>
+        <param>
+          <type>uint8_t *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="16" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="16" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8c_1a07f277512a3dbdb9d418b8dd6434f50a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_dev_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>adb_dev_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="27" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="27" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8c_1a3bfe0f21be2d896eaad468d2bc761b3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool adb_dev_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>adb_dev_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="41" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="41" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8c_1aa89a7d8f89b4905df42946cee7b492c6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_dev_reset</definition>
+        <argsstring>(uint8_t rhport)</argsstring>
+        <name>adb_dev_reset</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>rhport</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="48" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="48" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8c_1a91a70aba5f1f202404bf5e1b881d77da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t adb_dev_open</definition>
+        <argsstring>(uint8_t rhport, tusb_desc_interface_t const *itf_desc, uint16_t max_len)</argsstring>
+        <name>adb_dev_open</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>rhport</declname>
+        </param>
+        <param>
+          <type>tusb_desc_interface_t const *</type>
+          <declname>itf_desc</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>max_len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="54" column="10" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="54" bodyend="93"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8c_1a9e6ec0489265c5f8c7d8e48bcf09d0b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool adb_dev_control_xfer_cb</definition>
+        <argsstring>(uint8_t rhport, uint8_t stage, tusb_control_request_t const *request)</argsstring>
+        <name>adb_dev_control_xfer_cb</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>rhport</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>stage</declname>
+        </param>
+        <param>
+          <type>tusb_control_request_t const *</type>
+          <declname>request</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="95" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="95" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8c_1a98b73629b91b35e5f00da007538291f8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_dev_recv_cb_set</definition>
+        <argsstring>(void(*cb)(uint8_t *, uint32_t))</argsstring>
+        <name>adb_dev_recv_cb_set</name>
+        <param>
+          <type>void(*)(uint8_t *, uint32_t)</type>
+          <declname>cb</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="123" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="123" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__device_8c_1aadf070db618002bb7ee7db76f2d04e99" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool adb_dev_xfer_cb</definition>
+        <argsstring>(uint8_t rhport, uint8_t ep_addr, xfer_result_t result, uint32_t xferred_bytes)</argsstring>
+        <name>adb_dev_xfer_cb</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>rhport</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>ep_addr</declname>
+        </param>
+        <param>
+          <type>xfer_result_t</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>xferred_bytes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_device.c" line="128" column="6" bodyfile="components/tinyusb-appclass/adb/adb_device.c" bodystart="128" bodyend="158"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOG_TAG<sp/>&quot;adb.dev&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="adb__utils_8h" kindref="compound">adb_utils.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="adb__device_8h" kindref="compound">adb_device.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;tusb.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;usbd_pvt.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdlib.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>BULK_PACKET_SIZE<sp/>(TUD_OPT_HIGH_SPEED<sp/>?<sp/>512<sp/>:<sp/>64)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structadb__interface__t" kindref="compound">adb_interface_t</ref><sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref><sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="adb__device_8c_1a7baa37162b0058e4fc4bb2f96c16b415" kindref="member">adb_dev_send</ref>(uint8_t<sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint32_t<sp/>len)</highlight></codeline>
+<codeline lineno="17"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1a793eb8f48a67d929fdaf9cd88998fccd" kindref="member">tx_ready_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!usbd_edpt_claim(0,<sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1ab7b4042ee1c627d1ef2df84ce46115b1" kindref="member">ep_in</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>usbd_edpt_xfer(0,<sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1ab7b4042ee1c627d1ef2df84ce46115b1" kindref="member">ep_in</ref>,<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>len);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__device_8c_1a07f277512a3dbdb9d418b8dd6434f50a" kindref="member">adb_dev_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="28"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>memset(&amp;<ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structadb__interface__t" kindref="compound">adb_interface_t</ref>));</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1a793eb8f48a67d929fdaf9cd88998fccd" kindref="member">tx_ready_sem</ref><sp/>=<sp/>xSemaphoreCreateBinary();</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1a793eb8f48a67d929fdaf9cd88998fccd" kindref="member">tx_ready_sem</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>create<sp/>ADB<sp/>tx<sp/>semaphore\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>give<sp/>initial<sp/>value<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1a793eb8f48a67d929fdaf9cd88998fccd" kindref="member">tx_ready_sem</ref>);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="adb__device_8c_1a3bfe0f21be2d896eaad468d2bc761b3d" kindref="member">adb_dev_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="42"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>memset(&amp;<ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structadb__interface__t" kindref="compound">adb_interface_t</ref>));</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__device_8c_1aa89a7d8f89b4905df42946cee7b492c6" kindref="member">adb_dev_reset</ref>(uint8_t<sp/>rhport)</highlight></codeline>
+<codeline lineno="49"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>give<sp/>initial<sp/>value<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1a793eb8f48a67d929fdaf9cd88998fccd" kindref="member">tx_ready_sem</ref>);</highlight></codeline>
+<codeline lineno="52"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal">uint16_t<sp/><ref refid="adb__device_8c_1a91a70aba5f1f202404bf5e1b881d77da" kindref="member">adb_dev_open</ref>(uint8_t<sp/>rhport,<sp/>tusb_desc_interface_t<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*itf_desc,<sp/>uint16_t<sp/>max_len)</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" kindref="member">ADB_LOGI</ref>(</highlight><highlight class="stringliteral">&quot;Opening<sp/>ADB<sp/>interface,<sp/>number:<sp/>%d,<sp/>endpoints:<sp/>%d\n&quot;</highlight><highlight class="normal">,<sp/>itf_desc-&gt;bInterfaceNumber,<sp/>itf_desc-&gt;bNumEndpoints);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>TU_VERIFY(itf_desc-&gt;bInterfaceClass<sp/>==<sp/>TUSB_CLASS_VENDOR_SPECIFIC,<sp/>0);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1a211c42bb1158c8bad36228ec26b681dd" kindref="member">itf_num</ref><sp/>=<sp/>itf_desc-&gt;bInterfaceNumber;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*p_desc<sp/>=<sp/>tu_desc_next(itf_desc);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*desc_end<sp/>=<sp/>p_desc<sp/>+<sp/>max_len;</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>found_ep<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(found_ep<sp/>&lt;<sp/>itf_desc-&gt;bNumEndpoints)<sp/>{</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>((TUSB_DESC_ENDPOINT<sp/>!=<sp/>tu_desc_type(p_desc))<sp/>&amp;&amp;<sp/>(p_desc<sp/>&lt;<sp/>desc_end))<sp/>{</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p_desc<sp/>=<sp/>tu_desc_next(p_desc);</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>TU_VERIFY(p_desc<sp/>&lt;<sp/>desc_end,<sp/>0);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tusb_desc_endpoint_t<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*desc_ep<sp/>=<sp/>(tusb_desc_endpoint_t<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*)p_desc;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>TU_ASSERT(usbd_edpt_open(rhport,<sp/>desc_ep));</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>found_ep++;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(tu_edpt_dir(desc_ep-&gt;bEndpointAddress)<sp/>==<sp/>TUSB_DIR_IN)<sp/>{</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1ab7b4042ee1c627d1ef2df84ce46115b1" kindref="member">ep_in</ref><sp/>=<sp/>desc_ep-&gt;bEndpointAddress;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1a3cac40cdd3be59fb47af28e02e8ab745" kindref="member">ep_out</ref><sp/>=<sp/>desc_ep-&gt;bEndpointAddress;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>p_desc<sp/>=<sp/>tu_desc_next(p_desc);</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" kindref="member">ADB_LOGI</ref>(</highlight><highlight class="stringliteral">&quot;Configured<sp/>ADB<sp/>interface:<sp/>IN<sp/>EP<sp/>0x%02x,<sp/>OUT<sp/>EP<sp/>0x%02x\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1ab7b4042ee1c627d1ef2df84ce46115b1" kindref="member">ep_in</ref>,<sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1a3cac40cdd3be59fb47af28e02e8ab745" kindref="member">ep_out</ref>);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!usbd_edpt_xfer(rhport,<sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1a3cac40cdd3be59fb47af28e02e8ab745" kindref="member">ep_out</ref>,<sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1a4686c012e36642fc7aef48c5d55ec264" kindref="member">epout_buf</ref>,<sp/><ref refid="adb__device_8h_1a1325de73962c2a2d4d7ba0784e7817ba" kindref="member">ADB_EP_BUFSIZE</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>xfer<sp/>OUT<sp/>EP<sp/>0x%02x\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>.<ref refid="structadb__interface__t_1a3cac40cdd3be59fb47af28e02e8ab745" kindref="member">ep_out</ref>);</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(uint16_t)((uintptr_t)p_desc<sp/>-<sp/>(uintptr_t)itf_desc);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="adb__device_8c_1a9e6ec0489265c5f8c7d8e48bcf09d0b0" kindref="member">adb_dev_control_xfer_cb</ref>(uint8_t<sp/>rhport,<sp/>uint8_t<sp/>stage,<sp/>tusb_control_request_t<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*request)</highlight></codeline>
+<codeline lineno="96"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" kindref="member">ADB_LOGI</ref>(</highlight><highlight class="stringliteral">&quot;adb_control_xfer_cb,<sp/>stage:<sp/>%d\n&quot;</highlight><highlight class="normal">,<sp/>stage);</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structadb__interface__t" kindref="compound">adb_interface_t</ref><sp/>*adb<sp/>=<sp/>&amp;<ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((request-&gt;bmRequestType_bit.type<sp/>==<sp/>TUSB_REQ_TYPE_STANDARD)<sp/>&amp;&amp;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(request-&gt;bmRequestType_bit.recipient<sp/>==<sp/>TUSB_REQ_RCPT_ENDPOINT)<sp/>&amp;&amp;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(request-&gt;bRequest<sp/>==<sp/>TUSB_REQ_CLEAR_FEATURE)<sp/>&amp;&amp;<sp/>(request-&gt;wValue<sp/>==<sp/>TUSB_REQ_FEATURE_EDPT_HALT))<sp/>{</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>ep_addr<sp/>=<sp/>(request-&gt;wIndex);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ep_addr<sp/>==<sp/>adb-&gt;<ref refid="structadb__interface__t_1a3cac40cdd3be59fb47af28e02e8ab745" kindref="member">ep_out</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(usbd_edpt_stalled(rhport,<sp/>(uint8_t)ep_addr))<sp/>{</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>usbd_edpt_clear_stall(rhport,<sp/>(uint8_t)ep_addr);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ep_addr<sp/>==<sp/>adb-&gt;<ref refid="structadb__interface__t_1ab7b4042ee1c627d1ef2df84ce46115b1" kindref="member">ep_in</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(usbd_edpt_stalled(rhport,<sp/>(uint8_t)ep_addr))<sp/>{</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>usbd_edpt_clear_stall(rhport,<sp/>(uint8_t)ep_addr);</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;Unhandled<sp/>control<sp/>transfer:<sp/>type=0x%02x,<sp/>request=0x%02x\n&quot;</highlight><highlight class="normal">,<sp/>request-&gt;bmRequestType,<sp/>request-&gt;bRequest);</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="120"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>void<sp/>(*<ref refid="adb__device_8c_1aea9ad463e73933a4b41a9b25e0674985" kindref="member">adb_dev_recv_cb</ref>)(uint8_t*,<sp/>uint32_t)<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__device_8c_1a98b73629b91b35e5f00da007538291f8" kindref="member">adb_dev_recv_cb_set</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*cb)(uint8_t*,<sp/>uint32_t))</highlight></codeline>
+<codeline lineno="124"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="adb__device_8c_1aea9ad463e73933a4b41a9b25e0674985" kindref="member">adb_dev_recv_cb</ref><sp/>=<sp/>cb;</highlight></codeline>
+<codeline lineno="126"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="adb__device_8c_1aadf070db618002bb7ee7db76f2d04e99" kindref="member">adb_dev_xfer_cb</ref>(uint8_t<sp/>rhport,<sp/>uint8_t<sp/>ep_addr,<sp/>xfer_result_t<sp/><ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref>,<sp/>uint32_t<sp/>xferred_bytes)</highlight></codeline>
+<codeline lineno="129"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structadb__interface__t" kindref="compound">adb_interface_t</ref><sp/>*adb<sp/>=<sp/>&amp;<ref refid="adb__device_8c_1ae541efce5ee652db792959afca01d731" kindref="member">adb_itf</ref>;</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ep_addr<sp/>!=<sp/>adb-&gt;<ref refid="structadb__interface__t_1ab7b4042ee1c627d1ef2df84ce46115b1" kindref="member">ep_in</ref><sp/>&amp;&amp;<sp/>ep_addr<sp/>!=<sp/>adb-&gt;<ref refid="structadb__interface__t_1a3cac40cdd3be59fb47af28e02e8ab745" kindref="member">ep_out</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref><sp/>!=<sp/>XFER_RESULT_SUCCESS)<sp/>{</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;Transfer<sp/>error<sp/>on<sp/>EP<sp/>0x%02x\n&quot;</highlight><highlight class="normal">,<sp/>ep_addr);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ep_addr<sp/>==<sp/>adb-&gt;<ref refid="structadb__interface__t_1ab7b4042ee1c627d1ef2df84ce46115b1" kindref="member">ep_in</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1ae3098051e298fe8773e8487490a14508" kindref="member">ADB_LOGD</ref>(</highlight><highlight class="stringliteral">&quot;TX<sp/>completed:<sp/>%d<sp/>bytes\n&quot;</highlight><highlight class="normal">,<sp/>xferred_bytes);</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreGive(adb-&gt;<ref refid="structadb__interface__t_1a793eb8f48a67d929fdaf9cd88998fccd" kindref="member">tx_ready_sem</ref>);</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ep_addr<sp/>==<sp/>adb-&gt;<ref refid="structadb__interface__t_1a3cac40cdd3be59fb47af28e02e8ab745" kindref="member">ep_out</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1ae3098051e298fe8773e8487490a14508" kindref="member">ADB_LOGD</ref>(</highlight><highlight class="stringliteral">&quot;RX<sp/>completed:<sp/>%d<sp/>bytes\n&quot;</highlight><highlight class="normal">,<sp/>xferred_bytes);</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="adb__device_8c_1aea9ad463e73933a4b41a9b25e0674985" kindref="member">adb_dev_recv_cb</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__device_8c_1aea9ad463e73933a4b41a9b25e0674985" kindref="member">adb_dev_recv_cb</ref>(adb-&gt;<ref refid="structadb__interface__t_1a4686c012e36642fc7aef48c5d55ec264" kindref="member">epout_buf</ref>,<sp/>(uint16_t)xferred_bytes);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>usbd_edpt_xfer(rhport,<sp/>adb-&gt;<ref refid="structadb__interface__t_1a3cac40cdd3be59fb47af28e02e8ab745" kindref="member">ep_out</ref>,<sp/>adb-&gt;<ref refid="structadb__interface__t_1a4686c012e36642fc7aef48c5d55ec264" kindref="member">epout_buf</ref>,<sp/><ref refid="adb__device_8h_1a1325de73962c2a2d4d7ba0784e7817ba" kindref="member">ADB_EP_BUFSIZE</ref>);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>assert(ret);</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="158"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/tinyusb-appclass/adb/adb_device.c"/>
+  </compounddef>
+</doxygen>

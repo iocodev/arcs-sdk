@@ -1,0 +1,198 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="camera__xfer_8c" kind="file" language="C++">
+    <compoundname>camera_xfer.c</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">stdlib.h</includes>
+    <includes local="no">assert.h</includes>
+    <includes refid="camera__xfer_8h" local="yes">camera_xfer.h</includes>
+    <incdepgraph>
+      <node id="6">
+        <label>stdbool.h</label>
+      </node>
+      <node id="4">
+        <label>assert.h</label>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="3">
+        <label>stdlib.h</label>
+      </node>
+      <node id="1">
+        <label>components/camera/camera_xfer.c</label>
+        <link refid="camera__xfer_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>camera_xfer.h</label>
+        <link refid="camera__xfer_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="camera__xfer_8c_1abbe6bf7bcb66044c6b3e1a1f7ad260bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct <ref refid="structcam__xfer" kindref="compound">cam_xfer</ref> *</type>
+        <definition>struct cam_xfer* cam_xfer_init</definition>
+        <argsstring>(const xfer_hw_config_t *config, struct cam_xfer_queue *queue)</argsstring>
+        <name>cam_xfer_init</name>
+        <param>
+          <type>const <ref refid="structxfer__hw__config__t" kindref="compound">xfer_hw_config_t</ref> *</type>
+          <declname>config</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structcam__xfer__queue" kindref="compound">cam_xfer_queue</ref> *</type>
+          <declname>queue</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.c" line="11" column="15" bodyfile="components/camera/camera_xfer.c" bodystart="11" bodyend="26"/>
+      </memberdef>
+      <memberdef kind="function" id="camera__xfer_8c_1afb9a44fa94b75820038b296f0746c918" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int spi_xfer_start</definition>
+        <argsstring>(struct cam_xfer *xfer)</argsstring>
+        <name>spi_xfer_start</name>
+        <param>
+          <type>struct <ref refid="structcam__xfer" kindref="compound">cam_xfer</ref> *</type>
+          <declname>xfer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.c" line="28" column="5" bodyfile="components/camera/camera_xfer.c" bodystart="28" bodyend="31"/>
+      </memberdef>
+      <memberdef kind="function" id="camera__xfer_8c_1a36f8b9804060ace80f46e2b6efc3b329" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int spi_xfer_stop</definition>
+        <argsstring>(struct cam_xfer *xfer)</argsstring>
+        <name>spi_xfer_stop</name>
+        <param>
+          <type>struct <ref refid="structcam__xfer" kindref="compound">cam_xfer</ref> *</type>
+          <declname>xfer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.c" line="33" column="5" bodyfile="components/camera/camera_xfer.c" bodystart="33" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="camera__xfer_8c_1a371dd90e4d52f53e713904a8cf04a901" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int spi_xfer_recv</definition>
+        <argsstring>(struct cam_xfer *xfer, uint8_t *buf, size_t len)</argsstring>
+        <name>spi_xfer_recv</name>
+        <param>
+          <type>struct <ref refid="structcam__xfer" kindref="compound">cam_xfer</ref> *</type>
+          <declname>xfer</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.c" line="38" column="5" bodyfile="components/camera/camera_xfer.c" bodystart="38" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="camera__xfer_8c_1a0756dfe4a3e72a28f5ea66889ab11361" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int cam_xfer_deinit</definition>
+        <argsstring>(struct cam_xfer *xfer)</argsstring>
+        <name>cam_xfer_deinit</name>
+        <param>
+          <type>struct <ref refid="structcam__xfer" kindref="compound">cam_xfer</ref> *</type>
+          <declname>xfer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.c" line="43" column="5" bodyfile="components/camera/camera_xfer.c" bodystart="43" bodyend="46"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdlib.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;assert.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="camera__xfer_8h" kindref="compound">camera_xfer.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal">__attribute__((weak))<sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__xfer" kindref="compound">cam_xfer</ref><sp/>*<ref refid="dvp__camera_8c_1a27f21d1354cc6070fcca251b967dcdc6" kindref="member">spi_xfer_get</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="7"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__xfer" kindref="compound">cam_xfer</ref><sp/>*<ref refid="camera__xfer_8c_1abbe6bf7bcb66044c6b3e1a1f7ad260bc" kindref="member">cam_xfer_init</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structxfer__hw__config__t" kindref="compound">xfer_hw_config_t</ref><sp/>*config,<sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structcam__xfer__queue" kindref="compound">cam_xfer_queue</ref><sp/>*<ref refid="structcam__xfer_1a78afb11259f45dfa98b9dc6734dbf0e5" kindref="member">queue</ref>)</highlight></codeline>
+<codeline lineno="12"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__xfer" kindref="compound">cam_xfer</ref><sp/>*<ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref><sp/>=<sp/><ref refid="dvp__camera_8c_1a27f21d1354cc6070fcca251b967dcdc6" kindref="member">spi_xfer_get</ref>();</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>assert(<ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>-&gt;queue.queue_in<sp/>=<sp/><ref refid="structcam__xfer_1a78afb11259f45dfa98b9dc6734dbf0e5" kindref="member">queue</ref>-&gt;<ref refid="structcam__xfer__queue_1a1f7c86d6a3b77fc4e7640684458fb77b" kindref="member">queue_in</ref>;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>-&gt;queue.queue_out<sp/>=<sp/><ref refid="structcam__xfer_1a78afb11259f45dfa98b9dc6734dbf0e5" kindref="member">queue</ref>-&gt;<ref refid="structcam__xfer__queue_1aac30667b5ef80e5472685b092ccb893d" kindref="member">queue_out</ref>;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>-&gt;queue.width<sp/>=<sp/><ref refid="structcam__xfer_1a78afb11259f45dfa98b9dc6734dbf0e5" kindref="member">queue</ref>-&gt;<ref refid="structcam__xfer__queue_1a5202d7ceba02cfed424c25a9954e0b8d" kindref="member">width</ref>;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>-&gt;queue.height<sp/>=<sp/><ref refid="structcam__xfer_1a78afb11259f45dfa98b9dc6734dbf0e5" kindref="member">queue</ref>-&gt;<ref refid="structcam__xfer__queue_1a4b8739dc2d937dde8b8b0c712868092f" kindref="member">height</ref>;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>-&gt;ops-&gt;cam_xfer_init(config,<sp/>&amp;<ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>-&gt;queue);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="camera__xfer_8c_1afb9a44fa94b75820038b296f0746c918" kindref="member">spi_xfer_start</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structcam__xfer" kindref="compound">cam_xfer</ref><sp/>*<ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>)</highlight></codeline>
+<codeline lineno="29"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>-&gt;ops-&gt;cam_xfer_start();</highlight></codeline>
+<codeline lineno="31"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="camera__xfer_8c_1a36f8b9804060ace80f46e2b6efc3b329" kindref="member">spi_xfer_stop</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structcam__xfer" kindref="compound">cam_xfer</ref><sp/>*<ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>)</highlight></codeline>
+<codeline lineno="34"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>-&gt;ops-&gt;cam_xfer_stop();</highlight></codeline>
+<codeline lineno="36"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="camera__xfer_8c_1a371dd90e4d52f53e713904a8cf04a901" kindref="member">spi_xfer_recv</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structcam__xfer" kindref="compound">cam_xfer</ref><sp/>*<ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>,<sp/>uint8_t<sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/></highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>len)</highlight></codeline>
+<codeline lineno="39"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>-&gt;ops-&gt;cam_xfer_recv(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>len);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="camera__xfer_8c_1a0756dfe4a3e72a28f5ea66889ab11361" kindref="member">cam_xfer_deinit</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structcam__xfer" kindref="compound">cam_xfer</ref><sp/>*<ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>)</highlight></codeline>
+<codeline lineno="44"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>-&gt;ops-&gt;cam_xfer_deinit();</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="components/camera/camera_xfer.c"/>
+  </compounddef>
+</doxygen>

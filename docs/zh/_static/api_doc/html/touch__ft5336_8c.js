@@ -1,0 +1,25 @@
+var touch__ft5336_8c =
+[
+    [ "delay_ms", "touch__ft5336_8c.html#ae36aca5baf9b6b7d74992aef00686d67", null ],
+    [ "FT5336_TOUCH_UP", "touch__ft5336_8c.html#a7ad50eec494e89b1d9a630d0fdb6bffc", null ],
+    [ "IIC0_SLAVE_ADDRESS", "touch__ft5336_8c.html#a456f8fd148ce2be6f88316b944ecbd47", null ],
+    [ "REG_TD_STATUS", "touch__ft5336_8c.html#acd7d50e667e2dc57e6f9c07fcfff9f7e", null ],
+    [ "ft5336_gpio_int_cb", "touch__ft5336_8c.html#ad03582d11b0c34e2d40e2473346dd79f", null ],
+    [ "ft5336_i2c_cb", "touch__ft5336_8c.html#aeddce7eb10e6a5aafa0aa70753384eb8", null ],
+    [ "ft5336_read_coordinates", "touch__ft5336_8c.html#a05c49779fdadde60d7522d1fcd5a7697", null ],
+    [ "ft5336_set_enable", "touch__ft5336_8c.html#a067062728b7fad91594c6f10d02247d5", null ],
+    [ "ft5336_set_int_callback", "touch__ft5336_8c.html#a085f9a9b40168c5b8a6c822d7c926c17", null ],
+    [ "ft5336_set_inverted_x", "touch__ft5336_8c.html#aa18e6cd25f00c6bb7bc6f67dd6a6a922", null ],
+    [ "ft5336_set_inverted_y", "touch__ft5336_8c.html#a208a0fb93414a13005dad79e05bed858", null ],
+    [ "ft5336_set_swap_xy", "touch__ft5336_8c.html#a5243bfc8b45c4e0268b7a276863ec525", null ],
+    [ "ft5336_touch_init", "touch__ft5336_8c.html#a833a2122d58a3517c12490c32660ef57", null ],
+    [ "callback", "touch__ft5336_8c.html#abda0f37dcac959823ce934ab3326e329", null ],
+    [ "ft5336_driver_api", "touch__ft5336_8c.html#ad8930ac85f77c0150eabf6b03e67203b", null ],
+    [ "gGpioADev", "touch__ft5336_8c.html#a0c810758857467b261c0d329c4c6fc42", null ],
+    [ "gGpioBDev", "touch__ft5336_8c.html#a459cb5985ebad769253bbfbd0b3d3f6b", null ],
+    [ "gI2CDev", "touch__ft5336_8c.html#ad112d0cf9aa1aacc86c6523660812416", null ],
+    [ "I2C_M_Event", "touch__ft5336_8c.html#ad4bb9e57810c8cd8004a3ee97544e62f", null ],
+    [ "initialized", "touch__ft5336_8c.html#aedeffc7d23da25d52b9a50045189fe2b", null ],
+    [ "touch_ft5336", "touch__ft5336_8c.html#a89850e23473a91b7242f3b08da5dc969", null ],
+    [ "touch_int_pin", "touch__ft5336_8c.html#ae62217d9275d483dd15d497ea3ad2b1e", null ]
+];

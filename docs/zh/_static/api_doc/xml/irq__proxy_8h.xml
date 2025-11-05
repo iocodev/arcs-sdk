@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="irq__proxy_8h" kind="file" language="C++">
+    <compoundname>irq_proxy.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includedby refid="dma__irq__proxy_8h" local="yes">components/irq_proxy/dma_irq_proxy.h</includedby>
+    <includedby refid="func__proxy_8h" local="yes">components/irq_proxy/func_proxy.h</includedby>
+    <includedby refid="func__proxy_8c" local="yes">components/irq_proxy/func_proxy.c</includedby>
+    <includedby refid="irq__proxy_8c" local="yes">components/irq_proxy/irq_proxy.c</includedby>
+    <incdepgraph>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/irq_proxy/irq_proxy.h</label>
+        <link refid="irq__proxy_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>components/irq_proxy/dma_irq_proxy.c</label>
+        <link refid="dma__irq__proxy_8c"/>
+      </node>
+      <node id="2">
+        <label>components/irq_proxy/dma_irq_proxy.h</label>
+        <link refid="dma__irq__proxy_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>components/irq_proxy/irq_proxy.c</label>
+        <link refid="irq__proxy_8c"/>
+      </node>
+      <node id="1">
+        <label>components/irq_proxy/irq_proxy.h</label>
+        <link refid="irq__proxy_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>components/irq_proxy/func_proxy.c</label>
+        <link refid="func__proxy_8c"/>
+      </node>
+      <node id="4">
+        <label>components/irq_proxy/func_proxy.h</label>
+        <link refid="func__proxy_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structirq__proxy__device__t" prot="public">irq_proxy_device_t</innerclass>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260b" prot="public" static="no" strong="no">
+        <type></type>
+        <name>irq_proxy_channel_t</name>
+        <enumvalue id="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba95099c455ad05e28d9ecc2d8177b9d5a" prot="public">
+          <name>IRQ_PROXY_CHAN_ROTATE_DMA</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260baa6e2a6728258c1bc363d34a154619103" prot="public">
+          <name>IRQ_PROXY_CHAN_FUNC_REQUEST</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba61370b907df039925ded789233dc562f" prot="public">
+          <name>IRQ_PROXY_CHAN_FUNC_COMPLETE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba8aa4cb3ea78b937ac10cc969a31cc81b" prot="public">
+          <name>IRQ_PROXY_CHAN_LVGL_BLEND_DMA</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba005bffa47eaba0a2b45a9db8ee7bb3bf" prot="public">
+          <name>IRQ_PROXY_CHAN_MAX</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/irq_proxy/irq_proxy.h" line="6" column="14" bodyfile="components/irq_proxy/irq_proxy.h" bodystart="6" bodyend="12"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="irq__proxy_8h_1a42d17399c89e30608052f93cdd995ace" prot="public" static="no">
+        <type>int32_t(*</type>
+        <definition>typedef int32_t(* irq_proxy_callback_fn) (void)</definition>
+        <argsstring>)(void)</argsstring>
+        <name>irq_proxy_callback_fn</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/irq_proxy/irq_proxy.h" line="14" column="9" bodyfile="components/irq_proxy/irq_proxy.h" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="irq__proxy_8h_1a2368683d6890df019ebf8d4dde2b8a66" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void irq_proxy_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>irq_proxy_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>初始化IRQ代理 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/irq_proxy/irq_proxy.h" line="20" column="6" bodyfile="components/irq_proxy/irq_proxy.c" bodystart="100" bodyend="104" declfile="components/irq_proxy/irq_proxy.h" declline="20" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="irq__proxy_8h_1af786dc64f8783d91ed3e1887a7b2d181" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t irq_proxy_register_callback</definition>
+        <argsstring>(irq_proxy_channel_t channel, irq_proxy_callback_fn callback)</argsstring>
+        <name>irq_proxy_register_callback</name>
+        <param>
+          <type><ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260b" kindref="member">irq_proxy_channel_t</ref></type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type><ref refid="irq__proxy_8h_1a42d17399c89e30608052f93cdd995ace" kindref="member">irq_proxy_callback_fn</ref></type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+<para>注册回调函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>通道号 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>callback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回调函数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回0,失败返回负值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/irq_proxy/irq_proxy.h" line="21" column="9" bodyfile="components/irq_proxy/irq_proxy.c" bodystart="112" bodyend="121" declfile="components/irq_proxy/irq_proxy.h" declline="21" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="irq__proxy_8h_1a6ac92b3cb62e1706d66ae6bbfa3f461f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t irq_proxy_trigger</definition>
+        <argsstring>(irq_proxy_channel_t channel)</argsstring>
+        <name>irq_proxy_trigger</name>
+        <param>
+          <type><ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260b" kindref="member">irq_proxy_channel_t</ref></type>
+          <declname>channel</declname>
+        </param>
+        <briefdescription>
+<para>触发指定通道 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>channel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>通道号 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>成功返回0,失败返回负值 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/irq_proxy/irq_proxy.h" line="23" column="9" bodyfile="components/irq_proxy/irq_proxy.c" bodystart="128" bodyend="137" declfile="components/irq_proxy/irq_proxy.h" declline="23" declcolumn="9"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>IRQ_PROXY_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>IRQ_PROXY_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6" refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260b" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="7" refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba95099c455ad05e28d9ecc2d8177b9d5a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba95099c455ad05e28d9ecc2d8177b9d5a" kindref="member">IRQ_PROXY_CHAN_ROTATE_DMA</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="8" refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260baa6e2a6728258c1bc363d34a154619103" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260baa6e2a6728258c1bc363d34a154619103" kindref="member">IRQ_PROXY_CHAN_FUNC_REQUEST</ref>,<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>CP请求AP执行函数</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba61370b907df039925ded789233dc562f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba61370b907df039925ded789233dc562f" kindref="member">IRQ_PROXY_CHAN_FUNC_COMPLETE</ref>,<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>AP通知CP函数执行完成</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba8aa4cb3ea78b937ac10cc969a31cc81b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba8aa4cb3ea78b937ac10cc969a31cc81b" kindref="member">IRQ_PROXY_CHAN_LVGL_BLEND_DMA</ref>,<sp/><sp/></highlight><highlight class="comment">//<sp/>LVGL<sp/>blend<sp/>用到CPDMA</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba005bffa47eaba0a2b45a9db8ee7bb3bf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260ba005bffa47eaba0a2b45a9db8ee7bb3bf" kindref="member">IRQ_PROXY_CHAN_MAX</ref></highlight></codeline>
+<codeline lineno="12"><highlight class="normal">}<sp/><ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260b" kindref="member">irq_proxy_channel_t</ref>;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="irq__proxy_8h_1a42d17399c89e30608052f93cdd995ace" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>int32_t<sp/>(*<ref refid="irq__proxy_8h_1a42d17399c89e30608052f93cdd995ace" kindref="member">irq_proxy_callback_fn</ref>)(void);</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="structirq__proxy__device__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="17" refid="structirq__proxy__device__t_1a2a841540df9c92f0db9a2d3deba16402" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="irq__proxy_8h_1a42d17399c89e30608052f93cdd995ace" kindref="member">irq_proxy_callback_fn</ref><sp/><ref refid="structirq__proxy__device__t_1a2a841540df9c92f0db9a2d3deba16402" kindref="member">callback</ref>;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal">}<sp/><ref refid="structirq__proxy__device__t" kindref="compound">irq_proxy_device_t</ref>;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="irq__proxy_8h_1a2368683d6890df019ebf8d4dde2b8a66" kindref="member">irq_proxy_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal">int32_t<sp/><ref refid="irq__proxy_8h_1af786dc64f8783d91ed3e1887a7b2d181" kindref="member">irq_proxy_register_callback</ref>(<ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260b" kindref="member">irq_proxy_channel_t</ref><sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>,<sp/></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="irq__proxy_8h_1a42d17399c89e30608052f93cdd995ace" kindref="member">irq_proxy_callback_fn</ref><sp/><ref refid="touch__axs15231b_8c_1abda0f37dcac959823ce934ab3326e329" kindref="member">callback</ref>);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal">int32_t<sp/><ref refid="irq__proxy_8h_1a6ac92b3cb62e1706d66ae6bbfa3f461f" kindref="member">irq_proxy_trigger</ref>(<ref refid="irq__proxy_8h_1a5fd607f33735d67cea67af2ab3ff260b" kindref="member">irq_proxy_channel_t</ref><sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>IRQ_PROXY_H<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
+    </programlisting>
+    <location file="components/irq_proxy/irq_proxy.h"/>
+  </compounddef>
+</doxygen>

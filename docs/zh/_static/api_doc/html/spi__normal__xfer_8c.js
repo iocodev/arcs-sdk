@@ -1,0 +1,25 @@
+var spi__normal__xfer_8c =
+[
+    [ "SPI_CAMERA_BIT_ORDER", "spi__normal__xfer_8c.html#afcd0923740b495d9b58643359fcb79d8", null ],
+    [ "SPI_CAMERA_DATA_BITS", "spi__normal__xfer_8c.html#aac9dffe56e25ee4187f303c04d101050", null ],
+    [ "SPI_CAMERA_MODE", "spi__normal__xfer_8c.html#a95908fd31bb8e4b7283a245c5aa3ce6f", null ],
+    [ "SPI_CAMERA_ROLE", "spi__normal__xfer_8c.html#a1508cde344bdae7a5a4845033b1d0894", null ],
+    [ "SPI_CAMERA_RX_IO", "spi__normal__xfer_8c.html#a44cceb6011c5633fd052aabd9042b91d", null ],
+    [ "SPI_XFER_NOCS", "spi__normal__xfer_8c.html#aad0ae792a17c96b5e9cbe12423311ac8", null ],
+    [ "spi_norm_start", "spi__normal__xfer_8c.html#a601a0881a80b7e3881ef26d97377b16b", null ],
+    [ "spi_normal_deinit", "spi__normal__xfer_8c.html#a0015e16a180a93db4ecba95bba2fc5bd", null ],
+    [ "spi_normal_init", "spi__normal__xfer_8c.html#ab83f6b832b78ca0b43d73b19756cb73c", null ],
+    [ "spi_normal_resume", "spi__normal__xfer_8c.html#ad5bbd90a30289f2550bcc44e8c148bed", null ],
+    [ "spi_normal_stop", "spi__normal__xfer_8c.html#ae6258cd08a712e70080e583924571367", null ],
+    [ "spi_xfer_get", "spi__normal__xfer_8c.html#a27f21d1354cc6070fcca251b967dcdc6", null ],
+    [ "cs_gpio_dev", "spi__normal__xfer_8c.html#a42047cd0ba8580b8d37d3a7b7329b356", null ],
+    [ "cs_pin", "spi__normal__xfer_8c.html#aed65b23a4e5c39c4267c5730833e70db", null ],
+    [ "dma_channel", "spi__normal__xfer_8c.html#a3e153c6e06d383f97b48e2e1d1124b4c", null ],
+    [ "g_spi_mem", "spi__normal__xfer_8c.html#a6ef1899398bdf6ce1a481edca2a27f6b", null ],
+    [ "spi_data_queue", "spi__normal__xfer_8c.html#a846436bd802360aeefc2a76f283567f6", null ],
+    [ "spi_dev", "spi__normal__xfer_8c.html#a9c6730cd6a55b6ad0b5a0f6ea350e89e", null ],
+    [ "spi_normal_xfer", "spi__normal__xfer_8c.html#adb835ad630a4190912a0089fddaba729", null ],
+    [ "spi_normal_xfer_ops", "spi__normal__xfer_8c.html#ab9fa7022ede14458447939ae0ec80cba", null ],
+    [ "stop_flag", "spi__normal__xfer_8c.html#adf23c1a672123ef4109a9316517c869e", null ],
+    [ "stop_sem", "spi__normal__xfer_8c.html#a87a8dd9cfb713a26860c23d6bd7fcc86", null ]
+];

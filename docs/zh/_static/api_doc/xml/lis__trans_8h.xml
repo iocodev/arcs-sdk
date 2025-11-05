@@ -1,0 +1,343 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lis__trans_8h" kind="file" language="C++">
+    <compoundname>lis_trans.h</compoundname>
+    <includes refid="lis__algo_8h" local="yes">lis_algo.h</includes>
+    <includedby refid="algo__lsf__client_8c" local="yes">components/lis_algo/algo/algo_lsf_client.c</includedby>
+    <includedby refid="lis__trans_8c" local="yes">components/lis_algo/lis_trans.c</includedby>
+    <incdepgraph>
+      <node id="10">
+        <label>assert.h</label>
+      </node>
+      <node id="5">
+        <label>ic_message.h</label>
+        <link refid="ic__message_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/lis_trans.h</label>
+        <link refid="lis__trans_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>lis_algo.h</label>
+        <link refid="lis__algo_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>syslog.h</label>
+      </node>
+      <node id="8">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>log_print.h</label>
+      </node>
+      <node id="3">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="4">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>components/lis_algo/lis_trans.c</label>
+        <link refid="lis__trans_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/lis_trans.h</label>
+        <link refid="lis__trans_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/lis_algo/algo/algo_lsf_client.c</label>
+        <link refid="algo__lsf__client_8c"/>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333" prot="public" static="no" strong="no">
+        <type></type>
+        <name>lis_trans_type</name>
+        <enumvalue id="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333a94b52f10dd5a7062e51b411a95f94809" prot="public">
+          <name>LIS_TRANS_AUTO</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333a332946a3071c5d8e0af572f760fae2c3" prot="public">
+          <name>LIS_TRANS_CN2EN</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333a979c99d49a4e4b42bb1bf21054b2a557" prot="public">
+          <name>LIS_TRANS_EN2CN</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.h" line="15" column="1" bodyfile="components/lis_algo/lis_trans.h" bodystart="14" bodyend="19"/>
+      </memberdef>
+      <memberdef kind="enum" id="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7" prot="public" static="no" strong="no">
+        <type></type>
+        <name>lis_trans_status</name>
+        <enumvalue id="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7adf1a92c81dda5affdde8b27d29349b6b" prot="public">
+          <name>LIS_TRANS_STATE_ING</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a32fd7f6f038cf1551480dc4ab0dc9422" prot="public">
+          <name>LIS_TRANS_STATE_ERR</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a42ae58a4e8cc8750f89bbdac9410f800" prot="public">
+          <name>LIS_TRANS_STATE_RESULT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7ac7a3916bcc397f0d8ac21f53be5faa72" prot="public">
+          <name>LIS_TRANS_STATE_OVER</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a46aaf405f19d3b71de701f8e07601276" prot="public">
+          <name>LIS_TRANS_STATE_EARLY_OVER</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.h" line="22" column="1" bodyfile="components/lis_algo/lis_trans.h" bodystart="21" bodyend="28"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lis__trans_8h_1a817cc0346e34b67098199d6807559d9a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lis_trans_wait_result</definition>
+        <argsstring>(char *result, TickType_t xTicksToWait)</argsstring>
+        <name>lis_trans_wait_result</name>
+        <param>
+          <type>char *</type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>TickType_t</type>
+          <declname>xTicksToWait</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.h" line="11" column="5" declfile="components/lis_algo/lis_trans.h" declline="11" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8h_1a30473c250805bd45fa6bea0c224e1a88" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lis_trans_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_trans_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.h" line="31" column="6" bodyfile="components/lis_algo/lis_trans.c" bodystart="132" bodyend="156" declfile="components/lis_algo/lis_trans.h" declline="31" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8h_1a40c690d978f4878545652bbca0a43889" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lis_trans_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_trans_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.h" line="33" column="6" bodyfile="components/lis_algo/lis_trans.c" bodystart="158" bodyend="168" declfile="components/lis_algo/lis_trans.h" declline="33" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8h_1a86f2b431e603e6907729da1037732d97" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_trans_start</definition>
+        <argsstring>(char *txt, uint32_t txt_size, lis_trans_type type)</argsstring>
+        <name>lis_trans_start</name>
+        <param>
+          <type>char *</type>
+          <declname>txt</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>txt_size</declname>
+        </param>
+        <param>
+          <type><ref refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333" kindref="member">lis_trans_type</ref></type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.h" line="35" column="11" bodyfile="components/lis_algo/lis_trans.c" bodystart="29" bodyend="65" declfile="components/lis_algo/lis_trans.h" declline="35" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8h_1a281917dc5f0774e566b64177f4a459ab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7" kindref="member">lis_trans_status</ref></type>
+        <definition>lis_trans_status lis_trans_get_status</definition>
+        <argsstring>()</argsstring>
+        <name>lis_trans_get_status</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.h" line="38" column="18" bodyfile="components/lis_algo/lis_trans.c" bodystart="88" bodyend="109" declfile="components/lis_algo/lis_trans.h" declline="38" declcolumn="18"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8h_1ab999dd40b2d370b24d9a0412f5bfd8f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>char *</type>
+        <definition>char* lis_trans_get_result</definition>
+        <argsstring>()</argsstring>
+        <name>lis_trans_get_result</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.h" line="41" column="6" bodyfile="components/lis_algo/lis_trans.c" bodystart="111" bodyend="130" declfile="components/lis_algo/lis_trans.h" declline="41" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8h_1a4b7c576f077d47b7edc6068942f47b40" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_trans_stop</definition>
+        <argsstring>()</argsstring>
+        <name>lis_trans_stop</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.h" line="44" column="11" bodyfile="components/lis_algo/lis_trans.c" bodystart="67" bodyend="86" declfile="components/lis_algo/lis_trans.h" declline="44" declcolumn="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LIS_TRANS_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LIS_TRANS_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;C&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//<sp/>__cplusplus</highlight><highlight class="comment">/*需要被.c文件使用的函数声明*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lis__algo_8h" kindref="compound">lis_algo.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="comment">//<sp/>ret:小于0，超时，大于0，代表结果的长度</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lis__trans_8h_1a817cc0346e34b67098199d6807559d9a" kindref="member">lis_trans_wait_result</ref>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref>,<sp/>TickType_t<sp/>xTicksToWait);</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="comment">/*******************************************/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="16" refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333a94b52f10dd5a7062e51b411a95f94809" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333a94b52f10dd5a7062e51b411a95f94809" kindref="member">LIS_TRANS_AUTO</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="17" refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333a332946a3071c5d8e0af572f760fae2c3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333a332946a3071c5d8e0af572f760fae2c3" kindref="member">LIS_TRANS_CN2EN</ref>,</highlight></codeline>
+<codeline lineno="18" refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333a979c99d49a4e4b42bb1bf21054b2a557" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333a979c99d49a4e4b42bb1bf21054b2a557" kindref="member">LIS_TRANS_EN2CN</ref></highlight></codeline>
+<codeline lineno="19"><highlight class="normal">}<sp/><ref refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333" kindref="member">lis_trans_type</ref>;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21" refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="23" refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7adf1a92c81dda5affdde8b27d29349b6b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7adf1a92c81dda5affdde8b27d29349b6b" kindref="member">LIS_TRANS_STATE_ING</ref><sp/>=<sp/>0,<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//进行中</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a32fd7f6f038cf1551480dc4ab0dc9422" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a32fd7f6f038cf1551480dc4ab0dc9422" kindref="member">LIS_TRANS_STATE_ERR</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//内存出错</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25" refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a42ae58a4e8cc8750f89bbdac9410f800" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a42ae58a4e8cc8750f89bbdac9410f800" kindref="member">LIS_TRANS_STATE_RESULT</ref>,<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//有翻译结果，可能有多次结果，如按句输出译文等</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7ac7a3916bcc397f0d8ac21f53be5faa72" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7ac7a3916bcc397f0d8ac21f53be5faa72" kindref="member">LIS_TRANS_STATE_OVER</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//正常结束</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a46aaf405f19d3b71de701f8e07601276" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a46aaf405f19d3b71de701f8e07601276" kindref="member">LIS_TRANS_STATE_EARLY_OVER</ref>,<sp/></highlight><highlight class="comment">//提前结束，如调用了lis_trans_stop</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal">}<sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7" kindref="member">lis_trans_status</ref>;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lis__trans_8h_1a30473c250805bd45fa6bea0c224e1a88" kindref="member">lis_trans_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lis__trans_8h_1a40c690d978f4878545652bbca0a43889" kindref="member">lis_trans_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="comment">//启动翻译,支持的文本长度至少512字节</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__trans_8h_1a86f2b431e603e6907729da1037732d97" kindref="member">lis_trans_start</ref>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*txt,<sp/>uint32_t<sp/>txt_size,<sp/><ref refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333" kindref="member">lis_trans_type</ref><sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>);</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="comment">//查询翻译状态，在lis_trans_start后会轮询调用该函数获取状态</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7" kindref="member">lis_trans_status</ref><sp/><ref refid="lis__trans_8h_1a281917dc5f0774e566b64177f4a459ab" kindref="member">lis_trans_get_status</ref>();</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="comment">//当lis_trans_get_status获取到TRANS_STATE_RESULT后调用该接口获取译文</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="lis__trans_8h_1ab999dd40b2d370b24d9a0412f5bfd8f5" kindref="member">lis_trans_get_result</ref>();</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="comment">//强制结束，阻塞式</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__trans_8h_1a4b7c576f077d47b7edc6068942f47b40" kindref="member">lis_trans_stop</ref>();</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//<sp/>__LIS_TRANS_H__</highlight></codeline>
+    </programlisting>
+    <location file="components/lis_algo/lis_trans.h"/>
+  </compounddef>
+</doxygen>

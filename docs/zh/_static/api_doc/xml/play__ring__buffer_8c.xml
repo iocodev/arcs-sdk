@@ -1,0 +1,467 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="play__ring__buffer_8c" kind="file" language="C++">
+    <compoundname>play_ring_buffer.c</compoundname>
+    <includes refid="play__ring__buffer_8h" local="yes">play_ring_buffer.h</includes>
+    <includes local="yes">log_print.h</includes>
+    <incdepgraph>
+      <node id="6">
+        <label>stdint.h</label>
+      </node>
+      <node id="4">
+        <label>stdlib.h</label>
+      </node>
+      <node id="8">
+        <label>event_groups.h</label>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/algo/xttsservice/play_ring_buffer.c</label>
+        <link refid="play__ring__buffer_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>play_ring_buffer.h</label>
+        <link refid="play__ring__buffer_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>string.h</label>
+      </node>
+      <node id="9">
+        <label>log_print.h</label>
+      </node>
+      <node id="5">
+        <label>stdio.h</label>
+      </node>
+      <node id="7">
+        <label>FreeRTOS.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="play__ring__buffer_8c_1adbd4865a59586c657e45a7bc9c5286c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct <ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref> *</type>
+        <definition>struct play_ring_buffer* play_ring_buffer_init</definition>
+        <argsstring>(struct play_ring_buffer *ring_buf, uint8_t *buffer, unsigned int size)</argsstring>
+        <name>play_ring_buffer_init</name>
+        <param>
+          <type>struct <ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/play_ring_buffer.c" line="5" column="23" bodyfile="components/lis_algo/algo/xttsservice/play_ring_buffer.c" bodystart="5" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="function" id="play__ring__buffer_8c_1aac85c0767e8ddf3ee92f0d86f7f2f080" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void play_ring_buffer_reset</definition>
+        <argsstring>(struct play_ring_buffer *ring_buf)</argsstring>
+        <name>play_ring_buffer_reset</name>
+        <param>
+          <type>struct <ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/play_ring_buffer.c" line="41" column="6" bodyfile="components/lis_algo/algo/xttsservice/play_ring_buffer.c" bodystart="41" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="play__ring__buffer_8c_1a42955bdfadbb43ef9080cb675db5e032" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void play_ring_buffer_free</definition>
+        <argsstring>(struct play_ring_buffer *ring_buf)</argsstring>
+        <name>play_ring_buffer_free</name>
+        <param>
+          <type>struct <ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/play_ring_buffer.c" line="59" column="6" bodyfile="components/lis_algo/algo/xttsservice/play_ring_buffer.c" bodystart="59" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="play__ring__buffer_8c_1a41f57e901765b97b534bccee1b697105" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int play_ring_buffer_put</definition>
+        <argsstring>(struct play_ring_buffer *ring_buf, uint8_t *buffer, unsigned int size)</argsstring>
+        <name>play_ring_buffer_put</name>
+        <param>
+          <type>struct <ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/play_ring_buffer.c" line="95" column="14" bodyfile="components/lis_algo/algo/xttsservice/play_ring_buffer.c" bodystart="95" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="play__ring__buffer_8c_1ade29a420655f8d1310ee776144219269" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int play_ring_buffer_len</definition>
+        <argsstring>(const struct play_ring_buffer *ring_buf)</argsstring>
+        <name>play_ring_buffer_len</name>
+        <param>
+          <type>const struct <ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/play_ring_buffer.c" line="111" column="14" bodyfile="components/lis_algo/algo/xttsservice/play_ring_buffer.c" bodystart="111" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="play__ring__buffer_8c_1a185fbb28c2bde792fef5a1d43c63cb42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int play_ring_buffer_avail</definition>
+        <argsstring>(const struct play_ring_buffer *ring_buf)</argsstring>
+        <name>play_ring_buffer_avail</name>
+        <param>
+          <type>const struct <ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/play_ring_buffer.c" line="118" column="14" bodyfile="components/lis_algo/algo/xttsservice/play_ring_buffer.c" bodystart="118" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="play__ring__buffer_8c_1a9b14801ac1b18f7fc601b3183985491b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int play_ring_buffer_get</definition>
+        <argsstring>(struct play_ring_buffer *ring_buf, unsigned char *buffer, unsigned int size)</argsstring>
+        <name>play_ring_buffer_get</name>
+        <param>
+          <type>struct <ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <param>
+          <type>unsigned char *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/play_ring_buffer.c" line="125" column="14" bodyfile="components/lis_algo/algo/xttsservice/play_ring_buffer.c" bodystart="125" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="play__ring__buffer_8c_1a5355b3b1a878c508bd479808360f5e91" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int play_ring_buffer_put_block</definition>
+        <argsstring>(struct play_ring_buffer *ring_buf, uint8_t *buffer, unsigned int size, int wait_ms)</argsstring>
+        <name>play_ring_buffer_put_block</name>
+        <param>
+          <type>struct <ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>wait_ms</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/play_ring_buffer.c" line="136" column="14" bodyfile="components/lis_algo/algo/xttsservice/play_ring_buffer.c" bodystart="136" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="function" id="play__ring__buffer_8c_1a1afb84b89670e546c8cd1181112f16b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int play_ring_buffer_get_block</definition>
+        <argsstring>(struct play_ring_buffer *ring_buf, uint8_t *buffer, unsigned int size, int wait_ms)</argsstring>
+        <name>play_ring_buffer_get_block</name>
+        <param>
+          <type>struct <ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>wait_ms</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/play_ring_buffer.c" line="170" column="14" bodyfile="components/lis_algo/algo/xttsservice/play_ring_buffer.c" bodystart="170" bodyend="202"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="play__ring__buffer_8h" kindref="compound">play_ring_buffer.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;log_print.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="comment">//初始化缓冲区</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="play__ring__buffer_8c_1adbd4865a59586c657e45a7bc9c5286c9" kindref="member">play_ring_buffer_init</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/>uint8_t<sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="6"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//struct<sp/>play_ring_buffer<sp/>*ring_buf<sp/>=<sp/>NULL;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="structbuffer" kindref="compound">buffer</ref>)</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;buffer<sp/>null&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="play__ring__buffer_8h_1af483c0422874781bf45af08c9703cc0c" kindref="member">is_power_of_2</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>))</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;size<sp/>must<sp/>be<sp/>power<sp/>of<sp/>2.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="structring__buf" kindref="compound">ring_buf</ref>)</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>=<sp/>(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*)malloc(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref>));</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(!<ref refid="structring__buf" kindref="compound">ring_buf</ref>)</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;Failed<sp/>to<sp/>alloct<sp/>memory&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>memset(<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref>));</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1abbeb80082f10edfc492e485e0b42935d" kindref="member">buffer</ref><sp/>=<sp/><ref refid="playmp3_8c_1a56ed84df35de10bdb65e72b184309497" kindref="member">buffer</ref>;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1ac91888f5755afb00e99a9a1076e9d380" kindref="member">size</ref><sp/>=<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;in<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;out<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>RING_BUFFER_BLOCK_ENABLE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;ringbuff_sta<sp/>=<sp/>xEventGroupCreate();</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="comment">//重置缓冲区</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="play__ring__buffer_8c_1aac85c0767e8ddf3ee92f0d86f7f2f080" kindref="member">play_ring_buffer_reset</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>)</highlight></codeline>
+<codeline lineno="42"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>)</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1abbeb80082f10edfc492e485e0b42935d" kindref="member">buffer</ref>)</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//memset(ring_buf-&gt;buffer,<sp/>0,<sp/>ring_buf-&gt;size);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;in<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;out<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>RING_BUFFER_BLOCK_ENABLE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vEventGroupDelete(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;ringbuff_sta);</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;ringbuff_sta<sp/>=<sp/>xEventGroupCreate();</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="56"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="comment">//释放缓冲区</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="play__ring__buffer_8c_1a42955bdfadbb43ef9080cb675db5e032" kindref="member">play_ring_buffer_free</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>)</highlight></codeline>
+<codeline lineno="60"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>)</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1abbeb80082f10edfc492e485e0b42935d" kindref="member">buffer</ref>)</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>free(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1abbeb80082f10edfc492e485e0b42935d" kindref="member">buffer</ref>);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>free(<ref refid="structring__buf" kindref="compound">ring_buf</ref>);</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="70"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="comment">//缓冲区的长度</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>__play_ring_buffer_len(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>)</highlight></codeline>
+<codeline lineno="74"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;in<sp/>-<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;out);</highlight></codeline>
+<codeline lineno="76"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="comment">//从缓冲区中取数据</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>__play_ring_buffer_get(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="80"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>||<sp/>!<ref refid="structbuffer" kindref="compound">buffer</ref>)</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>len<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/><ref refid="play__ring__buffer_8h_1ac6afabdc09a49a433ee19d8a9486056d" kindref="member">min</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;in<sp/>-<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;out);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>first<sp/>get<sp/>the<sp/>data<sp/>from<sp/>fifo-&gt;out<sp/>until<sp/>the<sp/>end<sp/>of<sp/>the<sp/>buffer<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>len<sp/>=<sp/><ref refid="play__ring__buffer_8h_1ac6afabdc09a49a433ee19d8a9486056d" kindref="member">min</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1ac91888f5755afb00e99a9a1076e9d380" kindref="member">size</ref><sp/>-<sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;out<sp/>&amp;<sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1ac91888f5755afb00e99a9a1076e9d380" kindref="member">size</ref><sp/>-<sp/>1)));</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>memcpy(<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1abbeb80082f10edfc492e485e0b42935d" kindref="member">buffer</ref><sp/>+<sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;out<sp/>&amp;<sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1ac91888f5755afb00e99a9a1076e9d380" kindref="member">size</ref><sp/>-<sp/>1)),<sp/>len);</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>then<sp/>get<sp/>the<sp/>rest<sp/>(if<sp/>any)<sp/>from<sp/>the<sp/>beginning<sp/>of<sp/>the<sp/>buffer<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/>memcpy(<ref refid="structbuffer" kindref="compound">buffer</ref><sp/>+<sp/>len,<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1abbeb80082f10edfc492e485e0b42935d" kindref="member">buffer</ref>,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>-<sp/>len);</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;out<sp/>+=<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight><highlight class="comment">//向缓冲区中存放数据</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="play__ring__buffer_8c_1a41f57e901765b97b534bccee1b697105" kindref="member">play_ring_buffer_put</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/>uint8_t<sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="96"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>||<sp/>!<ref refid="structbuffer" kindref="compound">buffer</ref>)</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>len<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/><ref refid="play__ring__buffer_8h_1ac6afabdc09a49a433ee19d8a9486056d" kindref="member">min</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1ac91888f5755afb00e99a9a1076e9d380" kindref="member">size</ref><sp/>-<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;in<sp/>+<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;out);</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>first<sp/>put<sp/>the<sp/>data<sp/>starting<sp/>from<sp/>fifo-&gt;in<sp/>to<sp/>buffer<sp/>end<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>len<sp/>=<sp/><ref refid="play__ring__buffer_8h_1ac6afabdc09a49a433ee19d8a9486056d" kindref="member">min</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1ac91888f5755afb00e99a9a1076e9d380" kindref="member">size</ref><sp/>-<sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;in<sp/>&amp;<sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1ac91888f5755afb00e99a9a1076e9d380" kindref="member">size</ref><sp/>-<sp/>1)));</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>memcpy(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1abbeb80082f10edfc492e485e0b42935d" kindref="member">buffer</ref><sp/>+<sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;in<sp/>&amp;<sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1ac91888f5755afb00e99a9a1076e9d380" kindref="member">size</ref><sp/>-<sp/>1)),<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>len);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>then<sp/>put<sp/>the<sp/>rest<sp/>(if<sp/>any)<sp/>at<sp/>the<sp/>beginning<sp/>of<sp/>the<sp/>buffer<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>memcpy(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1abbeb80082f10edfc492e485e0b42935d" kindref="member">buffer</ref>,<sp/><ref refid="structbuffer" kindref="compound">buffer</ref><sp/>+<sp/>len,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>-<sp/>len);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;in<sp/>+=<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="play__ring__buffer_8c_1ade29a420655f8d1310ee776144219269" kindref="member">play_ring_buffer_len</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>)</highlight></codeline>
+<codeline lineno="112"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>len<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/>len<sp/>=<sp/>__play_ring_buffer_len(<ref refid="structring__buf" kindref="compound">ring_buf</ref>);</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>len;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="play__ring__buffer_8c_1a185fbb28c2bde792fef5a1d43c63cb42" kindref="member">play_ring_buffer_avail</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>)</highlight></codeline>
+<codeline lineno="119"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>availabe<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>availabe<sp/>=<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;<ref refid="structring__buf_1ac91888f5755afb00e99a9a1076e9d380" kindref="member">size</ref><sp/>-<sp/><ref refid="play__ring__buffer_8c_1ade29a420655f8d1310ee776144219269" kindref="member">play_ring_buffer_len</ref>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>);</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>availabe;</highlight></codeline>
+<codeline lineno="123"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="play__ring__buffer_8c_1a9b14801ac1b18f7fc601b3183985491b" kindref="member">play_ring_buffer_get</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="126"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>__play_ring_buffer_get(<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>buffer中没有数据</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;in<sp/>==<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;out)</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;in<sp/>=<sp/><ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;out<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="133"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal"></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="play__ring__buffer_8c_1a5355b3b1a878c508bd479808360f5e91" kindref="member">play_ring_buffer_put_block</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/>uint8_t<sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>wait_ms)</highlight></codeline>
+<codeline lineno="137"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>||<sp/>!<ref refid="structbuffer" kindref="compound">buffer</ref>)</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>write_len<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal">(write_len<sp/>&lt;<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="play__ring__buffer_8c_1a41f57e901765b97b534bccee1b697105" kindref="member">play_ring_buffer_put</ref>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>+write_len,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>-write_len);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(ret<sp/>&gt;<sp/>0)</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>RING_BUFFER_BLOCK_ENABLE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xEventGroupSetBits(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;ringbuff_sta,<ref refid="play__ring__buffer_8h_1ae4eefdfada70d5929d2152a60f691683" kindref="member">RINGBUFF_CAN_GET</ref>);</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>write_len<sp/>+=<sp/>ret;</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(write_len<sp/>&lt;<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>RING_BUFFER_BLOCK_ENABLE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>to<sp/>do：理论上应该等待portMAX_DELAY，但是为了阻塞在这里而不自知，暂定等待200ms.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EventBits_t<sp/>uxBits<sp/>=<sp/>xEventGroupWaitBits(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;ringbuff_sta,<sp/><ref refid="play__ring__buffer_8h_1ab2406c18476cadef72b14201c77a0094" kindref="member">RINGBUFF_CAN_PUT</ref>,<sp/>pdTRUE,<sp/>pdFALSE,<sp/>pdMS_TO_TICKS(wait_ms));</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<sp/>(<sp/>wait_ms<sp/>&gt;<sp/>0)<sp/>&amp;&amp;<sp/>((uxBits<sp/>&amp;<sp/><ref refid="play__ring__buffer_8h_1ab2406c18476cadef72b14201c77a0094" kindref="member">RINGBUFF_CAN_PUT</ref>)<sp/>==<sp/>0))</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGW(</highlight><highlight class="stringliteral">&quot;%s:<sp/>wait<sp/>for<sp/>RINGBUFF_CAN_PUT<sp/>bit<sp/>time<sp/>out!&quot;</highlight><highlight class="normal">,<sp/>__FUNCTION__);</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>write_len;</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="play__ring__buffer_8c_1a1afb84b89670e546c8cd1181112f16b7" kindref="member">play_ring_buffer_get_block</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structplay__ring__buffer" kindref="compound">play_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/>uint8_t<sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>wait_ms)</highlight></codeline>
+<codeline lineno="171"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="structring__buf" kindref="compound">ring_buf</ref><sp/>||<sp/>!<ref refid="structbuffer" kindref="compound">buffer</ref>)</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>read_len<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal">(read_len<sp/>&lt;<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="play__ring__buffer_8c_1a9b14801ac1b18f7fc601b3183985491b" kindref="member">play_ring_buffer_get</ref>(<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>+read_len,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>-read_len);</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(ret<sp/>&gt;<sp/>0)</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>RING_BUFFER_BLOCK_ENABLE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xEventGroupSetBits(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;ringbuff_sta,<ref refid="play__ring__buffer_8h_1ab2406c18476cadef72b14201c77a0094" kindref="member">RINGBUFF_CAN_PUT</ref>);</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>read_len<sp/>+=<sp/>ret;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(read_len<sp/>&lt;<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>RING_BUFFER_BLOCK_ENABLE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EventBits_t<sp/>uxBits<sp/>=<sp/>xEventGroupWaitBits(<ref refid="structring__buf" kindref="compound">ring_buf</ref>-&gt;ringbuff_sta,<sp/><ref refid="play__ring__buffer_8h_1ae4eefdfada70d5929d2152a60f691683" kindref="member">RINGBUFF_CAN_GET</ref>,<sp/>pdTRUE,<sp/>pdFALSE,<sp/>pdMS_TO_TICKS(wait_ms));</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<sp/>(<sp/>wait_ms<sp/>&gt;<sp/>0)<sp/>&amp;&amp;<sp/>(<sp/>(uxBits<sp/>&amp;<sp/><ref refid="play__ring__buffer_8h_1ae4eefdfada70d5929d2152a60f691683" kindref="member">RINGBUFF_CAN_GET</ref>)<sp/>==<sp/>0)<sp/>)</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGW(</highlight><highlight class="stringliteral">&quot;%s:<sp/>wait<sp/>for<sp/>RINGBUFF_CAN_GET<sp/>bit<sp/>time<sp/>out!&quot;</highlight><highlight class="normal">,<sp/>__FUNCTION__);</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>read_len;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"></highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="202"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/lis_algo/algo/xttsservice/play_ring_buffer.c"/>
+  </compounddef>
+</doxygen>

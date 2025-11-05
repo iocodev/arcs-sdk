@@ -1,0 +1,715 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__display_8c" kind="file" language="C++">
+    <compoundname>lisa_display.c</compoundname>
+    <includes refid="lisa__display_8h" local="yes">lisa_display.h</includes>
+    <incdepgraph>
+      <node id="4">
+        <label>stdint.h</label>
+      </node>
+      <node id="5">
+        <label>stdlib.h</label>
+      </node>
+      <node id="3">
+        <label>stddef.h</label>
+      </node>
+      <node id="1">
+        <label>components/display/lisa_display.c</label>
+        <link refid="lisa__display_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>lisa_display.h</label>
+        <link refid="lisa__display_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" prot="public" static="no" mutable="no">
+        <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+        <definition>const struct display_device* dev</definition>
+        <argsstring></argsstring>
+        <name>dev</name>
+        <initializer>= <ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.c" line="35" column="27" bodyfile="components/display/lisa_display.c" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__display_8c_1a76b8ebfb2f193bd629083bd91eb2b61c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+        <definition>const struct display_device* lisa_display_get</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_display_get</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Get display device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>Pointer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>to device structure on success else NULL </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.c" line="37" column="27" bodyfile="components/display/lisa_display.c" bodystart="37" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8c_1a2aebc5ca2fdf43a26cddcdee12e8918f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* lisa_display_create</definition>
+        <argsstring>(display_hw_config_t *config)</argsstring>
+        <name>lisa_display_create</name>
+        <param>
+          <type><ref refid="structdisplay__hw__config__t" kindref="compound">display_hw_config_t</ref> *</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+<para>get display device </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>Pointer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>to device structure on success else NULL </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.c" line="42" column="6" bodyfile="components/display/lisa_display.c" bodystart="42" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8c_1a87d21f81fb359e4c37db33fdf1ca3332" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_blanking_on</definition>
+        <argsstring>(const struct display_device *dev)</argsstring>
+        <name>lisa_display_blanking_on</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <briefdescription>
+<para>Turn display blanking on. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This function blanks the complete display. The content of the frame buffer will be retained while blanking is enabled and the frame buffer will be accessible for read and write operations.</para>
+<para>In case backlight control is supported by the driver the backlight is turned off. The backlight configuration is retained and accessible for configuration.</para>
+<para>In case the driver supports display blanking the initial state of the driver would be the same as if this function was called.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.c" line="128" column="5" bodyfile="components/display/lisa_display.c" bodystart="128" bodyend="139"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8c_1a15ead4086b1651fddf9dc2388b1be86a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_blanking_off</definition>
+        <argsstring>(const struct display_device *dev)</argsstring>
+        <name>lisa_display_blanking_off</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <briefdescription>
+<para>Turn display blanking off. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Restore the frame buffer content to the display. In case backlight control is supported by the driver the backlight configuration is restored.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.c" line="141" column="5" bodyfile="components/display/lisa_display.c" bodystart="141" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8c_1ac32b93990b65c6a2928737db79cfa969" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_display_get_capabilities</definition>
+        <argsstring>(const struct display_device *dev, struct display_capabilities *capabilities)</argsstring>
+        <name>lisa_display_get_capabilities</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structdisplay__capabilities" kindref="compound">display_capabilities</ref> *</type>
+          <declname>capabilities</declname>
+        </param>
+        <briefdescription>
+<para>Get display capabilities. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>capabilities</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to capabilities structure to populate </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.c" line="154" column="6" bodyfile="components/display/lisa_display.c" bodystart="154" bodyend="163"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8c_1a6ce4de0a4769e876b79e33cb7376a775" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_set_brightness</definition>
+        <argsstring>(const struct display_device *dev, const uint8_t brightness)</argsstring>
+        <name>lisa_display_set_brightness</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>const uint8_t</type>
+          <declname>brightness</declname>
+        </param>
+        <briefdescription>
+<para>Set the brightness of the display. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the brightness of the display in steps of 1/100, where 100 is full brightness and 0 is minimal.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>brightness</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Brightness in steps of 1/100</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.c" line="165" column="5" bodyfile="components/display/lisa_display.c" bodystart="165" bodyend="176"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8c_1a8341ef0fbed69296cc6a6449e2f804d1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_write</definition>
+        <argsstring>(const struct display_device *dev, const uint16_t x, const uint16_t y, const struct display_buffer_descriptor *desc, const void *buf)</argsstring>
+        <name>lisa_display_write</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>const uint16_t</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>const uint16_t</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structdisplay__buffer__descriptor" kindref="compound">display_buffer_descriptor</ref> *</type>
+          <declname>desc</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>buf</declname>
+        </param>
+        <briefdescription>
+<para>Write data to display. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>x Coordinate of the upper left corner where to write the buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>y Coordinate of the upper left corner where to write the buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>desc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to a structure describing the buffer layout </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to buffer array</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.c" line="178" column="5" bodyfile="components/display/lisa_display.c" bodystart="178" bodyend="190"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8c_1a770fe3ded133dfd8ea7d9a8ed666ddd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_set_orientation</definition>
+        <argsstring>(const struct display_device *dev, const enum display_orientation orientation)</argsstring>
+        <name>lisa_display_set_orientation</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>const enum <ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855" kindref="member">display_orientation</ref></type>
+          <declname>orientation</declname>
+        </param>
+        <briefdescription>
+<para>Set display orientation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>orientation</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Display orientation </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.c" line="192" column="5" bodyfile="components/display/lisa_display.c" bodystart="192" bodyend="203"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8c_1a88baf1cfe1bb64b7d8c44d89132df882" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_sleep</definition>
+        <argsstring>(const struct display_device *dev, const uint8_t onoff)</argsstring>
+        <name>lisa_display_sleep</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>const uint8_t</type>
+          <declname>onoff</declname>
+        </param>
+        <briefdescription>
+<para>Set display sleep. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>onoff</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>1: go to seleep,0:out from sleep </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.c" line="205" column="5" bodyfile="components/display/lisa_display.c" bodystart="205" bodyend="216"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8c_1a084a7c838c3cc0cdd892f94f22e285c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_color_invert</definition>
+        <argsstring>(const struct display_device *dev, const uint8_t onoff)</argsstring>
+        <name>lisa_display_color_invert</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>const uint8_t</type>
+          <declname>onoff</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.c" line="218" column="5" bodyfile="components/display/lisa_display.c" bodystart="218" bodyend="229"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__display_8h" kindref="compound">lisa_display.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_AXS15231B</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__axs15231b_8h" kindref="compound">display_axs15231b.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_ST77926</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__st77926_8h" kindref="compound">display_st77926.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_ST7789P3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__st7789p3_8h" kindref="compound">display_st7789p3.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_ST7789V</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__st7789v_8h" kindref="compound">display_st7789v.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_GC9309NA</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__gc9309na_8h" kindref="compound">display_gc9309na.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_NV3030B</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__nv3030b_8h" kindref="compound">display_nv3030b.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_GC9A01</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__gc9a01_8h" kindref="compound">display_gc9a01.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_UC8253C</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__uc8253c_8h" kindref="compound">display_uc8253c.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_SSD1683</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__ssd1683_8h" kindref="compound">display_ssd1683.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a76b8ebfb2f193bd629083bd91eb2b61c" kindref="member">lisa_display_get</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="38"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="lisa__display_8c_1a2aebc5ca2fdf43a26cddcdee12e8918f" kindref="member">lisa_display_create</ref>(<ref refid="structdisplay__hw__config__t" kindref="compound">display_hw_config_t</ref><sp/>*config)</highlight></codeline>
+<codeline lineno="43"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_AXS15231B</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>=<sp/>&amp;<ref refid="display__axs15231b_8c_1a2175ed5f32ba932eaf68588b56922d75" kindref="member">display_axs15231b</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>(config))<sp/>{</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_ST77926</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>=<sp/>&amp;<ref refid="display__st77926_8c_1ac5f570135e31d7366ec4702a857b1884" kindref="member">display_st77926</ref>;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>(config))<sp/>{</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_ST7789P3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>=<sp/>&amp;<ref refid="display__st7789p3_8c_1af0ecbe7fc45d265fbd25869afefbc6f7" kindref="member">display_st7789p3</ref>;</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>(config))<sp/>{</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_ST7789V</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>=<sp/>&amp;<ref refid="display__st7789v_8c_1ae5aaf249135ce4b2d5024651275dab53" kindref="member">display_st7789v</ref>;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>(config))<sp/>{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_GC9309NA</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>=<sp/>&amp;<ref refid="display__gc9309na_8c_1afeb79655a1612c7c0f8eb9fcd8b74d5a" kindref="member">display_gc9309na</ref>;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>(config))<sp/>{</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_NV3030B</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>=<sp/>&amp;<ref refid="display__nv3030b_8c_1a2b26fce355fa16d8d30c5ba20bfb0e6b" kindref="member">display_nv3030b</ref>;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>(config))<sp/>{</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_GC9A01</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>=<sp/>&amp;<ref refid="display__gc9a01_8c_1a9f362d0d449876e3835d9fa9290ea674" kindref="member">display_gc9a01</ref>;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>(config))<sp/>{</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_UC8253C</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>=<sp/>&amp;<ref refid="display__uc8253c_8c_1af53168ae9c1f6217fa044b5c28aa12a6" kindref="member">display_uc8253c</ref>;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>(config))<sp/>{</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_DISPLAY_SSD1683</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>=<sp/>&amp;<ref refid="display__ssd1683_8c_1abc8b6253b4b2342b04ecfd2ff435470c" kindref="member">display_ssd1683</ref>;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>(config))<sp/>{</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>;</highlight></codeline>
+<codeline lineno="126"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a87d21f81fb359e4c37db33fdf1ca3332" kindref="member">lisa_display_blanking_on</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>)</highlight></codeline>
+<codeline lineno="129"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a69438a86dbc4f65b0ac46b3a36161c79" kindref="member">display_blanking_on</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a69438a86dbc4f65b0ac46b3a36161c79" kindref="member">display_blanking_on</ref>();</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a15ead4086b1651fddf9dc2388b1be86a" kindref="member">lisa_display_blanking_off</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>)</highlight></codeline>
+<codeline lineno="142"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1abd19d6d4148fc91643efb8bea0fe7c2d" kindref="member">display_blanking_off</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1abd19d6d4148fc91643efb8bea0fe7c2d" kindref="member">display_blanking_off</ref>();</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1ac32b93990b65c6a2928737db79cfa969" kindref="member">lisa_display_get_capabilities</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__capabilities" kindref="compound">display_capabilities</ref><sp/>*capabilities)</highlight></codeline>
+<codeline lineno="155"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a66b3f877980a3027accdb4da911173f0" kindref="member">display_get_capabilities</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a66b3f877980a3027accdb4da911173f0" kindref="member">display_get_capabilities</ref>(capabilities);</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="163"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a6ce4de0a4769e876b79e33cb7376a775" kindref="member">lisa_display_set_brightness</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>brightness)</highlight></codeline>
+<codeline lineno="166"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a217424d9109c331fc5d6e78116b6dc83" kindref="member">display_set_brightness</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a217424d9109c331fc5d6e78116b6dc83" kindref="member">display_set_brightness</ref>(brightness);</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="176"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a8341ef0fbed69296cc6a6449e2f804d1" kindref="member">lisa_display_write</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>x,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>y,</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__buffer__descriptor" kindref="compound">display_buffer_descriptor</ref><sp/>*desc,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>)</highlight></codeline>
+<codeline lineno="180"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a0da190d5b6f4781892d283a69ee64578" kindref="member">display_write</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a0da190d5b6f4781892d283a69ee64578" kindref="member">display_write</ref>(x,<sp/>y,<sp/>desc,<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>);</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="190"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"></highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a770fe3ded133dfd8ea7d9a8ed666ddd0" kindref="member">lisa_display_set_orientation</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855" kindref="member">display_orientation</ref><sp/>orientation)</highlight></codeline>
+<codeline lineno="193"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"></highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a008492dad3ec15238a886ac59376d84b" kindref="member">display_set_orientation</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a008492dad3ec15238a886ac59376d84b" kindref="member">display_set_orientation</ref>(orientation);</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="201"><highlight class="normal"></highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="203"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a88baf1cfe1bb64b7d8c44d89132df882" kindref="member">lisa_display_sleep</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>onoff)</highlight></codeline>
+<codeline lineno="206"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1abcf62b3d63fef943ecc8a9b31a8abee2" kindref="member">display_sleep</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1abcf62b3d63fef943ecc8a9b31a8abee2" kindref="member">display_sleep</ref>(onoff);</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="214"><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="216"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"></highlight></codeline>
+<codeline lineno="218"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a084a7c838c3cc0cdd892f94f22e285c9" kindref="member">lisa_display_color_invert</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>onoff)</highlight></codeline>
+<codeline lineno="219"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"></highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a28b0e7b381756809c8b1bb35ac51edc8" kindref="member">display_color_invert</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>-&gt;<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>-&gt;<ref refid="structdisplay__driver__api_1a28b0e7b381756809c8b1bb35ac51edc8" kindref="member">display_color_invert</ref>(onoff);</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="227"><highlight class="normal"></highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="229"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/display/lisa_display.c"/>
+  </compounddef>
+</doxygen>

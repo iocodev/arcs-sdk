@@ -1,0 +1,892 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__display_8h" kind="file" language="C++">
+    <compoundname>lisa_display.h</compoundname>
+    <includes local="no">stddef.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">stdlib.h</includes>
+    <includedby refid="display__brightness_8c" local="yes">components/display/common/display_brightness.c</includedby>
+    <includedby refid="display__brightness_8h" local="yes">components/display/common/display_brightness.h</includedby>
+    <includedby refid="display__common_8h" local="yes">components/display/common/display_common.h</includedby>
+    <includedby refid="display__common_8c" local="yes">components/display/common/display_common.c</includedby>
+    <includedby refid="display__axs15231b_8c" local="yes">components/display/display_axs15231b.c</includedby>
+    <includedby refid="display__axs15231b_8h" local="yes">components/display/display_axs15231b.h</includedby>
+    <includedby refid="display__gc9309na_8c" local="yes">components/display/display_gc9309na.c</includedby>
+    <includedby refid="display__gc9309na_8h" local="yes">components/display/display_gc9309na.h</includedby>
+    <includedby refid="display__gc9a01_8c" local="yes">components/display/display_gc9a01.c</includedby>
+    <includedby refid="display__gc9a01_8h" local="yes">components/display/display_gc9a01.h</includedby>
+    <includedby refid="display__nv3030b_8h" local="yes">components/display/display_nv3030b.h</includedby>
+    <includedby refid="display__ssd1683_8h" local="yes">components/display/display_ssd1683.h</includedby>
+    <includedby refid="display__uc8253c_8h" local="yes">components/display/display_uc8253c.h</includedby>
+    <includedby refid="display__st7789p3_8h" local="yes">components/display/display_st7789p3.h</includedby>
+    <includedby refid="display__st7789v_8h" local="yes">components/display/display_st7789v.h</includedby>
+    <includedby refid="display__st77926_8c" local="yes">components/display/display_st77926.c</includedby>
+    <includedby refid="display__st77926_8h" local="yes">components/display/display_st77926.h</includedby>
+    <includedby refid="lisa__display_8c" local="yes">components/display/lisa_display.c</includedby>
+    <includedby refid="qspi__trans_8c" local="yes">components/display/trans_ctx/qspi_trans.c</includedby>
+    <includedby refid="spi__4line__trans_8c" local="yes">components/display/trans_ctx/spi_4line_trans.c</includedby>
+    <incdepgraph>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="4">
+        <label>stdlib.h</label>
+      </node>
+      <node id="2">
+        <label>stddef.h</label>
+      </node>
+      <node id="1">
+        <label>components/display/lisa_display.h</label>
+        <link refid="lisa__display_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="25">
+        <label>components/display/trans_ctx/qspi_trans.c</label>
+        <link refid="qspi__trans_8c"/>
+      </node>
+      <node id="12">
+        <label>components/display/display_st7789v.c</label>
+        <link refid="display__st7789v_8c"/>
+      </node>
+      <node id="21">
+        <label>components/display/display_st7789v.h</label>
+        <link refid="display__st7789v_8h"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/display/common/display_brightness.c</label>
+        <link refid="display__brightness_8c"/>
+      </node>
+      <node id="3">
+        <label>components/display/common/display_brightness.h</label>
+        <link refid="display__brightness_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>components/display/display_nv3030b.c</label>
+        <link refid="display__nv3030b_8c"/>
+      </node>
+      <node id="17">
+        <label>components/display/display_nv3030b.h</label>
+        <link refid="display__nv3030b_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>components/display/display_st77926.c</label>
+        <link refid="display__st77926_8c"/>
+      </node>
+      <node id="23">
+        <label>components/display/display_st77926.h</label>
+        <link refid="display__st77926_8h"/>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>components/display/display_uc8253c.c</label>
+        <link refid="display__uc8253c_8c"/>
+      </node>
+      <node id="19">
+        <label>components/display/display_uc8253c.h</label>
+        <link refid="display__uc8253c_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>components/display/display_st7789p3.c</label>
+        <link refid="display__st7789p3_8c"/>
+      </node>
+      <node id="20">
+        <label>components/display/display_st7789p3.h</label>
+        <link refid="display__st7789p3_8h"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="24">
+        <label>components/display/lisa_display.c</label>
+        <link refid="lisa__display_8c"/>
+      </node>
+      <node id="1">
+        <label>components/display/lisa_display.h</label>
+        <link refid="lisa__display_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="26">
+        <label>components/display/trans_ctx/spi_4line_trans.c</label>
+        <link refid="spi__4line__trans_8c"/>
+      </node>
+      <node id="10">
+        <label>components/display/display_ssd1683.c</label>
+        <link refid="display__ssd1683_8c"/>
+      </node>
+      <node id="18">
+        <label>components/display/display_ssd1683.h</label>
+        <link refid="display__ssd1683_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>components/display/display_axs15231b.c</label>
+        <link refid="display__axs15231b_8c"/>
+      </node>
+      <node id="14">
+        <label>components/display/display_axs15231b.h</label>
+        <link refid="display__axs15231b_8h"/>
+      </node>
+      <node id="8">
+        <label>components/display/display_gc9a01.c</label>
+        <link refid="display__gc9a01_8c"/>
+      </node>
+      <node id="16">
+        <label>components/display/display_gc9a01.h</label>
+        <link refid="display__gc9a01_8h"/>
+      </node>
+      <node id="7">
+        <label>components/display/display_gc9309na.c</label>
+        <link refid="display__gc9309na_8c"/>
+      </node>
+      <node id="15">
+        <label>components/display/display_gc9309na.h</label>
+        <link refid="display__gc9309na_8h"/>
+      </node>
+      <node id="5">
+        <label>components/display/common/display_common.c</label>
+        <link refid="display__common_8c"/>
+      </node>
+      <node id="4">
+        <label>components/display/common/display_common.h</label>
+        <link refid="display__common_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structpin__info__t" prot="public">pin_info_t</innerclass>
+    <innerclass refid="structspi__4line__config" prot="public">spi_4line_config</innerclass>
+    <innerclass refid="structqspi__config" prot="public">qspi_config</innerclass>
+    <innerclass refid="structblacklight__config" prot="public">blacklight_config</innerclass>
+    <innerclass refid="structdisplay__hw__config__t" prot="public">display_hw_config_t</innerclass>
+    <innerclass refid="structdisplay__capabilities" prot="public">display_capabilities</innerclass>
+    <innerclass refid="structdisplay__buffer__descriptor" prot="public">display_buffer_descriptor</innerclass>
+    <innerclass refid="structdisplay__driver__api" prot="public">display_driver_api</innerclass>
+    <innerclass refid="structdisplay__device" prot="public">display_device</innerclass>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9c" prot="public" static="no" strong="no">
+        <type></type>
+        <name>display_pixel_format</name>
+        <enumvalue id="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9cac99044ebc0258de7ab8f4ef46edeb44a" prot="public">
+          <name>PIXEL_FORMAT_RGB_888</name>
+          <initializer>= 0 &lt;&lt; 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9ca90eeb0d7507e2872774d0026eb100ee9" prot="public">
+          <name>PIXEL_FORMAT_ARGB_8888</name>
+          <initializer>= 1 &lt;&lt; 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9cac0ae1813354b024a4806f5012c5c4e16" prot="public">
+          <name>PIXEL_FORMAT_RGB_565</name>
+          <initializer>= 2 &lt;&lt; 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9cae9fdd617aaf49148d4c4cb5d47189289" prot="public">
+          <name>PIXEL_FORMAT_BGR_565</name>
+          <initializer>= 3 &lt;&lt; 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9ca48f4590eaca54632e963b5eb08dbef56" prot="public">
+          <name>PIXEL_FORMAT_MONO_1</name>
+          <initializer>= 4 &lt;&lt; 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Display pixel formats. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Display pixel format enumeration.</para>
+<para>In case a pixel format consists out of multiple bytes the byte order is big endian. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.h" line="86" column="26" bodyfile="components/display/lisa_display.h" bodystart="86" bodyend="92"/>
+      </memberdef>
+      <memberdef kind="enum" id="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855" prot="public" static="no" strong="no">
+        <type></type>
+        <name>display_orientation</name>
+        <enumvalue id="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855adb3975e2caf6c28374e20a5e0ac26ed2" prot="public">
+          <name>DISPLAY_ORIENTATION_NORMAL</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855a632483591b572c0945df3f65cb4e52bc" prot="public">
+          <name>DISPLAY_ORIENTATION_ROTATED_90</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855a7f71ba80f09d5b17f7cdfa7456ed0e29" prot="public">
+          <name>DISPLAY_ORIENTATION_ROTATED_180</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855af81128a85915f41c22bc0581f51455b4" prot="public">
+          <name>DISPLAY_ORIENTATION_ROTATED_270</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Enumeration with possible display orientation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.h" line="99" column="25" bodyfile="components/display/lisa_display.h" bodystart="99" bodyend="104"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__display_8h_1a2aebc5ca2fdf43a26cddcdee12e8918f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* lisa_display_create</definition>
+        <argsstring>(display_hw_config_t *config)</argsstring>
+        <name>lisa_display_create</name>
+        <param>
+          <type><ref refid="structdisplay__hw__config__t" kindref="compound">display_hw_config_t</ref> *</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+<para>get display device </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>Pointer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>to device structure on success else NULL </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.h" line="160" column="6" bodyfile="components/display/lisa_display.c" bodystart="42" bodyend="126" declfile="components/display/lisa_display.h" declline="160" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8h_1a87d21f81fb359e4c37db33fdf1ca3332" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_blanking_on</definition>
+        <argsstring>(const struct display_device *dev)</argsstring>
+        <name>lisa_display_blanking_on</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <briefdescription>
+<para>Turn display blanking on. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This function blanks the complete display. The content of the frame buffer will be retained while blanking is enabled and the frame buffer will be accessible for read and write operations.</para>
+<para>In case backlight control is supported by the driver the backlight is turned off. The backlight configuration is retained and accessible for configuration.</para>
+<para>In case the driver supports display blanking the initial state of the driver would be the same as if this function was called.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.h" line="179" column="5" bodyfile="components/display/lisa_display.c" bodystart="128" bodyend="139" declfile="components/display/lisa_display.h" declline="179" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8h_1a15ead4086b1651fddf9dc2388b1be86a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_blanking_off</definition>
+        <argsstring>(const struct display_device *dev)</argsstring>
+        <name>lisa_display_blanking_off</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <briefdescription>
+<para>Turn display blanking off. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Restore the frame buffer content to the display. In case backlight control is supported by the driver the backlight configuration is restored.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.h" line="191" column="5" bodyfile="components/display/lisa_display.c" bodystart="141" bodyend="152" declfile="components/display/lisa_display.h" declline="191" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8h_1ac32b93990b65c6a2928737db79cfa969" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_display_get_capabilities</definition>
+        <argsstring>(const struct display_device *dev, struct display_capabilities *capabilities)</argsstring>
+        <name>lisa_display_get_capabilities</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structdisplay__capabilities" kindref="compound">display_capabilities</ref> *</type>
+          <declname>capabilities</declname>
+        </param>
+        <briefdescription>
+<para>Get display capabilities. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>capabilities</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to capabilities structure to populate </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.h" line="199" column="6" bodyfile="components/display/lisa_display.c" bodystart="154" bodyend="163" declfile="components/display/lisa_display.h" declline="199" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8h_1a6ce4de0a4769e876b79e33cb7376a775" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_set_brightness</definition>
+        <argsstring>(const struct display_device *dev, const uint8_t brightness)</argsstring>
+        <name>lisa_display_set_brightness</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>const uint8_t</type>
+          <declname>brightness</declname>
+        </param>
+        <briefdescription>
+<para>Set the brightness of the display. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the brightness of the display in steps of 1/100, where 100 is full brightness and 0 is minimal.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>brightness</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Brightness in steps of 1/100</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.h" line="212" column="5" bodyfile="components/display/lisa_display.c" bodystart="165" bodyend="176" declfile="components/display/lisa_display.h" declline="212" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8h_1a8341ef0fbed69296cc6a6449e2f804d1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_write</definition>
+        <argsstring>(const struct display_device *dev, const uint16_t x, const uint16_t y, const struct display_buffer_descriptor *desc, const void *buf)</argsstring>
+        <name>lisa_display_write</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>const uint16_t</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>const uint16_t</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structdisplay__buffer__descriptor" kindref="compound">display_buffer_descriptor</ref> *</type>
+          <declname>desc</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>buf</declname>
+        </param>
+        <briefdescription>
+<para>Write data to display. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>x</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>x Coordinate of the upper left corner where to write the buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>y</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>y Coordinate of the upper left corner where to write the buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>desc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to a structure describing the buffer layout </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buf</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to buffer array</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.h" line="225" column="5" bodyfile="components/display/lisa_display.c" bodystart="178" bodyend="190" declfile="components/display/lisa_display.h" declline="225" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8h_1a770fe3ded133dfd8ea7d9a8ed666ddd0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_set_orientation</definition>
+        <argsstring>(const struct display_device *dev, const enum display_orientation orientation)</argsstring>
+        <name>lisa_display_set_orientation</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>const enum <ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855" kindref="member">display_orientation</ref></type>
+          <declname>orientation</declname>
+        </param>
+        <briefdescription>
+<para>Set display orientation. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>orientation</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Display orientation </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.h" line="235" column="5" bodyfile="components/display/lisa_display.c" bodystart="192" bodyend="203" declfile="components/display/lisa_display.h" declline="235" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8h_1a88baf1cfe1bb64b7d8c44d89132df882" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_display_sleep</definition>
+        <argsstring>(const struct display_device *dev, const uint8_t onoff)</argsstring>
+        <name>lisa_display_sleep</name>
+        <param>
+          <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+          <declname>dev</declname>
+        </param>
+        <param>
+          <type>const uint8_t</type>
+          <declname>onoff</declname>
+        </param>
+        <briefdescription>
+<para>Set display sleep. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to device structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>onoff</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>1: go to seleep,0:out from sleep </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success else negative errno code. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.h" line="244" column="5" bodyfile="components/display/lisa_display.c" bodystart="205" bodyend="216" declfile="components/display/lisa_display.h" declline="244" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__display_8h_1a76b8ebfb2f193bd629083bd91eb2b61c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const struct <ref refid="structdisplay__device" kindref="compound">display_device</ref> *</type>
+        <definition>const struct display_device* lisa_display_get</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_display_get</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Get display device. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>Pointer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>to device structure on success else NULL </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/lisa_display.h" line="251" column="27" bodyfile="components/display/lisa_display.c" bodystart="37" bodyend="40" declfile="components/display/lisa_display.h" declline="251" declcolumn="27"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(c)<sp/>2023,<sp/>LISTENAI</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>SPDX-License-Identifier:<sp/>Apache-2.0</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stddef.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdlib.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;C&quot;</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="structpin__info__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="19" refid="structpin__info__t_1a75527a8def9660e0f9533b50ac10612c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structpin__info__t_1a75527a8def9660e0f9533b50ac10612c" kindref="member">pad</ref>;</highlight></codeline>
+<codeline lineno="20" refid="structpin__info__t_1ac08513b798848f4caa111f55d06a5614" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structpin__info__t_1ac08513b798848f4caa111f55d06a5614" kindref="member">pin</ref>;</highlight></codeline>
+<codeline lineno="21" refid="structpin__info__t_1a814f2c323f42231a0fdb0de9ea7275c0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structpin__info__t_1a814f2c323f42231a0fdb0de9ea7275c0" kindref="member">func</ref>;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal">}<sp/><ref refid="camera__xfer_8h_1a7b31f444017c8530c6137364a11a2dad" kindref="member">pin_info_t</ref>;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="structspi__4line__config" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structspi__4line__config" kindref="compound">spi_4line_config</ref><sp/>{</highlight></codeline>
+<codeline lineno="25" refid="structspi__4line__config_1a96c8053706f832309435581beb728220" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structspi__4line__config_1a96c8053706f832309435581beb728220" kindref="member">spi_dev</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="26" refid="structspi__4line__config_1a05578e2b2901ae79d155728365c299cc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structspi__4line__config_1a05578e2b2901ae79d155728365c299cc" kindref="member">spi_tx_dma_ch</ref>;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="27" refid="structspi__4line__config_1a54af6c7b7bc19a7ba3cdcc7f3cdc88b8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structspi__4line__config_1a54af6c7b7bc19a7ba3cdcc7f3cdc88b8" kindref="member">spi_sck_freq</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>SPI<sp/>pin<sp/>configuration<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="31" refid="structspi__4line__config_1abddefdb0273c2cf3a69b1bf6cb6a8287" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structspi__4line__config_1abddefdb0273c2cf3a69b1bf6cb6a8287" kindref="member">cs</ref>;</highlight></codeline>
+<codeline lineno="32" refid="structspi__4line__config_1a48648415b2dc88962d2d6710a7d6d12e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structspi__4line__config_1a48648415b2dc88962d2d6710a7d6d12e" kindref="member">clk</ref>;</highlight></codeline>
+<codeline lineno="33" refid="structspi__4line__config_1a5aaeb694f45d4c89bfd87838db0ccfb5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structspi__4line__config_1a5aaeb694f45d4c89bfd87838db0ccfb5" kindref="member">sda</ref>;</highlight></codeline>
+<codeline lineno="34" refid="structspi__4line__config_1a59f16a2ae4438be910b9863e665051da" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structspi__4line__config_1a59f16a2ae4438be910b9863e665051da" kindref="member">dc</ref>;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><ref refid="structspi__4line__config_1a7709150b652c3438376cf52956795b59" kindref="member">spi_pins</ref>;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38" refid="structqspi__config" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structqspi__config" kindref="compound">qspi_config</ref><sp/>{</highlight></codeline>
+<codeline lineno="39" refid="structqspi__config_1a1735578f57ebf0cddbc5777815435c20" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structqspi__config_1a1735578f57ebf0cddbc5777815435c20" kindref="member">qspi_dev</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="40" refid="structqspi__config_1a4054c57f54750cda529f120bf4ad06e5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structqspi__config_1a4054c57f54750cda529f120bf4ad06e5" kindref="member">qspi_tx_dma_ch</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="41" refid="structqspi__config_1af24bcf2428a191c7bdab04b51f8b8b07" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structqspi__config_1af24bcf2428a191c7bdab04b51f8b8b07" kindref="member">qspi_sck_freq</ref>;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>QSPI<sp/>pin<sp/>configuration<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="45" refid="structqspi__config_1aa71d5329b498566ad6e69548c840775a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structqspi__config_1aa71d5329b498566ad6e69548c840775a" kindref="member">cs</ref>;</highlight></codeline>
+<codeline lineno="46" refid="structqspi__config_1a66b1b538aac7b3231e42e8d3921ec55f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structqspi__config_1a66b1b538aac7b3231e42e8d3921ec55f" kindref="member">clk</ref>;</highlight></codeline>
+<codeline lineno="47" refid="structqspi__config_1aaddae761e33a68bb82daa7d8dabcabea" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structqspi__config_1aaddae761e33a68bb82daa7d8dabcabea" kindref="member">dio</ref>[4];</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><ref refid="structqspi__config_1a2ff28906a2f192e86939d3bc517bbf2c" kindref="member">qspi_pins</ref>;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51" refid="structblacklight__config" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structblacklight__config" kindref="compound">blacklight_config</ref><sp/>{</highlight></codeline>
+<codeline lineno="52" refid="structblacklight__config_1ad927fa7a5380a50710b299649c83cbcd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structblacklight__config_1ad927fa7a5380a50710b299649c83cbcd" kindref="member">pin</ref>;</highlight></codeline>
+<codeline lineno="53" refid="structblacklight__config_1a6484597fd4a0aff7bd459cc0eab9e772" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structblacklight__config_1a6484597fd4a0aff7bd459cc0eab9e772" kindref="member">dev</ref>;</highlight></codeline>
+<codeline lineno="54" refid="structblacklight__config_1adaf2e05c256929d1cb1c8d02d4735ced" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structblacklight__config_1adaf2e05c256929d1cb1c8d02d4735ced" kindref="member">freq</ref>;</highlight></codeline>
+<codeline lineno="55" refid="structblacklight__config_1ac707669e4308c5908146d2b96c30479f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structblacklight__config_1ac707669e4308c5908146d2b96c30479f" kindref="member">channel</ref>;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/></highlight></codeline>
+<codeline lineno="62" refid="structdisplay__hw__config__t" refkind="compound"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">union<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="64" refid="structdisplay__hw__config__t_1ac2e453811237e5faf8d9c04674c945f2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structspi__4line__config" kindref="compound">spi_4line_config</ref><sp/>spi_4line;</highlight></codeline>
+<codeline lineno="65" refid="structdisplay__hw__config__t_1a0e8cf6aa6ae89c1fca6b60ddad1acdf9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structqspi__config" kindref="compound">qspi_config</ref><sp/>qspi;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>trans_config;</highlight></codeline>
+<codeline lineno="67" refid="structdisplay__hw__config__t_1a4e726de2a212d212535f9c2cdc577d1e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structblacklight__config" kindref="compound">blacklight_config</ref><sp/>blacklight;</highlight></codeline>
+<codeline lineno="68" refid="structdisplay__hw__config__t_1a38b0414e2c696f968c6a44b1358cc061" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structdisplay__hw__config__t_1a38b0414e2c696f968c6a44b1358cc061" kindref="member">reset</ref>;</highlight></codeline>
+<codeline lineno="69" refid="structdisplay__hw__config__t_1a3b6474fafffebe1f4c5b51c29512418a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structdisplay__hw__config__t_1a3b6474fafffebe1f4c5b51c29512418a" kindref="member">te</ref>;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>CONFIG_LISA_DISPLAY_BUSY_SYNC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/>busy;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal">}<sp/><ref refid="structdisplay__hw__config__t" kindref="compound">display_hw_config_t</ref>;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86" refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9c" refkind="member"><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9c" kindref="member">display_pixel_format</ref><sp/>{</highlight></codeline>
+<codeline lineno="87" refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9cac99044ebc0258de7ab8f4ef46edeb44a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9cac99044ebc0258de7ab8f4ef46edeb44a" kindref="member">PIXEL_FORMAT_RGB_888</ref><sp/>=<sp/>0<sp/>&lt;&lt;<sp/>1,</highlight></codeline>
+<codeline lineno="88" refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9ca90eeb0d7507e2872774d0026eb100ee9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9ca90eeb0d7507e2872774d0026eb100ee9" kindref="member">PIXEL_FORMAT_ARGB_8888</ref><sp/>=<sp/>1<sp/>&lt;&lt;<sp/>1,</highlight></codeline>
+<codeline lineno="89" refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9cac0ae1813354b024a4806f5012c5c4e16" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9cac0ae1813354b024a4806f5012c5c4e16" kindref="member">PIXEL_FORMAT_RGB_565</ref><sp/>=<sp/>2<sp/>&lt;&lt;<sp/>1,</highlight></codeline>
+<codeline lineno="90" refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9cae9fdd617aaf49148d4c4cb5d47189289" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9cae9fdd617aaf49148d4c4cb5d47189289" kindref="member">PIXEL_FORMAT_BGR_565</ref><sp/>=<sp/>3<sp/>&lt;&lt;<sp/>1,</highlight></codeline>
+<codeline lineno="91" refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9ca48f4590eaca54632e963b5eb08dbef56" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9ca48f4590eaca54632e963b5eb08dbef56" kindref="member">PIXEL_FORMAT_MONO_1</ref><sp/>=<sp/>4<sp/>&lt;&lt;<sp/>1,</highlight></codeline>
+<codeline lineno="92"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99" refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855" refkind="member"><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855" kindref="member">display_orientation</ref><sp/>{</highlight></codeline>
+<codeline lineno="100" refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855adb3975e2caf6c28374e20a5e0ac26ed2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855adb3975e2caf6c28374e20a5e0ac26ed2" kindref="member">DISPLAY_ORIENTATION_NORMAL</ref>,</highlight></codeline>
+<codeline lineno="101" refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855a632483591b572c0945df3f65cb4e52bc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855a632483591b572c0945df3f65cb4e52bc" kindref="member">DISPLAY_ORIENTATION_ROTATED_90</ref>,</highlight></codeline>
+<codeline lineno="102" refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855a7f71ba80f09d5b17f7cdfa7456ed0e29" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855a7f71ba80f09d5b17f7cdfa7456ed0e29" kindref="member">DISPLAY_ORIENTATION_ROTATED_180</ref>,</highlight></codeline>
+<codeline lineno="103" refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855af81128a85915f41c22bc0581f51455b4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855af81128a85915f41c22bc0581f51455b4" kindref="member">DISPLAY_ORIENTATION_ROTATED_270</ref>,</highlight></codeline>
+<codeline lineno="104"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="107" refid="structdisplay__capabilities" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__capabilities" kindref="compound">display_capabilities</ref><sp/>{</highlight></codeline>
+<codeline lineno="109" refid="structdisplay__capabilities_1a09fa14e2c53126d5602cb7b51e21145f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structdisplay__capabilities_1a09fa14e2c53126d5602cb7b51e21145f" kindref="member">x_resolution</ref>;</highlight></codeline>
+<codeline lineno="111" refid="structdisplay__capabilities_1a2cacb194139aaff90fd56b469f6de4a9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structdisplay__capabilities_1a2cacb194139aaff90fd56b469f6de4a9" kindref="member">y_resolution</ref>;</highlight></codeline>
+<codeline lineno="113" refid="structdisplay__capabilities_1a07548bdd9671dd696b38a5bcf1599412" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structdisplay__capabilities_1a07548bdd9671dd696b38a5bcf1599412" kindref="member">supported_pixel_formats</ref>;</highlight></codeline>
+<codeline lineno="115" refid="structdisplay__capabilities_1aed51c9efdc76972fecfa8a733c2a8d0c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1ac346bc56771052a8fe919c3ec23d7c9c" kindref="member">display_pixel_format</ref><sp/><ref refid="structdisplay__capabilities_1aed51c9efdc76972fecfa8a733c2a8d0c" kindref="member">current_pixel_format</ref>;</highlight></codeline>
+<codeline lineno="117" refid="structdisplay__capabilities_1a18986f5d2c385766d5ad3d68edd85887" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855" kindref="member">display_orientation</ref><sp/><ref refid="structdisplay__capabilities_1a18986f5d2c385766d5ad3d68edd85887" kindref="member">current_orientation</ref>;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="121" refid="structdisplay__buffer__descriptor" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__buffer__descriptor" kindref="compound">display_buffer_descriptor</ref><sp/>{</highlight></codeline>
+<codeline lineno="123" refid="structdisplay__buffer__descriptor_1aee9f34a6944b8e28622ab06d6907d40a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structdisplay__buffer__descriptor_1aee9f34a6944b8e28622ab06d6907d40a" kindref="member">buf_size</ref>;</highlight></codeline>
+<codeline lineno="125" refid="structdisplay__buffer__descriptor_1aa35cf372266199308211d28dae789be3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structdisplay__buffer__descriptor_1aa35cf372266199308211d28dae789be3" kindref="member">width</ref>;</highlight></codeline>
+<codeline lineno="127" refid="structdisplay__buffer__descriptor_1a572c6560903553b6853360fd29631b95" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structdisplay__buffer__descriptor_1a572c6560903553b6853360fd29631b95" kindref="member">height</ref>;</highlight></codeline>
+<codeline lineno="129" refid="structdisplay__buffer__descriptor_1a00d7d8da4e61f404ad353b9a8f49b2eb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structdisplay__buffer__descriptor_1a00d7d8da4e61f404ad353b9a8f49b2eb" kindref="member">pitch</ref>;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136" refid="structdisplay__driver__api" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__driver__api" kindref="compound">display_driver_api</ref><sp/>{</highlight></codeline>
+<codeline lineno="137" refid="structdisplay__driver__api_1a69438a86dbc4f65b0ac46b3a36161c79" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structdisplay__driver__api_1a69438a86dbc4f65b0ac46b3a36161c79" kindref="member">display_blanking_on</ref>)(void);</highlight></codeline>
+<codeline lineno="138" refid="structdisplay__driver__api_1abd19d6d4148fc91643efb8bea0fe7c2d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structdisplay__driver__api_1abd19d6d4148fc91643efb8bea0fe7c2d" kindref="member">display_blanking_off</ref>)(void);</highlight></codeline>
+<codeline lineno="139" refid="structdisplay__driver__api_1a217424d9109c331fc5d6e78116b6dc83" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structdisplay__driver__api_1a217424d9109c331fc5d6e78116b6dc83" kindref="member">display_set_brightness</ref>)(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>brightness);</highlight></codeline>
+<codeline lineno="140" refid="structdisplay__driver__api_1a66b3f877980a3027accdb4da911173f0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>void<sp/>(*<ref refid="structdisplay__driver__api_1a66b3f877980a3027accdb4da911173f0" kindref="member">display_get_capabilities</ref>)(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__capabilities" kindref="compound">display_capabilities</ref><sp/>*capabilities);</highlight></codeline>
+<codeline lineno="141" refid="structdisplay__driver__api_1a0da190d5b6f4781892d283a69ee64578" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structdisplay__driver__api_1a0da190d5b6f4781892d283a69ee64578" kindref="member">display_write</ref>)(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>x,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>y,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__buffer__descriptor" kindref="compound">display_buffer_descriptor</ref><sp/>*desc,</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>);</highlight></codeline>
+<codeline lineno="143" refid="structdisplay__driver__api_1a008492dad3ec15238a886ac59376d84b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structdisplay__driver__api_1a008492dad3ec15238a886ac59376d84b" kindref="member">display_set_orientation</ref>)(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855" kindref="member">display_orientation</ref><sp/>orientation);</highlight></codeline>
+<codeline lineno="144" refid="structdisplay__driver__api_1abcf62b3d63fef943ecc8a9b31a8abee2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structdisplay__driver__api_1abcf62b3d63fef943ecc8a9b31a8abee2" kindref="member">display_sleep</ref>)(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>onoff);</highlight></codeline>
+<codeline lineno="145" refid="structdisplay__driver__api_1a28b0e7b381756809c8b1bb35ac51edc8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structdisplay__driver__api_1a28b0e7b381756809c8b1bb35ac51edc8" kindref="member">display_color_invert</ref>)(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>onoff);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149" refid="structdisplay__device" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>{</highlight></codeline>
+<codeline lineno="150" refid="structdisplay__device_1a13f65d5ad3b9605f8f0b7ae429eb4409" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="structdisplay__device_1a13f65d5ad3b9605f8f0b7ae429eb4409" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="151" refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structdisplay__device_1a6b81e4b69b6097a11b5923f1de283d52" kindref="member">device_init</ref>)(<ref refid="structdisplay__hw__config__t" kindref="compound">display_hw_config_t</ref><sp/>*config);</highlight></codeline>
+<codeline lineno="152" refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__driver__api" kindref="compound">display_driver_api</ref><sp/>*<ref refid="structdisplay__device_1a03f591fcab587d9868de937c05247d9c" kindref="member">api</ref>;</highlight></codeline>
+<codeline lineno="153"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="lisa__display_8h_1a2aebc5ca2fdf43a26cddcdee12e8918f" kindref="member">lisa_display_create</ref>(<ref refid="structdisplay__hw__config__t" kindref="compound">display_hw_config_t</ref><sp/>*config);</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight></codeline>
+<codeline lineno="179"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1a87d21f81fb359e4c37db33fdf1ca3332" kindref="member">lisa_display_blanking_on</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>);</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight></codeline>
+<codeline lineno="191"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1a15ead4086b1651fddf9dc2388b1be86a" kindref="member">lisa_display_blanking_off</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>);</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight></codeline>
+<codeline lineno="199"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1ac32b93990b65c6a2928737db79cfa969" kindref="member">lisa_display_get_capabilities</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__capabilities" kindref="compound">display_capabilities</ref><sp/>*capabilities);</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"></highlight></codeline>
+<codeline lineno="212"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1a6ce4de0a4769e876b79e33cb7376a775" kindref="member">lisa_display_set_brightness</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>brightness);</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"></highlight></codeline>
+<codeline lineno="225"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1a8341ef0fbed69296cc6a6449e2f804d1" kindref="member">lisa_display_write</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>x,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>y,</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__buffer__descriptor" kindref="compound">display_buffer_descriptor</ref><sp/>*desc,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>);</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"></highlight></codeline>
+<codeline lineno="235"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1a770fe3ded133dfd8ea7d9a8ed666ddd0" kindref="member">lisa_display_set_orientation</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1ac59b091a3ed39431ab97a5f19fdc4855" kindref="member">display_orientation</ref><sp/>orientation);</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"></highlight></codeline>
+<codeline lineno="244"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__display_8h_1a88baf1cfe1bb64b7d8c44d89132df882" kindref="member">lisa_display_sleep</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>onoff);</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"></highlight></codeline>
+<codeline lineno="251"><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__device" kindref="compound">display_device</ref><sp/>*<ref refid="lisa__display_8h_1a76b8ebfb2f193bd629083bd91eb2b61c" kindref="member">lisa_display_get</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"></highlight></codeline>
+<codeline lineno="253"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="254"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/display/lisa_display.h"/>
+  </compounddef>
+</doxygen>

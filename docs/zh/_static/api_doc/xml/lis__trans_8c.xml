@@ -1,0 +1,512 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lis__trans_8c" kind="file" language="C++">
+    <compoundname>lis_trans.c</compoundname>
+    <includes local="no">string.h</includes>
+    <includes refid="lis__trans_8h" local="yes">lis_trans.h</includes>
+    <includes local="yes">log_print.h</includes>
+    <includes local="yes">task.h</includes>
+    <includes refid="queue_8h" local="yes">queue.h</includes>
+    <includes local="yes">semphr.h</includes>
+    <incdepgraph>
+      <node id="12">
+        <label>assert.h</label>
+      </node>
+      <node id="7">
+        <label>ic_message.h</label>
+        <link refid="ic__message_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/lis_trans.c</label>
+        <link refid="lis__trans_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>lis_trans.h</label>
+        <link refid="lis__trans_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>lis_algo.h</label>
+        <link refid="lis__algo_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>syslog.h</label>
+      </node>
+      <node id="13">
+        <label>queue.h</label>
+        <link refid="queue_8h"/>
+      </node>
+      <node id="2">
+        <label>string.h</label>
+      </node>
+      <node id="14">
+        <label>semphr.h</label>
+      </node>
+      <node id="10">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>log_print.h</label>
+      </node>
+      <node id="5">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="6">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structtrans__t" prot="public">trans_t</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lis__trans_8c_1a0e0aa41bd4e794fa7b1e59222d1ea595" prot="public" static="no">
+        <name>TRANS_STOP_SYNC</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="8" column="9" bodyfile="components/lis_algo/lis_trans.c" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__trans_8c_1aac8dc6af92d8ec50d9308670e0ec648f" prot="public" static="no">
+        <name>WAIT_CTRL_ACK</name>
+        <initializer>(pdMS_TO_TICKS(500))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="9" column="9" bodyfile="components/lis_algo/lis_trans.c" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__trans_8c_1a589c789d252c794ac8a7356fea4269f2" prot="public" static="no">
+        <name>POLL_TIME</name>
+        <initializer>(5 / portTICK_PERIOD_MS)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="10" column="9" bodyfile="components/lis_algo/lis_trans.c" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__trans_8c_1aa3856fed7943592c6eb72df64f61f8ec" prot="public" static="no">
+        <name>POLL_CNT</name>
+        <initializer>(200)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="11" column="9" bodyfile="components/lis_algo/lis_trans.c" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__trans_8c_1ae5ebb48c9b9a358583348a8b4e170e74" prot="public" static="no">
+        <name>TXT</name>
+        <initializer>&quot;融合位置编码是一种结合绝对位置编码和相对位置编码优点的位置编码方法。&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="171" column="9" bodyfile="components/lis_algo/lis_trans.c" bodystart="171" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__trans_8c_1a70ed59adcb4159ac551058053e649640" prot="public" static="no">
+        <name>SIZE</name>
+        <initializer>(sizeof(<ref refid="lis__trans_8c_1ae5ebb48c9b9a358583348a8b4e170e74" kindref="member">TXT</ref>) - 1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="172" column="9" bodyfile="components/lis_algo/lis_trans.c" bodystart="172" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="lis__trans_8c_1aa308a7cb59072b91cfd62333ab378b27" prot="public" static="yes" mutable="no">
+        <type>const char</type>
+        <definition>const char TRANS_TAG[]</definition>
+        <argsstring>[]</argsstring>
+        <name>TRANS_TAG</name>
+        <initializer>= &quot;trans&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="26" column="19" bodyfile="components/lis_algo/lis_trans.c" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" prot="public" static="yes" mutable="no">
+        <type><ref refid="structtrans__t" kindref="compound">trans_t</ref></type>
+        <definition>trans_t trans</definition>
+        <argsstring></argsstring>
+        <name>trans</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="27" column="16" bodyfile="components/lis_algo/lis_trans.c" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lis__trans_8c_1a86f2b431e603e6907729da1037732d97" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_trans_start</definition>
+        <argsstring>(char *txt, uint32_t txt_size, lis_trans_type type)</argsstring>
+        <name>lis_trans_start</name>
+        <param>
+          <type>char *</type>
+          <declname>txt</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>txt_size</declname>
+        </param>
+        <param>
+          <type><ref refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333" kindref="member">lis_trans_type</ref></type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="29" column="11" bodyfile="components/lis_algo/lis_trans.c" bodystart="29" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8c_1ad5fd7fab66deaa7f81cf8a781e6b3333" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_trans_stop</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_trans_stop</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="67" column="11" bodyfile="components/lis_algo/lis_trans.c" bodystart="67" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8c_1ab6ed389cae0fdac4abcd99a2c029f998" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7" kindref="member">lis_trans_status</ref></type>
+        <definition>lis_trans_status lis_trans_get_status</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_trans_get_status</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="88" column="18" bodyfile="components/lis_algo/lis_trans.c" bodystart="88" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8c_1ab68bec0b349ec0328bb5c7503bf9d9a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>char *</type>
+        <definition>char* lis_trans_get_result</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_trans_get_result</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="111" column="6" bodyfile="components/lis_algo/lis_trans.c" bodystart="111" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8c_1a30473c250805bd45fa6bea0c224e1a88" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lis_trans_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_trans_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="132" column="6" bodyfile="components/lis_algo/lis_trans.c" bodystart="132" bodyend="156"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8c_1a40c690d978f4878545652bbca0a43889" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lis_trans_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_trans_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="158" column="6" bodyfile="components/lis_algo/lis_trans.c" bodystart="158" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__trans_8c_1a1e89efac9408efc33920cffafe401ab3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lis_trans_task</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_trans_task</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_trans.c" line="173" column="6" bodyfile="components/lis_algo/lis_trans.c" bodystart="173" bodyend="188"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lis__trans_8h" kindref="compound">lis_trans.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;log_print.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;task.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="queue_8h" kindref="compound">queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;semphr.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TRANS_STOP_SYNC<sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>WAIT_CTRL_ACK<sp/>(pdMS_TO_TICKS(500))<sp/>//<sp/>ms</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>POLL_TIME<sp/>(5<sp/>/<sp/>portTICK_PERIOD_MS)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>POLL_CNT<sp/>(200)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="structtrans__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>inited<sp/>:<sp/>1;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>started<sp/>:<sp/>1;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>comm_json_id;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref>;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>QueueHandle_t<sp/>sync_que;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>SemaphoreHandle_t<sp/><ref refid="lis__ocr_8c_1a6f2d56995542d85d5ffeace5e72e4eaf" kindref="member">ctrl_sem</ref>;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/>SemaphoreHandle_t<sp/>txt_sem;<sp/></highlight><highlight class="comment">//<sp/>trans文本发送完成信号量</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal">}<sp/><ref refid="structtrans__t" kindref="compound">trans_t</ref>;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/><ref refid="lis__trans_8c_1aa308a7cb59072b91cfd62333ab378b27" kindref="member">TRANS_TAG</ref>[]<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;trans&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structtrans__t" kindref="compound">trans_t</ref><sp/><ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__trans_8c_1a86f2b431e603e6907729da1037732d97" kindref="member">lis_trans_start</ref>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*txt,<sp/>uint32_t<sp/>txt_size,<sp/><ref refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333" kindref="member">lis_trans_type</ref><sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>)</highlight></codeline>
+<codeline lineno="30"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(txt<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>||<sp/>txt_size<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__trans_8c_1aa308a7cb59072b91cfd62333ab378b27" kindref="member">TRANS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_trans_start<sp/>fail<sp/>txt<sp/>is<sp/>NULL&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca960a3db654f948c7793de4518585540f" kindref="member">lis_err_err</ref>;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(txt_size<sp/>&gt;<sp/><ref refid="lis__algo_8h_1a743c69ee70babc5b2da63f77dc3f7bf2" kindref="member">TRANSLATION_INPUT_SIZE</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__trans_8c_1aa308a7cb59072b91cfd62333ab378b27" kindref="member">TRANS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_trans_start<sp/>fail<sp/>txt_size(%d)<sp/>is<sp/>too<sp/>large&quot;</highlight><highlight class="normal">,<sp/>txt_size);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca960a3db654f948c7793de4518585540f" kindref="member">lis_err_err</ref>;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1aae2a4228e784a827ee1d8189fa5068d7" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca2c7b66454b2d94536ac5cf3aaaf13292" kindref="member">lis_err_ok</ref>;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/>func_ack_t<sp/>ack<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>func_descriptors_t<sp/>func<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.func<sp/>=<sp/><ref refid="lis__algo_8h_1a541a19b85c271213cb698b0fa39d4e0fa57e3955ef54e51b169b0d678ff6df9a2" kindref="member">FUNC_TRANS_START_E</ref>,</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.trans.size<sp/>=<sp/>txt_size,</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.trans.type<sp/>=<sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>,</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>memcpy(func.trans.buff,<sp/>txt,<sp/>txt_size);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="algo__lsf__client_8c_1a3ab67d51417ec1d45e74701098ba8f6e" kindref="member">lsf_cp2ap_func</ref>(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a14ef592f65093058788a7218a19f8167" kindref="member">handle</ref>,<sp/>(uint8_t<sp/>*)&amp;func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_descriptors_t),</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;ack,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t),<sp/><ref refid="lis__trans_8c_1aac8dc6af92d8ec50d9308670e0ec648f" kindref="member">WAIT_CTRL_ACK</ref>)<sp/>&gt;<sp/>0)</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ack.status)</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bcae173d588f95d36406ccfb645ed7c028e" kindref="member">lis_err_busy</ref>;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__trans_8c_1aa308a7cb59072b91cfd62333ab378b27" kindref="member">TRANS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_trans_start<sp/>fail<sp/>status:<sp/>0x%x&quot;</highlight><highlight class="normal">,<sp/>ack.status);</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca960a3db654f948c7793de4518585540f" kindref="member">lis_err_err</ref>;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__trans_8c_1aa308a7cb59072b91cfd62333ab378b27" kindref="member">TRANS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_trans_start<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1aae2a4228e784a827ee1d8189fa5068d7" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__trans_8c_1ad5fd7fab66deaa7f81cf8a781e6b3333" kindref="member">lis_trans_stop</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="68"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca2c7b66454b2d94536ac5cf3aaaf13292" kindref="member">lis_err_ok</ref>;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>now<sp/>=<sp/>xTaskGetTickCount();</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1aae2a4228e784a827ee1d8189fa5068d7" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>func_ack_t<sp/>ack;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/>func_descriptors_t<sp/>func<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.func<sp/>=<sp/><ref refid="lis__algo_8h_1a541a19b85c271213cb698b0fa39d4e0fae95e8883c473a88768fcfc3a9bddcb6b" kindref="member">FUNC_TRANS_STOP_E</ref>,</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="algo__lsf__client_8c_1a3ab67d51417ec1d45e74701098ba8f6e" kindref="member">lsf_cp2ap_func</ref>(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a14ef592f65093058788a7218a19f8167" kindref="member">handle</ref>,<sp/>(uint8_t<sp/>*)&amp;func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_descriptors_t),</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;ack,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t),<sp/><ref refid="lis__trans_8c_1aac8dc6af92d8ec50d9308670e0ec648f" kindref="member">WAIT_CTRL_ACK</ref>)<sp/>&lt;<sp/>0)</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca960a3db654f948c7793de4518585540f" kindref="member">lis_err_err</ref>;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__trans_8c_1aa308a7cb59072b91cfd62333ab378b27" kindref="member">TRANS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_trans_stop<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1aae2a4228e784a827ee1d8189fa5068d7" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ac3f6c369e56d20d2c341a1933e45a627" kindref="member">ESP_LOGI</ref>(<ref refid="lis__trans_8c_1aa308a7cb59072b91cfd62333ab378b27" kindref="member">TRANS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;stop<sp/>cost:%d&quot;</highlight><highlight class="normal">,<sp/>xTaskGetTickCount()<sp/>-<sp/>now);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="86"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7" kindref="member">lis_trans_status</ref><sp/><ref refid="lis__trans_8c_1ab6ed389cae0fdac4abcd99a2c029f998" kindref="member">lis_trans_get_status</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="89"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7" kindref="member">lis_trans_status</ref><sp/>st;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1aae2a4228e784a827ee1d8189fa5068d7" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/>func_ack_t<sp/>ack;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/>func_descriptors_t<sp/>func<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.func<sp/>=<sp/><ref refid="lis__algo_8h_1a541a19b85c271213cb698b0fa39d4e0fa4b7d45c701641b1e07b3b52a21a9ae2b" kindref="member">FUNC_TRANS_STATUS_E</ref>,</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="algo__lsf__client_8c_1a3ab67d51417ec1d45e74701098ba8f6e" kindref="member">lsf_cp2ap_func</ref>(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a14ef592f65093058788a7218a19f8167" kindref="member">handle</ref>,<sp/>(uint8_t<sp/>*)&amp;func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_descriptors_t),</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;ack,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t),<sp/><ref refid="lis__trans_8c_1aac8dc6af92d8ec50d9308670e0ec648f" kindref="member">WAIT_CTRL_ACK</ref>)<sp/>&gt;<sp/>0)</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>st<sp/>=<sp/>ack.status;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>st<sp/>=<sp/><ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7a32fd7f6f038cf1551480dc4ab0dc9422" kindref="member">LIS_TRANS_STATE_ERR</ref>;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__trans_8c_1aa308a7cb59072b91cfd62333ab378b27" kindref="member">TRANS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_trans_get_status<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ESP_LOGI(TRANS_TAG,<sp/>&quot;trans<sp/>status:%d&quot;,<sp/>ack.status);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1aae2a4228e784a827ee1d8189fa5068d7" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>st;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="lis__trans_8c_1ab68bec0b349ec0328bb5c7503bf9d9a9" kindref="member">lis_trans_get_result</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="112"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1aae2a4228e784a827ee1d8189fa5068d7" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/>func_descriptors_t<sp/>func<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.func<sp/>=<sp/><ref refid="lis__algo_8h_1a541a19b85c271213cb698b0fa39d4e0fa47eba4714100988a9f2af1bd85779584" kindref="member">FUNC_TRANS_RESULT_E</ref>,</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/>func_ack_t<sp/>ack;</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="algo__lsf__client_8c_1a3ab67d51417ec1d45e74701098ba8f6e" kindref="member">lsf_cp2ap_func</ref>(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a14ef592f65093058788a7218a19f8167" kindref="member">handle</ref>,<sp/>(uint8_t<sp/>*)&amp;func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_descriptors_t),</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;ack,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t),<sp/><ref refid="lis__trans_8c_1aac8dc6af92d8ec50d9308670e0ec648f" kindref="member">WAIT_CTRL_ACK</ref>)<sp/>&lt;<sp/>0)</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a89111ec65198dd496c7c2700d61c713e" kindref="member">result</ref>,<sp/>0,<sp/><ref refid="lis__algo_8h_1a4fd1069ffcc43e993df402e1e895f9c4" kindref="member">TRANSLATION_RESULT_SIZE</ref>);</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__trans_8c_1aa308a7cb59072b91cfd62333ab378b27" kindref="member">TRANS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_trans_get_status<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a89111ec65198dd496c7c2700d61c713e" kindref="member">result</ref>,<sp/>ack.result,<sp/><ref refid="lis__algo_8h_1a4fd1069ffcc43e993df402e1e895f9c4" kindref="member">TRANSLATION_RESULT_SIZE</ref>);</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1aae2a4228e784a827ee1d8189fa5068d7" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/>CLOGD(</highlight><highlight class="stringliteral">&quot;result:%s\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a89111ec65198dd496c7c2700d61c713e" kindref="member">result</ref>?:</highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a89111ec65198dd496c7c2700d61c713e" kindref="member">result</ref>;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lis__trans_8c_1a30473c250805bd45fa6bea0c224e1a88" kindref="member">lis_trans_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="133"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1acbc0b20c19e2693d7f16477a7d26443b" kindref="member">inited</ref>)</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1af8a69b5e22e60ed9e9ade63816ba06af" kindref="member">ESP_LOGW</ref>(<ref refid="lis__trans_8c_1aa308a7cb59072b91cfd62333ab378b27" kindref="member">TRANS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;already<sp/>inited&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>memset(&amp;<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>));</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1aae2a4228e784a827ee1d8189fa5068d7" kindref="member">ctrl_sem</ref><sp/>=<sp/>xSemaphoreCreateBinary();</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a89111ec65198dd496c7c2700d61c713e" kindref="member">result</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>TAOYUN_OS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a89111ec65198dd496c7c2700d61c713e" kindref="member">result</ref><sp/>=<sp/><ref refid="lis__algo_8h_1ac6c29850e732b8594757e57351974771" kindref="member">os_mem_alloc</ref>(<ref refid="lis__algo_8h_1a4fd1069ffcc43e993df402e1e895f9c4" kindref="member">TRANSLATION_RESULT_SIZE</ref>);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a89111ec65198dd496c7c2700d61c713e" kindref="member">result</ref><sp/>=<sp/>heap_caps_malloc(<ref refid="lis__algo_8h_1a4fd1069ffcc43e993df402e1e895f9c4" kindref="member">TRANSLATION_RESULT_SIZE</ref>,<sp/>MALLOC_CAP_SPIRAM);</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a14ef592f65093058788a7218a19f8167" kindref="member">handle</ref><sp/>=<sp/><ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba9536f5ffbf3d3ea83f4dc41f6455dad8" kindref="member">TYPE_TRANS</ref>;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1aae2a4228e784a827ee1d8189fa5068d7" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1acbc0b20c19e2693d7f16477a7d26443b" kindref="member">inited</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lis__trans_8c_1a40c690d978f4878545652bbca0a43889" kindref="member">lis_trans_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="159"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>TAOYUN_OS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1a599354a351511bd8005974a09d409b0a" kindref="member">os_mem_free</ref>(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a89111ec65198dd496c7c2700d61c713e" kindref="member">result</ref>);</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>heap_caps_free(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1a89111ec65198dd496c7c2700d61c713e" kindref="member">result</ref>);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/>vSemaphoreDelete(<ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1aae2a4228e784a827ee1d8189fa5068d7" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8c_1aebed2803474ba4b9d3fe6d83b9dae530" kindref="member">trans</ref>.<ref refid="structtrans__t_1acbc0b20c19e2693d7f16477a7d26443b" kindref="member">inited</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="comment">//<sp/>翻译测试任务</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TXT<sp/>&quot;融合位置编码是一种结合绝对位置编码和相对位置编码优点的位置编码方法。&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="172"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SIZE<sp/>(sizeof(TXT)<sp/>-<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="173"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lis__trans_8c_1a1e89efac9408efc33920cffafe401ab3" kindref="member">lis_trans_task</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="174"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8c_1a30473c250805bd45fa6bea0c224e1a88" kindref="member">lis_trans_init</ref>();</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8c_1a86f2b431e603e6907729da1037732d97" kindref="member">lis_trans_start</ref>(<ref refid="lis__trans_8c_1ae5ebb48c9b9a358583348a8b4e170e74" kindref="member">TXT</ref>,<sp/><ref refid="lis__trans_8c_1a70ed59adcb4159ac551058053e649640" kindref="member">SIZE</ref>,<sp/><ref refid="lis__trans_8h_1a6e7c29acc88ef6801417e7f92940c333a332946a3071c5d8e0af572f760fae2c3" kindref="member">LIS_TRANS_CN2EN</ref>);</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(1)</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>sta<sp/>=<sp/><ref refid="lis__trans_8c_1ab6ed389cae0fdac4abcd99a2c029f998" kindref="member">lis_trans_get_status</ref>();</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="lis__trans_8h_1ae97454f42e79a8e5af4043761ea853f7ac7a3916bcc397f0d8ac21f53be5faa72" kindref="member">LIS_TRANS_STATE_OVER</ref><sp/>==<sp/>sta)<sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vTaskDelay(pdMS_TO_TICKS(300));</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8c_1ab68bec0b349ec0328bb5c7503bf9d9a9" kindref="member">lis_trans_get_result</ref>();</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8c_1ad5fd7fab66deaa7f81cf8a781e6b3333" kindref="member">lis_trans_stop</ref>();</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__trans_8c_1a40c690d978f4878545652bbca0a43889" kindref="member">lis_trans_deinit</ref>();</highlight></codeline>
+<codeline lineno="188"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/lis_algo/lis_trans.c"/>
+  </compounddef>
+</doxygen>

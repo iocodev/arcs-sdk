@@ -1,0 +1,561 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__thread_8h" kind="file" language="C++">
+    <compoundname>lisa_thread.h</compoundname>
+    <includes refid="lisa__err_8h" local="no">lisa_err.h</includes>
+    <includes local="no">FreeRTOS.h</includes>
+    <includedby refid="lisa__evs__auth_8c" local="yes">components/lisa_evs/lisa_evs/auth/lisa_evs_auth.c</includedby>
+    <includedby refid="lisa__evs__websocket_8h" local="yes">components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h</includedby>
+    <includedby refid="lisa__evs__rec_8c" local="yes">components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</includedby>
+    <includedby refid="evs__event_8c" local="yes">components/lisa_evs/lisa_evs/utils/evs_event.c</includedby>
+    <includedby refid="evs__auth__mgr_8c" local="yes">components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c</includedby>
+    <includedby refid="lisa__evs__app_8c" local="yes">components/lisa_evs/lisa_evs_app/lisa_evs_app.c</includedby>
+    <includedby refid="lisa__websocket_8c" local="yes">components/lisa_porting/net/lisa_websocket.c</includedby>
+    <includedby refid="lisa__thread_8c" local="no">components/lisa_porting/os/lisa_thread.c</includedby>
+    <incdepgraph>
+      <node id="5">
+        <label>stdbool.h</label>
+      </node>
+      <node id="2">
+        <label>lisa_err.h</label>
+        <link refid="lisa__err_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/os/inc/lisa_thread.h</label>
+        <link refid="lisa__thread_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>lisa_typedef.h</label>
+        <link refid="lisa__typedef_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>FreeRTOS.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="12">
+        <label>components/lisa_porting/net/lisa_websocket.c</label>
+        <link refid="lisa__websocket_8c"/>
+      </node>
+      <node id="3">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h</label>
+        <link refid="lisa__evs__websocket_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>components/lisa_porting/os/lisa_thread.c</label>
+        <link refid="lisa__thread_8c"/>
+      </node>
+      <node id="4">
+        <label>components/lisa_evs/lisa_evs/lisa_evs.c</label>
+        <link refid="lisa__evs_8c"/>
+      </node>
+      <node id="11">
+        <label>components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c</label>
+        <link refid="evs__auth__mgr_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/os/inc/lisa_thread.h</label>
+        <link refid="lisa__thread_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>components/lisa_evs/lisa_evs/lisa_evs_sync.c</label>
+        <link refid="lisa__evs__sync_8c"/>
+      </node>
+      <node id="10">
+        <label>components/lisa_evs/lisa_evs/utils/evs_event.c</label>
+        <link refid="evs__event_8c"/>
+      </node>
+      <node id="7">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c</label>
+        <link refid="lisa__evs__ws_8c"/>
+      </node>
+      <node id="9">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+      <node id="6">
+        <label>components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</label>
+        <link refid="lisa__evs__rec_8c"/>
+      </node>
+      <node id="8">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.h</label>
+        <link refid="lisa__evs__app_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs/auth/lisa_evs_auth.c</label>
+        <link refid="lisa__evs__auth_8c"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structLisaThreadArg" prot="public">LisaThreadArg</innerclass>
+    <innerclass refid="structlisa__thread__t" prot="public">lisa_thread_t</innerclass>
+    <innerclass refid="structLisaStaticTask__t" prot="public">LisaStaticTask_t</innerclass>
+    <innerclass refid="structlisa__thread__attr__t" prot="public">lisa_thread_attr_t</innerclass>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="lisa__thread_8h_1a76d45d3e9f665ef56a155662cb7ed393" prot="public" static="no">
+        <type>void *</type>
+        <definition>typedef void* lisa_threadhandle_t</definition>
+        <argsstring></argsstring>
+        <name>lisa_threadhandle_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_thread.h" line="7" column="14" bodyfile="components/lisa_porting/os/inc/lisa_thread.h" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="lisa__thread_8h_1aa0404825f3527fd58887003e72ed60f0" prot="public" static="no">
+        <type>struct <ref refid="structLisaThreadArg" kindref="compound">LisaThreadArg</ref></type>
+        <definition>typedef struct LisaThreadArg LisaThreadArg</definition>
+        <argsstring></argsstring>
+        <name>LisaThreadArg</name>
+        <briefdescription>
+<para>内部线程体参数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fn</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>外部创建线程传入的线程体函数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>外部创建线程传入的线程参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_thread.h" line="17" column="15"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__thread_8h_1acab32d2ef00911c60d8a44d082d0cb80" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref> *</type>
+        <definition>lisa_thread_t* lisa_thread_create</definition>
+        <argsstring>(const lisa_thread_attr_t *attr, void(*entry)(void *), void *arg)</argsstring>
+        <name>lisa_thread_create</name>
+        <param>
+          <type>const <ref refid="structlisa__thread__attr__t" kindref="compound">lisa_thread_attr_t</ref> *</type>
+          <declname>attr</declname>
+        </param>
+        <param>
+          <type>void(*)(void *)</type>
+          <declname>entry</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>arg</declname>
+        </param>
+        <briefdescription>
+<para>create </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>attr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>entry</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_thread_t* </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_thread.h" line="52" column="15" bodyfile="components/lisa_porting/os/lisa_thread.c" bodystart="41" bodyend="93" declfile="components/lisa_porting/os/inc/lisa_thread.h" declline="52" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__thread_8h_1aedf26ae5acadfffea340ade60223c182" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref> *</type>
+        <definition>lisa_thread_t* lisa_thread_create_bymem</definition>
+        <argsstring>(const lisa_thread_attr_t *attr, void *task_mem, void(*entry)(void *), void *arg)</argsstring>
+        <name>lisa_thread_create_bymem</name>
+        <param>
+          <type>const <ref refid="structlisa__thread__attr__t" kindref="compound">lisa_thread_attr_t</ref> *</type>
+          <declname>attr</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>task_mem</declname>
+        </param>
+        <param>
+          <type>void(*)(void *)</type>
+          <declname>entry</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>arg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_thread.h" line="54" column="15" bodyfile="components/lisa_porting/os/lisa_thread.c" bodystart="95" bodyend="141" declfile="components/lisa_porting/os/inc/lisa_thread.h" declline="54" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__thread_8h_1a2d397d881ef8bf4714f01262364f4951" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_thread_set_priority</definition>
+        <argsstring>(lisa_thread_t *thread, uint8_t priority)</argsstring>
+        <name>lisa_thread_set_priority</name>
+        <param>
+          <type><ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref> *</type>
+          <declname>thread</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>priority</declname>
+        </param>
+        <briefdescription>
+<para>set priority </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>thread</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>priority</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t</para>
+</simplesect>
+set priority</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>thread</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>priority</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>新的优先级 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_thread.h" line="62" column="12" bodyfile="components/lisa_porting/os/lisa_thread.c" bodystart="150" bodyend="162" declfile="components/lisa_porting/os/inc/lisa_thread.h" declline="62" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__thread_8h_1ab48e9735297312ef608ab7b530202116" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_thread_delete</definition>
+        <argsstring>(lisa_thread_t *thread)</argsstring>
+        <name>lisa_thread_delete</name>
+        <param>
+          <type><ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref> *</type>
+          <declname>thread</declname>
+        </param>
+        <briefdescription>
+<para>delete </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>thread</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t</para>
+</simplesect>
+delete</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>thread</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+<para>此处由Lisa Thread内部去释放线程参数 外部只需在线程体返回即可 ! 此处会在 __lisa_thread_entry 函数体最后释放 !</para>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_thread.h" line="69" column="12" bodyfile="components/lisa_porting/os/lisa_thread.c" bodystart="170" bodyend="178" declfile="components/lisa_porting/os/inc/lisa_thread.h" declline="69" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__thread_8h_1a70dc7dee75eaf778cee3cb08f317b36c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_thread_delay</definition>
+        <argsstring>(uint32_t ticks)</argsstring>
+        <name>lisa_thread_delay</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>ticks</declname>
+          <defname>seconds</defname>
+        </param>
+        <briefdescription>
+<para>delay </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ticks</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>秒 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t</para>
+</simplesect>
+delay</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>seconds</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_thread.h" line="76" column="12" bodyfile="components/lisa_porting/os/lisa_thread.c" bodystart="185" bodyend="189" declfile="components/lisa_porting/os/inc/lisa_thread.h" declline="76" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__thread_8h_1a9f00e349839fd6428a07f47e21de0e00" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_thread_mdelay</definition>
+        <argsstring>(uint32_t ms)</argsstring>
+        <name>lisa_thread_mdelay</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>ms</declname>
+        </param>
+        <briefdescription>
+<para>mdelay </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ms</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>毫秒 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t</para>
+</simplesect>
+mdelay</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ms</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_thread.h" line="83" column="12" bodyfile="components/lisa_porting/os/lisa_thread.c" bodystart="196" bodyend="200" declfile="components/lisa_porting/os/inc/lisa_thread.h" declline="83" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__thread_8h_1ab96c096b41ee77a0448aaf3854c48ac5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_thread_yield</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_thread_yield</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Release time slice. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_thread.h" line="89" column="12" bodyfile="components/lisa_porting/os/lisa_thread.c" bodystart="202" bodyend="206" declfile="components/lisa_porting/os/inc/lisa_thread.h" declline="89" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__thread_8h_1ab1f315be303eb8f4be638e2f10d1ca48" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>char *</type>
+        <definition>char* lisa_thread_cur_thread_name</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_thread_cur_thread_name</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Get current thread name. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Current thread name </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_thread.h" line="95" column="7" bodyfile="components/lisa_porting/os/lisa_thread.c" bodystart="208" bodyend="212" declfile="components/lisa_porting/os/inc/lisa_thread.h" declline="95" declcolumn="7"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LISA_OS_THREAD__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_OS_THREAD__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="lisa__err_8h" kindref="compound">lisa_err.h</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;FreeRTOS.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="lisa__thread_8h_1a76d45d3e9f665ef56a155662cb7ed393" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="lisa__thread_8h_1a76d45d3e9f665ef56a155662cb7ed393" kindref="member">lisa_threadhandle_t</ref>;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="structLisaThreadArg" refkind="compound"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structLisaThreadArg" kindref="compound">LisaThreadArg</ref><sp/>{</highlight></codeline>
+<codeline lineno="15" refid="structLisaThreadArg_1a39bc469f6b9aa5976e1d7ffa06027e03" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>void<sp/>(*<ref refid="structLisaThreadArg_1a39bc469f6b9aa5976e1d7ffa06027e03" kindref="member">fn</ref>)(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*);</highlight></codeline>
+<codeline lineno="16" refid="structLisaThreadArg_1ad3fb1be7ab3cceb140b9fc8fc9c4d826" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structLisaThreadArg_1ad3fb1be7ab3cceb140b9fc8fc9c4d826" kindref="member">arg</ref>;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal">}<sp/><ref refid="lisa__thread_8h_1aa0404825f3527fd58887003e72ed60f0" kindref="member">LisaThreadArg</ref>;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="structlisa__thread__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="20" refid="structlisa__thread__t_1a38528c9d10456b6f43f704912d5fad5d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__thread_8h_1a76d45d3e9f665ef56a155662cb7ed393" kindref="member">lisa_threadhandle_t</ref><sp/><ref refid="structlisa__thread__t_1a38528c9d10456b6f43f704912d5fad5d" kindref="member">handle</ref>;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal">}<sp/><ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref>;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="structLisaStaticTask__t" refkind="compound"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>系统线程句,<sp/>TCB</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="structLisaStaticTask__t_1aad00ce3660e40fd6e7c72d407ad2274e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>StaticTask_t<sp/><ref refid="structLisaStaticTask__t_1aad00ce3660e40fd6e7c72d407ad2274e" kindref="member">ltask</ref>;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>是否为用户内存栈</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30" refid="structLisaStaticTask__t_1a91659f1ba3595707025a7be94bd50cbb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structLisaStaticTask__t_1a91659f1ba3595707025a7be94bd50cbb" kindref="member">user_stack</ref>;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>系统线程栈内存</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32" refid="structLisaStaticTask__t_1aab98a6a385e7f0aad5f34235093e529a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>StackType_t<sp/>*<ref refid="structLisaStaticTask__t_1aab98a6a385e7f0aad5f34235093e529a" kindref="member">stack</ref>;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>标记</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34" refid="structLisaStaticTask__t_1a0bc55b7b8e9959879fd9f81f03dfd320" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structLisaStaticTask__t_1a0bc55b7b8e9959879fd9f81f03dfd320" kindref="member">magic</ref>;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Lisa<sp/>Porting<sp/>线程句柄</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36" refid="structLisaStaticTask__t_1a7a3befb99c4caa1b86904b361bbfa51c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref><sp/>*<ref refid="structLisaStaticTask__t_1a7a3befb99c4caa1b86904b361bbfa51c" kindref="member">lisa_thread</ref>;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">}<sp/><ref refid="structLisaStaticTask__t" kindref="compound">LisaStaticTask_t</ref>;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="structlisa__thread__attr__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="40" refid="structlisa__thread__attr__t_1ac9054e596aba2fb7038b638d28d8c29e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*<ref refid="structlisa__thread__attr__t_1ac9054e596aba2fb7038b638d28d8c29e" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="41" refid="structlisa__thread__attr__t_1ad37ca7286cb3fd9da0594817a52e1978" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structlisa__thread__attr__t_1ad37ca7286cb3fd9da0594817a52e1978" kindref="member">stack_size</ref>;</highlight></codeline>
+<codeline lineno="42" refid="structlisa__thread__attr__t_1a196ab2a950d3917c07f8bd817bfdf199" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structlisa__thread__attr__t_1a196ab2a950d3917c07f8bd817bfdf199" kindref="member">priority</ref>;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal">}<sp/><ref refid="structlisa__thread__attr__t" kindref="compound">lisa_thread_attr_t</ref>;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref><sp/>*<ref refid="lisa__thread_8h_1acab32d2ef00911c60d8a44d082d0cb80" kindref="member">lisa_thread_create</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__thread__attr__t" kindref="compound">lisa_thread_attr_t</ref><sp/>*attr,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*entry)(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*),<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*arg);</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref><sp/>*<ref refid="lisa__thread_8h_1aedf26ae5acadfffea340ade60223c182" kindref="member">lisa_thread_create_bymem</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__thread__attr__t" kindref="compound">lisa_thread_attr_t</ref><sp/>*attr,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*task_mem,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*entry)(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*),<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*arg);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__thread_8h_1a2d397d881ef8bf4714f01262364f4951" kindref="member">lisa_thread_set_priority</ref>(<ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref><sp/>*thread,<sp/>uint8_t<sp/>priority);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__thread_8h_1ab48e9735297312ef608ab7b530202116" kindref="member">lisa_thread_delete</ref>(<ref refid="structlisa__thread__t" kindref="compound">lisa_thread_t</ref><sp/>*thread);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__thread_8h_1a70dc7dee75eaf778cee3cb08f317b36c" kindref="member">lisa_thread_delay</ref>(uint32_t<sp/>ticks);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__thread_8h_1a9f00e349839fd6428a07f47e21de0e00" kindref="member">lisa_thread_mdelay</ref>(uint32_t<sp/>ms);</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__thread_8h_1ab96c096b41ee77a0448aaf3854c48ac5" kindref="member">lisa_thread_yield</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<sp/><ref refid="lisa__thread_8h_1ab1f315be303eb8f4be638e2f10d1ca48" kindref="member">lisa_thread_cur_thread_name</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/><sp/>//__LISA_OS_THREAD__</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_porting/os/inc/lisa_thread.h"/>
+  </compounddef>
+</doxygen>

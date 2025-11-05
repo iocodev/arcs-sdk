@@ -1,0 +1,819 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lite__dac__proxy_8c" kind="file" language="C++">
+    <compoundname>lite_dac_proxy.c</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">string.h</includes>
+    <includes refid="ic__message_8h" local="yes">ic_message.h</includes>
+    <includes local="yes">FreeRTOS.h</includes>
+    <includes local="yes">task.h</includes>
+    <includes refid="queue_8h" local="yes">queue.h</includes>
+    <includes local="yes">plat_os.h</includes>
+    <includes local="yes">log_print.h</includes>
+    <includes local="yes">cache.h</includes>
+    <includes refid="lite__dac_8h" local="yes">lite_dac.h</includes>
+    <incdepgraph>
+      <node id="12">
+        <label>stdbool.h</label>
+      </node>
+      <node id="10">
+        <label>cache.h</label>
+      </node>
+      <node id="4">
+        <label>ic_message.h</label>
+        <link refid="ic__message_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="8">
+        <label>plat_os.h</label>
+      </node>
+      <node id="7">
+        <label>queue.h</label>
+        <link refid="queue_8h"/>
+      </node>
+      <node id="3">
+        <label>string.h</label>
+      </node>
+      <node id="9">
+        <label>log_print.h</label>
+      </node>
+      <node id="5">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="6">
+        <label>task.h</label>
+      </node>
+      <node id="1">
+        <label>components/lite_dac/lite_dac_proxy.c</label>
+        <link refid="lite__dac__proxy_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>lite_dac.h</label>
+        <link refid="lite__dac_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <innerclass refid="uniondac__msg__t" prot="public">dac_msg_t</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lite__dac__proxy_8c_1a2359cfe6431931dcfb90d2482df9b164" prot="public" static="no">
+        <name>PSRAM_BASE</name>
+        <initializer>(0x28000000)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="13" column="9" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__dac__proxy_8c_1a567e64946f44d978cd290cf0ec27bec7" prot="public" static="no">
+        <name>DAC_MSG_QUEUE_CNT</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="15" column="9" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__dac__proxy_8c_1ac6cdc080d546c3b5b10e5d9471f52877" prot="public" static="no">
+        <name>DAC_MSG_TIMEOUT</name>
+        <initializer>(5000)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="16" column="9" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__dac__proxy_8c_1a34f69787c7016102749a2eb9fa4f4b42" prot="public" static="no">
+        <name>ADAC_QUE_BUF_SIZE</name>
+        <initializer>(1280)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="17" column="9" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173" prot="public" static="no" strong="no">
+        <type></type>
+        <name>@59</name>
+        <enumvalue id="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a5ae303307e17cdb2ad6bad5dc943603c" prot="public">
+          <name>DAC_MSG_INIT</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a28f912deff869292539a8281a0739644" prot="public">
+          <name>DAC_MSG_DEINIT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173ab76ff166cd11b06fbf75bb5c14e77399" prot="public">
+          <name>DAC_MSG_CTRL</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a02b3c2d5be6463c5840848828265b460" prot="public">
+          <name>DAC_MSG_GET_BUF</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a100ad0d4e03c9a6d2bacfff9f749c008" prot="public">
+          <name>DAC_MSG_WRITE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173ac0c09b39c738fdd1616f29a86b1b71d6" prot="public">
+          <name>DAC_MSG_GET_SAMPLE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a62dc69199b48b71bfb531968e7ff621d" prot="public">
+          <name>DAC_MSG_SET_PA</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a647b8d43166eb972d618ad7504be58d7" prot="public">
+          <name>DAC_MSG_EQ_CFG</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173aa4b06cc722ff1700b04fbb00d90f5a99" prot="public">
+          <name>DAC_MSG_EQ_SW</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a371a4d8b07a26988b5840e45761238e9" prot="public">
+          <name>DAC_MSG_SET_VOL</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="19" column="6" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="19" bodyend="30"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="lite__dac__proxy_8c_1a2b149fcd06047ccb2b580a8479b3dbf6" prot="public" static="no" mutable="no">
+        <type>int8_t</type>
+        <definition>int8_t a_gain</definition>
+        <argsstring></argsstring>
+        <name>a_gain</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="44" column="12" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__dac__proxy_8c_1a8ec519dfcbe75c8056531d99730d4b3e" prot="public" static="no" mutable="no">
+        <type>int8_t</type>
+        <definition>int8_t d_gain</definition>
+        <argsstring></argsstring>
+        <name>d_gain</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="45" column="12" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__dac__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t uarg</definition>
+        <argsstring></argsstring>
+        <name>uarg</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="46" column="14" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t channel</definition>
+        <argsstring></argsstring>
+        <name>channel</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="47" column="13" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__dac__proxy_8c_1a82e0b1311e54c51fa587134c4f9bad50" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t rate</definition>
+        <argsstring></argsstring>
+        <name>rate</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="48" column="14" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__dac__proxy_8c_1a90634fb2745f9a300c54f6c1553d01a9" prot="public" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t bit</definition>
+        <argsstring></argsstring>
+        <name>bit</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="49" column="13" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__dac__proxy_8c_1a8e20f62aa5a599632a28eb400ba7463f" prot="public" static="yes" mutable="no">
+        <type>struct @60</type>
+        <definition>struct @60 dac_proxy_ctrl</definition>
+        <argsstring></argsstring>
+        <name>dac_proxy_ctrl</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="50" column="15"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__dac__proxy_8c_1ab439e3a90339e2e8ca8f82d4557a34e5" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t addr</definition>
+        <argsstring></argsstring>
+        <name>addr</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="54" column="14" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__dac__proxy_8c_1a7eff9414e98108817de2ade78dc921cc" prot="public" static="yes" mutable="no">
+        <type>struct @61</type>
+        <definition>struct @61 dac_eq_cfg</definition>
+        <argsstring></argsstring>
+        <name>dac_eq_cfg</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="55" column="11"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__dac__proxy_8c_1a614ce2fb06f2afc74e9f0dd4f200261f" prot="public" static="yes" mutable="no">
+        <type>os_semaphore_t</type>
+        <definition>os_semaphore_t dac_sem</definition>
+        <argsstring></argsstring>
+        <name>dac_sem</name>
+        <initializer>= <ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="57" column="23" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__dac__proxy_8c_1a8244d8e18297ebdf685f2fdb2eefc91a" prot="public" static="yes" mutable="no">
+        <type>QueueHandle_t</type>
+        <definition>QueueHandle_t dac_queue</definition>
+        <argsstring></argsstring>
+        <name>dac_queue</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="58" column="22" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lite__dac__proxy_8c_1a49105c2ce58e8ef3d2518bb0426fb53b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>static int32_t dac_msg_cb</definition>
+        <argsstring>(ic_message_handle_info_t *handle, ic_message_msg_info_t *msg)</argsstring>
+        <name>dac_msg_cb</name>
+        <param>
+          <type><ref refid="ic__message_8h_1a16aa9fb4a8c6967725869df11a2d99ae" kindref="member">ic_message_handle_info_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type><ref refid="ic__message_8h_1a7ec39502bdf199274a9f7db01ea6f081" kindref="member">ic_message_msg_info_t</ref> *</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="60" column="16" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="60" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac__proxy_8c_1aff7d414c91fb6c24a302f0d095bda110" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int dac_msg_sync</definition>
+        <argsstring>(int msg_cmd, uint32_t arg)</argsstring>
+        <name>dac_msg_sync</name>
+        <param>
+          <type>int</type>
+          <declname>msg_cmd</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>arg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="71" column="12" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="71" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac__proxy_8c_1aca547dc9d5b467ae83fc1416891fbeb1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_left_sample</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_dac_left_sample</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="113" column="5" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="113" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac__proxy_8c_1a3959907877be9fc5fefd8307d559211d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_write</definition>
+        <argsstring>(void *src, int size, TickType_t xTicksToWait)</argsstring>
+        <name>lite_dac_write</name>
+        <param>
+          <type>void *</type>
+          <declname>src</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>TickType_t</type>
+          <declname>xTicksToWait</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="118" column="5" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="118" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac__proxy_8c_1ac829b9f67d0926bf00b3f173c3baa54a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_get_buf</definition>
+        <argsstring>(uint8_t **buf, TickType_t xTicksToWait)</argsstring>
+        <name>lite_dac_get_buf</name>
+        <param>
+          <type>uint8_t **</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>TickType_t</type>
+          <declname>xTicksToWait</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="147" column="5" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="147" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac__proxy_8c_1a5bba4093f1f1709f540cf8f382839a4d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_ctrl</definition>
+        <argsstring>(uint32_t uarg, void *parg)</argsstring>
+        <name>lite_dac_ctrl</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>uarg</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>parg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="154" column="5" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="154" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac__proxy_8c_1a78b4dd16d39aa7e2fc27dd22ef9a2649" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_eq_config</definition>
+        <argsstring>(uint32_t uarg, void *parg)</argsstring>
+        <name>lite_dac_eq_config</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>uarg</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>parg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="170" column="5" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="170" bodyend="177"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac__proxy_8c_1a125af41de824063a4a1d1aede5b9ab95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_eq_swtich</definition>
+        <argsstring>(int sw)</argsstring>
+        <name>lite_dac_eq_swtich</name>
+        <param>
+          <type>int</type>
+          <declname>sw</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="179" column="5" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="179" bodyend="181"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac__proxy_8c_1a39d95c5d59972b0b6a85773de2cad181" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_proxy_pa_pulse_set</definition>
+        <argsstring>(int pulse)</argsstring>
+        <name>lite_dac_proxy_pa_pulse_set</name>
+        <param>
+          <type>int</type>
+          <declname>pulse</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="198" column="5" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="198" bodyend="200"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac__proxy_8c_1a3e56835ca771d717c6c569e6f7879fe0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_dac_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="202" column="5" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="202" bodyend="205"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac__proxy_8c_1add20070c69992e3f760e377df343dff2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_dac_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="207" column="5" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="207" bodyend="210"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac__proxy_8c_1ae613dbad40dbbfced9345d7da189546a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_msg_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_dac_msg_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac_proxy.c" line="212" column="5" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="212" bodyend="218"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ic__message_8h" kindref="compound">ic_message.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;FreeRTOS.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;task.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="queue_8h" kindref="compound">queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;plat_os.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;log_print.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;cache.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lite__dac_8h" kindref="compound">lite_dac.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PSRAM_BASE<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x28000000)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DAC_MSG_QUEUE_CNT<sp/><sp/><sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DAC_MSG_TIMEOUT<sp/><sp/><sp/><sp/><sp/>(5000)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADAC_QUE_BUF_SIZE<sp/><sp/><sp/>(1280)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keyword">enum</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a5ae303307e17cdb2ad6bad5dc943603c" kindref="member">DAC_MSG_INIT</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a28f912deff869292539a8281a0739644" kindref="member">DAC_MSG_DEINIT</ref>,</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173ab76ff166cd11b06fbf75bb5c14e77399" kindref="member">DAC_MSG_CTRL</ref>,</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a02b3c2d5be6463c5840848828265b460" kindref="member">DAC_MSG_GET_BUF</ref>,</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a100ad0d4e03c9a6d2bacfff9f749c008" kindref="member">DAC_MSG_WRITE</ref>,</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173ac0c09b39c738fdd1616f29a86b1b71d6" kindref="member">DAC_MSG_GET_SAMPLE</ref>,</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a62dc69199b48b71bfb531968e7ff621d" kindref="member">DAC_MSG_SET_PA</ref>,</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a647b8d43166eb972d618ad7504be58d7" kindref="member">DAC_MSG_EQ_CFG</ref>,</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173aa4b06cc722ff1700b04fbb00d90f5a99" kindref="member">DAC_MSG_EQ_SW</ref>,</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a371a4d8b07a26988b5840e45761238e9" kindref="member">DAC_MSG_SET_VOL</ref>,</highlight></codeline>
+<codeline lineno="30"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32" refid="uniondac__msg__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">union</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="client_2disk__mem_8h_1a134d4641e1d3ed43c172499ca7766ff3" kindref="member">opcode</ref><sp/>:<sp/>1;<sp/></highlight><highlight class="comment">/*<sp/>0:<sp/>request,<sp/>1:responese<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="client_2disk__mem__urpc_8c_1a1c3154187194e87d73a27104cff85651" kindref="member">ext</ref><sp/>:<sp/>1;<sp/></highlight><highlight class="comment">/*<sp/>0:<sp/>ok,<sp/>1:err<sp/>for<sp/>responese,<sp/>0:<sp/>normal<sp/>1:<sp/>immediately<sp/>of<sp/>request*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>cmd<sp/>:<sp/>6;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>len;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>arg;<sp/><sp/></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/>}__attribute__((packed))<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>frame[10];</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">}<ref refid="uniondac__msg__t" kindref="compound">dac_msg_t</ref>;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>int8_t<sp/><ref refid="lite__dac__proxy_8c_1a2b149fcd06047ccb2b580a8479b3dbf6" kindref="member">a_gain</ref>;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>int8_t<sp/><ref refid="lite__dac__proxy_8c_1a8ec519dfcbe75c8056531d99730d4b3e" kindref="member">d_gain</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="lite__dac__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>;<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//音频声道</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="lite__dac__proxy_8c_1a82e0b1311e54c51fa587134c4f9bad50" kindref="member">rate</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//采样率</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="lite__dac__proxy_8c_1a90634fb2745f9a300c54f6c1553d01a9" kindref="member">bit</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//sample的位宽</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal">}<ref refid="lite__dac__proxy_8c_1a8e20f62aa5a599632a28eb400ba7463f" kindref="member">dac_proxy_ctrl</ref>;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="lite__dac__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="lite__dac__proxy_8c_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//采样率</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal">}<ref refid="lite__dac__proxy_8c_1a7eff9414e98108817de2ade78dc921cc" kindref="member">dac_eq_cfg</ref>;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>os_semaphore_t<sp/><ref refid="lite__dac__proxy_8c_1a614ce2fb06f2afc74e9f0dd4f200261f" kindref="member">dac_sem</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;<sp/></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>QueueHandle_t<sp/><ref refid="lite__dac__proxy_8c_1a8244d8e18297ebdf685f2fdb2eefc91a" kindref="member">dac_queue</ref>;</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="lite__dac__proxy_8c_1a49105c2ce58e8ef3d2518bb0426fb53b" kindref="member">dac_msg_cb</ref>(<ref refid="structic__message__handle__info" kindref="compound">ic_message_handle_info_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/><ref refid="structic__message__msg__info" kindref="compound">ic_message_msg_info_t</ref><sp/>*<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>)</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="uniondac__msg__t" kindref="compound">dac_msg_t</ref><sp/>dac_msg;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>memcpy(dac_msg.frame,<sp/>(uint8_t<sp/>*)<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;msg,<sp/>10);</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(xQueueSend(<ref refid="lite__dac__proxy_8c_1a8244d8e18297ebdf685f2fdb2eefc91a" kindref="member">dac_queue</ref>,<sp/>&amp;dac_msg,<sp/><ref refid="lite__dac__proxy_8c_1ac6cdc080d546c3b5b10e5d9471f52877" kindref="member">DAC_MSG_TIMEOUT</ref>)!=pdPASS){</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;dac_msg_cb<sp/>timeout&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>CLOGI(&quot;[%s]cmd:%d&quot;,<sp/>__FUNCTION__,<sp/>dac_msg.msg.cmd);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1aff7d414c91fb6c24a302f0d095bda110" kindref="member">dac_msg_sync</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>msg_cmd,<sp/>uint32_t<sp/>arg){</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0,<sp/>cnt<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="uniondac__msg__t" kindref="compound">dac_msg_t</ref><sp/>dac_msg;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>dac_msg.msg.<ref refid="uniondac__msg__t_1a8cb67adf2da04661abfab15c21e1f01e" kindref="member">opcode</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>dac_msg.msg.<ref refid="uniondac__msg__t_1a2572d24260470b5fe51d5f6fd34b4669" kindref="member">cmd</ref><sp/>=<sp/>msg_cmd;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>dac_msg.msg.<ref refid="uniondac__msg__t_1ad3d375deb9a539efcead31bccadd4425" kindref="member">arg</ref><sp/>=<sp/>arg;</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(os_semaphore_get(&amp;<ref refid="lite__dac__proxy_8c_1a614ce2fb06f2afc74e9f0dd4f200261f" kindref="member">dac_sem</ref>,<sp/>pdMS_TO_TICKS(<ref refid="lite__dac__proxy_8c_1ac6cdc080d546c3b5b10e5d9471f52877" kindref="member">DAC_MSG_TIMEOUT</ref>))!=<ref refid="lis__algo_8h_1af776d58a53993831870c6f814ae8d88d" kindref="member">OS_EOK</ref>){</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;get<sp/>dac_sem<sp/>timeout&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal">((ret=<ref refid="ic__message_8c_1aae9f72db7feecc3b8266e9df9c1cff0b" kindref="member">ic_message_msg_send_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a9d9e32c50559d43b1e43e96c77765fd4" kindref="member">IC_MESSAGE_ID_DAC</ref>,<sp/><ref refid="ic__message_8h_1af6172be2d030194033d0ab8336334902a20c4937e7d289c49ef52b7bb3eba2dae" kindref="member">IC_MESSAGE_MSG_TYPE_EVT</ref>,</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;dac_msg,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="uniondac__msg__t" kindref="compound">dac_msg_t</ref>)))!=0){</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;dac_msg_sync<sp/>send<sp/>failed:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>ret);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(cnt<sp/>++<sp/>&gt;10){</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>-1;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;dac_msg_sync<sp/>send<sp/>retry:%d&quot;</highlight><highlight class="normal">,<sp/>cnt);</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>os_semaphore_put(&amp;<ref refid="lite__dac__proxy_8c_1a614ce2fb06f2afc74e9f0dd4f200261f" kindref="member">dac_sem</ref>);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vTaskDelay(2);</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(pdTRUE<sp/>==<sp/>xQueueReceive(<ref refid="lite__dac__proxy_8c_1a8244d8e18297ebdf685f2fdb2eefc91a" kindref="member">dac_queue</ref>,<sp/>&amp;dac_msg,<sp/>pdMS_TO_TICKS(<ref refid="lite__dac__proxy_8c_1ac6cdc080d546c3b5b10e5d9471f52877" kindref="member">DAC_MSG_TIMEOUT</ref>))){</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">((1<sp/>!=<sp/>dac_msg.msg.opcode)<sp/>||</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(msg_cmd<sp/>!=<sp/>dac_msg.msg.cmd)){</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;dac_msg_sync<sp/>error<sp/>opcode:%d<sp/>cmd:%d-%d&quot;</highlight><highlight class="normal">,<sp/>dac_msg.msg.opcode,<sp/>dac_msg.msg.cmd,<sp/>msg_cmd);</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>-1;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">else</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>dac_msg.msg.arg;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">else</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;dac_msg_sync<sp/>failed&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>-1;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>os_semaphore_put(&amp;<ref refid="lite__dac__proxy_8c_1a614ce2fb06f2afc74e9f0dd4f200261f" kindref="member">dac_sem</ref>);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="111"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1aca547dc9d5b467ae83fc1416891fbeb1" kindref="member">lite_dac_left_sample</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">){</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1aff7d414c91fb6c24a302f0d095bda110" kindref="member">dac_msg_sync</ref>(<ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173ac0c09b39c738fdd1616f29a86b1b71d6" kindref="member">DAC_MSG_GET_SAMPLE</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="116"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1a3959907877be9fc5fefd8307d559211d" kindref="member">lite_dac_write</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*src,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/>TickType_t<sp/>xTicksToWait){</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0,<sp/>cnt<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="uniondac__msg__t" kindref="compound">dac_msg_t</ref><sp/>dac_msg;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/>dac_msg.msg.<ref refid="uniondac__msg__t_1a8cb67adf2da04661abfab15c21e1f01e" kindref="member">opcode</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/>dac_msg.msg.<ref refid="uniondac__msg__t_1a2572d24260470b5fe51d5f6fd34b4669" kindref="member">cmd</ref><sp/>=<sp/><ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a100ad0d4e03c9a6d2bacfff9f749c008" kindref="member">DAC_MSG_WRITE</ref>;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>dac_msg.msg.<ref refid="uniondac__msg__t_1a73760104fb5009a0479c94136b2e8807" kindref="member">len</ref><sp/>=<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/>dac_msg.msg.<ref refid="uniondac__msg__t_1ad3d375deb9a539efcead31bccadd4425" kindref="member">arg</ref><sp/>=<sp/>(uint32_t)src;</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(os_semaphore_get(&amp;<ref refid="lite__dac__proxy_8c_1a614ce2fb06f2afc74e9f0dd4f200261f" kindref="member">dac_sem</ref>,<sp/>pdMS_TO_TICKS(<ref refid="lite__dac__proxy_8c_1ac6cdc080d546c3b5b10e5d9471f52877" kindref="member">DAC_MSG_TIMEOUT</ref>))!=<ref refid="lis__algo_8h_1af776d58a53993831870c6f814ae8d88d" kindref="member">OS_EOK</ref>){</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;get<sp/>dac_sem<sp/>timeout&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>HAL_FlushDCache_by_Addr((uint32_t<sp/>*)src,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>&lt;&lt;1);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal">((ret=<ref refid="ic__message_8c_1aae9f72db7feecc3b8266e9df9c1cff0b" kindref="member">ic_message_msg_send_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a9d9e32c50559d43b1e43e96c77765fd4" kindref="member">IC_MESSAGE_ID_DAC</ref>,<sp/><ref refid="ic__message_8h_1af6172be2d030194033d0ab8336334902a20c4937e7d289c49ef52b7bb3eba2dae" kindref="member">IC_MESSAGE_MSG_TYPE_EVT</ref>,</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;dac_msg,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="uniondac__msg__t" kindref="compound">dac_msg_t</ref>)))!=0){</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;dac_msg_sync<sp/>send<sp/>failed:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>ret);</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(cnt<sp/>++<sp/>&gt;10){</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>-1;</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;dac_msg_sync<sp/>send<sp/>retry:%d&quot;</highlight><highlight class="normal">,<sp/>cnt);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vTaskDelay(2);</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>os_semaphore_put(&amp;<ref refid="lite__dac__proxy_8c_1a614ce2fb06f2afc74e9f0dd4f200261f" kindref="member">dac_sem</ref>);</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="145"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1ac829b9f67d0926bf00b3f173c3baa54a" kindref="member">lite_dac_get_buf</ref>(uint8_t<sp/>**<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>TickType_t<sp/>xTicksToWait){</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>ret<sp/>=<sp/><ref refid="lite__dac__proxy_8c_1aff7d414c91fb6c24a302f0d095bda110" kindref="member">dac_msg_sync</ref>(<ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a02b3c2d5be6463c5840848828265b460" kindref="member">DAC_MSG_GET_BUF</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><sp/>ret&gt;=0<sp/>?<sp/>(*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>=(uint8_t<sp/>*)ret,<sp/><ref refid="lite__dac__proxy_8c_1a34f69787c7016102749a2eb9fa4f4b42" kindref="member">ADAC_QUE_BUF_SIZE</ref>)<sp/>:<sp/>(*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>=<ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,0);</highlight></codeline>
+<codeline lineno="152"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1a5bba4093f1f1709f540cf8f382839a4d" kindref="member">lite_dac_ctrl</ref>(uint32_t<sp/><ref refid="lite__dac__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*parg){</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>arg<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a8e20f62aa5a599632a28eb400ba7463f" kindref="member">dac_proxy_ctrl</ref>.uarg<sp/>=<sp/><ref refid="lite__dac__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>;</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="lite__dac_8h_1a25cf93feaf41058a316e445d8716493d" kindref="member">ADAC_CTRL_AUD_CFG</ref><sp/>==<sp/><ref refid="lite__dac__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>){</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a8e20f62aa5a599632a28eb400ba7463f" kindref="member">dac_proxy_ctrl</ref>.channel<sp/>=<sp/>((<ref refid="structdac__aud__t" kindref="compound">dac_aud_t</ref>*)parg)-&gt;channel;</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a8e20f62aa5a599632a28eb400ba7463f" kindref="member">dac_proxy_ctrl</ref>.rate<sp/>=<sp/>((<ref refid="structdac__aud__t" kindref="compound">dac_aud_t</ref>*)parg)-&gt;rate;</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a8e20f62aa5a599632a28eb400ba7463f" kindref="member">dac_proxy_ctrl</ref>.bit<sp/>=<sp/>((<ref refid="structdac__aud__t" kindref="compound">dac_aud_t</ref>*)parg)-&gt;bit;</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="lite__dac_8h_1a1416c0550efd2118e3315a54763332c9" kindref="member">ADAC_CTRL_VOLUME</ref><sp/>==<sp/><ref refid="lite__dac__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>){</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a8e20f62aa5a599632a28eb400ba7463f" kindref="member">dac_proxy_ctrl</ref>.a_gain<sp/>=<sp/>((<ref refid="structdac__gain__t" kindref="compound">dac_gain_t</ref>*)parg)-&gt;a_gain;</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a8e20f62aa5a599632a28eb400ba7463f" kindref="member">dac_proxy_ctrl</ref>.d_gain<sp/>=<sp/>((<ref refid="structdac__gain__t" kindref="compound">dac_gain_t</ref>*)parg)-&gt;d_gain;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/>arg<sp/>=<sp/>(uint32_t)&amp;<ref refid="lite__dac__proxy_8c_1a8e20f62aa5a599632a28eb400ba7463f" kindref="member">dac_proxy_ctrl</ref>;</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1aff7d414c91fb6c24a302f0d095bda110" kindref="member">dac_msg_sync</ref>(<ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173ab76ff166cd11b06fbf75bb5c14e77399" kindref="member">DAC_MSG_CTRL</ref>,<sp/>arg);</highlight></codeline>
+<codeline lineno="168"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1a78b4dd16d39aa7e2fc27dd22ef9a2649" kindref="member">lite_dac_eq_config</ref>(uint32_t<sp/><ref refid="lite__dac__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*parg){</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"></highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>arg<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a7eff9414e98108817de2ade78dc921cc" kindref="member">dac_eq_cfg</ref>.uarg<sp/>=<sp/><ref refid="lite__dac__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>;</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a7eff9414e98108817de2ade78dc921cc" kindref="member">dac_eq_cfg</ref>.addr<sp/>=<sp/>(uint32_t)parg;</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/>arg<sp/>=<sp/>(uint32_t)&amp;<ref refid="lite__dac__proxy_8c_1a7eff9414e98108817de2ade78dc921cc" kindref="member">dac_eq_cfg</ref>;</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1aff7d414c91fb6c24a302f0d095bda110" kindref="member">dac_msg_sync</ref>(<ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a647b8d43166eb972d618ad7504be58d7" kindref="member">DAC_MSG_EQ_CFG</ref>,<sp/>arg);</highlight></codeline>
+<codeline lineno="177"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight></codeline>
+<codeline lineno="179"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1a125af41de824063a4a1d1aede5b9ab95" kindref="member">lite_dac_eq_swtich</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>sw){</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1aff7d414c91fb6c24a302f0d095bda110" kindref="member">dac_msg_sync</ref>(<ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173aa4b06cc722ff1700b04fbb00d90f5a99" kindref="member">DAC_MSG_EQ_SW</ref>,<sp/>sw);</highlight></codeline>
+<codeline lineno="181"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"></highlight></codeline>
+<codeline lineno="183"><highlight class="normal">__attribute__((section<sp/>(</highlight><highlight class="stringliteral">&quot;.cmn_sram.bss&quot;</highlight><highlight class="normal">)))<sp/>static<sp/>volatile<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>vol_mul<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>lite_dac_set_vol(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>mul){</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"></highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint8_t<sp/>first<sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/>vol_mul<sp/>=<sp/>mul;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!first)<sp/>{</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/>first<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"></highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1aff7d414c91fb6c24a302f0d095bda110" kindref="member">dac_msg_sync</ref>(<ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a371a4d8b07a26988b5840e45761238e9" kindref="member">DAC_MSG_SET_VOL</ref>,<sp/>(uint32_t)&amp;vol_mul);</highlight></codeline>
+<codeline lineno="196"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"></highlight></codeline>
+<codeline lineno="198"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1a39d95c5d59972b0b6a85773de2cad181" kindref="member">lite_dac_proxy_pa_pulse_set</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>pulse){</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1aff7d414c91fb6c24a302f0d095bda110" kindref="member">dac_msg_sync</ref>(<ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a62dc69199b48b71bfb531968e7ff621d" kindref="member">DAC_MSG_SET_PA</ref>,<sp/>pulse);</highlight></codeline>
+<codeline lineno="200"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"></highlight></codeline>
+<codeline lineno="202"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1a3e56835ca771d717c6c569e6f7879fe0" kindref="member">lite_dac_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">){</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"></highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1aff7d414c91fb6c24a302f0d095bda110" kindref="member">dac_msg_sync</ref>(<ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a5ae303307e17cdb2ad6bad5dc943603c" kindref="member">DAC_MSG_INIT</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="205"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1add20070c69992e3f760e377df343dff2" kindref="member">lite_dac_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">){</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"></highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1aff7d414c91fb6c24a302f0d095bda110" kindref="member">dac_msg_sync</ref>(<ref refid="lite__dac__proxy_8c_1a56a0f36da7f9eaaf54bd05cc2bf49173a28f912deff869292539a8281a0739644" kindref="member">DAC_MSG_DEINIT</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="210"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"></highlight></codeline>
+<codeline lineno="212"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac__proxy_8c_1ae613dbad40dbbfced9345d7da189546a" kindref="member">lite_dac_msg_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">){</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"></highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/>os_semaphore_create_binary(&amp;<ref refid="lite__dac__proxy_8c_1a614ce2fb06f2afc74e9f0dd4f200261f" kindref="member">dac_sem</ref>,<sp/></highlight><highlight class="stringliteral">&quot;adc&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/>os_semaphore_put(&amp;<ref refid="lite__dac__proxy_8c_1a614ce2fb06f2afc74e9f0dd4f200261f" kindref="member">dac_sem</ref>);</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__dac__proxy_8c_1a8244d8e18297ebdf685f2fdb2eefc91a" kindref="member">dac_queue</ref><sp/>=<sp/>xQueueCreate(<ref refid="lite__dac__proxy_8c_1a567e64946f44d978cd290cf0ec27bec7" kindref="member">DAC_MSG_QUEUE_CNT</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="uniondac__msg__t" kindref="compound">dac_msg_t</ref>));</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1ad29e06c5cc50ab69aa1910d8396179be" kindref="member">ic_message_register_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a9d9e32c50559d43b1e43e96c77765fd4" kindref="member">IC_MESSAGE_ID_DAC</ref>,<sp/><ref refid="lite__dac__proxy_8c_1a49105c2ce58e8ef3d2518bb0426fb53b" kindref="member">dac_msg_cb</ref>,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="218"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="components/lite_dac/lite_dac_proxy.c"/>
+  </compounddef>
+</doxygen>

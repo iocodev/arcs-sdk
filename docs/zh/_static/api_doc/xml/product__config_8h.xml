@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="product__config_8h" kind="file" language="C++">
+    <compoundname>product_config.h</compoundname>
+    <includedby refid="lisa__evs__app_8c" local="yes">components/lisa_evs/lisa_evs_app/lisa_evs_app.c</includedby>
+    <invincdepgraph>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs_app/product_config.h</label>
+        <link refid="product__config_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="product__config_8h_1a5115fe7016b4382823d1fdb9e53e3b95" prot="public" static="no">
+        <name>PRODUCT_CLIENT_ID</name>
+        <initializer>(&quot;3244a1f2-a4a2-4a96-8457-d1228d66f787&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/product_config.h" line="7" column="9" bodyfile="components/lisa_evs/lisa_evs_app/product_config.h" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="product__config_8h_1ac2670ad80ac4afd1b0e422c03e0810bf" prot="public" static="no">
+        <name>PRODUCT_DEVICE_ID</name>
+        <initializer>(&quot;12347&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/product_config.h" line="12" column="9" bodyfile="components/lisa_evs/lisa_evs_app/product_config.h" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="product__config_8h_1a336e763497a206af1c1d893b7e704204" prot="public" static="no">
+        <name>PRODUCT_OTA_SECRET_ID</name>
+        <initializer>(&quot;5e38fe23-6194-4a25-bcf8-0bf65c30ad61&quot;)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/product_config.h" line="17" column="9" bodyfile="components/lisa_evs/lisa_evs_app/product_config.h" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LISA_EVS_CONFIG_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_EVS_CONFIG_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="comment">//client_id，iflyos平台分配</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="comment">//https://device.iflyos.cn/product/device-info</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//从设备控制台=&gt;产品信息=&gt;client_id<sp/>获取</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="product__config_8h_1a5115fe7016b4382823d1fdb9e53e3b95" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PRODUCT_CLIENT_ID<sp/>(&quot;3244a1f2-a4a2-4a96-8457-d1228d66f787&quot;)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">//正式集成的时候需要从设备中获取，不同的设备deviceid不一样，不能重复！！！</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="comment">//https://device.iflyos.cn/product/device-id</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">//从上述链接导入设备白名单，并且确保每台设备device_id不一样，否则产生设备竞争，导致设备和账号异常。</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="product__config_8h_1ac2670ad80ac4afd1b0e422c03e0810bf" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PRODUCT_DEVICE_ID<sp/>(&quot;12347&quot;)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">//ota_secret_id，iflyos平台分配</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment">//https://device.iflyos.cn/product/auto-update<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="comment">//从设备控制台=&gt;自动更新=&gt;加密密钥<sp/>获取</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="product__config_8h_1a336e763497a206af1c1d893b7e704204" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PRODUCT_OTA_SECRET_ID<sp/>(&quot;5e38fe23-6194-4a25-bcf8-0bf65c30ad61&quot;)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//<sp/>__LISA_EVS_CONFIG_H__</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs_app/product_config.h"/>
+  </compounddef>
+</doxygen>

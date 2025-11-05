@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="dirent_8c" kind="file" language="C++">
+    <compoundname>dirent.c</compoundname>
+    <includes refid="dirent_8h" local="yes">dirent.h</includes>
+    <includes local="no">stdio.h</includes>
+    <includes local="no">stdlib.h</includes>
+    <includes local="no">string.h</includes>
+    <includes local="yes">lsfs.h</includes>
+    <includes local="yes">sysheap.h</includes>
+    <incdepgraph>
+      <node id="5">
+        <label>stdlib.h</label>
+      </node>
+      <node id="8">
+        <label>sysheap.h</label>
+      </node>
+      <node id="3">
+        <label>sys/types.h</label>
+      </node>
+      <node id="6">
+        <label>string.h</label>
+      </node>
+      <node id="7">
+        <label>lsfs.h</label>
+      </node>
+      <node id="1">
+        <label>components/dirent/dirent.c</label>
+        <link refid="dirent_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>dirent.h</label>
+        <link refid="dirent_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>stdio.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structDIR" prot="public">DIR</innerclass>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="dirent_8c_1a1632d8c06c14f295c6d9407b7fec67af" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structDIR" kindref="compound">DIR</ref> *</type>
+        <definition>DIR* opendir</definition>
+        <argsstring>(const char *name)</argsstring>
+        <name>opendir</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/dirent/dirent.c" line="21" column="5" bodyfile="components/dirent/dirent.c" bodystart="21" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="dirent_8c_1a58257faf8b13b3f14558613c632b2373" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct <ref refid="structdirent" kindref="compound">dirent</ref> *</type>
+        <definition>struct dirent* readdir</definition>
+        <argsstring>(DIR *dirp)</argsstring>
+        <name>readdir</name>
+        <param>
+          <type><ref refid="structDIR" kindref="compound">DIR</ref> *</type>
+          <declname>dirp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/dirent/dirent.c" line="34" column="13" bodyfile="components/dirent/dirent.c" bodystart="34" bodyend="52"/>
+      </memberdef>
+      <memberdef kind="function" id="dirent_8c_1aaeac2b41e8c2c3a5f91c9bd511a8c0a6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int closedir</definition>
+        <argsstring>(DIR *dirp)</argsstring>
+        <name>closedir</name>
+        <param>
+          <type><ref refid="structDIR" kindref="compound">DIR</ref> *</type>
+          <declname>dirp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/dirent/dirent.c" line="54" column="5" bodyfile="components/dirent/dirent.c" bodystart="54" bodyend="59"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(c)<sp/>2025,<sp/>LISTENAI</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/>SPDX-License-Identifier:<sp/>Apache-2.0</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="dirent_8h" kindref="compound">dirent.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdio.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdlib.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;lsfs.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;sysheap.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">//<sp/>DIR<sp/>结构体，内部持有<sp/>lsfs_dir_t<sp/>和<sp/>struct<sp/>dirent<sp/>缓存</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="structDIR" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structDIR" kindref="compound">DIR</ref><sp/>{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">lsfs_dir_t<sp/><ref refid="structDIR_1aaa52c382b6825d66fa59c82ae94ebe8d" kindref="member">lsfs_dir</ref>;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdirent" kindref="compound">dirent</ref><sp/><ref refid="structDIR_1a80e650f45683050ac3fef8f9e4be8b0c" kindref="member">entry</ref>;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structDIR_1a540431c8731bbaf3bc6f0cdad78b2c6d" kindref="member">end</ref>;<sp/></highlight><highlight class="comment">//<sp/>标记目录是否读取完毕</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><ref refid="structDIR" kindref="compound">DIR</ref><sp/>*<ref refid="dirent_8c_1a1632d8c06c14f295c6d9407b7fec67af" kindref="member">opendir</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*name)<sp/>{</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structDIR" kindref="compound">DIR</ref><sp/>*dir<sp/>=<sp/>(<ref refid="structDIR" kindref="compound">DIR</ref><sp/>*)exram_malloc(4,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structDIR" kindref="compound">DIR</ref>));</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!dir)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/>memset(dir,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structDIR" kindref="compound">DIR</ref>));</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>lsfs_opendir(&amp;dir-&gt;<ref refid="structDIR_1aaa52c382b6825d66fa59c82ae94ebe8d" kindref="member">lsfs_dir</ref>,<sp/>name);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>exram_free(dir);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>dir-&gt;<ref refid="structDIR_1a540431c8731bbaf3bc6f0cdad78b2c6d" kindref="member">end</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>dir;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdirent" kindref="compound">dirent</ref><sp/>*<ref refid="dirent_8c_1a58257faf8b13b3f14558613c632b2373" kindref="member">readdir</ref>(<ref refid="structDIR" kindref="compound">DIR</ref><sp/>*dirp)<sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!dirp<sp/>||<sp/>dirp-&gt;<ref refid="structDIR_1a540431c8731bbaf3bc6f0cdad78b2c6d" kindref="member">end</ref>)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">lsfs_dirent<sp/>lsfs_entry;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>lsfs_readdir(&amp;dirp-&gt;<ref refid="structDIR_1aaa52c382b6825d66fa59c82ae94ebe8d" kindref="member">lsfs_dir</ref>,<sp/>&amp;lsfs_entry);</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>&lt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dirp-&gt;<ref refid="structDIR_1a540431c8731bbaf3bc6f0cdad78b2c6d" kindref="member">end</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(lsfs_entry.name[0]<sp/>==<sp/>0)<sp/>{<sp/></highlight><highlight class="comment">//<sp/>目录尾</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dirp-&gt;<ref refid="structDIR_1a540431c8731bbaf3bc6f0cdad78b2c6d" kindref="member">end</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>填充<sp/>struct<sp/>dirent</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>memset(&amp;dirp-&gt;<ref refid="structDIR_1a80e650f45683050ac3fef8f9e4be8b0c" kindref="member">entry</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structdirent" kindref="compound">dirent</ref>));</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>dirp-&gt;<ref refid="structDIR_1a80e650f45683050ac3fef8f9e4be8b0c" kindref="member">entry</ref>.<ref refid="structdirent_1adca3b20d5a245f0d8b9f2aa84844b1ff" kindref="member">d_type</ref><sp/>=<sp/>(lsfs_entry.type<sp/>==<sp/>LSFS_DIR_ENTRY_DIR)<sp/>?<sp/>4<sp/>:<sp/>8;<sp/></highlight><highlight class="comment">//<sp/>DT_DIR=4,<sp/>DT_REG=8</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>strncpy(dirp-&gt;<ref refid="structDIR_1a80e650f45683050ac3fef8f9e4be8b0c" kindref="member">entry</ref>.<ref refid="structdirent_1ae52d525c8057131d7f1155fe7039910d" kindref="member">d_name</ref>,<sp/>lsfs_entry.name,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(dirp-&gt;<ref refid="structDIR_1a80e650f45683050ac3fef8f9e4be8b0c" kindref="member">entry</ref>.<ref refid="structdirent_1ae52d525c8057131d7f1155fe7039910d" kindref="member">d_name</ref>)<sp/>-<sp/>1);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/>dirp-&gt;<ref refid="structDIR_1a80e650f45683050ac3fef8f9e4be8b0c" kindref="member">entry</ref>.<ref refid="structdirent_1ae52d525c8057131d7f1155fe7039910d" kindref="member">d_name</ref>[</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(dirp-&gt;<ref refid="structDIR_1a80e650f45683050ac3fef8f9e4be8b0c" kindref="member">entry</ref>.<ref refid="structdirent_1ae52d525c8057131d7f1155fe7039910d" kindref="member">d_name</ref>)-1]<sp/>=<sp/></highlight><highlight class="charliteral">&apos;\0&apos;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>&amp;dirp-&gt;<ref refid="structDIR_1a80e650f45683050ac3fef8f9e4be8b0c" kindref="member">entry</ref>;</highlight></codeline>
+<codeline lineno="52"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="dirent_8c_1aaeac2b41e8c2c3a5f91c9bd511a8c0a6" kindref="member">closedir</ref>(<ref refid="structDIR" kindref="compound">DIR</ref><sp/>*dirp)<sp/>{</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!dirp)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>lsfs_closedir(&amp;dirp-&gt;<ref refid="structDIR_1aaa52c382b6825d66fa59c82ae94ebe8d" kindref="member">lsfs_dir</ref>);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>exram_free(dirp);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="59"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/dirent/dirent.c"/>
+  </compounddef>
+</doxygen>

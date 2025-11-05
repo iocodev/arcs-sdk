@@ -1,0 +1,664 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lite__adc__proxy_8c" kind="file" language="C++">
+    <compoundname>lite_adc_proxy.c</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">string.h</includes>
+    <includes refid="ic__message_8h" local="yes">ic_message.h</includes>
+    <includes local="yes">FreeRTOS.h</includes>
+    <includes local="yes">task.h</includes>
+    <includes refid="queue_8h" local="yes">queue.h</includes>
+    <includes local="yes">plat_os.h</includes>
+    <includes local="yes">log_print.h</includes>
+    <includes local="yes">cache.h</includes>
+    <includes refid="lite__adc_8h" local="yes">lite_adc.h</includes>
+    <incdepgraph>
+      <node id="10">
+        <label>cache.h</label>
+      </node>
+      <node id="4">
+        <label>ic_message.h</label>
+        <link refid="ic__message_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="8">
+        <label>plat_os.h</label>
+      </node>
+      <node id="1">
+        <label>components/lite_adc/lite_adc_proxy.c</label>
+        <link refid="lite__adc__proxy_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>queue.h</label>
+        <link refid="queue_8h"/>
+      </node>
+      <node id="3">
+        <label>string.h</label>
+      </node>
+      <node id="9">
+        <label>log_print.h</label>
+      </node>
+      <node id="5">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="6">
+        <label>task.h</label>
+      </node>
+      <node id="11">
+        <label>lite_adc.h</label>
+        <link refid="lite__adc_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <innerclass refid="unionadc__msg__t" prot="public">adc_msg_t</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lite__adc__proxy_8c_1a2359cfe6431931dcfb90d2482df9b164" prot="public" static="no">
+        <name>PSRAM_BASE</name>
+        <initializer>(0x28000000)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="13" column="9" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__adc__proxy_8c_1aa2fd9b7cd3ed56dda1da7cf3d284a547" prot="public" static="no">
+        <name>ADC_MSG_QUEUE_CNT</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="14" column="9" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__adc__proxy_8c_1a7f065379a4ec98c7e1f8537a56103630" prot="public" static="no">
+        <name>ADC_MSG_TIMEOUT</name>
+        <initializer>(500)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="15" column="9" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4a" prot="public" static="no" strong="no">
+        <type></type>
+        <name>@52</name>
+        <enumvalue id="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa09c87c1a34fbc2ae7624f80b90837d8e" prot="public">
+          <name>ADC_MSG_INIT</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aad1538a9402761b89db54e72db2f97d06" prot="public">
+          <name>ADC_MSG_DEINIT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa2ffed984e30ee064da558881f9d77c5d" prot="public">
+          <name>ADC_MSG_CTRL</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa1fa3afc31f9999d709a2296ee266cfff" prot="public">
+          <name>ADC_MSG_READ</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa520876eaa8a6e7d1d947f15e50151c38" prot="public">
+          <name>ADC_MSG_GET_SAMPLE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="17" column="6" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="17" bodyend="23"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t uarg</definition>
+        <argsstring></argsstring>
+        <name>uarg</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="37" column="14" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1a1e6e17c894a2f7008fa0e5c8c293466a" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int al</definition>
+        <argsstring></argsstring>
+        <name>al</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="40" column="17" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1a03f9008b60f43c99d2e07fe8c3c12756" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int ar</definition>
+        <argsstring></argsstring>
+        <name>ar</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="40" column="20" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1aab77a57dba7492bf74218d76ab63db45" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int dl</definition>
+        <argsstring></argsstring>
+        <name>dl</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="40" column="23" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1a6bdffb26f6cb9594082635880c9ce38e" prot="public" static="no" mutable="no">
+        <type>int</type>
+        <definition>int dr</definition>
+        <argsstring></argsstring>
+        <name>dr</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="40" column="26" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1a6890c5b7cff47708b2abbcfb484489c5" prot="public" static="no" mutable="no">
+        <type>struct @53::@55::@56</type>
+        <definition>struct @53::@55::@56 gain</definition>
+        <argsstring></argsstring>
+        <name>gain</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="41" column="13"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1afe5d26a1f2f1196b06575999448f97a5" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t hpf[3]</definition>
+        <argsstring>[3]</argsstring>
+        <name>hpf</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="42" column="18" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1a486db80074f60e742c76024c0f284919" prot="public" static="no" mutable="no">
+        <type>union @53::@55</type>
+        <definition>union @53::@55 para</definition>
+        <argsstring></argsstring>
+        <name>para</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="43" column="9"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1a472917f143c1f1f5db4f021ec174d3a2" prot="public" static="no" mutable="no">
+        <type>struct @53</type>
+        <definition>struct @53 adc_ctrl_para</definition>
+        <argsstring></argsstring>
+        <name>adc_ctrl_para</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="44" column="14"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1a8475104bd11183c48d1c4835cd8b24ce" prot="public" static="yes" mutable="no">
+        <type>os_semaphore_t</type>
+        <definition>os_semaphore_t adc_sem</definition>
+        <argsstring></argsstring>
+        <name>adc_sem</name>
+        <initializer>= <ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="46" column="23" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1a0e82a4530a83464adea1072aab8b3c8e" prot="public" static="yes" mutable="no">
+        <type>os_semaphore_t</type>
+        <definition>os_semaphore_t adc_ctrl_sem</definition>
+        <argsstring></argsstring>
+        <name>adc_ctrl_sem</name>
+        <initializer>= <ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="47" column="23" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lite__adc__proxy_8c_1a9b1190ed4e4a43697e16a7e3eeab2fb1" prot="public" static="yes" mutable="no">
+        <type>QueueHandle_t</type>
+        <definition>QueueHandle_t adc_queue</definition>
+        <argsstring></argsstring>
+        <name>adc_queue</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="48" column="22" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lite__adc__proxy_8c_1ac2f6e12b4ed7ea099e6478983f338965" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>static int32_t adc_msg_cb</definition>
+        <argsstring>(ic_message_handle_info_t *handle, ic_message_msg_info_t *msg)</argsstring>
+        <name>adc_msg_cb</name>
+        <param>
+          <type><ref refid="ic__message_8h_1a16aa9fb4a8c6967725869df11a2d99ae" kindref="member">ic_message_handle_info_t</ref> *</type>
+          <declname>handle</declname>
+        </param>
+        <param>
+          <type><ref refid="ic__message_8h_1a7ec39502bdf199274a9f7db01ea6f081" kindref="member">ic_message_msg_info_t</ref> *</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="51" column="16" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="51" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__adc__proxy_8c_1ab78b8990586aa4f03ee06305ba35a7cc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int adc_msg_sync</definition>
+        <argsstring>(int msg_cmd, uint32_t arg)</argsstring>
+        <name>adc_msg_sync</name>
+        <param>
+          <type>int</type>
+          <declname>msg_cmd</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>arg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="62" column="12" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="62" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__adc__proxy_8c_1a71cbb674d3bc7f544565a268f3e8ab2e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_adc_ctrl</definition>
+        <argsstring>(uint32_t uarg, void *parg)</argsstring>
+        <name>lite_adc_ctrl</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>uarg</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>parg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="104" column="5" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="104" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__adc__proxy_8c_1ab7ba9036ebffd816786af919c2e1b5f7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_adc_read</definition>
+        <argsstring>(void *dst, int size, TickType_t msec)</argsstring>
+        <name>lite_adc_read</name>
+        <param>
+          <type>void *</type>
+          <declname>dst</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>TickType_t</type>
+          <declname>msec</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="125" column="5" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="125" bodyend="155"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__adc__proxy_8c_1a180161a739bba92ba8ce6d4e4ce1606a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_adc_available</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_adc_available</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="157" column="5" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="157" bodyend="159"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__adc__proxy_8c_1a46faa5c0dccc23a35fe26eb93e2cecf8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_adc_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_adc_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="161" column="5" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="161" bodyend="163"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__adc__proxy_8c_1aab14284e9717d4e7a9807f10706bd4ec" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_adc_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_adc_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="165" column="5" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="165" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__adc__proxy_8c_1a597381b1d0107c0c7c1359f281421d41" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_adc_msg_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_adc_msg_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_adc/lite_adc_proxy.c" line="169" column="5" bodyfile="components/lite_adc/lite_adc_proxy.c" bodystart="169" bodyend="177"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ic__message_8h" kindref="compound">ic_message.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;FreeRTOS.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;task.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="queue_8h" kindref="compound">queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;plat_os.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;log_print.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;cache.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lite__adc_8h" kindref="compound">lite_adc.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PSRAM_BASE<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x28000000)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADC_MSG_QUEUE_CNT<sp/><sp/><sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADC_MSG_TIMEOUT<sp/><sp/><sp/><sp/><sp/>(500)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">enum</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa09c87c1a34fbc2ae7624f80b90837d8e" kindref="member">ADC_MSG_INIT</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aad1538a9402761b89db54e72db2f97d06" kindref="member">ADC_MSG_DEINIT</ref>,</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa2ffed984e30ee064da558881f9d77c5d" kindref="member">ADC_MSG_CTRL</ref>,</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa1fa3afc31f9999d709a2296ee266cfff" kindref="member">ADC_MSG_READ</ref>,</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa520876eaa8a6e7d1d947f15e50151c38" kindref="member">ADC_MSG_GET_SAMPLE</ref>,</highlight></codeline>
+<codeline lineno="23"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25" refid="unionadc__msg__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">union</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="client_2disk__mem_8h_1a134d4641e1d3ed43c172499ca7766ff3" kindref="member">opcode</ref><sp/>:<sp/>1;<sp/></highlight><highlight class="comment">/*<sp/>0:<sp/>request,<sp/>1:responese<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="client_2disk__mem__urpc_8c_1a1c3154187194e87d73a27104cff85651" kindref="member">ext</ref><sp/>:<sp/>1;<sp/></highlight><highlight class="comment">/*<sp/>0:<sp/>ok,<sp/>1:err<sp/>for<sp/>responese,<sp/>0:<sp/>normal<sp/>1:<sp/>immediately<sp/>of<sp/>request*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>cmd<sp/>:<sp/>6;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>len;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>arg;<sp/><sp/></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/>}__attribute__((packed))<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>frame[10];</highlight></codeline>
+<codeline lineno="34"><highlight class="normal">}<ref refid="unionadc__msg__t" kindref="compound">adc_msg_t</ref>;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="lite__adc__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">union<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc__proxy_8c_1a1e6e17c894a2f7008fa0e5c8c293466a" kindref="member">al</ref>,<sp/><ref refid="lite__adc__proxy_8c_1a03f9008b60f43c99d2e07fe8c3c12756" kindref="member">ar</ref>,<sp/><ref refid="lite__adc__proxy_8c_1aab77a57dba7492bf74218d76ab63db45" kindref="member">dl</ref>,<sp/><ref refid="lite__adc__proxy_8c_1a6bdffb26f6cb9594082635880c9ce38e" kindref="member">dr</ref>;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<ref refid="lite__adc__proxy_8c_1a6890c5b7cff47708b2abbcfb484489c5" kindref="member">gain</ref>;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="lite__adc__proxy_8c_1afe5d26a1f2f1196b06575999448f97a5" kindref="member">hpf</ref>[3];</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>}<ref refid="lite__adc__proxy_8c_1a486db80074f60e742c76024c0f284919" kindref="member">para</ref>;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal">}<ref refid="lite__adc__proxy_8c_1a472917f143c1f1f5db4f021ec174d3a2" kindref="member">adc_ctrl_para</ref>;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>os_semaphore_t<sp/><ref refid="lite__adc__proxy_8c_1a8475104bd11183c48d1c4835cd8b24ce" kindref="member">adc_sem</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>os_semaphore_t<sp/><ref refid="lite__adc__proxy_8c_1a0e82a4530a83464adea1072aab8b3c8e" kindref="member">adc_ctrl_sem</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>QueueHandle_t<sp/><ref refid="lite__adc__proxy_8c_1a9b1190ed4e4a43697e16a7e3eeab2fb1" kindref="member">adc_queue</ref>;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="lite__adc__proxy_8c_1ac2f6e12b4ed7ea099e6478983f338965" kindref="member">adc_msg_cb</ref>(<ref refid="structic__message__handle__info" kindref="compound">ic_message_handle_info_t</ref><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>,<sp/><ref refid="structic__message__msg__info" kindref="compound">ic_message_msg_info_t</ref><sp/>*<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>)</highlight></codeline>
+<codeline lineno="52"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="unionadc__msg__t" kindref="compound">adc_msg_t</ref><sp/>adc_msg;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>memcpy(adc_msg.frame,<sp/>(uint8_t<sp/>*)<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;msg,<sp/>10);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(xQueueSend(<ref refid="lite__adc__proxy_8c_1a9b1190ed4e4a43697e16a7e3eeab2fb1" kindref="member">adc_queue</ref>,<sp/>&amp;adc_msg,<sp/><ref refid="lite__adc__proxy_8c_1a7f065379a4ec98c7e1f8537a56103630" kindref="member">ADC_MSG_TIMEOUT</ref>)!=pdPASS){</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;adc_msg_cb<sp/>timeout&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>CLOGI(&quot;[%s]cmd:%d&quot;,<sp/>__FUNCTION__,<sp/>dac_msg.msg.cmd);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc__proxy_8c_1ab78b8990586aa4f03ee06305ba35a7cc" kindref="member">adc_msg_sync</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>msg_cmd,<sp/>uint32_t<sp/>arg){</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0,<sp/>cnt<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="unionadc__msg__t" kindref="compound">adc_msg_t</ref><sp/>adc_msg;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>adc_msg.msg.<ref refid="unionadc__msg__t_1adf4dd8ade7df1b4e70707b12f3d249cf" kindref="member">opcode</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>adc_msg.msg.<ref refid="unionadc__msg__t_1a002c76ece09fb1455dbb09e0e178f80d" kindref="member">cmd</ref><sp/>=<sp/>msg_cmd;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>adc_msg.msg.<ref refid="unionadc__msg__t_1a837f55964b29c68bdef0d8779db44930" kindref="member">arg</ref><sp/>=<sp/>arg;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(os_semaphore_get(&amp;<ref refid="lite__adc__proxy_8c_1a8475104bd11183c48d1c4835cd8b24ce" kindref="member">adc_sem</ref>,<sp/>pdMS_TO_TICKS(<ref refid="lite__adc__proxy_8c_1a7f065379a4ec98c7e1f8537a56103630" kindref="member">ADC_MSG_TIMEOUT</ref>))!=<ref refid="lis__algo_8h_1af776d58a53993831870c6f814ae8d88d" kindref="member">OS_EOK</ref>){</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;get<sp/>adc_sem<sp/>timeout&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal">((ret=<ref refid="ic__message_8c_1aae9f72db7feecc3b8266e9df9c1cff0b" kindref="member">ic_message_msg_send_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4ab7368355b63454484a66bf1dbfbb4007" kindref="member">IC_MESSAGE_ID_ADC</ref>,<sp/><ref refid="ic__message_8h_1af6172be2d030194033d0ab8336334902a20c4937e7d289c49ef52b7bb3eba2dae" kindref="member">IC_MESSAGE_MSG_TYPE_EVT</ref>,</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;adc_msg,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="unionadc__msg__t" kindref="compound">adc_msg_t</ref>)))!=0){</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;adc_msg_sync<sp/>send<sp/>failed:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>ret);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(cnt<sp/>++<sp/>&gt;10){</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>-1;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;adc_msg_sync<sp/>send<sp/>retry:%d&quot;</highlight><highlight class="normal">,<sp/>cnt);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>os_semaphore_put(&amp;<ref refid="lite__adc__proxy_8c_1a8475104bd11183c48d1c4835cd8b24ce" kindref="member">adc_sem</ref>);</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vTaskDelay(2);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(pdTRUE<sp/>==<sp/>xQueueReceive(<ref refid="lite__adc__proxy_8c_1a9b1190ed4e4a43697e16a7e3eeab2fb1" kindref="member">adc_queue</ref>,<sp/>&amp;adc_msg,<sp/>pdMS_TO_TICKS(<ref refid="lite__adc__proxy_8c_1a7f065379a4ec98c7e1f8537a56103630" kindref="member">ADC_MSG_TIMEOUT</ref>))){</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">((1<sp/>!=<sp/>adc_msg.msg.opcode)<sp/>||</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(msg_cmd<sp/>!=<sp/>adc_msg.msg.cmd)){</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;adc_msg_sync<sp/>error<sp/>opcode:%d<sp/>cmd:%d-%d&quot;</highlight><highlight class="normal">,<sp/>adc_msg.msg.opcode,<sp/>adc_msg.msg.cmd,<sp/>msg_cmd);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>-1;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">else</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>adc_msg.msg.arg;</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">else</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;adc_msg_sync<sp/>failed&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>-1;</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/>os_semaphore_put(&amp;<ref refid="lite__adc__proxy_8c_1a8475104bd11183c48d1c4835cd8b24ce" kindref="member">adc_sem</ref>);</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="102"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc__proxy_8c_1a71cbb674d3bc7f544565a268f3e8ab2e" kindref="member">lite_adc_ctrl</ref>(uint32_t<sp/><ref refid="lite__adc__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*parg){</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(os_semaphore_get(&amp;<ref refid="lite__adc__proxy_8c_1a0e82a4530a83464adea1072aab8b3c8e" kindref="member">adc_ctrl_sem</ref>,<sp/>pdMS_TO_TICKS(<ref refid="lite__adc__proxy_8c_1a7f065379a4ec98c7e1f8537a56103630" kindref="member">ADC_MSG_TIMEOUT</ref>))!=<ref refid="lis__algo_8h_1af776d58a53993831870c6f814ae8d88d" kindref="member">OS_EOK</ref>){</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;get<sp/>adc_ctrl_sem<sp/>timeout&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc__proxy_8c_1a472917f143c1f1f5db4f021ec174d3a2" kindref="member">adc_ctrl_para</ref>.uarg<sp/>=<sp/><ref refid="lite__adc__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="lite__adc_8h_1ab3a99595fe76818ca9afbdde2e8dde2f" kindref="member">MAPI_AADC_CTRL_SET_GAIN</ref><sp/>==<sp/><ref refid="lite__adc__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>){</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lite__adc__proxy_8c_1a472917f143c1f1f5db4f021ec174d3a2" kindref="member">adc_ctrl_para</ref>.para.gain<sp/>=<sp/>*(typeof(<ref refid="lite__adc__proxy_8c_1a472917f143c1f1f5db4f021ec174d3a2" kindref="member">adc_ctrl_para</ref>.para.gain)<sp/>*)parg;</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="lite__adc_8h_1a9fb4a95110455046db14263b4014631b" kindref="member">MAPI_AADC_CTRL_SET_HPF</ref><sp/>==<sp/><ref refid="lite__adc__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>){</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lite__adc__proxy_8c_1a472917f143c1f1f5db4f021ec174d3a2" kindref="member">adc_ctrl_para</ref>.para.hpf[0]<sp/>=<sp/>((uint32_t<sp/>*)parg)[0];</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lite__adc__proxy_8c_1a472917f143c1f1f5db4f021ec174d3a2" kindref="member">adc_ctrl_para</ref>.para.hpf[1]<sp/>=<sp/>((uint32_t<sp/>*)parg)[1];</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lite__adc__proxy_8c_1a472917f143c1f1f5db4f021ec174d3a2" kindref="member">adc_ctrl_para</ref>.para.hpf[2]<sp/>=<sp/>((uint32_t<sp/>*)parg)[2];</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/><ref refid="lite__adc__proxy_8c_1ab78b8990586aa4f03ee06305ba35a7cc" kindref="member">adc_msg_sync</ref>(<ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa2ffed984e30ee064da558881f9d77c5d" kindref="member">ADC_MSG_CTRL</ref>,<sp/>(uint32_t)&amp;<ref refid="lite__adc__proxy_8c_1a472917f143c1f1f5db4f021ec174d3a2" kindref="member">adc_ctrl_para</ref>);</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>os_semaphore_put(&amp;<ref refid="lite__adc__proxy_8c_1a0e82a4530a83464adea1072aab8b3c8e" kindref="member">adc_ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="123"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc__proxy_8c_1ab7ba9036ebffd816786af919c2e1b5f7" kindref="member">lite_adc_read</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*dst,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/>TickType_t<sp/>msec){</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="unionadc__msg__t" kindref="compound">adc_msg_t</ref><sp/>adc_msg<sp/>=<sp/>{.msg.<ref refid="unionadc__msg__t_1adf4dd8ade7df1b4e70707b12f3d249cf" kindref="member">opcode</ref><sp/>=<sp/>0,<sp/>.msg.cmd<sp/>=<sp/><ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa1fa3afc31f9999d709a2296ee266cfff" kindref="member">ADC_MSG_READ</ref>};</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(os_semaphore_get(&amp;<ref refid="lite__adc__proxy_8c_1a8475104bd11183c48d1c4835cd8b24ce" kindref="member">adc_sem</ref>,<sp/>pdMS_TO_TICKS(<ref refid="lite__adc__proxy_8c_1a7f065379a4ec98c7e1f8537a56103630" kindref="member">ADC_MSG_TIMEOUT</ref>))!=<ref refid="lis__algo_8h_1af776d58a53993831870c6f814ae8d88d" kindref="member">OS_EOK</ref>){</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;get<sp/>dac_sem<sp/>timeout&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>ret=<ref refid="ic__message_8c_1aae9f72db7feecc3b8266e9df9c1cff0b" kindref="member">ic_message_msg_send_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4ab7368355b63454484a66bf1dbfbb4007" kindref="member">IC_MESSAGE_ID_ADC</ref>,<sp/><ref refid="ic__message_8h_1af6172be2d030194033d0ab8336334902a20c4937e7d289c49ef52b7bb3eba2dae" kindref="member">IC_MESSAGE_MSG_TYPE_EVT</ref>,</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;adc_msg,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="unionadc__msg__t" kindref="compound">adc_msg_t</ref>));</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(pdTRUE<sp/>==<sp/>xQueueReceive(<ref refid="lite__adc__proxy_8c_1a9b1190ed4e4a43697e16a7e3eeab2fb1" kindref="member">adc_queue</ref>,<sp/>&amp;adc_msg,<sp/>pdMS_TO_TICKS(<ref refid="lite__adc__proxy_8c_1a7f065379a4ec98c7e1f8537a56103630" kindref="member">ADC_MSG_TIMEOUT</ref>))){</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">((1<sp/>!=<sp/>adc_msg.msg.opcode)<sp/>||</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa1fa3afc31f9999d709a2296ee266cfff" kindref="member">ADC_MSG_READ</ref><sp/>!=<sp/>adc_msg.msg.cmd)){</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;adc_msg_sync<sp/>error<sp/>opcode:%d<sp/>cmd:%d-%d&quot;</highlight><highlight class="normal">,<sp/>adc_msg.msg.opcode,<sp/>adc_msg.msg.cmd,<sp/><ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa1fa3afc31f9999d709a2296ee266cfff" kindref="member">ADC_MSG_READ</ref>);</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>-1;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">else</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>adc_msg.msg.len;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">((uint32_t)adc_msg.msg.arg&gt;=<ref refid="lite__adc__proxy_8c_1a2359cfe6431931dcfb90d2482df9b164" kindref="member">PSRAM_BASE</ref>){</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>HAL_InvalidateDCache_by_Addr((uint32_t<sp/>*)adc_msg.msg.arg,<sp/>ret&lt;&lt;1);</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(dst,<sp/>&amp;adc_msg.msg.arg,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*));</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight><highlight class="keywordflow">else</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;adc_msg_sync<sp/>failed&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>-1;</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/>os_semaphore_put(&amp;<ref refid="lite__adc__proxy_8c_1a8475104bd11183c48d1c4835cd8b24ce" kindref="member">adc_sem</ref>);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="155"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc__proxy_8c_1a180161a739bba92ba8ce6d4e4ce1606a" kindref="member">lite_adc_available</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">){</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__adc__proxy_8c_1ab78b8990586aa4f03ee06305ba35a7cc" kindref="member">adc_msg_sync</ref>(<ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa520876eaa8a6e7d1d947f15e50151c38" kindref="member">ADC_MSG_GET_SAMPLE</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="159"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc__proxy_8c_1a46faa5c0dccc23a35fe26eb93e2cecf8" kindref="member">lite_adc_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">){</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__adc__proxy_8c_1ab78b8990586aa4f03ee06305ba35a7cc" kindref="member">adc_msg_sync</ref>(<ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aa09c87c1a34fbc2ae7624f80b90837d8e" kindref="member">ADC_MSG_INIT</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="163"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc__proxy_8c_1aab14284e9717d4e7a9807f10706bd4ec" kindref="member">lite_adc_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">){</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lite__adc__proxy_8c_1ab78b8990586aa4f03ee06305ba35a7cc" kindref="member">adc_msg_sync</ref>(<ref refid="lite__adc__proxy_8c_1a7cc2e4244ca368f68e5746185eda6c4aad1538a9402761b89db54e72db2f97d06" kindref="member">ADC_MSG_DEINIT</ref>,<sp/>0);<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="167"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"></highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__adc__proxy_8c_1a597381b1d0107c0c7c1359f281421d41" kindref="member">lite_adc_msg_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">){</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/>os_semaphore_create_binary(&amp;<ref refid="lite__adc__proxy_8c_1a8475104bd11183c48d1c4835cd8b24ce" kindref="member">adc_sem</ref>,<sp/></highlight><highlight class="stringliteral">&quot;adc&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/>os_semaphore_put(&amp;<ref refid="lite__adc__proxy_8c_1a8475104bd11183c48d1c4835cd8b24ce" kindref="member">adc_sem</ref>);</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>os_semaphore_create_binary(&amp;<ref refid="lite__adc__proxy_8c_1a0e82a4530a83464adea1072aab8b3c8e" kindref="member">adc_ctrl_sem</ref>,<sp/></highlight><highlight class="stringliteral">&quot;adc_ctrl&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/>os_semaphore_put(&amp;<ref refid="lite__adc__proxy_8c_1a0e82a4530a83464adea1072aab8b3c8e" kindref="member">adc_ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lite__adc__proxy_8c_1a9b1190ed4e4a43697e16a7e3eeab2fb1" kindref="member">adc_queue</ref><sp/>=<sp/>xQueueCreate(<ref refid="lite__adc__proxy_8c_1aa2fd9b7cd3ed56dda1da7cf3d284a547" kindref="member">ADC_MSG_QUEUE_CNT</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="unionadc__msg__t" kindref="compound">adc_msg_t</ref>));</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1ad29e06c5cc50ab69aa1910d8396179be" kindref="member">ic_message_register_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4ab7368355b63454484a66bf1dbfbb4007" kindref="member">IC_MESSAGE_ID_ADC</ref>,<sp/><ref refid="lite__adc__proxy_8c_1ac2f6e12b4ed7ea099e6478983f338965" kindref="member">adc_msg_cb</ref>,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="177"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/lite_adc/lite_adc_proxy.c"/>
+  </compounddef>
+</doxygen>

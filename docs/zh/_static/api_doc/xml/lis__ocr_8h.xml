@@ -1,0 +1,947 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lis__ocr_8h" kind="file" language="C++">
+    <compoundname>lis_ocr.h</compoundname>
+    <includes refid="lis__algo_8h" local="yes">lis_algo.h</includes>
+    <includedby refid="algo__lsf__client_8c" local="yes">components/lis_algo/algo/algo_lsf_client.c</includedby>
+    <includedby refid="lis__ocr_8c" local="yes">components/lis_algo/lis_ocr.c</includedby>
+    <incdepgraph>
+      <node id="10">
+        <label>assert.h</label>
+      </node>
+      <node id="5">
+        <label>ic_message.h</label>
+        <link refid="ic__message_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>stdint.h</label>
+      </node>
+      <node id="2">
+        <label>lis_algo.h</label>
+        <link refid="lis__algo_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>syslog.h</label>
+      </node>
+      <node id="8">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/lis_ocr.h</label>
+        <link refid="lis__ocr_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>log_print.h</label>
+      </node>
+      <node id="3">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="4">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>components/lis_algo/lis_ocr.c</label>
+        <link refid="lis__ocr_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/lis_ocr.h</label>
+        <link refid="lis__ocr_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/lis_algo/algo/algo_lsf_client.c</label>
+        <link refid="algo__lsf__client_8c"/>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lis__ocr_8h_1a82cc27f64cec01eba030b72e4c18e160" prot="public" static="no">
+        <name>OCR_PIC_ONE_SHOT</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="11" column="9" bodyfile="components/lis_algo/lis_ocr.h" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__ocr_8h_1ab5ba2fb28736db19943e8dc0383ef663" prot="public" static="no">
+        <name>OCR_PIC_CONTINUE_SHOT</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="12" column="9" bodyfile="components/lis_algo/lis_ocr.h" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__ocr_8h_1a89121f48ebabc0adc7ad83cda9cfdfad" prot="public" static="no">
+        <name>OCR_MODE_RIGHT_HAND</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="14" column="9" bodyfile="components/lis_algo/lis_ocr.h" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__ocr_8h_1a1ab4822fc04f6855e07bc768d81b062c" prot="public" static="no">
+        <name>OCR_MODE_LEFT_HAND</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="15" column="9" bodyfile="components/lis_algo/lis_ocr.h" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__ocr_8h_1a821e7210bc4773c1a08f15a43e4dc099" prot="public" static="no">
+        <name>OCR_SCAN_MODE_SINGLE_LINE</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="17" column="9" bodyfile="components/lis_algo/lis_ocr.h" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__ocr_8h_1aa7348179d818dbaf9353ccbf1cd5b575" prot="public" static="no">
+        <name>OCR_SCAN_MODE_MULTI_LINE</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="18" column="9" bodyfile="components/lis_algo/lis_ocr.h" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__ocr_8h_1a9e2a68d9882b7a308333bed0c13a5485" prot="public" static="no">
+        <name>OCR_KEY_DOWN</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="20" column="9" bodyfile="components/lis_algo/lis_ocr.h" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__ocr_8h_1a76afb2b02f5ca1715e1edba2d5b5d3d9" prot="public" static="no">
+        <name>OCR_KEY_UP</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="21" column="9" bodyfile="components/lis_algo/lis_ocr.h" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__ocr_8h_1a590037b6a7f45d6502408721badd7bcd" prot="public" static="no">
+        <name>OCR_IMG_WIDTH</name>
+        <initializer>(96)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="23" column="9" bodyfile="components/lis_algo/lis_ocr.h" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__ocr_8h_1a17c882c5cd61912ca5ecd09c980ad3ec" prot="public" static="no">
+        <name>OCR_IMG_HEIGHT</name>
+        <initializer>(240)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="24" column="9" bodyfile="components/lis_algo/lis_ocr.h" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003a" prot="public" static="no" strong="no">
+        <type></type>
+        <name>scan_mode_e</name>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa00f6c832d5b01207c143397be5e838ba" prot="public">
+          <name>e_scan_mode_singleline</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa8fbf77c93f3604432362edec57ea161c" prot="public">
+          <name>e_scan_mode_multiline</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa2577f77f86a6a30daaac117bec2c5226" prot="public">
+          <name>e_scan_mode_invalid</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa37da6f417dbca7c3f1ab8a659df01c59" prot="public">
+          <name>e_scan_mode_factory</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa36925145bb797ce2f6cc222b58003aa2" prot="public">
+          <name>e_scan_mode_debug</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa3e8eb41cdf8971120c30c1245dd51fd8" prot="public">
+          <name>e_scan_mode_age</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aae55d3a2f07be27d258d6a19427a0f165" prot="public">
+          <name>e_scan_mode_adjust</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aaeafa64f4801dbfcbdd6b9c59929cf081" prot="public">
+          <name>e_scan_mode_offline_ocr</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aae33033ebf4d77c656410ab6944788b90" prot="public">
+          <name>e_scan_mode_adjust_serial</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa82de8d90ca91de83216e80d825544006" prot="public">
+          <name>e_scan_mode_maximum_picture</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aab12995010b9cdcd6d09c145e43da720f" prot="public">
+          <name>e_scan_mode_reboot</name>
+          <initializer>= 10</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa22be324204bab7a767ac6f92c77dc718" prot="public">
+          <name>e_scan_mode_offline_image_uart</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa7c58abdaa2699dcfaca10b5f34f9f172" prot="public">
+          <name>e_scan_mode_max</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="27" column="1" bodyfile="components/lis_algo/lis_ocr.h" bodystart="26" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="enum" id="lis__ocr_8h_1a19eacb50dba6b706749ddaae9f8bd985" prot="public" static="no" strong="no">
+        <type></type>
+        <name>scan_led_e</name>
+        <enumvalue id="lis__ocr_8h_1a19eacb50dba6b706749ddaae9f8bd985a6b820297fc7d397c5c6a7ed0f079c174" prot="public">
+          <name>SCAN_LED_OFF</name>
+          <initializer>=0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1a19eacb50dba6b706749ddaae9f8bd985a8f3e1de91821fd563658ee1b0462dc66" prot="public">
+          <name>SCAN_LED_ON</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="44" column="1" bodyfile="components/lis_algo/lis_ocr.h" bodystart="43" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="enum" id="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8" prot="public" static="no" strong="no">
+        <type></type>
+        <name>image_type</name>
+        <enumvalue id="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8aa800a28f169e570241efbe6752401464" prot="public">
+          <name>CV_IMAGE_TYPE_INCRE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8ab4e566d7c76b73e6963a05eb0702b0a8" prot="public">
+          <name>CV_IMAGE_TYPE_ORIGINAL</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8a5ec5addae5e436f144d12e3ede7e2dfb" prot="public">
+          <name>CV_IMAGE_TYPE_ADJUST</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8a438c496beab64dfa88c65ac727ac6408" prot="public">
+          <name>CV_IMAGE_TYPE_INVALID</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="50" column="1" bodyfile="components/lis_algo/lis_ocr.h" bodystart="49" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="enum" id="lis__ocr_8h_1ad565bf1de5c3f16558b6e3a823338d20" prot="public" static="no" strong="no">
+        <type></type>
+        <name>image_format</name>
+        <enumvalue id="lis__ocr_8h_1ad565bf1de5c3f16558b6e3a823338d20a013a4f0be734647a0b9ca40d3bb83e41" prot="public">
+          <name>CV_IMAGE_FORMAT_ONLY_Y</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1ad565bf1de5c3f16558b6e3a823338d20a74844c7e37549b23eb452a4632ecc8f4" prot="public">
+          <name>CV_IMAGE_FORMAT_INVALID</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="58" column="1" bodyfile="components/lis_algo/lis_ocr.h" bodystart="57" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="enum" id="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9" prot="public" static="no" strong="no">
+        <type></type>
+        <name>lis_ocr_status</name>
+        <enumvalue id="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9a4c82afe26cd57505356d7d7b41e31054" prot="public">
+          <name>LIS_OCR_STATE_IDLE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9ab6385120b50237f593626cb4d37d9a09" prot="public">
+          <name>LIS_OCR_STATE_ING</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9a971850a4e4c58cf619bfdcc37342a4c4" prot="public">
+          <name>LIS_OCR_STATE_ERR</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9a51b829cb2a17c651fc9bd1f36f3acfeb" prot="public">
+          <name>LIS_OCR_STATE_RESULT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9ae807b43bde67b6bae2486cfd446401d1" prot="public">
+          <name>LIS_OCR_STATE_OVER</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9af9c3e24628431d1e9781bbdc147a3033" prot="public">
+          <name>LIS_OCR_STATE_EARLY_OVER</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="79" column="1" bodyfile="components/lis_algo/lis_ocr.h" bodystart="78" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="enum" id="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4" prot="public" static="no" strong="no">
+        <type></type>
+        <name>lis_ocr_handmode</name>
+        <enumvalue id="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4a1f4838679e982faee78e0f54be5f3d90" prot="public">
+          <name>LIS_OCR_MODE_RIGHT_HAND</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4ae3fdc023e85e0e91723773d90b959497" prot="public">
+          <name>LIS_OCR_MODE_LEFT_HAND</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="88" column="1" bodyfile="components/lis_algo/lis_ocr.h" bodystart="87" bodyend="91"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="lis__ocr_8h_1a9da274bb93a7cee0d4b623ba84c5caa0" prot="public" static="no">
+        <type>int32_t(*</type>
+        <definition>typedef int32_t(* ocr_result_callback_t) (void *rslt, uint32_t size)</definition>
+        <argsstring>)(void *rslt, uint32_t size)</argsstring>
+        <name>ocr_result_callback_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="133" column="9" bodyfile="components/lis_algo/lis_ocr.h" bodystart="133" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lis__ocr_8h_1a17799940cd0d7e3e4d94a7576b5c6393" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_ocr_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_ocr_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="93" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="426" bodyend="459" declfile="components/lis_algo/lis_ocr.h" declline="93" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1ab214284a24bf19f46081a0c0dc285d74" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lis_ocr_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_ocr_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="94" column="6" bodyfile="components/lis_algo/lis_ocr.c" bodystart="461" bodyend="475" declfile="components/lis_algo/lis_ocr.h" declline="94" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1a9ec56cead283a7743cdf384fa3c15bfe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9" kindref="member">lis_ocr_status</ref></type>
+        <definition>lis_ocr_status lis_ocr_get_status</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_ocr_get_status</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="96" column="16" bodyfile="components/lis_algo/lis_ocr.c" bodystart="219" bodyend="241" declfile="components/lis_algo/lis_ocr.h" declline="96" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1ae83c33ae733692463274c9c5b8a87fce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>char *</type>
+        <definition>char* lis_ocr_get_result</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_ocr_get_result</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="99" column="6" bodyfile="components/lis_algo/lis_ocr.c" bodystart="404" bodyend="424" declfile="components/lis_algo/lis_ocr.h" declline="99" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1a4d4314e40c9a907749b8b7577ce1a3e9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_ocr_set_handmode</definition>
+        <argsstring>(lis_ocr_handmode mode)</argsstring>
+        <name>lis_ocr_set_handmode</name>
+        <param>
+          <type><ref refid="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4" kindref="member">lis_ocr_handmode</ref></type>
+          <declname>mode</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="102" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="269" bodyend="287" declfile="components/lis_algo/lis_ocr.h" declline="102" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1a9a150dbf7c15d047593fd39b90ef9c1e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_ocr_get_handmode</definition>
+        <argsstring>(lis_ocr_handmode *mode)</argsstring>
+        <name>lis_ocr_get_handmode</name>
+        <param>
+          <type><ref refid="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4" kindref="member">lis_ocr_handmode</ref> *</type>
+          <declname>mode</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="104" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="289" bodyend="310" declfile="components/lis_algo/lis_ocr.h" declline="104" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1a4a438f321535ac1a38684ff075392ad9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_stitch_set_roi</definition>
+        <argsstring>(uint32_t x, uint32_t y, uint32_t width, uint32_t height)</argsstring>
+        <name>lis_stitch_set_roi</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>y</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>width</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>height</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="107" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="111" bodyend="135" declfile="components/lis_algo/lis_ocr.h" declline="107" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1a5aca51134be049a98ad2d5bf95b24c80" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_ocr_set_exposure</definition>
+        <argsstring>(uint8_t val)</argsstring>
+        <name>lis_ocr_set_exposure</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>val</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="109" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="137" bodyend="159" declfile="components/lis_algo/lis_ocr.h" declline="109" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1a8e382f8c41c8e188e23fd33549d2d0d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_ocr_get_perframe_image</definition>
+        <argsstring>(char *buf, int *buf_size)</argsstring>
+        <name>lis_ocr_get_perframe_image</name>
+        <param>
+          <type>char *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>int *</type>
+          <declname>buf_size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="112" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="327" bodyend="368" declfile="components/lis_algo/lis_ocr.h" declline="112" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1afb2c75d993004861443b5eedd4e68fd7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_ocr_get_stitched_image</definition>
+        <argsstring>(char *buf, int *buf_size)</argsstring>
+        <name>lis_ocr_get_stitched_image</name>
+        <param>
+          <type>char *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>int *</type>
+          <declname>buf_size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="115" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="371" bodyend="388" declfile="components/lis_algo/lis_ocr.h" declline="115" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1a3978fd0f025ed20abc7af47c42f4c776" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_ocr_set_scan_mode</definition>
+        <argsstring>(scan_mode_e mode)</argsstring>
+        <name>lis_ocr_set_scan_mode</name>
+        <param>
+          <type><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003a" kindref="member">scan_mode_e</ref></type>
+          <declname>mode</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="119" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="61" bodyend="84" declfile="components/lis_algo/lis_ocr.h" declline="119" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1a780db70cb090e4a1bc1b3b92156e9568" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_ocr_set_scan_led</definition>
+        <argsstring>(scan_led_e onoff)</argsstring>
+        <name>lis_ocr_set_scan_led</name>
+        <param>
+          <type><ref refid="lis__ocr_8h_1a19eacb50dba6b706749ddaae9f8bd985" kindref="member">scan_led_e</ref></type>
+          <declname>onoff</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="122" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="86" bodyend="109" declfile="components/lis_algo/lis_ocr.h" declline="122" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1a37778bf648c037f01a1db745aba6e29d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_ocr_start</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_ocr_start</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="125" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="182" bodyend="199" declfile="components/lis_algo/lis_ocr.h" declline="125" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1aa6ebc766b34c377f9b5477cc96d88a6d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_ocr_stop</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_ocr_stop</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="127" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="200" bodyend="217" declfile="components/lis_algo/lis_ocr.h" declline="127" declcolumn="11"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1aea8f6bd1507d28f87c8644ecbe62c5e8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lis_ocr_get_scan_key_duration</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_ocr_get_scan_key_duration</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="130" column="5" bodyfile="components/lis_algo/lis_ocr.c" bodystart="244" bodyend="266" declfile="components/lis_algo/lis_ocr.h" declline="130" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1a8d89494c4b5dd174ad19bd47f7d8ebb6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t lis_ocr_result_register</definition>
+        <argsstring>(ocr_result_callback_t cb)</argsstring>
+        <name>lis_ocr_result_register</name>
+        <param>
+          <type><ref refid="lis__ocr_8h_1a9da274bb93a7cee0d4b623ba84c5caa0" kindref="member">ocr_result_callback_t</ref></type>
+          <declname>cb</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="136" column="9" bodyfile="components/lis_algo/lis_ocr.c" bodystart="398" bodyend="401" declfile="components/lis_algo/lis_ocr.h" declline="136" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__ocr_8h_1a49bb8ef6f1a23e6fe358d51d47cb0d3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_ocr_get_sys_startup</definition>
+        <argsstring>(int *val)</argsstring>
+        <name>lis_ocr_get_sys_startup</name>
+        <param>
+          <type>int *</type>
+          <declname>val</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_ocr.h" line="139" column="11" bodyfile="components/lis_algo/lis_ocr.c" bodystart="161" bodyend="179" declfile="components/lis_algo/lis_ocr.h" declline="139" declcolumn="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LIS_OCR_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LIS_OCR_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;C&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//<sp/>__cplusplus</highlight><highlight class="comment">/*需要被.c文件使用的函数声明*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lis__algo_8h" kindref="compound">lis_algo.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="lis__ocr_8h_1a82cc27f64cec01eba030b72e4c18e160" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OCR_PIC_ONE_SHOT<sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="lis__ocr_8h_1ab5ba2fb28736db19943e8dc0383ef663" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OCR_PIC_CONTINUE_SHOT<sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="lis__ocr_8h_1a89121f48ebabc0adc7ad83cda9cfdfad" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OCR_MODE_RIGHT_HAND<sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="lis__ocr_8h_1a1ab4822fc04f6855e07bc768d81b062c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OCR_MODE_LEFT_HAND<sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="lis__ocr_8h_1a821e7210bc4773c1a08f15a43e4dc099" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OCR_SCAN_MODE_SINGLE_LINE<sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="lis__ocr_8h_1aa7348179d818dbaf9353ccbf1cd5b575" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OCR_SCAN_MODE_MULTI_LINE<sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="lis__ocr_8h_1a9e2a68d9882b7a308333bed0c13a5485" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OCR_KEY_DOWN<sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21" refid="lis__ocr_8h_1a76afb2b02f5ca1715e1edba2d5b5d3d9" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OCR_KEY_UP<sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23" refid="lis__ocr_8h_1a590037b6a7f45d6502408721badd7bcd" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OCR_IMG_WIDTH<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(96)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="lis__ocr_8h_1a17c882c5cd61912ca5ecd09c980ad3ec" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OCR_IMG_HEIGHT<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(240)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003a" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="28" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa00f6c832d5b01207c143397be5e838ba" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa00f6c832d5b01207c143397be5e838ba" kindref="member">e_scan_mode_singleline</ref><sp/>=<sp/>0,<sp/></highlight><highlight class="comment">//<sp/>单行模式</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa8fbf77c93f3604432362edec57ea161c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa8fbf77c93f3604432362edec57ea161c" kindref="member">e_scan_mode_multiline</ref>,</highlight></codeline>
+<codeline lineno="30" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa2577f77f86a6a30daaac117bec2c5226" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa2577f77f86a6a30daaac117bec2c5226" kindref="member">e_scan_mode_invalid</ref>,</highlight></codeline>
+<codeline lineno="31" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa37da6f417dbca7c3f1ab8a659df01c59" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa37da6f417dbca7c3f1ab8a659df01c59" kindref="member">e_scan_mode_factory</ref>,</highlight></codeline>
+<codeline lineno="32" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa36925145bb797ce2f6cc222b58003aa2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa36925145bb797ce2f6cc222b58003aa2" kindref="member">e_scan_mode_debug</ref><sp/>=<sp/>4,</highlight></codeline>
+<codeline lineno="33" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa3e8eb41cdf8971120c30c1245dd51fd8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa3e8eb41cdf8971120c30c1245dd51fd8" kindref="member">e_scan_mode_age</ref>,</highlight></codeline>
+<codeline lineno="34" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aae55d3a2f07be27d258d6a19427a0f165" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aae55d3a2f07be27d258d6a19427a0f165" kindref="member">e_scan_mode_adjust</ref>,<sp/></highlight><highlight class="comment">//<sp/>校准</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aaeafa64f4801dbfcbdd6b9c59929cf081" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aaeafa64f4801dbfcbdd6b9c59929cf081" kindref="member">e_scan_mode_offline_ocr</ref>,</highlight></codeline>
+<codeline lineno="36" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aae33033ebf4d77c656410ab6944788b90" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aae33033ebf4d77c656410ab6944788b90" kindref="member">e_scan_mode_adjust_serial</ref>,<sp/></highlight><highlight class="comment">//<sp/>成像测试</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa82de8d90ca91de83216e80d825544006" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa82de8d90ca91de83216e80d825544006" kindref="member">e_scan_mode_maximum_picture</ref>,</highlight></codeline>
+<codeline lineno="38" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aab12995010b9cdcd6d09c145e43da720f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aab12995010b9cdcd6d09c145e43da720f" kindref="member">e_scan_mode_reboot</ref><sp/>=<sp/>10,</highlight></codeline>
+<codeline lineno="39" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa22be324204bab7a767ac6f92c77dc718" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa22be324204bab7a767ac6f92c77dc718" kindref="member">e_scan_mode_offline_image_uart</ref>,<sp/></highlight><highlight class="comment">//<sp/>一致性</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40" refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa7c58abdaa2699dcfaca10b5f34f9f172" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003aa7c58abdaa2699dcfaca10b5f34f9f172" kindref="member">e_scan_mode_max</ref>,</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">}<sp/><ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003a" kindref="member">scan_mode_e</ref>;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="lis__ocr_8h_1a19eacb50dba6b706749ddaae9f8bd985" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="45" refid="lis__ocr_8h_1a19eacb50dba6b706749ddaae9f8bd985a6b820297fc7d397c5c6a7ed0f079c174" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1a19eacb50dba6b706749ddaae9f8bd985a6b820297fc7d397c5c6a7ed0f079c174" kindref="member">SCAN_LED_OFF</ref>=0,</highlight></codeline>
+<codeline lineno="46" refid="lis__ocr_8h_1a19eacb50dba6b706749ddaae9f8bd985a8f3e1de91821fd563658ee1b0462dc66" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1a19eacb50dba6b706749ddaae9f8bd985a8f3e1de91821fd563658ee1b0462dc66" kindref="member">SCAN_LED_ON</ref>,</highlight></codeline>
+<codeline lineno="47"><highlight class="normal">}<ref refid="lis__ocr_8h_1a19eacb50dba6b706749ddaae9f8bd985" kindref="member">scan_led_e</ref>;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49" refid="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="51" refid="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8aa800a28f169e570241efbe6752401464" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8aa800a28f169e570241efbe6752401464" kindref="member">CV_IMAGE_TYPE_INCRE</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="52" refid="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8ab4e566d7c76b73e6963a05eb0702b0a8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8ab4e566d7c76b73e6963a05eb0702b0a8" kindref="member">CV_IMAGE_TYPE_ORIGINAL</ref>,</highlight></codeline>
+<codeline lineno="53" refid="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8a5ec5addae5e436f144d12e3ede7e2dfb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8a5ec5addae5e436f144d12e3ede7e2dfb" kindref="member">CV_IMAGE_TYPE_ADJUST</ref>,</highlight></codeline>
+<codeline lineno="54" refid="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8a438c496beab64dfa88c65ac727ac6408" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8a438c496beab64dfa88c65ac727ac6408" kindref="member">CV_IMAGE_TYPE_INVALID</ref>,</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">}<sp/><ref refid="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8" kindref="member">image_type</ref>;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57" refid="lis__ocr_8h_1ad565bf1de5c3f16558b6e3a823338d20" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="59" refid="lis__ocr_8h_1ad565bf1de5c3f16558b6e3a823338d20a013a4f0be734647a0b9ca40d3bb83e41" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1ad565bf1de5c3f16558b6e3a823338d20a013a4f0be734647a0b9ca40d3bb83e41" kindref="member">CV_IMAGE_FORMAT_ONLY_Y</ref><sp/>=<sp/>0,<sp/></highlight><highlight class="comment">//<sp/>灰度图</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60" refid="lis__ocr_8h_1ad565bf1de5c3f16558b6e3a823338d20a74844c7e37549b23eb452a4632ecc8f4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1ad565bf1de5c3f16558b6e3a823338d20a74844c7e37549b23eb452a4632ecc8f4" kindref="member">CV_IMAGE_FORMAT_INVALID</ref>,</highlight></codeline>
+<codeline lineno="61"><highlight class="normal">}<sp/><ref refid="lis__ocr_8h_1ad565bf1de5c3f16558b6e3a823338d20" kindref="member">image_format</ref>;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/>int8_t<sp/>x_shift;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>int8_t<sp/>y_shift;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>width;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="img__stream_8h_1a81c9f8d0b8c3b49d770be14dbe9f0d37" kindref="member">height</ref>;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>uid;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>checksum;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1af039c7afe08a5eb2cff06e357227cdb8" kindref="member">image_type</ref><sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1ad565bf1de5c3f16558b6e3a823338d20" kindref="member">image_format</ref><sp/>format;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>data_len;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*data;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal">}<sp/>__attribute__((packed))<sp/>cv_image_send_para;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>---------------------------------------------------<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78" refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="80" refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9a4c82afe26cd57505356d7d7b41e31054" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9a4c82afe26cd57505356d7d7b41e31054" kindref="member">LIS_OCR_STATE_IDLE</ref><sp/>=<sp/>0,<sp/><sp/></highlight><highlight class="comment">//<sp/>未启动</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81" refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9ab6385120b50237f593626cb4d37d9a09" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9ab6385120b50237f593626cb4d37d9a09" kindref="member">LIS_OCR_STATE_ING</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>进行中</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="82" refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9a971850a4e4c58cf619bfdcc37342a4c4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9a971850a4e4c58cf619bfdcc37342a4c4" kindref="member">LIS_OCR_STATE_ERR</ref>,<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>内部出错</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83" refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9a51b829cb2a17c651fc9bd1f36f3acfeb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9a51b829cb2a17c651fc9bd1f36f3acfeb" kindref="member">LIS_OCR_STATE_RESULT</ref>,<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>可获取结果</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="84" refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9ae807b43bde67b6bae2486cfd446401d1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9ae807b43bde67b6bae2486cfd446401d1" kindref="member">LIS_OCR_STATE_OVER</ref>,<sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>正常结束</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="85" refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9af9c3e24628431d1e9781bbdc147a3033" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9af9c3e24628431d1e9781bbdc147a3033" kindref="member">LIS_OCR_STATE_EARLY_OVER</ref><sp/></highlight><highlight class="comment">//<sp/>提前结束</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal">}<sp/><ref refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9" kindref="member">lis_ocr_status</ref>;</highlight></codeline>
+<codeline lineno="87" refid="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="89" refid="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4a1f4838679e982faee78e0f54be5f3d90" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4a1f4838679e982faee78e0f54be5f3d90" kindref="member">LIS_OCR_MODE_RIGHT_HAND</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="90" refid="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4ae3fdc023e85e0e91723773d90b959497" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4ae3fdc023e85e0e91723773d90b959497" kindref="member">LIS_OCR_MODE_LEFT_HAND</ref></highlight></codeline>
+<codeline lineno="91"><highlight class="normal">}<sp/><ref refid="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4" kindref="member">lis_ocr_handmode</ref>;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1a17799940cd0d7e3e4d94a7576b5c6393" kindref="member">lis_ocr_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8h_1ab214284a24bf19f46081a0c0dc285d74" kindref="member">lis_ocr_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight><highlight class="comment">//<sp/>获取ocr的状态</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><ref refid="lis__ocr_8h_1a5e4081f7d12daedf14f9150316de0ef9" kindref="member">lis_ocr_status</ref><sp/><ref refid="lis__ocr_8h_1a9ec56cead283a7743cdf384fa3c15bfe" kindref="member">lis_ocr_get_status</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight><highlight class="comment">//<sp/>当lis_ocr_status_get获取到OCR_STATE_RESULT后，会调用该接口获取OCR结果</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="lis__ocr_8h_1ae83c33ae733692463274c9c5b8a87fce" kindref="member">lis_ocr_get_result</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight><highlight class="comment">//<sp/>设置OCR扫描左右手模式,默认右手模式</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1a4d4314e40c9a907749b8b7577ce1a3e9" kindref="member">lis_ocr_set_handmode</ref>(<ref refid="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4" kindref="member">lis_ocr_handmode</ref><sp/><ref refid="lis__ocr_8c_1a78aa289127d1375124bf86f41b213372" kindref="member">mode</ref>);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1a9a150dbf7c15d047593fd39b90ef9c1e" kindref="member">lis_ocr_get_handmode</ref>(<ref refid="lis__ocr_8h_1a3aa8f02f8eb9e51a20758291c670a9d4" kindref="member">lis_ocr_handmode</ref><sp/>*<ref refid="lis__ocr_8c_1a78aa289127d1375124bf86f41b213372" kindref="member">mode</ref>);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight><highlight class="comment">//<sp/>设置拼接ROI区域</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1a4a438f321535ac1a38684ff075392ad9" kindref="member">lis_stitch_set_roi</ref>(uint32_t<sp/>x,<sp/>uint32_t<sp/>y,<sp/>uint32_t<sp/>width,<sp/>uint32_t<sp/><ref refid="img__stream_8h_1a81c9f8d0b8c3b49d770be14dbe9f0d37" kindref="member">height</ref>);</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1a5aca51134be049a98ad2d5bf95b24c80" kindref="member">lis_ocr_set_exposure</ref>(uint8_t<sp/>val);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="comment">//<sp/>获取拼接前摄像头采集的每帧图片</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1a8e382f8c41c8e188e23fd33549d2d0d4" kindref="member">lis_ocr_get_perframe_image</ref>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>*buf_size);<sp/></highlight><highlight class="comment">//<sp/>非当前业务强相关接口，可后续讨论实现！！！</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight><highlight class="comment">//<sp/>获取经过拼接算法拼接后送入OCR的图片</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1afb2c75d993004861443b5eedd4e68fd7" kindref="member">lis_ocr_get_stitched_image</ref>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>*buf_size);<sp/></highlight><highlight class="comment">//<sp/>非当前业务强相关接口，可后续讨论实现！！！</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>------------------OCR产测接口------------------------<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="comment">//<sp/>产测模式图片size:320*240</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1a3978fd0f025ed20abc7af47c42f4c776" kindref="member">lis_ocr_set_scan_mode</ref>(<ref refid="lis__ocr_8h_1af8a4700260fb22fb6f9f4a51b730003a" kindref="member">scan_mode_e</ref><sp/><ref refid="lis__ocr_8c_1a78aa289127d1375124bf86f41b213372" kindref="member">mode</ref>);</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight><highlight class="comment">//<sp/>产测设置灯亮</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1a780db70cb090e4a1bc1b3b92156e9568" kindref="member">lis_ocr_set_scan_led</ref>(<ref refid="lis__ocr_8h_1a19eacb50dba6b706749ddaae9f8bd985" kindref="member">scan_led_e</ref><sp/>onoff);</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1a37778bf648c037f01a1db745aba6e29d" kindref="member">lis_ocr_start</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1aa6ebc766b34c377f9b5477cc96d88a6d" kindref="member">lis_ocr_stop</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight><highlight class="comment">//<sp/>获取ocr<sp/>扫描按键时间</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8h_1aea8f6bd1507d28f87c8644ecbe62c5e8" kindref="member">lis_ocr_get_scan_key_duration</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight><highlight class="comment">//<sp/>OCR结果回调函数</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="133" refid="lis__ocr_8h_1a9da274bb93a7cee0d4b623ba84c5caa0" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>int32_t<sp/>(*<ref refid="lis__ocr_8h_1a9da274bb93a7cee0d4b623ba84c5caa0" kindref="member">ocr_result_callback_t</ref>)(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*rslt,<sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight><highlight class="comment">//<sp/>注册ocr结果回调函数</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal">int32_t<sp/><ref refid="lis__ocr_8h_1a8d89494c4b5dd174ad19bd47f7d8ebb6" kindref="member">lis_ocr_result_register</ref>(<ref refid="lis__ocr_8h_1a9da274bb93a7cee0d4b623ba84c5caa0" kindref="member">ocr_result_callback_t</ref><sp/>cb);</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight><highlight class="comment">//<sp/>获取系统启动方式</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__ocr_8h_1a49bb8ef6f1a23e6fe358d51d47cb0d3d" kindref="member">lis_ocr_get_sys_startup</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>*val);</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="142"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//<sp/>__LIS_OCR_H__</highlight></codeline>
+    </programlisting>
+    <location file="components/lis_algo/lis_ocr.h"/>
+  </compounddef>
+</doxygen>

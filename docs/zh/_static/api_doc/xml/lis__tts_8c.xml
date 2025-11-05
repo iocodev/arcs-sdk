@@ -1,0 +1,644 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lis__tts_8c" kind="file" language="C++">
+    <compoundname>lis_tts.c</compoundname>
+    <includes local="no">string.h</includes>
+    <includes refid="lis__tts_8h" local="yes">lis_tts.h</includes>
+    <includes local="yes">log_print.h</includes>
+    <includes local="yes">task.h</includes>
+    <includes refid="queue_8h" local="yes">queue.h</includes>
+    <includes local="yes">semphr.h</includes>
+    <includes local="yes">cache.h</includes>
+    <incdepgraph>
+      <node id="12">
+        <label>assert.h</label>
+      </node>
+      <node id="15">
+        <label>cache.h</label>
+      </node>
+      <node id="7">
+        <label>ic_message.h</label>
+        <link refid="ic__message_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/lis_tts.c</label>
+        <link refid="lis__tts_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>lis_tts.h</label>
+        <link refid="lis__tts_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>lis_algo.h</label>
+        <link refid="lis__algo_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>syslog.h</label>
+      </node>
+      <node id="13">
+        <label>queue.h</label>
+        <link refid="queue_8h"/>
+      </node>
+      <node id="2">
+        <label>string.h</label>
+      </node>
+      <node id="14">
+        <label>semphr.h</label>
+      </node>
+      <node id="10">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>log_print.h</label>
+      </node>
+      <node id="5">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="6">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structtts__t" prot="public">tts_t</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lis__tts_8c_1aac8dc6af92d8ec50d9308670e0ec648f" prot="public" static="no">
+        <name>WAIT_CTRL_ACK</name>
+        <initializer>(pdMS_TO_TICKS(2000))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="9" column="9" bodyfile="components/lis_algo/lis_tts.c" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__tts_8c_1afae5f8bd96dd2b2c6b9ec88fa3ef2914" prot="public" static="no">
+        <name>PCM_MAX_RECV_LEN</name>
+        <initializer>(320 * 10)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="10" column="9" bodyfile="components/lis_algo/lis_tts.c" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lis__tts_8c_1a44f9dda6939de66e7354b231e207c2dd" prot="public" static="no">
+        <name>TTS_TX_SIZE</name>
+        <initializer>(10 * 1024)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="11" column="9" bodyfile="components/lis_algo/lis_tts.c" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="lis__tts_8c_1a0c240a826186c4ae4809fbe87ffbe97f" prot="public" static="yes" mutable="no">
+        <type>const char</type>
+        <definition>const char TTS_TAG[]</definition>
+        <argsstring>[]</argsstring>
+        <name>TTS_TAG</name>
+        <initializer>= &quot;tts&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="27" column="19" bodyfile="components/lis_algo/lis_tts.c" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" prot="public" static="yes" mutable="no">
+        <type><ref refid="structtts__t" kindref="compound">tts_t</ref></type>
+        <definition>tts_t tts</definition>
+        <argsstring></argsstring>
+        <name>tts</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="28" column="14" bodyfile="components/lis_algo/lis_tts.c" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lis__tts_8c_1a2fb6d680c594b2733c1ebfb5d946c8a9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_tts_enhance_vol</definition>
+        <argsstring>(int32_t vol)</argsstring>
+        <name>lis_tts_enhance_vol</name>
+        <param>
+          <type>int32_t</type>
+          <declname>vol</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="31" column="11" bodyfile="components/lis_algo/lis_tts.c" bodystart="31" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__tts_8c_1a08108e42283d623396df54d88213666d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_tts_start</definition>
+        <argsstring>(char *txt, uint32_t txt_size, uint32_t speed, uint32_t vol, uint8_t role)</argsstring>
+        <name>lis_tts_start</name>
+        <param>
+          <type>char *</type>
+          <declname>txt</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>txt_size</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>speed</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>vol</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>role</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="50" column="11" bodyfile="components/lis_algo/lis_tts.c" bodystart="50" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__tts_8c_1ab1613d4c1be76a646fd3a19a5def32da" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_tts_stop</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_tts_stop</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="84" column="11" bodyfile="components/lis_algo/lis_tts.c" bodystart="84" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__tts_8c_1a78f7272b4f3bed37bd69e7e70f5bbfcd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_tts_set_param</definition>
+        <argsstring>(int param, int param_value)</argsstring>
+        <name>lis_tts_set_param</name>
+        <param>
+          <type>int</type>
+          <declname>param</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>param_value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="108" column="11" bodyfile="components/lis_algo/lis_tts.c" bodystart="108" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__tts_8c_1a33fec9f0a2dd4bcbc1a1fe6ebd6b19b4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_tts_set_pcm_back</definition>
+        <argsstring>(int is_back)</argsstring>
+        <name>lis_tts_set_pcm_back</name>
+        <param>
+          <type>int</type>
+          <declname>is_back</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="137" column="11" bodyfile="components/lis_algo/lis_tts.c" bodystart="137" bodyend="149"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__tts_8c_1a1098a8d2b2b93d0c06e84b6cb696dffa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lis_tts_get_pcm</definition>
+        <argsstring>(char *buf, uint32_t buf_size)</argsstring>
+        <name>lis_tts_get_pcm</name>
+        <param>
+          <type>char *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>buf_size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="151" column="5" bodyfile="components/lis_algo/lis_tts.c" bodystart="151" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__tts_8c_1a5d493fd39417c6c784b7ccb7ea2f2a4c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref></type>
+        <definition>lis_err_t lis_tts_clear_pcm</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_tts_clear_pcm</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="167" column="11" bodyfile="components/lis_algo/lis_tts.c" bodystart="167" bodyend="175"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__tts_8c_1a3f6ed72faf4257340bc0867fd83aa46e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lis__tts_8h_1a611f03227bb3b77442028c18faa30720" kindref="member">lis_tts_status</ref></type>
+        <definition>lis_tts_status lis_tts_get_status</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_tts_get_status</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="178" column="16" bodyfile="components/lis_algo/lis_tts.c" bodystart="178" bodyend="199"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__tts_8c_1ac11c41a51b57d2f01c06c414286a0bcd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lis_tts_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_tts_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="201" column="6" bodyfile="components/lis_algo/lis_tts.c" bodystart="201" bodyend="217"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__tts_8c_1aa92eb624913ebf99e293a720056843fe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lis_tts_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_tts_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="219" column="6" bodyfile="components/lis_algo/lis_tts.c" bodystart="219" bodyend="222"/>
+      </memberdef>
+      <memberdef kind="function" id="lis__tts_8c_1a19e1d9e93b456093a7d38a89702a36f1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lis_tts_task</definition>
+        <argsstring>(void)</argsstring>
+        <name>lis_tts_task</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/lis_tts.c" line="224" column="6" bodyfile="components/lis_algo/lis_tts.c" bodystart="224" bodyend="263"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lis__tts_8h" kindref="compound">lis_tts.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;log_print.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;task.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="queue_8h" kindref="compound">queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;semphr.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;cache.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>WAIT_CTRL_ACK<sp/>(pdMS_TO_TICKS(2000))<sp/><sp/>//<sp/>ms</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PCM_MAX_RECV_LEN<sp/>(320<sp/>*<sp/>10)<sp/>//<sp/>最大的接收buf</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TTS_TX_SIZE<sp/>(10<sp/>*<sp/>1024)<sp/><sp/><sp/><sp/><sp/>//<sp/>tts<sp/>文本</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13" refid="structtts__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>inited<sp/>:<sp/>1;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>started<sp/>:<sp/>1;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>pcm_len;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>pcm_back;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>comm_json_id;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>QueueHandle_t<sp/>sync_que;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>SemaphoreHandle_t<sp/><ref refid="lis__ocr_8c_1a6f2d56995542d85d5ffeace5e72e4eaf" kindref="member">ctrl_sem</ref>;<sp/><sp/><sp/></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/>SemaphoreHandle_t<sp/>txt_sem;<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>tts文本发送完成信号量</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/>SemaphoreHandle_t<sp/>pcm_rx_sem;<sp/></highlight><highlight class="comment">//<sp/>tts<sp/>pcm</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal">}<sp/><ref refid="structtts__t" kindref="compound">tts_t</ref>;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/><ref refid="lis__tts_8c_1a0c240a826186c4ae4809fbe87ffbe97f" kindref="member">TTS_TAG</ref>[]<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;tts&quot;</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structtts__t" kindref="compound">tts_t</ref><sp/><ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="comment">//<sp/>增强音量设置[0-10]</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__tts_8c_1a2fb6d680c594b2733c1ebfb5d946c8a9" kindref="member">lis_tts_enhance_vol</ref>(int32_t<sp/>vol)</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//char<sp/>*pjstr;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca2c7b66454b2d94536ac5cf3aaaf13292" kindref="member">lis_err_ok</ref>;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vol<sp/>&lt;<sp/>0<sp/>||<sp/>vol<sp/>&gt;<sp/>10)</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca960a3db654f948c7793de4518585540f" kindref="member">lis_err_err</ref>;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__tts_8c_1a0c240a826186c4ae4809fbe87ffbe97f" kindref="member">TTS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;enhance<sp/>vol=%d,<sp/>must<sp/>be<sp/>in[0-10]&quot;</highlight><highlight class="normal">,<sp/>vol);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>RET;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal">RET:</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="comment">//<sp/>tts合成播放</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__tts_8c_1a08108e42283d623396df54d88213666d" kindref="member">lis_tts_start</ref>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*txt,<sp/>uint32_t<sp/>txt_size,<sp/>uint32_t<sp/>speed,<sp/>uint32_t<sp/>vol,<sp/>uint8_t<sp/>role)</highlight></codeline>
+<codeline lineno="51"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//int<sp/>ctrl_ack;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca2c7b66454b2d94536ac5cf3aaaf13292" kindref="member">lis_err_ok</ref>;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>func_ack_t<sp/>ack;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>func_descriptors_t<sp/>func<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.func<sp/>=<sp/><ref refid="lis__algo_8h_1a848b36eb0780d2ecf78551b48b30862ca5447839aadbb3738e29f78124e1f5e1c" kindref="member">FUNC_XTTS_START_E</ref>,</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.xtts.buff<sp/>=<sp/>txt,</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.xtts.size<sp/>=<sp/>txt_size,</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.xtts.speed<sp/>=<sp/>speed,</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.xtts.vol<sp/>=<sp/>vol,</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.xtts.role<sp/>=<sp/>role,</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>HAL_FlushDCache_by_Addr((uint32_t<sp/>*)func.xtts.buff,<sp/>txt_size);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="algo__lsf__client_8c_1a3ab67d51417ec1d45e74701098ba8f6e" kindref="member">lsf_cp2ap_func</ref>(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1af7efe2a822955d4f2bf9c4e02f96f5ae" kindref="member">handle</ref>,<sp/>(uint8_t<sp/>*)&amp;func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_descriptors_t),</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;ack,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t),<sp/><ref refid="lis__tts_8c_1aac8dc6af92d8ec50d9308670e0ec648f" kindref="member">WAIT_CTRL_ACK</ref>)<sp/>&gt;<sp/>0)</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ack.status)</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bcae173d588f95d36406ccfb645ed7c028e" kindref="member">lis_err_busy</ref>;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__tts_8c_1a0c240a826186c4ae4809fbe87ffbe97f" kindref="member">TTS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_tts_start<sp/>fail<sp/>status:<sp/>0x%x&quot;</highlight><highlight class="normal">,<sp/>ack.status);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca960a3db654f948c7793de4518585540f" kindref="member">lis_err_err</ref>;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__tts_8c_1a0c240a826186c4ae4809fbe87ffbe97f" kindref="member">TTS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_tts_start<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight><highlight class="comment">//<sp/>停止tts合成播放</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__tts_8c_1ab1613d4c1be76a646fd3a19a5def32da" kindref="member">lis_tts_stop</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="85"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//int<sp/>ctrl_ack;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca2c7b66454b2d94536ac5cf3aaaf13292" kindref="member">lis_err_ok</ref>;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>now<sp/>=<sp/>xTaskGetTickCount();</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ESP_LOGI(TTS_TAG,<sp/>&quot;lis_tts_stop<sp/>1\n&quot;);<sp/>//用于测试</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/>func_ack_t<sp/>ack;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/>func_descriptors_t<sp/>func<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.func<sp/>=<sp/><ref refid="lis__algo_8h_1a848b36eb0780d2ecf78551b48b30862cafafeeb8021330cda9eb389d555ae8e89" kindref="member">FUNC_XTTS_STOP_E</ref>,</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="algo__lsf__client_8c_1a3ab67d51417ec1d45e74701098ba8f6e" kindref="member">lsf_cp2ap_func</ref>(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1af7efe2a822955d4f2bf9c4e02f96f5ae" kindref="member">handle</ref>,<sp/>(uint8_t<sp/>*)&amp;func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_descriptors_t),</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;ack,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t),<sp/><ref refid="lis__tts_8c_1aac8dc6af92d8ec50d9308670e0ec648f" kindref="member">WAIT_CTRL_ACK</ref>)<sp/>&lt;<sp/>0)</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca960a3db654f948c7793de4518585540f" kindref="member">lis_err_err</ref>;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__tts_8c_1a0c240a826186c4ae4809fbe87ffbe97f" kindref="member">TTS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_tts_stop<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ESP_LOGI(TTS_TAG,<sp/>&quot;lis_tts_stop<sp/>2\n&quot;);//用于测试</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ac3f6c369e56d20d2c341a1933e45a627" kindref="member">ESP_LOGI</ref>(<ref refid="lis__tts_8c_1a0c240a826186c4ae4809fbe87ffbe97f" kindref="member">TTS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;stop<sp/>cost:%d&quot;</highlight><highlight class="normal">,<sp/>xTaskGetTickCount()<sp/>-<sp/>now);</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__tts_8c_1a78f7272b4f3bed37bd69e7e70f5bbfcd" kindref="member">lis_tts_set_param</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>param,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>param_value)</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca2c7b66454b2d94536ac5cf3aaaf13292" kindref="member">lis_err_ok</ref>;</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/>func_ack_t<sp/>ack;</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/>func_descriptors_t<sp/>func<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.func<sp/>=<sp/><ref refid="lis__algo_8h_1a848b36eb0780d2ecf78551b48b30862ca4805e82de10674e4bbadf8ab4e53524e" kindref="member">FUNC_XTTS_SET_PARAM_E</ref>,</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.xtts.param<sp/>=<sp/>param,</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.xtts.param_value<sp/>=<sp/>param_value,</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="algo__lsf__client_8c_1a3ab67d51417ec1d45e74701098ba8f6e" kindref="member">lsf_cp2ap_func</ref>(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1af7efe2a822955d4f2bf9c4e02f96f5ae" kindref="member">handle</ref>,<sp/>(uint8_t<sp/>*)&amp;func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_descriptors_t),</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;ack,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t),<sp/><ref refid="lis__tts_8c_1aac8dc6af92d8ec50d9308670e0ec648f" kindref="member">WAIT_CTRL_ACK</ref>)<sp/>&gt;<sp/>0)</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ack.status)</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bcae173d588f95d36406ccfb645ed7c028e" kindref="member">lis_err_busy</ref>;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__tts_8c_1a0c240a826186c4ae4809fbe87ffbe97f" kindref="member">TTS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_tts_set_param<sp/>fail<sp/>status:<sp/>0x%x&quot;</highlight><highlight class="normal">,<sp/>ack.status);</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca960a3db654f948c7793de4518585540f" kindref="member">lis_err_err</ref>;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__tts_8c_1a0c240a826186c4ae4809fbe87ffbe97f" kindref="member">TTS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_tts_set_param<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="135"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__tts_8c_1a33fec9f0a2dd4bcbc1a1fe6ebd6b19b4" kindref="member">lis_tts_set_pcm_back</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>is_back)</highlight></codeline>
+<codeline lineno="138"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca2c7b66454b2d94536ac5cf3aaaf13292" kindref="member">lis_err_ok</ref>;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1acfc4ae07d0f82b7e6100934a9b5be874" kindref="member">pcm_back</ref><sp/>==<sp/>is_back)</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>RET;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1acfc4ae07d0f82b7e6100934a9b5be874" kindref="member">pcm_back</ref><sp/>=<sp/>is_back;</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="147"><highlight class="normal">RET:</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="149"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lis__tts_8c_1a1098a8d2b2b93d0c06e84b6cb696dffa" kindref="member">lis_tts_get_pcm</ref>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint32_t<sp/>buf_size)</highlight></codeline>
+<codeline lineno="152"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca2c7b66454b2d94536ac5cf3aaaf13292" kindref="member">lis_err_ok</ref>;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>*buf_size<sp/>=<sp/>0;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>==<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>)</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="xtts__app_8c_1ac81bdc1c588e7b266a973d634a8fa1ad" kindref="member">xtts_stream_frame_get</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*data,<sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="xtts__app_8c_1ac81bdc1c588e7b266a973d634a8fa1ad" kindref="member">xtts_stream_frame_get</ref>(<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>buf_size);</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/><ref refid="lis__tts_8c_1a5d493fd39417c6c784b7ccb7ea2f2a4c" kindref="member">lis_tts_clear_pcm</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="168"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bc" kindref="member">lis_err_t</ref><sp/>ret<sp/>=<sp/><ref refid="lis__algo_8h_1aa29f2277555ec5e36042f245e12d56bca2c7b66454b2d94536ac5cf3aaaf13292" kindref="member">lis_err_ok</ref>;</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="xtts__app_8c_1afc27123243af24ccb5aa8fdf3249822b" kindref="member">xtts_stream_frame_reset</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="xtts__app_8c_1afc27123243af24ccb5aa8fdf3249822b" kindref="member">xtts_stream_frame_reset</ref>();</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="175"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight><highlight class="comment">//<sp/>获取tts的状态</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><ref refid="lis__tts_8h_1a611f03227bb3b77442028c18faa30720" kindref="member">lis_tts_status</ref><sp/><ref refid="lis__tts_8c_1a3f6ed72faf4257340bc0867fd83aa46e" kindref="member">lis_tts_get_status</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="179"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__tts_8h_1a611f03227bb3b77442028c18faa30720" kindref="member">lis_tts_status</ref><sp/>st;</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreTake(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/>func_ack_t<sp/>ack;</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/>func_descriptors_t<sp/>func<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.func<sp/>=<sp/><ref refid="lis__algo_8h_1a848b36eb0780d2ecf78551b48b30862ca230fde8f863acf584b53868a24e3e207" kindref="member">FUNC_XTTS_STATUS_E</ref>,</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="algo__lsf__client_8c_1a3ab67d51417ec1d45e74701098ba8f6e" kindref="member">lsf_cp2ap_func</ref>(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1af7efe2a822955d4f2bf9c4e02f96f5ae" kindref="member">handle</ref>,<sp/>(uint8_t<sp/>*)&amp;func,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_descriptors_t),</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(uint8_t<sp/>*)&amp;ack,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(func_ack_t),<sp/><ref refid="lis__tts_8c_1aac8dc6af92d8ec50d9308670e0ec648f" kindref="member">WAIT_CTRL_ACK</ref>)<sp/>&gt;<sp/>0)</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>st<sp/>=<sp/>ack.status;</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>st<sp/>=<sp/><ref refid="lis__tts_8h_1a611f03227bb3b77442028c18faa30720afa130cb447653ced411b99c7dff3fbb6" kindref="member">LIS_TTS_STATE_ERR</ref>;</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1ad62761d4b255c9772c9d2d15233ff82c" kindref="member">ESP_LOGE</ref>(<ref refid="lis__tts_8c_1a0c240a826186c4ae4809fbe87ffbe97f" kindref="member">TTS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;lis_tts_get_status<sp/>timeout&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ESP_LOGI(TTS_TAG,<sp/>&quot;lis_tts_get_status:%d\n&quot;,<sp/>st);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>st;</highlight></codeline>
+<codeline lineno="199"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"></highlight></codeline>
+<codeline lineno="201"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lis__tts_8c_1ac11c41a51b57d2f01c06c414286a0bcd" kindref="member">lis_tts_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="202"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"></highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a6769ac77e8d0767fbd2573310933f564" kindref="member">inited</ref>)</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lis__algo_8h_1af8a69b5e22e60ed9e9ade63816ba06af" kindref="member">ESP_LOGW</ref>(<ref refid="lis__tts_8c_1a0c240a826186c4ae4809fbe87ffbe97f" kindref="member">TTS_TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;already<sp/>inited&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/>memset(&amp;<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>));</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1af7efe2a822955d4f2bf9c4e02f96f5ae" kindref="member">handle</ref><sp/>=<sp/><ref refid="lis__algo_8h_1ab91eddeaf0d66d46c9f8689f57bf9abba8e6eb63161413e4bbb207dfb29efe95f" kindref="member">TYPE_TTS</ref>;</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref><sp/>=<sp/>xSemaphoreCreateBinary();</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"></highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/>xSemaphoreGive(<ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a58d7e7eaa375b55dc2a12a0395af9f56" kindref="member">ctrl_sem</ref>);</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__tts_8c_1aa4f8694b4425a4a4272a501eca8b21c6" kindref="member">tts</ref>.<ref refid="structtts__t_1a6769ac77e8d0767fbd2573310933f564" kindref="member">inited</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="217"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"></highlight></codeline>
+<codeline lineno="219"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lis__tts_8c_1aa92eb624913ebf99e293a720056843fe" kindref="member">lis_tts_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="220"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="222"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"></highlight></codeline>
+<codeline lineno="224"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lis__tts_8c_1a19e1d9e93b456093a7d38a89702a36f1" kindref="member">lis_tts_task</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="225"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="227"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#include<sp/>&quot;low_play.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="228"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#include<sp/>&quot;<ref refid="lis__tts_8h" kindref="compound">lis_tts.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="229"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#define<sp/>TXT<sp/>&quot;上海把高标准高质量抓好主题教育作为一项重大政治任务。&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/>low_play_init();</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/>low_play_cfg_t<sp/>cfg<sp/>=<sp/>{.channel=1,<sp/>.rate=24000,<sp/>.bit=16,<sp/>.vol=100};</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/>low_play_t<sp/>*<ref refid="playmp3_8c_1a156d227909f64e0ca87cf94a6ed253cb" kindref="member">play</ref><sp/>=<sp/>low_play_start(&amp;cfg);</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__tts_8c_1ac11c41a51b57d2f01c06c414286a0bcd" kindref="member">lis_tts_init</ref>();</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__tts_8c_1a08108e42283d623396df54d88213666d" kindref="member">lis_tts_start</ref>(<ref refid="lis__trans_8c_1ae5ebb48c9b9a358583348a8b4e170e74" kindref="member">TXT</ref>,<sp/>strlen(<ref refid="lis__trans_8c_1ae5ebb48c9b9a358583348a8b4e170e74" kindref="member">TXT</ref>),<sp/>50,<sp/>50,<sp/>1);</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/>1024;</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref><sp/>=<sp/>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*)<ref refid="lis__algo_8h_1ac6c29850e732b8594757e57351974771" kindref="member">os_mem_alloc</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>count<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"></highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(1)</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>len<sp/>=<sp/><ref refid="lis__tts_8c_1a1098a8d2b2b93d0c06e84b6cb696dffa" kindref="member">lis_tts_get_pcm</ref>(<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(len<sp/>&gt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>count<sp/>+=<sp/>len;</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>printf(</highlight><highlight class="stringliteral">&quot;count:%d<sp/>len:%d\n&quot;</highlight><highlight class="normal">,<sp/>count,<sp/>len);</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>low_play_pcm_write(<ref refid="playmp3_8c_1a156d227909f64e0ca87cf94a6ed253cb" kindref="member">play</ref>,<sp/>(int16_t<sp/>*)<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>len&gt;&gt;1);</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"></highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>sta<sp/>=<sp/><ref refid="lis__tts_8c_1a3f6ed72faf4257340bc0867fd83aa46e" kindref="member">lis_tts_get_status</ref>();</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">((<ref refid="lis__tts_8h_1a611f03227bb3b77442028c18faa30720a399d3272a6e4e3375d0528a9e02a362b" kindref="member">LIS_TTS_STATE_TTS_END</ref><sp/>==<sp/>sta)<sp/>&amp;&amp;<sp/>(len<sp/>==<sp/>0))<sp/>{</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vTaskDelay(pdMS_TO_TICKS(1));</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/>printf(</highlight><highlight class="stringliteral">&quot;total:%d\n&quot;</highlight><highlight class="normal">,<sp/>count);</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/>vTaskDelay(1000);</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/>low_play_term();</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__tts_8c_1ab1613d4c1be76a646fd3a19a5def32da" kindref="member">lis_tts_stop</ref>();</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"></highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__tts_8c_1aa92eb624913ebf99e293a720056843fe" kindref="member">lis_tts_deinit</ref>();</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="structbuffer" kindref="compound">buffer</ref>)<sp/><ref refid="lis__algo_8h_1a599354a351511bd8005974a09d409b0a" kindref="member">os_mem_free</ref>(<ref refid="structbuffer" kindref="compound">buffer</ref>);</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="263"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/lis_algo/lis_tts.c"/>
+  </compounddef>
+</doxygen>

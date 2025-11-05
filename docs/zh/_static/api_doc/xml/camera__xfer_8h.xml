@@ -1,0 +1,330 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="camera__xfer_8h" kind="file" language="C++">
+    <compoundname>camera_xfer.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">stdbool.h</includes>
+    <includedby refid="camera__core_8c" local="yes">components/camera/camera_core.c</includedby>
+    <includedby refid="camera__core_8h" local="yes">components/camera/camera_core.h</includedby>
+    <includedby refid="camera__xfer_8c" local="yes">components/camera/camera_xfer.c</includedby>
+    <includedby refid="dvp__camera_8c" local="yes">components/camera/dvp_camera/dvp_camera.c</includedby>
+    <includedby refid="spi__normal__xfer_8c" local="yes">components/camera/spi_camera/spi_normal_xfer.c</includedby>
+    <incdepgraph>
+      <node id="3">
+        <label>stdbool.h</label>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/camera/camera_xfer.h</label>
+        <link refid="camera__xfer_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="6">
+        <label>components/camera/spi_camera/spi_normal_xfer.c</label>
+        <link refid="spi__normal__xfer_8c"/>
+      </node>
+      <node id="2">
+        <label>components/camera/camera_core.c</label>
+        <link refid="camera__core_8c"/>
+      </node>
+      <node id="3">
+        <label>components/camera/camera_core.h</label>
+        <link refid="camera__core_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>components/camera/camera_xfer.c</label>
+        <link refid="camera__xfer_8c"/>
+      </node>
+      <node id="1">
+        <label>components/camera/camera_xfer.h</label>
+        <link refid="camera__xfer_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>components/camera/dvp_camera/dvp_camera.c</label>
+        <link refid="dvp__camera_8c"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structpin__info" prot="public">pin_info</innerclass>
+    <innerclass refid="structspi__config__t" prot="public">spi_config_t</innerclass>
+    <innerclass refid="structdvp__config__t" prot="public">dvp_config_t</innerclass>
+    <innerclass refid="structxfer__hw__config__t" prot="public">xfer_hw_config_t</innerclass>
+    <innerclass refid="structcam__ipeg__buf" prot="public">cam_ipeg_buf</innerclass>
+    <innerclass refid="structcam__ipeg__mem" prot="public">cam_ipeg_mem</innerclass>
+    <innerclass refid="structcam__xfer__queue" prot="public">cam_xfer_queue</innerclass>
+    <innerclass refid="structcam__xfer__ops" prot="public">cam_xfer_ops</innerclass>
+    <innerclass refid="structcam__xfer" prot="public">cam_xfer</innerclass>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="camera__xfer_8h_1a799d68bede4135a7a1fe1b7d2071015b" prot="public" static="no" strong="no">
+        <type></type>
+        <name>spi_xfer_mode</name>
+        <enumvalue id="camera__xfer_8h_1a799d68bede4135a7a1fe1b7d2071015ba67dc3e588c93183621ad71272198ecda" prot="public">
+          <name>SPI_XFER_MODE_FRAME</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="camera__xfer_8h_1a799d68bede4135a7a1fe1b7d2071015bae204d5b5fcefd6e3a9353fe55335bc07" prot="public">
+          <name>SPI_XFER_MODE_NOFRAME</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.h" line="113" column="19" bodyfile="components/camera/camera_xfer.h" bodystart="113" bodyend="116"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="camera__xfer_8h_1a7b31f444017c8530c6137364a11a2dad" prot="public" static="no">
+        <type>struct <ref refid="structpin__info" kindref="compound">pin_info</ref></type>
+        <definition>typedef struct pin_info pin_info_t</definition>
+        <argsstring></argsstring>
+        <name>pin_info_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.h" line="15" column="12"/>
+      </memberdef>
+      <memberdef kind="typedef" id="camera__xfer_8h_1a858dfd8f4fdd080c8ecc49dd2df7f0aa" prot="public" static="no">
+        <type>void(*</type>
+        <definition>typedef void(* spi_recv_pp_cb) (uint8_t *buf, uint32_t len)</definition>
+        <argsstring>)(uint8_t *buf, uint32_t len)</argsstring>
+        <name>spi_recv_pp_cb</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.h" line="111" column="9" bodyfile="components/camera/camera_xfer.h" bodystart="111" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="camera__xfer_8h_1abbe6bf7bcb66044c6b3e1a1f7ad260bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct <ref refid="structcam__xfer" kindref="compound">cam_xfer</ref> *</type>
+        <definition>struct cam_xfer* cam_xfer_init</definition>
+        <argsstring>(const xfer_hw_config_t *config, struct cam_xfer_queue *queue)</argsstring>
+        <name>cam_xfer_init</name>
+        <param>
+          <type>const <ref refid="structxfer__hw__config__t" kindref="compound">xfer_hw_config_t</ref> *</type>
+          <declname>config</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structcam__xfer__queue" kindref="compound">cam_xfer_queue</ref> *</type>
+          <declname>queue</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.h" line="154" column="15" bodyfile="components/camera/camera_xfer.c" bodystart="11" bodyend="26" declfile="components/camera/camera_xfer.h" declline="154" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="camera__xfer_8h_1a0756dfe4a3e72a28f5ea66889ab11361" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int cam_xfer_deinit</definition>
+        <argsstring>(struct cam_xfer *xfer)</argsstring>
+        <name>cam_xfer_deinit</name>
+        <param>
+          <type>struct <ref refid="structcam__xfer" kindref="compound">cam_xfer</ref> *</type>
+          <declname>xfer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.h" line="155" column="5" bodyfile="components/camera/camera_xfer.c" bodystart="43" bodyend="46" declfile="components/camera/camera_xfer.h" declline="155" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__CAMERA_XFER_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__CAMERA_XFER_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;C&quot;</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="structpin__info" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structpin__info" kindref="compound">pin_info</ref><sp/>{</highlight></codeline>
+<codeline lineno="12" refid="structpin__info_1affbaa82b2db05dbdf22aea979cb13728" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structpin__info_1affbaa82b2db05dbdf22aea979cb13728" kindref="member">pad</ref>;</highlight></codeline>
+<codeline lineno="13" refid="structpin__info_1a944fac21afa9d60b956e40c2ff846aee" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structpin__info_1a944fac21afa9d60b956e40c2ff846aee" kindref="member">pin</ref>;</highlight></codeline>
+<codeline lineno="14" refid="structpin__info_1ad15c540fc4a7fe7e792bb79e0c1ae231" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structpin__info_1ad15c540fc4a7fe7e792bb79e0c1ae231" kindref="member">func</ref>;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal">}<sp/><ref refid="camera__xfer_8h_1a7b31f444017c8530c6137364a11a2dad" kindref="member">pin_info_t</ref>;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="structspi__config__t" refkind="compound"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="21" refid="structspi__config__t_1a3b01d3306988039b9ae85cd166cd0852" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>*<ref refid="structspi__config__t_1a3b01d3306988039b9ae85cd166cd0852" kindref="member">spi_dev</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>SPI端口号</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22" refid="structspi__config__t_1a966e7a59a516c92e0610b478de303f32" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structspi__config__t_1a966e7a59a516c92e0610b478de303f32" kindref="member">clock_freq_hz</ref>;<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>时钟频率</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23" refid="structspi__config__t_1ab1691ba24499bad98be4c8336d9e92de" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structspi__config__t_1ab1691ba24499bad98be4c8336d9e92de" kindref="member">data_bits</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>数据位数</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="structspi__config__t_1af2875be8c95e9d8b10d36fb8852948c8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structspi__config__t_1af2875be8c95e9d8b10d36fb8852948c8" kindref="member">mode</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>SPI模式<sp/>(CPOL/CPHA)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25" refid="structspi__config__t_1a29ac0f305a926644f8576efd0bedce9a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structspi__config__t_1a29ac0f305a926644f8576efd0bedce9a" kindref="member">bit_order</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>位序<sp/>(MSB/LSB)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="structspi__config__t_1a8250b78d12d470b30adc374cd36f4695" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structspi__config__t_1a8250b78d12d470b30adc374cd36f4695" kindref="member">role</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>主从模式</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="structspi__config__t_1aa20334e29ca74b5931878277178f66b6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structspi__config__t_1aa20334e29ca74b5931878277178f66b6" kindref="member">dma_channel</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>DMA通道</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="structspi__config__t_1acf4ffc702c75dd5c6e265c151efa1e24" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structspi__config__t_1acf4ffc702c75dd5c6e265c151efa1e24" kindref="member">use_hw_cs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>是否使用硬件片选</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>引脚配置</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="32" refid="structspi__config__t_1a5493fb4508738fc6e8983bf968a51db1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structspi__config__t_1a5493fb4508738fc6e8983bf968a51db1" kindref="member">clk</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>引脚组</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33" refid="structspi__config__t_1ab7e59e3dedfb801800402a1e1eae51da" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structspi__config__t_1ab7e59e3dedfb801800402a1e1eae51da" kindref="member">mosi</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>时钟引脚</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34" refid="structspi__config__t_1a7d9fa0b13c1d8c3fa4b9f4579c32c0e7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structspi__config__t_1a7d9fa0b13c1d8c3fa4b9f4579c32c0e7" kindref="member">miso</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>MOSI引脚</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="structspi__config__t_1a87992f1d1a2873f307ac0202df60b842" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structspi__config__t_1a87992f1d1a2873f307ac0202df60b842" kindref="member">cs</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>MISO引脚</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>pins;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">}<sp/><ref refid="structspi__config__t" kindref="compound">spi_config_t</ref>;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="structdvp__config__t" refkind="compound"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="43" refid="structdvp__config__t_1a381f610d9ea018bbef036d93aeaa7305" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>*<ref refid="structdvp__config__t_1a381f610d9ea018bbef036d93aeaa7305" kindref="member">dvp_dev</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>DVP设备</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44" refid="structdvp__config__t_1a6b17f64e3a47f266c4bb0f15c8b27e34" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structdvp__config__t_1a6b17f64e3a47f266c4bb0f15c8b27e34" kindref="member">pixel_offset</ref>;<sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>像素偏移</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45" refid="structdvp__config__t_1ad008c0cc8f2d8fdb070e22c77f8ccec7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structdvp__config__t_1ad008c0cc8f2d8fdb070e22c77f8ccec7" kindref="member">line_offset</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>行偏移</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46" refid="structdvp__config__t_1ad981436f91113af464cbf05d1ea5fa36" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structdvp__config__t_1ad981436f91113af464cbf05d1ea5fa36" kindref="member">input_format</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>输入格式</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="structdvp__config__t_1a5b068dfb849bb5bd8eb504c07efde70c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structdvp__config__t_1a5b068dfb849bb5bd8eb504c07efde70c" kindref="member">pck_polarity</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>像素时钟极性</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48" refid="structdvp__config__t_1afbb9d425852e269775ffad1c8663aacc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structdvp__config__t_1afbb9d425852e269775ffad1c8663aacc" kindref="member">vs_polarity</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>垂直同步极性</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49" refid="structdvp__config__t_1a6cc5b5ec7c43c2ea032b3ccdc52d2041" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structdvp__config__t_1a6cc5b5ec7c43c2ea032b3ccdc52d2041" kindref="member">hs_polarity</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>水平同步极性</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50" refid="structdvp__config__t_1a7caad4f6d996f64eeaea0649a8a9b355" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structdvp__config__t_1a7caad4f6d996f64eeaea0649a8a9b355" kindref="member">data_align</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>数据对齐方式</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51" refid="structdvp__config__t_1a8cc1c4a34433679c18e1430c02373a2b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structdvp__config__t_1a8cc1c4a34433679c18e1430c02373a2b" kindref="member">dma_channel</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>DMA通道</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>引脚配置</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="55" refid="structdvp__config__t_1a7033fa54756035ffe00d8cc385e0b960" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structdvp__config__t_1a7033fa54756035ffe00d8cc385e0b960" kindref="member">hsync</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>HSYNC引脚</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56" refid="structdvp__config__t_1a121373b336ba6833b1ee58df837a87e9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structdvp__config__t_1a121373b336ba6833b1ee58df837a87e9" kindref="member">vsync</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>VSYNC引脚</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57" refid="structdvp__config__t_1aece26a8fb635fed4bd25f91a33886907" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/><ref refid="structdvp__config__t_1aece26a8fb635fed4bd25f91a33886907" kindref="member">pclk</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>PCLK引脚</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58" refid="structdvp__config__t_1a45fd09b6f5486dbcc6a90308e5cce4b5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structpin__info__t" kindref="compound">pin_info_t</ref><sp/>data[8];<sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>DATA引脚</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>pins;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal">}<sp/><ref refid="structdvp__config__t" kindref="compound">dvp_config_t</ref>;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="65" refid="structxfer__hw__config__t" refkind="compound"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">union<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="67" refid="structxfer__hw__config__t_1a21b3f71f8c9d9b343b99247330f842a6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structspi__config__t" kindref="compound">spi_config_t</ref><sp/><ref refid="structxfer__hw__config__t_1a21b3f71f8c9d9b343b99247330f842a6" kindref="member">spi_config</ref>;<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>SPI数据传输配置</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68" refid="structxfer__hw__config__t_1a43dbebddef3834a07c92ead16fba9bc2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structdvp__config__t" kindref="compound">dvp_config_t</ref><sp/><ref refid="structxfer__hw__config__t_1a43dbebddef3834a07c92ead16fba9bc2" kindref="member">dvp_config</ref>;<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>DVP数据传输配置</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="70"><highlight class="normal">}<sp/><ref refid="structxfer__hw__config__t" kindref="compound">xfer_hw_config_t</ref>;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_MISO_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>6<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>//D1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_WP_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>10<sp/><sp/><sp/><sp/><sp/><sp/><sp/>//D2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_HOLD_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>11<sp/><sp/><sp/><sp/><sp/><sp/><sp/>//D3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_DEBUG_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_XFER_PIN_FUNC<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CSK_IOMUX_FUNC_ALTER29</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_XFER_CS_PIN_FUNC<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CSK_IOMUX_FUNC_DEFAULT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_PIN_PAD<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CSK_IOMUX_PAD_A</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_CLK_PAD<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CSK_IOMUX_PAD_B</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_CLK_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>7</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_MOSI_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>7<sp/><sp/><sp/><sp/><sp/><sp/>//D0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_MISO_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>6<sp/><sp/><sp/><sp/><sp/><sp/>//D1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_WP_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>9<sp/><sp/><sp/><sp/><sp/><sp/>//D2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_HOLD_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>8<sp/><sp/><sp/><sp/><sp/><sp/>//D3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_CS_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_XFER_PIN_PAD<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CSK_IOMUX_PAD_A</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_XFER_CLK_PAD<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CSK_IOMUX_PAD_A</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_XFER_CLK_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>22</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_XFER_MOSI_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>25<sp/><sp/><sp/><sp/><sp/><sp/>//D0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_XFER_MISO_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>24<sp/><sp/><sp/><sp/><sp/><sp/>//D1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_WP_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>21<sp/><sp/><sp/><sp/><sp/><sp/>//D2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>SPI_XFER_HOLD_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>20<sp/><sp/><sp/><sp/><sp/><sp/>//D3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_XFER_CS_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>20</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_XFER_DEBUG_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>14</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>CAMERA_XCLK_OUT_PAD<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CSK_IOMUX_PAD_B</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#define<sp/>CAMERA_XCLK_OUT_PIN<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111" refid="camera__xfer_8h_1a858dfd8f4fdd080c8ecc49dd2df7f0aa" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>void<sp/>(*<ref refid="camera__xfer_8h_1a858dfd8f4fdd080c8ecc49dd2df7f0aa" kindref="member">spi_recv_pp_cb</ref>)(uint8_t<sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint32_t<sp/>len);</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113" refid="camera__xfer_8h_1a799d68bede4135a7a1fe1b7d2071015b" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="camera__xfer_8h_1a799d68bede4135a7a1fe1b7d2071015b" kindref="member">spi_xfer_mode</ref><sp/>{</highlight></codeline>
+<codeline lineno="114" refid="camera__xfer_8h_1a799d68bede4135a7a1fe1b7d2071015ba67dc3e588c93183621ad71272198ecda" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="camera__xfer_8h_1a799d68bede4135a7a1fe1b7d2071015ba67dc3e588c93183621ad71272198ecda" kindref="member">SPI_XFER_MODE_FRAME</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="115" refid="camera__xfer_8h_1a799d68bede4135a7a1fe1b7d2071015bae204d5b5fcefd6e3a9353fe55335bc07" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="camera__xfer_8h_1a799d68bede4135a7a1fe1b7d2071015bae204d5b5fcefd6e3a9353fe55335bc07" kindref="member">SPI_XFER_MODE_NOFRAME</ref>,</highlight></codeline>
+<codeline lineno="116"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118" refid="structcam__ipeg__buf" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__ipeg__buf" kindref="compound">cam_ipeg_buf</ref><sp/>{</highlight></codeline>
+<codeline lineno="119" refid="structcam__ipeg__buf_1a268763ef607628b4d77b4f2b93cf6f2d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structcam__ipeg__buf_1a268763ef607628b4d77b4f2b93cf6f2d" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="120" refid="structcam__ipeg__buf_1a4933deb51f1200396b3f5e17545c86f0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structcam__ipeg__buf_1a4933deb51f1200396b3f5e17545c86f0" kindref="member">readed</ref>;</highlight></codeline>
+<codeline lineno="121" refid="structcam__ipeg__buf_1a0a64e26fcafc14a964fa59216ff1bef3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structcam__ipeg__buf_1a0a64e26fcafc14a964fa59216ff1bef3" kindref="member">addr</ref>;</highlight></codeline>
+<codeline lineno="122"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"></highlight></codeline>
+<codeline lineno="124" refid="structcam__ipeg__mem" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__ipeg__mem" kindref="compound">cam_ipeg_mem</ref><sp/>{</highlight></codeline>
+<codeline lineno="125" refid="structcam__ipeg__mem_1a561668566afc4bf3d5f0393f21171ee5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/><ref refid="structcam__ipeg__mem_1a561668566afc4bf3d5f0393f21171ee5" kindref="member">index</ref>;</highlight></codeline>
+<codeline lineno="126" refid="structcam__ipeg__mem_1a63195c997bb86eba26bae38a2277fe4c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__ipeg__buf" kindref="compound">cam_ipeg_buf</ref><sp/><ref refid="structcam__ipeg__mem_1a63195c997bb86eba26bae38a2277fe4c" kindref="member">buf</ref>;</highlight></codeline>
+<codeline lineno="127"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129" refid="structcam__xfer__queue" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__xfer__queue" kindref="compound">cam_xfer_queue</ref><sp/>{</highlight></codeline>
+<codeline lineno="130" refid="structcam__xfer__queue_1a5202d7ceba02cfed424c25a9954e0b8d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structcam__xfer__queue_1a5202d7ceba02cfed424c25a9954e0b8d" kindref="member">width</ref>;</highlight></codeline>
+<codeline lineno="131" refid="structcam__xfer__queue_1a4b8739dc2d937dde8b8b0c712868092f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structcam__xfer__queue_1a4b8739dc2d937dde8b8b0c712868092f" kindref="member">height</ref>;</highlight></codeline>
+<codeline lineno="132" refid="structcam__xfer__queue_1a1f7c86d6a3b77fc4e7640684458fb77b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structcam__xfer__queue_1a1f7c86d6a3b77fc4e7640684458fb77b" kindref="member">queue_in</ref>;</highlight></codeline>
+<codeline lineno="133" refid="structcam__xfer__queue_1aac30667b5ef80e5472685b092ccb893d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structcam__xfer__queue_1aac30667b5ef80e5472685b092ccb893d" kindref="member">queue_out</ref>;</highlight></codeline>
+<codeline lineno="134"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136" refid="structcam__xfer__ops" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__xfer__ops" kindref="compound">cam_xfer_ops</ref></highlight></codeline>
+<codeline lineno="137"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="138" refid="structcam__xfer__ops_1afb158b20b7ffc1409de97a13ca98baf3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structcam__xfer__ops_1afb158b20b7ffc1409de97a13ca98baf3" kindref="member">cam_xfer_init</ref>)(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structxfer__hw__config__t" kindref="compound">xfer_hw_config_t</ref><sp/>*config,<sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__xfer__queue" kindref="compound">cam_xfer_queue</ref><sp/>*queue);</highlight></codeline>
+<codeline lineno="139" refid="structcam__xfer__ops_1ae5187b4b9ff772736ed6c589a7b800bd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structcam__xfer__ops_1ae5187b4b9ff772736ed6c589a7b800bd" kindref="member">cam_xfer_start</ref>)(void);</highlight></codeline>
+<codeline lineno="140" refid="structcam__xfer__ops_1ae04f289fbe293f8c20edaacd69027f66" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structcam__xfer__ops_1ae04f289fbe293f8c20edaacd69027f66" kindref="member">cam_xfer_stop</ref>)(void);</highlight></codeline>
+<codeline lineno="141" refid="structcam__xfer__ops_1a8a900ff3228fc0e86c9d2d96a924029d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structcam__xfer__ops_1a8a900ff3228fc0e86c9d2d96a924029d" kindref="member">cam_xfer_deinit</ref>)(void);</highlight></codeline>
+<codeline lineno="142" refid="structcam__xfer__ops_1a62162257cdc86de7338d8bb062eacb2c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structcam__xfer__ops_1a62162257cdc86de7338d8bb062eacb2c" kindref="member">cam_xfer_abort</ref>)(void);</highlight></codeline>
+<codeline lineno="143" refid="structcam__xfer__ops_1abb4321c53fc0207440d6e2e7a2a36884" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structcam__xfer__ops_1abb4321c53fc0207440d6e2e7a2a36884" kindref="member">cam_xfer_resume</ref>)(void);</highlight></codeline>
+<codeline lineno="144" refid="structcam__xfer__ops_1ac47a57491d7d1c5ea807bc88546cd9aa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structcam__xfer__ops_1ac47a57491d7d1c5ea807bc88546cd9aa" kindref="member">cam_xfer_recv</ref>)(uint8_t<sp/>*rxbuf,<sp/>uint32_t<sp/>len);</highlight></codeline>
+<codeline lineno="145" refid="structcam__xfer__ops_1a33a3087fc4ab09961550af3b58bbb53f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structcam__xfer__ops_1a33a3087fc4ab09961550af3b58bbb53f" kindref="member">cam_xfer_pp_recv</ref>)(uint8_t<sp/>*ping_buf,<sp/>uint8_t<sp/>*pong_buf,<sp/>uint32_t<sp/>len,<sp/><ref refid="camera__xfer_8h_1a858dfd8f4fdd080c8ecc49dd2df7f0aa" kindref="member">spi_recv_pp_cb</ref><sp/>cb);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="148" refid="structcam__xfer" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__xfer" kindref="compound">cam_xfer</ref><sp/>{</highlight></codeline>
+<codeline lineno="149" refid="structcam__xfer_1a71a1d62e09c4937c1d12bf648bd0d30b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__xfer__ops" kindref="compound">cam_xfer_ops</ref><sp/>*<ref refid="structcam__xfer_1a71a1d62e09c4937c1d12bf648bd0d30b" kindref="member">ops</ref>;</highlight></codeline>
+<codeline lineno="150" refid="structcam__xfer_1a78afb11259f45dfa98b9dc6734dbf0e5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__xfer__queue" kindref="compound">cam_xfer_queue</ref><sp/><ref refid="structcam__xfer_1a78afb11259f45dfa98b9dc6734dbf0e5" kindref="member">queue</ref>;</highlight></codeline>
+<codeline lineno="151" refid="structcam__xfer_1addb0e3551b13cc3c7713ff32b2ef79a1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structcam__xfer_1addb0e3551b13cc3c7713ff32b2ef79a1" kindref="member">priv</ref>;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structcam__xfer" kindref="compound">cam_xfer</ref><sp/>*<ref refid="camera__xfer_8h_1abbe6bf7bcb66044c6b3e1a1f7ad260bc" kindref="member">cam_xfer_init</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structxfer__hw__config__t" kindref="compound">xfer_hw_config_t</ref><sp/>*config,<sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structcam__xfer__queue" kindref="compound">cam_xfer_queue</ref><sp/>*<ref refid="structcam__xfer_1a78afb11259f45dfa98b9dc6734dbf0e5" kindref="member">queue</ref>);</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="camera__xfer_8h_1a0756dfe4a3e72a28f5ea66889ab11361" kindref="member">cam_xfer_deinit</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structcam__xfer" kindref="compound">cam_xfer</ref><sp/>*<ref refid="lite__adc_8c_1af64794c498f631635e1ffbb9f1ccb5f4" kindref="member">xfer</ref>);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/camera/camera_xfer.h"/>
+  </compounddef>
+</doxygen>

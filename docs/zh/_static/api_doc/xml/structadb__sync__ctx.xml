@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structadb__sync__ctx" kind="struct" language="C++" prot="public">
+    <compoundname>adb_sync_ctx</compoundname>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structadb__sync__ctx_1a5921b2eb422002d2a0bf8b085e8a23c7" prot="public" static="no" mutable="no">
+        <type>QueueHandle_t</type>
+        <definition>QueueHandle_t adb_sync_ctx::rx_queue</definition>
+        <argsstring></argsstring>
+        <name>rx_queue</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync.c" line="75" column="15" bodyfile="components/tinyusb-appclass/adb/adb_sync.c" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structadb__sync__ctx_1a76530c84d175b19e1fea95f17dc316ce" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="structadb__service" kindref="compound">adb_service</ref> *</type>
+        <definition>struct adb_service* adb_sync_ctx::s</definition>
+        <argsstring></argsstring>
+        <name>s</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync.c" line="76" column="18" bodyfile="components/tinyusb-appclass/adb/adb_sync.c" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structadb__sync__ctx_1acc250f95c3c047f9545d9aa38636456d" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t adb_sync_ctx::rd_pos</definition>
+        <argsstring></argsstring>
+        <name>rd_pos</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync.c" line="77" column="10" bodyfile="components/tinyusb-appclass/adb/adb_sync.c" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structadb__sync__ctx_1a6a3d9addb1d350d878791ebeab40ef80" prot="public" static="no" mutable="no">
+        <type><ref refid="structadb__packet__t" kindref="compound">adb_packet_t</ref> *</type>
+        <definition>adb_packet_t* adb_sync_ctx::curr_pkt</definition>
+        <argsstring></argsstring>
+        <name>curr_pkt</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync.c" line="78" column="14" bodyfile="components/tinyusb-appclass/adb/adb_sync.c" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>adb_service</label>
+        <link refid="structadb__service"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>hd</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>adb_sync_ctx</label>
+        <link refid="structadb__sync__ctx"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>s</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>curr_pkt</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>adb_service_handle</label>
+        <link refid="structadb__service__handle"/>
+      </node>
+      <node id="5">
+        <label>message</label>
+        <link refid="structmessage"/>
+      </node>
+      <node id="4">
+        <label>adb_packet_t</label>
+        <link refid="structadb__packet__t"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>msg</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="components/tinyusb-appclass/adb/adb_sync.c" line="74" column="19" bodyfile="components/tinyusb-appclass/adb/adb_sync.c" bodystart="74" bodyend="79"/>
+    <listofallmembers>
+      <member refid="structadb__sync__ctx_1a6a3d9addb1d350d878791ebeab40ef80" prot="public" virt="non-virtual"><scope>adb_sync_ctx</scope><name>curr_pkt</name></member>
+      <member refid="structadb__sync__ctx_1acc250f95c3c047f9545d9aa38636456d" prot="public" virt="non-virtual"><scope>adb_sync_ctx</scope><name>rd_pos</name></member>
+      <member refid="structadb__sync__ctx_1a5921b2eb422002d2a0bf8b085e8a23c7" prot="public" virt="non-virtual"><scope>adb_sync_ctx</scope><name>rx_queue</name></member>
+      <member refid="structadb__sync__ctx_1a76530c84d175b19e1fea95f17dc316ce" prot="public" virt="non-virtual"><scope>adb_sync_ctx</scope><name>s</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

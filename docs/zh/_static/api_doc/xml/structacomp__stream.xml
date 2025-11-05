@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structacomp__stream" kind="struct" language="C++" prot="public">
+    <compoundname>acomp_stream</compoundname>
+    <includes refid="acomp__stream_8h" local="no">acomp_stream.h</includes>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" prot="public" static="no" mutable="no">
+        <type><ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref> *</type>
+        <definition>acomp_stream_channel_t* acomp_stream::ch[(4)]</definition>
+        <argsstring>[(4)]</argsstring>
+        <name>ch</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="89" column="28" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="89" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structacomp__stream_1a84510eed6a60570c4646ee01f9c7ec79" prot="public" static="no" mutable="no">
+        <type><ref refid="structacomp__stream__ops__t" kindref="compound">acomp_stream_ops_t</ref></type>
+        <definition>acomp_stream_ops_t acomp_stream::ops</definition>
+        <argsstring></argsstring>
+        <name>ops</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="90" column="24" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="90" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structacomp__stream_1a8470ec90d7e98571920b625e4854c93b" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t acomp_stream::channel_count</definition>
+        <argsstring></argsstring>
+        <name>channel_count</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="91" column="14" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structacomp__stream_1af6f2bd78018cc82edfa9f9c533c94064" prot="public" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* acomp_stream::dev</definition>
+        <argsstring></argsstring>
+        <name>dev</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="92" column="10" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="92" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>acomp_stream_ops_t</label>
+        <link refid="structacomp__stream__ops__t"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>channel_create</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>acomp_stream_channel_t</label>
+        <link refid="structacomp__stream__channel__t"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>vq</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>virtqueue</label>
+        <link refid="structvirtqueue"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>vq_ring</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>vring_used</label>
+        <link refid="structvring__used"/>
+        <childnode refid="7" relation="usage">
+          <edgelabel>ring</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>acomp_stream</label>
+        <link refid="structacomp__stream"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>ops</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>ch</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>vring</label>
+        <link refid="structvring"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>used</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>avail</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>desc</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>vring_used_elem</label>
+        <link refid="structvring__used__elem"/>
+      </node>
+      <node id="8">
+        <label>vring_avail</label>
+        <link refid="structvring__avail"/>
+      </node>
+      <node id="9">
+        <label>vring_desc</label>
+        <link refid="structvring__desc"/>
+      </node>
+    </collaborationgraph>
+    <location file="components/acomp/comm/stream/acomp_stream.h" line="88" column="27" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="88" bodyend="93"/>
+    <listofallmembers>
+      <member refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" prot="public" virt="non-virtual"><scope>acomp_stream</scope><name>ch</name></member>
+      <member refid="structacomp__stream_1a8470ec90d7e98571920b625e4854c93b" prot="public" virt="non-virtual"><scope>acomp_stream</scope><name>channel_count</name></member>
+      <member refid="structacomp__stream_1af6f2bd78018cc82edfa9f9c533c94064" prot="public" virt="non-virtual"><scope>acomp_stream</scope><name>dev</name></member>
+      <member refid="structacomp__stream_1a84510eed6a60570c4646ee01f9c7ec79" prot="public" virt="non-virtual"><scope>acomp_stream</scope><name>ops</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,574 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="evs__utils_8h" kind="file" language="C++">
+    <compoundname>evs_utils.h</compoundname>
+    <includes local="no">stdbool.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes refid="evs__event_8h" local="yes">evs_event.h</includes>
+    <includedby refid="lisa__evs__auth_8c" local="yes">components/lisa_evs/lisa_evs/auth/lisa_evs_auth.c</includedby>
+    <includedby refid="lisa__evs_8c" local="yes">components/lisa_evs/lisa_evs/lisa_evs.c</includedby>
+    <includedby refid="lisa__evs__sync_8c" local="yes">components/lisa_evs/lisa_evs/lisa_evs_sync.c</includedby>
+    <includedby refid="lisa__evs__rec_8c" local="yes">components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</includedby>
+    <includedby refid="evs__event_8c" local="yes">components/lisa_evs/lisa_evs/utils/evs_event.c</includedby>
+    <includedby refid="evs__utils_8c" local="yes">components/lisa_evs/lisa_evs/utils/evs_utils.c</includedby>
+    <includedby refid="lisa__evs__app_8c" local="yes">components/lisa_evs/lisa_evs_app/lisa_evs_app.c</includedby>
+    <incdepgraph>
+      <node id="2">
+        <label>stdbool.h</label>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/include/utils/evs_utils.h</label>
+        <link refid="evs__utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>evs_event.h</label>
+        <link refid="evs__event_8h"/>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="7">
+        <label>components/lisa_evs/lisa_evs/utils/evs_utils.c</label>
+        <link refid="evs__utils_8c"/>
+      </node>
+      <node id="3">
+        <label>components/lisa_evs/lisa_evs/lisa_evs.c</label>
+        <link refid="lisa__evs_8c"/>
+      </node>
+      <node id="4">
+        <label>components/lisa_evs/lisa_evs/lisa_evs_sync.c</label>
+        <link refid="lisa__evs__sync_8c"/>
+      </node>
+      <node id="6">
+        <label>components/lisa_evs/lisa_evs/utils/evs_event.c</label>
+        <link refid="evs__event_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/include/utils/evs_utils.h</label>
+        <link refid="evs__utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+      <node id="5">
+        <label>components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</label>
+        <link refid="lisa__evs__rec_8c"/>
+      </node>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs/auth/lisa_evs_auth.c</label>
+        <link refid="lisa__evs__auth_8c"/>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139" prot="public" static="no" strong="no">
+        <type></type>
+        <name>evs_memp_type_e</name>
+        <enumvalue id="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139a1290c4a8dca82878eab3d73dee51e8cb" prot="public">
+          <name>MEMP_TYPE_DEFAULT</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139afc29fee7f7ac3d38cd7b52b48388b051" prot="public">
+          <name>MEMP_TYPE_SOCKET</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139a587fdd219923d7e835d3dd655a495125" prot="public">
+          <name>MEMP_TYPE_MAX</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="8" column="14" bodyfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" bodystart="8" bodyend="12"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="evs__utils_8h_1ae93f4910cc5a078fac10f856c94da757" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_utils_init</definition>
+        <argsstring>()</argsstring>
+        <name>evs_utils_init</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="14" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="42" bodyend="60" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="14" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1aaaa614925889f3698710790d4dbeaaac" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_handler_set_handler</definition>
+        <argsstring>(evs_event_handler handler)</argsstring>
+        <name>evs_handler_set_handler</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a1fa8b3f66032fd7e0727cc1ee11db2af" kindref="member">evs_event_handler</ref></type>
+          <declname>handler</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="17" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="64" bodyend="69" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="17" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a17dbbc656ce1efc2ce986f901c7789f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_handler_send_empty_msg</definition>
+        <argsstring>(int what)</argsstring>
+        <name>evs_handler_send_empty_msg</name>
+        <param>
+          <type>int</type>
+          <declname>what</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="18" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="72" bodyend="77" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="18" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a6b5da40aa4f287362ebde3333f72dfbe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_handler_send_empty_msg_delay</definition>
+        <argsstring>(int what, long delay)</argsstring>
+        <name>evs_handler_send_empty_msg_delay</name>
+        <param>
+          <type>int</type>
+          <declname>what</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>delay</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="19" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="80" bodyend="85" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="19" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a9560d0dccbdc2ce8abb1fc2dd3d29a7d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_handler_send_msg</definition>
+        <argsstring>(evs_event_message_t *msg)</argsstring>
+        <name>evs_handler_send_msg</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a64b9494562fbb3d7f37a36b607dc1c5a" kindref="member">evs_event_message_t</ref> *</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="20" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="88" bodyend="93" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="20" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a9f37f7911e5708e5d638eabc69fa073a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_handler_send_msg_delay</definition>
+        <argsstring>(evs_event_message_t *msg, long delay)</argsstring>
+        <name>evs_handler_send_msg_delay</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a64b9494562fbb3d7f37a36b607dc1c5a" kindref="member">evs_event_message_t</ref> *</type>
+          <declname>msg</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>delay</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="21" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="96" bodyend="101" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="21" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1ab7bc038607c30cec10ff01e54dc16e2c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_handler_post_runnable</definition>
+        <argsstring>(evs_event_runnable runnable, void *user_data)</argsstring>
+        <name>evs_handler_post_runnable</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a9446a8d4106ea5fb46d82ecc2a5a6da6" kindref="member">evs_event_runnable</ref></type>
+          <declname>runnable</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>user_data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="22" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="104" bodyend="109" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="22" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1aa34ab5b6d68ee53f15aa30b9dd679174" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_handler_post_runnable_delay</definition>
+        <argsstring>(evs_event_runnable runnable, void *user_data, long delay)</argsstring>
+        <name>evs_handler_post_runnable_delay</name>
+        <param>
+          <type><ref refid="evs__event_8h_1a9446a8d4106ea5fb46d82ecc2a5a6da6" kindref="member">evs_event_runnable</ref></type>
+          <declname>runnable</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>user_data</declname>
+        </param>
+        <param>
+          <type>long</type>
+          <declname>delay</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="23" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="112" bodyend="117" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="23" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a4c28591ef45920f0faef6b34e4a30c53" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* evs_memp_malloc</definition>
+        <argsstring>(unsigned long size)</argsstring>
+        <name>evs_memp_malloc</name>
+        <param>
+          <type>unsigned long</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="26" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="121" bodyend="124" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="26" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1ae8bc6a35bd229e612785959b4ca3255d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* evs_memp_malloc_set</definition>
+        <argsstring>(unsigned long size, int c)</argsstring>
+        <name>evs_memp_malloc_set</name>
+        <param>
+          <type>unsigned long</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="27" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="127" bodyend="130" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="27" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a0bac9dfe696342ef95e35e86d222fe3d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* evs_memp_malloc_from</definition>
+        <argsstring>(evs_memp_type_e type, unsigned long size)</argsstring>
+        <name>evs_memp_malloc_from</name>
+        <param>
+          <type><ref refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139" kindref="member">evs_memp_type_e</ref></type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>unsigned long</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="28" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="133" bodyend="150" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="28" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a3fe4dc6400f264f649b48f14bce8bdda" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* evs_memp_malloc_set_from</definition>
+        <argsstring>(evs_memp_type_e type, unsigned long size, int c)</argsstring>
+        <name>evs_memp_malloc_set_from</name>
+        <param>
+          <type><ref refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139" kindref="member">evs_memp_type_e</ref></type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>unsigned long</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="29" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="153" bodyend="160" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="29" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a9b0aa0052e62eab67fe98f28d448a80a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_memp_free_from</definition>
+        <argsstring>(evs_memp_type_e type, void *mem)</argsstring>
+        <name>evs_memp_free_from</name>
+        <param>
+          <type><ref refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139" kindref="member">evs_memp_type_e</ref></type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>mem</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="30" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="169" bodyend="185" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="30" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_memp_free</definition>
+        <argsstring>(void *mem)</argsstring>
+        <name>evs_memp_free</name>
+        <param>
+          <type>void *</type>
+          <declname>mem</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="31" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="163" bodyend="166" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="31" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a176ddd2be141bf1b1eca5e1ca463ef1a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_memp_dump</definition>
+        <argsstring>()</argsstring>
+        <name>evs_memp_dump</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="32" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="188" bodyend="202" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="32" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a27c7eb943310b70b7551c043a867b52e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* evs_malloc</definition>
+        <argsstring>(unsigned int size)</argsstring>
+        <name>evs_malloc</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="35" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="205" bodyend="208" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="35" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a29eb07b02474376437e72eb14bd675bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* evs_calloc</definition>
+        <argsstring>(unsigned int num, unsigned int size)</argsstring>
+        <name>evs_calloc</name>
+        <param>
+          <type>unsigned int</type>
+          <declname>num</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="36" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="211" bodyend="218" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="36" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a828d15dfa876f6dae9a46e724335d2d9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_free</definition>
+        <argsstring>(void *ptr)</argsstring>
+        <name>evs_free</name>
+        <param>
+          <type>void *</type>
+          <declname>ptr</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="37" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="221" bodyend="224" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="37" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1a35a50e99938035fb74f6c5a80028f583" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool evs_is_power_on</definition>
+        <argsstring>()</argsstring>
+        <name>evs_is_power_on</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="40" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="227" bodyend="230" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="40" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1aa90134dcaf4c14026cd749bbad8ea3af" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void evs_utils_uninit</definition>
+        <argsstring>()</argsstring>
+        <name>evs_utils_uninit</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="42" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="272" bodyend="287" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="42" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__utils_8h_1aba372c11e188caac56221685c42d9bab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_evs_urlencode</definition>
+        <argsstring>(const uint8_t *in, int inlen, uint8_t *out, int outlen)</argsstring>
+        <name>lisa_evs_urlencode</name>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>in</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>inlen</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>out</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>outlen</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" line="45" column="5" bodyfile="components/lisa_evs/lisa_evs/utils/evs_utils.c" bodystart="244" bodyend="269" declfile="components/lisa_evs/lisa_evs/include/utils/evs_utils.h" declline="45" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>LISA_EVS_UTILS_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_EVS_UTILS_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="evs__event_8h" kindref="compound">evs_event.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8" refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="9" refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139a1290c4a8dca82878eab3d73dee51e8cb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139a1290c4a8dca82878eab3d73dee51e8cb" kindref="member">MEMP_TYPE_DEFAULT</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="10" refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139afc29fee7f7ac3d38cd7b52b48388b051" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139afc29fee7f7ac3d38cd7b52b48388b051" kindref="member">MEMP_TYPE_SOCKET</ref>,</highlight></codeline>
+<codeline lineno="11" refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139a587fdd219923d7e835d3dd655a495125" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139a587fdd219923d7e835d3dd655a495125" kindref="member">MEMP_TYPE_MAX</ref><sp/><sp/></highlight><highlight class="comment">//不使用，计数用的</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal">}<sp/><ref refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139" kindref="member">evs_memp_type_e</ref>;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1ae93f4910cc5a078fac10f856c94da757" kindref="member">evs_utils_init</ref>();</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Handler消息接口<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1aaaa614925889f3698710790d4dbeaaac" kindref="member">evs_handler_set_handler</ref>(<ref refid="evs__event_8h_1a1fa8b3f66032fd7e0727cc1ee11db2af" kindref="member">evs_event_handler</ref><sp/>handler);</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1a17dbbc656ce1efc2ce986f901c7789f5" kindref="member">evs_handler_send_empty_msg</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>what);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1a6b5da40aa4f287362ebde3333f72dfbe" kindref="member">evs_handler_send_empty_msg_delay</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>what,<sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>delay);</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1a9560d0dccbdc2ce8abb1fc2dd3d29a7d" kindref="member">evs_handler_send_msg</ref>(<ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref><sp/>*<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>);<sp/><sp/></highlight><highlight class="comment">//<sp/>msg<sp/>和<sp/>user_data需要自己回收</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1a9f37f7911e5708e5d638eabc69fa073a" kindref="member">evs_handler_send_msg_delay</ref>(<ref refid="structevs__event__message__s" kindref="compound">evs_event_message_t</ref><sp/>*<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>delay);</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1ab7bc038607c30cec10ff01e54dc16e2c" kindref="member">evs_handler_post_runnable</ref>(<ref refid="evs__event_8h_1a9446a8d4106ea5fb46d82ecc2a5a6da6" kindref="member">evs_event_runnable</ref><sp/>runnable,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*user_data);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1aa34ab5b6d68ee53f15aa30b9dd679174" kindref="member">evs_handler_post_runnable_delay</ref>(<ref refid="evs__event_8h_1a9446a8d4106ea5fb46d82ecc2a5a6da6" kindref="member">evs_event_runnable</ref><sp/>runnable,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*user_data,<sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/>delay);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>内存池接口<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="evs__utils_8h_1a4c28591ef45920f0faef6b34e4a30c53" kindref="member">evs_memp_malloc</ref>(</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="evs__utils_8h_1ae8bc6a35bd229e612785959b4ca3255d" kindref="member">evs_memp_malloc_set</ref>(</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>c);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="evs__utils_8h_1a0bac9dfe696342ef95e35e86d222fe3d" kindref="member">evs_memp_malloc_from</ref>(<ref refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139" kindref="member">evs_memp_type_e</ref><sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="evs__utils_8h_1a3fe4dc6400f264f649b48f14bce8bdda" kindref="member">evs_memp_malloc_set_from</ref>(<ref refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139" kindref="member">evs_memp_type_e</ref><sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>c);</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1a9b0aa0052e62eab67fe98f28d448a80a" kindref="member">evs_memp_free_from</ref>(<ref refid="evs__utils_8h_1a3d4bf14811d60fa6b6550a4cbeb72139" kindref="member">evs_memp_type_e</ref><sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*mem);</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1af78ab60c2f985c7615fdbd99cd6891fd" kindref="member">evs_memp_free</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*mem);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1a176ddd2be141bf1b1eca5e1ca463ef1a" kindref="member">evs_memp_dump</ref>();</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>内存<sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="evs__utils_8h_1a27c7eb943310b70b7551c043a867b52e" kindref="member">evs_malloc</ref>(</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="evs__utils_8h_1a29eb07b02474376437e72eb14bd675bc" kindref="member">evs_calloc</ref>(</highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>num,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1a828d15dfa876f6dae9a46e724335d2d9" kindref="member">evs_free</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*ptr);</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>是否是上电开机<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1a35a50e99938035fb74f6c5a80028f583" kindref="member">evs_is_power_on</ref>();</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1aa90134dcaf4c14026cd749bbad8ea3af" kindref="member">evs_utils_uninit</ref>();</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>urlencode<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="evs__utils_8h_1aba372c11e188caac56221685c42d9bab" kindref="member">lisa_evs_urlencode</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*in,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>inlen,<sp/>uint8_t<sp/>*out,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>outlen);</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>LISA_EVS_UTILS_H<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs/include/utils/evs_utils.h"/>
+  </compounddef>
+</doxygen>

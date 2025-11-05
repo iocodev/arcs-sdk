@@ -1,0 +1,10 @@
+stages:
+  - check
+  - test
+  - deploy
+  - release
+
+include:
+  - local: .gitlab/check.yml
+  - local: .gitlab/test.yml
+  - local: .gitlab/deploy.yml

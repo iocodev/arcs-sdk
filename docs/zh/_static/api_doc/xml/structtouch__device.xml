@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structtouch__device" kind="struct" language="C++" prot="public">
+    <compoundname>touch_device</compoundname>
+    <includes refid="lisa__touch_8h" local="no">lisa_touch.h</includes>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structtouch__device_1a8c881df44a64ccacf642534e4f4008c1" prot="public" static="no" mutable="no">
+        <type>const char *</type>
+        <definition>const char* touch_device::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Device name for identification </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/lisa_touch.h" line="88" column="16" bodyfile="components/touch/lisa_touch.h" bodystart="88" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtouch__device_1aa89c8a0c9a683409b686e8fc703d5091" prot="public" static="no" mutable="no">
+        <type>int(*</type>
+        <definition>int(* touch_device::device_init) (const touch_hw_config_t *config)</definition>
+        <argsstring>)(const touch_hw_config_t *config)</argsstring>
+        <name>device_init</name>
+        <briefdescription>
+<para>Device initialization function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>on success, negative errno on failure </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/lisa_touch.h" line="94" column="5" bodyfile="components/touch/lisa_touch.h" bodystart="94" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structtouch__device_1a27c5784306ab947e5d4fd685f4b499b5" prot="public" static="no" mutable="no">
+        <type>const struct <ref refid="structtouch__driver__api" kindref="compound">touch_driver_api</ref> *</type>
+        <definition>const struct touch_driver_api* touch_device::api</definition>
+        <argsstring></argsstring>
+        <name>api</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Pointer to device-specific API implementation </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/touch/lisa_touch.h" line="97" column="33" bodyfile="components/touch/lisa_touch.h" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+<para>Touch device structure. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Contains device identification and operation interfaces for a touch device </para>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>touch_driver_api</label>
+        <link refid="structtouch__driver__api"/>
+      </node>
+      <node id="1">
+        <label>touch_device</label>
+        <link refid="structtouch__device"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>api</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="components/touch/lisa_touch.h" line="86" column="19" bodyfile="components/touch/lisa_touch.h" bodystart="86" bodyend="98"/>
+    <listofallmembers>
+      <member refid="structtouch__device_1a27c5784306ab947e5d4fd685f4b499b5" prot="public" virt="non-virtual"><scope>touch_device</scope><name>api</name></member>
+      <member refid="structtouch__device_1aa89c8a0c9a683409b686e8fc703d5091" prot="public" virt="non-virtual"><scope>touch_device</scope><name>device_init</name></member>
+      <member refid="structtouch__device_1a8c881df44a64ccacf642534e4f4008c1" prot="public" virt="non-virtual"><scope>touch_device</scope><name>name</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

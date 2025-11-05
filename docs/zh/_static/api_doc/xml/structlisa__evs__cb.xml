@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structlisa__evs__cb" kind="struct" language="C++" prot="public">
+    <compoundname>lisa_evs_cb</compoundname>
+    <includes refid="lisa__evs_8h" local="no">lisa_evs.h</includes>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structlisa__evs__cb_1a9f174a8ffb6034e45a47d59885ecf58b" prot="public" static="no" mutable="no">
+        <type><ref refid="lisa__evs__ws_8h_1a86ff85c31f3a982e6e3d7223ad9df989" kindref="member">lisa_evs_websocket_cb_t</ref> *</type>
+        <definition>lisa_evs_websocket_cb_t* lisa_evs_cb::websocket_cb</definition>
+        <argsstring></argsstring>
+        <name>websocket_cb</name>
+        <briefdescription>
+<para>websocket 事件回调 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs.h" line="33" column="25" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structlisa__evs__cb_1a49102c785d2e394248c3feb3de8288cc" prot="public" static="no" mutable="no">
+        <type><ref refid="lisa__evs__system_8h_1a2d4fc1ce499be3f1d80c2b503b7f9d87" kindref="member">lisa_evs_system_cb_t</ref> *</type>
+        <definition>lisa_evs_system_cb_t* lisa_evs_cb::system_cb</definition>
+        <argsstring></argsstring>
+        <name>system_cb</name>
+        <briefdescription>
+<para>系统相关response, (此回调传空, 则相关信息通过websocket_cb的message接口回调回去) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs.h" line="35" column="22" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs.h" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structlisa__evs__cb_1a76ab361d03a4ae230ed1d188f664c0fd" prot="public" static="no" mutable="no">
+        <type><ref refid="lisa__evs__speaker_8h_1a61c454675d1a68873680429d8ee011af" kindref="member">lisa_evs_speaker_cb_t</ref> *</type>
+        <definition>lisa_evs_speaker_cb_t* lisa_evs_cb::speaker_cb</definition>
+        <argsstring></argsstring>
+        <name>speaker_cb</name>
+        <briefdescription>
+<para>扬声器控制response, (此回调传空, 则相关信息通过websocket_cb的message接口回调回去) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/lisa_evs.h" line="37" column="23" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs.h" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>lisa_evs_system_cb</label>
+        <link refid="structlisa__evs__system__cb"/>
+      </node>
+      <node id="1">
+        <label>lisa_evs_cb</label>
+        <link refid="structlisa__evs__cb"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>system_cb</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>speaker_cb</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>websocket_cb</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>lisa_evs_websocket_cb</label>
+        <link refid="structlisa__evs__websocket__cb"/>
+      </node>
+      <node id="3">
+        <label>lisa_evs_speaker_cb</label>
+        <link refid="structlisa__evs__speaker__cb"/>
+      </node>
+    </collaborationgraph>
+    <location file="components/lisa_evs/lisa_evs/include/lisa_evs.h" line="31" column="26" bodyfile="components/lisa_evs/lisa_evs/include/lisa_evs.h" bodystart="31" bodyend="38"/>
+    <listofallmembers>
+      <member refid="structlisa__evs__cb_1a76ab361d03a4ae230ed1d188f664c0fd" prot="public" virt="non-virtual"><scope>lisa_evs_cb</scope><name>speaker_cb</name></member>
+      <member refid="structlisa__evs__cb_1a49102c785d2e394248c3feb3de8288cc" prot="public" virt="non-virtual"><scope>lisa_evs_cb</scope><name>system_cb</name></member>
+      <member refid="structlisa__evs__cb_1a9f174a8ffb6034e45a47d59885ecf58b" prot="public" virt="non-virtual"><scope>lisa_evs_cb</scope><name>websocket_cb</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

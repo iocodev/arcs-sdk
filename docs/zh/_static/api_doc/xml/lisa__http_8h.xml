@@ -1,0 +1,477 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__http_8h" kind="file" language="C++">
+    <compoundname>lisa_http.h</compoundname>
+    <includes refid="lisa__err_8h" local="yes">lisa_err.h</includes>
+    <includes refid="lisa__mem_8h" local="yes">lisa_mem.h</includes>
+    <includes local="no">string.h</includes>
+    <includedby refid="lisa__evs__auth_8c" local="yes">components/lisa_evs/lisa_evs/auth/lisa_evs_auth.c</includedby>
+    <includedby refid="lisa__evs__sync_8c" local="yes">components/lisa_evs/lisa_evs/lisa_evs_sync.c</includedby>
+    <includedby refid="lisa__evs__app_8c" local="yes">components/lisa_evs/lisa_evs_app/lisa_evs_app.c</includedby>
+    <includedby refid="lisa__http_8c" local="yes">components/lisa_porting/net/lisa_http.c</includedby>
+    <incdepgraph>
+      <node id="5">
+        <label>stdbool.h</label>
+      </node>
+      <node id="2">
+        <label>lisa_err.h</label>
+        <link refid="lisa__err_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="7">
+        <label>stddef.h</label>
+      </node>
+      <node id="8">
+        <label>string.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/net/lisa_http.h</label>
+        <link refid="lisa__http_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>lisa_typedef.h</label>
+        <link refid="lisa__typedef_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>lisa_mem.h</label>
+        <link refid="lisa__mem_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>components/lisa_evs/lisa_evs/lisa_evs_sync.c</label>
+        <link refid="lisa__evs__sync_8c"/>
+      </node>
+      <node id="5">
+        <label>components/lisa_porting/net/lisa_http.c</label>
+        <link refid="lisa__http_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/net/lisa_http.h</label>
+        <link refid="lisa__http_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs/auth/lisa_evs_auth.c</label>
+        <link refid="lisa__evs__auth_8c"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structlisa__http__data__t" prot="public">lisa_http_data_t</innerclass>
+    <innerclass refid="structlisa__http__t" prot="public">lisa_http_t</innerclass>
+    <innerclass refid="structlisa__http__request__t" prot="public">lisa_http_request_t</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lisa__http_8h_1a7a8693c7f04e4fb47c13202e7216f186" prot="public" static="no">
+        <name>URL_MAX_LENGTH</name>
+        <initializer>(1024)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/net/lisa_http.h" line="8" column="9" bodyfile="components/lisa_porting/net/lisa_http.h" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__http_8h_1af531fed2694b82e43aa759f804336b14" prot="public" static="no">
+        <name>BODY_MAX_LENGTH</name>
+        <initializer>(1024)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/net/lisa_http.h" line="9" column="9" bodyfile="components/lisa_porting/net/lisa_http.h" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__http_8h_1a448b7f3f2c0ddd3afd061075c84b77ea" prot="public" static="no">
+        <name>HEADER_MAX_LENGTH</name>
+        <initializer>(1024)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/net/lisa_http.h" line="10" column="9" bodyfile="components/lisa_porting/net/lisa_http.h" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" prot="public" static="no" strong="no">
+        <type></type>
+        <name>lisa_http_err_e</name>
+        <enumvalue id="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9a54f806dd08f3dc97e99f95199b8db177" prot="public">
+          <name>LISA_HTTP_OK</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9aa21c43d31a9a58558d138903457655cc" prot="public">
+          <name>LISA_HTTP_COMMON_ERR</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9a2625b58b8c1909ce8ac66eba433a407c" prot="public">
+          <name>LISA_HTTP_PARAM_ERROR</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/net/lisa_http.h" line="12" column="14" bodyfile="components/lisa_porting/net/lisa_http.h" bodystart="12" bodyend="16"/>
+      </memberdef>
+      <memberdef kind="enum" id="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677" prot="public" static="no" strong="no">
+        <type></type>
+        <name>lisa_http_method_e</name>
+        <enumvalue id="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677a7d7264b7b8d05cee8e55a7ad6d651319" prot="public">
+          <name>LISA_HTTP_GET</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677a30b2364b9601911b6a5be461d6c812a3" prot="public">
+          <name>LISA_HTTP_POST</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677a815b70b9665726ed41e2f6b10590883c" prot="public">
+          <name>LISA_HTTP_PUT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677aad4c4bf6c17fc4c55d85737bdb407e1d" prot="public">
+          <name>LISA_HTTP_PATCH</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677ace8e403244f103865b2ff7547dcf2243" prot="public">
+          <name>LISA_HTTP_DELETE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/net/lisa_http.h" line="18" column="14" bodyfile="components/lisa_porting/net/lisa_http.h" bodystart="18" bodyend="24"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__http_8h_1a1be27bc9a64076b2b74706b65af65b40" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref> *</type>
+        <definition>lisa_http_t* lisa_http_init</definition>
+        <argsstring>(lisa_http_request_t *req)</argsstring>
+        <name>lisa_http_init</name>
+        <param>
+          <type><ref refid="structlisa__http__request__t" kindref="compound">lisa_http_request_t</ref> *</type>
+          <declname>req</declname>
+        </param>
+        <briefdescription>
+<para>创建http实例 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>req</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_http_t* </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/net/lisa_http.h" line="60" column="13" bodyfile="components/lisa_porting/net/lisa_http.c" bodystart="13" bodyend="36" declfile="components/lisa_porting/net/lisa_http.h" declline="60" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__http_8h_1ac6ef546d12981fd3d2882d6ac9199752" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" kindref="member">lisa_http_err_e</ref></type>
+        <definition>lisa_http_err_e lisa_http_perform</definition>
+        <argsstring>(lisa_http_t *ins)</argsstring>
+        <name>lisa_http_perform</name>
+        <param>
+          <type><ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref> *</type>
+          <declname>ins</declname>
+        </param>
+        <briefdescription>
+<para>执行http请求 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ins</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_http_err_e </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/net/lisa_http.h" line="68" column="17" bodyfile="components/lisa_porting/net/lisa_http.c" bodystart="38" bodyend="129" declfile="components/lisa_porting/net/lisa_http.h" declline="68" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__http_8h_1ac598b0494ec27fa72de310bc6c159db6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" kindref="member">lisa_http_err_e</ref></type>
+        <definition>lisa_http_err_e lisa_http_download</definition>
+        <argsstring>(lisa_http_t *ins)</argsstring>
+        <name>lisa_http_download</name>
+        <param>
+          <type><ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref> *</type>
+          <declname>ins</declname>
+        </param>
+        <briefdescription>
+<para>download </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ins</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_http_err_e </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/net/lisa_http.h" line="75" column="17" bodyfile="components/lisa_porting/net/lisa_http.c" bodystart="131" bodyend="208" declfile="components/lisa_porting/net/lisa_http.h" declline="75" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__http_8h_1ae440e8766f1068c9b0ede091399bcf80" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" kindref="member">lisa_http_err_e</ref></type>
+        <definition>lisa_http_err_e lisa_http_cleanup</definition>
+        <argsstring>(lisa_http_t *ins)</argsstring>
+        <name>lisa_http_cleanup</name>
+        <param>
+          <type><ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref> *</type>
+          <declname>ins</declname>
+        </param>
+        <briefdescription>
+<para>释放http实例 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ins</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_http_err_e </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/net/lisa_http.h" line="83" column="17" bodyfile="components/lisa_porting/net/lisa_http.c" bodystart="210" bodyend="218" declfile="components/lisa_porting/net/lisa_http.h" declline="83" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__http_8h_1a2b561ddfaac1b07ee1d4fbe8ea14504f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" kindref="member">lisa_http_err_e</ref></type>
+        <definition>lisa_http_err_e lisa_http_perform_chunked</definition>
+        <argsstring>(lisa_http_t *ins)</argsstring>
+        <name>lisa_http_perform_chunked</name>
+        <param>
+          <type><ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref> *</type>
+          <declname>ins</declname>
+        </param>
+        <briefdescription>
+<para>以单个chunk的方式回调数据，单个chunk最大支持4096个字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ins</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_http_err_e </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/net/lisa_http.h" line="91" column="17" bodyfile="components/lisa_porting/net/lisa_http.c" bodystart="220" bodyend="300" declfile="components/lisa_porting/net/lisa_http.h" declline="91" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__http_8h_1a85c1e6e3b69f855132b3ceefe228bbad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" kindref="member">lisa_http_err_e</ref></type>
+        <definition>lisa_http_err_e lisa_http_perform_chunked_with_cb</definition>
+        <argsstring>(lisa_http_t *ins, int(*on_chunk)(lisa_http_data_t *))</argsstring>
+        <name>lisa_http_perform_chunked_with_cb</name>
+        <param>
+          <type><ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref> *</type>
+          <declname>ins</declname>
+        </param>
+        <param>
+          <type>int(*)(<ref refid="structlisa__http__data__t" kindref="compound">lisa_http_data_t</ref> *)</type>
+          <declname>on_chunk</declname>
+        </param>
+        <briefdescription>
+<para>以单个chunk的方式回调数据，单个chunk最大支持4096个字节 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ins</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>on_chunk</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据回调地址，如果回调接口返回非0,将退出http主动请求 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_http_err_e </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/net/lisa_http.h" line="100" column="17" bodyfile="components/lisa_porting/net/lisa_http.c" bodystart="302" bodyend="386" declfile="components/lisa_porting/net/lisa_http.h" declline="100" declcolumn="17"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LISA_HAL_HTTP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_HAL_HTTP__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__err_8h" kindref="compound">lisa_err.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__mem_8h" kindref="compound">lisa_mem.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8" refid="lisa__http_8h_1a7a8693c7f04e4fb47c13202e7216f186" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>URL_MAX_LENGTH<sp/>(1024)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="lisa__http_8h_1af531fed2694b82e43aa759f804336b14" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>BODY_MAX_LENGTH<sp/>(1024)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="lisa__http_8h_1a448b7f3f2c0ddd3afd061075c84b77ea" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>HEADER_MAX_LENGTH<sp/>(1024)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="13" refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9a54f806dd08f3dc97e99f95199b8db177" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9a54f806dd08f3dc97e99f95199b8db177" kindref="member">LISA_HTTP_OK</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="14" refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9aa21c43d31a9a58558d138903457655cc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9aa21c43d31a9a58558d138903457655cc" kindref="member">LISA_HTTP_COMMON_ERR</ref>,</highlight></codeline>
+<codeline lineno="15" refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9a2625b58b8c1909ce8ac66eba433a407c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9a2625b58b8c1909ce8ac66eba433a407c" kindref="member">LISA_HTTP_PARAM_ERROR</ref>,</highlight></codeline>
+<codeline lineno="16"><highlight class="normal">}<sp/><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" kindref="member">lisa_http_err_e</ref>;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="19" refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677a7d7264b7b8d05cee8e55a7ad6d651319" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677a7d7264b7b8d05cee8e55a7ad6d651319" kindref="member">LISA_HTTP_GET</ref>,</highlight></codeline>
+<codeline lineno="20" refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677a30b2364b9601911b6a5be461d6c812a3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677a30b2364b9601911b6a5be461d6c812a3" kindref="member">LISA_HTTP_POST</ref>,</highlight></codeline>
+<codeline lineno="21" refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677a815b70b9665726ed41e2f6b10590883c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677a815b70b9665726ed41e2f6b10590883c" kindref="member">LISA_HTTP_PUT</ref>,</highlight></codeline>
+<codeline lineno="22" refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677aad4c4bf6c17fc4c55d85737bdb407e1d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677aad4c4bf6c17fc4c55d85737bdb407e1d" kindref="member">LISA_HTTP_PATCH</ref>,</highlight></codeline>
+<codeline lineno="23" refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677ace8e403244f103865b2ff7547dcf2243" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677ace8e403244f103865b2ff7547dcf2243" kindref="member">LISA_HTTP_DELETE</ref>,</highlight></codeline>
+<codeline lineno="24"><highlight class="normal">}<sp/><ref refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677" kindref="member">lisa_http_method_e</ref>;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="structlisa__http__data__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="27" refid="structlisa__http__data__t_1ad3e4fc57d9051e369277d530863e23d7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structlisa__http__data__t_1ad3e4fc57d9051e369277d530863e23d7" kindref="member">buf</ref>;</highlight></codeline>
+<codeline lineno="28" refid="structlisa__http__data__t_1a10471e7519d94b2df91d22b58922e47c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlisa__http__data__t_1a10471e7519d94b2df91d22b58922e47c" kindref="member">len</ref>;</highlight></codeline>
+<codeline lineno="29" refid="structlisa__http__data__t_1a3ea9685453bb31c2c9b00f4ef76cff76" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structlisa__http__data__t_1a3ea9685453bb31c2c9b00f4ef76cff76" kindref="member">user</ref>;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal">}<sp/><ref refid="structlisa__http__data__t" kindref="compound">lisa_http_data_t</ref>;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32" refid="structlisa__http__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="33" refid="structlisa__http__t_1abd8b0fc8251a5207637a1f24c18c4d72" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677" kindref="member">lisa_http_method_e</ref><sp/><ref refid="structlisa__http__t_1abd8b0fc8251a5207637a1f24c18c4d72" kindref="member">method</ref>;</highlight></codeline>
+<codeline lineno="34" refid="structlisa__http__t_1a68d1a5eab113592025d5109ea85087a4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>url[<ref refid="lisa__http_8h_1a7a8693c7f04e4fb47c13202e7216f186" kindref="member">URL_MAX_LENGTH</ref>];</highlight></codeline>
+<codeline lineno="35" refid="structlisa__http__t_1a579c91c9604d7febd592bc4e1b8c2a78" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>body[<ref refid="lisa__http_8h_1af531fed2694b82e43aa759f804336b14" kindref="member">BODY_MAX_LENGTH</ref>];</highlight></codeline>
+<codeline lineno="36" refid="structlisa__http__t_1ab5a5499bf279da348fe4dc0b2347ce35" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structlisa__http__t_1ab5a5499bf279da348fe4dc0b2347ce35" kindref="member">header_addr</ref>;</highlight></codeline>
+<codeline lineno="37" refid="structlisa__http__t_1ac10db6ab6b991ec705e8942e68e8b348" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlisa__http__t_1ac10db6ab6b991ec705e8942e68e8b348" kindref="member">body_len</ref>;</highlight></codeline>
+<codeline lineno="38" refid="structlisa__http__t_1a8209fcc226e22cdc6b8ff8fcb7cec5d0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structlisa__http__t_1a8209fcc226e22cdc6b8ff8fcb7cec5d0" kindref="member">timeout</ref>;</highlight></codeline>
+<codeline lineno="39" refid="structlisa__http__t_1a007053a21dce5d341e067972cc9543ac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structlisa__http__t_1a007053a21dce5d341e067972cc9543ac" kindref="member">user</ref>;</highlight></codeline>
+<codeline lineno="40" refid="structlisa__http__t_1a1af1819fc1d3a3d052a9f69b54c2f76a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>void<sp/>(*inter_on_data)(<ref refid="structlisa__http__data__t" kindref="compound">lisa_http_data_t</ref><sp/>*data);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal">}<sp/><ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref>;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="structlisa__http__request__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="44" refid="structlisa__http__request__t_1a7e90836777558423605eec6fd053d2a8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__http_8h_1ad6c32a6455e81e607654cb62cc9b9677" kindref="member">lisa_http_method_e</ref><sp/><ref refid="structlisa__http__request__t_1a7e90836777558423605eec6fd053d2a8" kindref="member">method</ref>;</highlight></codeline>
+<codeline lineno="45" refid="structlisa__http__request__t_1acb7467d1f3eda1a0f3ce8e68d55c3684" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*<ref refid="structlisa__http__request__t_1acb7467d1f3eda1a0f3ce8e68d55c3684" kindref="member">url</ref>;</highlight></codeline>
+<codeline lineno="46" refid="structlisa__http__request__t_1ac34f9ac063ff96016a9aa1c52aa1323d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*<ref refid="structlisa__http__request__t_1ac34f9ac063ff96016a9aa1c52aa1323d" kindref="member">headers</ref>;</highlight></codeline>
+<codeline lineno="47" refid="structlisa__http__request__t_1a7885c2b7fdf60df5a9ad97580b0f9ef4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structlisa__http__request__t_1a7885c2b7fdf60df5a9ad97580b0f9ef4" kindref="member">body</ref>;</highlight></codeline>
+<codeline lineno="48" refid="structlisa__http__request__t_1a557bb7d2d46a0a567c9648319320ee69" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlisa__http__request__t_1a557bb7d2d46a0a567c9648319320ee69" kindref="member">body_len</ref>;</highlight></codeline>
+<codeline lineno="49" refid="structlisa__http__request__t_1aedb005925895a7b4e76897b12a5a0136" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structlisa__http__request__t_1aedb005925895a7b4e76897b12a5a0136" kindref="member">timeout</ref>;</highlight></codeline>
+<codeline lineno="50" refid="structlisa__http__request__t_1a162125605647af2de4a2482f3faff203" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structlisa__http__request__t_1a162125605647af2de4a2482f3faff203" kindref="member">user</ref>;</highlight></codeline>
+<codeline lineno="51" refid="structlisa__http__request__t_1a2d579dd1e1aadccb06a33d81b67bab90" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>void<sp/>(*on_data)(<ref refid="structlisa__http__data__t" kindref="compound">lisa_http_data_t</ref><sp/>*data);</highlight></codeline>
+<codeline lineno="52"><highlight class="normal">}<sp/><ref refid="structlisa__http__request__t" kindref="compound">lisa_http_request_t</ref>;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref><sp/>*<ref refid="lisa__http_8h_1a1be27bc9a64076b2b74706b65af65b40" kindref="member">lisa_http_init</ref>(<ref refid="structlisa__http__request__t" kindref="compound">lisa_http_request_t</ref><sp/>*req);</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" kindref="member">lisa_http_err_e</ref><sp/><ref refid="lisa__http_8h_1ac6ef546d12981fd3d2882d6ac9199752" kindref="member">lisa_http_perform</ref>(<ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref><sp/>*ins);</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" kindref="member">lisa_http_err_e</ref><sp/><ref refid="lisa__http_8h_1ac598b0494ec27fa72de310bc6c159db6" kindref="member">lisa_http_download</ref>(<ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref><sp/>*ins);</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" kindref="member">lisa_http_err_e</ref><sp/><ref refid="lisa__http_8h_1ae440e8766f1068c9b0ede091399bcf80" kindref="member">lisa_http_cleanup</ref>(<ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref><sp/>*ins);</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" kindref="member">lisa_http_err_e</ref><sp/><ref refid="lisa__http_8h_1a2b561ddfaac1b07ee1d4fbe8ea14504f" kindref="member">lisa_http_perform_chunked</ref>(<ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref><sp/>*ins);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><ref refid="lisa__http_8h_1a54c42d86cd4a140a7f9ac570010f20e9" kindref="member">lisa_http_err_e</ref><sp/><ref refid="lisa__http_8h_1a85c1e6e3b69f855132b3ceefe228bbad" kindref="member">lisa_http_perform_chunked_with_cb</ref>(<ref refid="structlisa__http__t" kindref="compound">lisa_http_t</ref><sp/>*ins,</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>(*on_chunk)(<ref refid="structlisa__http__data__t" kindref="compound">lisa_http_data_t</ref><sp/>*));</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/><sp/>//__LISA_HAL_HTTP__</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_porting/net/lisa_http.h"/>
+  </compounddef>
+</doxygen>

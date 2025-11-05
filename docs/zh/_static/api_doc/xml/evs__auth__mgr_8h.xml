@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="evs__auth__mgr_8h" kind="file" language="C++">
+    <compoundname>evs_auth_mgr.h</compoundname>
+    <includes refid="lisa__evs__config_8h" local="yes">lisa_evs_config.h</includes>
+    <includedby refid="evs__auth__mgr_8c" local="yes">components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c</includedby>
+    <includedby refid="lisa__evs__app_8c" local="yes">components/lisa_evs/lisa_evs_app/lisa_evs_app.c</includedby>
+    <incdepgraph>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="2">
+        <label>lisa_evs_config.h</label>
+        <link refid="lisa__evs__config_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.h</label>
+        <link refid="evs__auth__mgr_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c</label>
+        <link refid="evs__auth__mgr_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.h</label>
+        <link refid="evs__auth__mgr_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="evs__auth__mgr_8h_1a31744479140646ebd5d13b67ddd65f33" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int start_evs_auth</definition>
+        <argsstring>(const lisa_evs_config_t *const config)</argsstring>
+        <name>start_evs_auth</name>
+        <param>
+          <type>const <ref refid="lisa__evs__config_8h_1a682004ba9e3327bc221d0df4ba1e28b2" kindref="member">lisa_evs_config_t</ref> *const</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.h" line="7" column="5" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="60" bodyend="113" declfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.h" declline="7" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="evs__auth__mgr_8h_1a8b17dd40d4aca6625ae942ace76f689d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const char *</type>
+        <definition>const char* get_evs_access_token</definition>
+        <argsstring>()</argsstring>
+        <name>get_evs_access_token</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.h" line="10" column="12" bodyfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.c" bodystart="115" bodyend="118" declfile="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.h" declline="10" declcolumn="12"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LISA_EVS_AUTH_MGR_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_EVS_AUTH_MGR_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__evs__config_8h" kindref="compound">lisa_evs_config.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//开始evs鉴权操作</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="evs__auth__mgr_8h_1a31744479140646ebd5d13b67ddd65f33" kindref="member">start_evs_auth</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structlisa__evs__config" kindref="compound">lisa_evs_config_t</ref><sp/>*</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>config);</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">//get<sp/>access_token</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="evs__auth__mgr_8h_1a8b17dd40d4aca6625ae942ace76f689d" kindref="member">get_evs_access_token</ref>();</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//__LISA_EVS_AUTH_MGR_H__</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs_app/evs_auth_mgr/evs_auth_mgr.h"/>
+  </compounddef>
+</doxygen>

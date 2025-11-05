@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="platform_8h" kind="file" language="C++">
+    <compoundname>platform.h</compoundname>
+    <includes local="yes">cache.h</includes>
+    <includedby refid="client_2disk__mem__urpc_8c" local="yes">components/ipclsf/diskmem/client/disk_mem_urpc.c</includedby>
+    <includedby refid="server_2disk__mem__urpc_8c" local="yes">components/ipclsf/diskmem/server/disk_mem_urpc.c</includedby>
+    <incdepgraph>
+      <node id="2">
+        <label>cache.h</label>
+      </node>
+      <node id="1">
+        <label>components/ipclsf/port/platform.h</label>
+        <link refid="platform_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>components/ipclsf/port/platform.h</label>
+        <link refid="platform_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>components/ipclsf/diskmem/server/disk_mem_urpc.c</label>
+        <link refid="server_2disk__mem__urpc_8c"/>
+      </node>
+      <node id="2">
+        <label>components/ipclsf/diskmem/client/disk_mem_urpc.c</label>
+        <link refid="client_2disk__mem__urpc_8c"/>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="platform_8h_1ae34de264b5fb9bf961df58310361f0ba" prot="public" static="no">
+        <name>DISK_MEM_CACHE_FLUSH</name>
+        <param><defname>addr</defname></param>
+        <param><defname>size</defname></param>
+        <initializer>HAL_FlushInvalidateDCache_by_Addr(<ref refid="lite__dac__proxy_8c_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref>, <ref refid="server_2disk__mem__urpc_8c_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/port/platform.h" line="5" column="9" bodyfile="components/ipclsf/port/platform.h" bodystart="5" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="platform_8h_1a7469268102c86cf590f32d7e74ba4111" prot="public" static="no">
+        <name>DISK_MEM_CACHE_CLEAN</name>
+        <param><defname>addr</defname></param>
+        <param><defname>size</defname></param>
+        <initializer>HAL_FlushDCache_by_Addr(<ref refid="lite__dac__proxy_8c_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref>, <ref refid="server_2disk__mem__urpc_8c_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/port/platform.h" line="6" column="9" bodyfile="components/ipclsf/port/platform.h" bodystart="6" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="platform_8h_1ab0eb9c4b8161925595af1ba1e6131a98" prot="public" static="no">
+        <name>DISK_MEM_CACHE_INVALID</name>
+        <param><defname>addr</defname></param>
+        <param><defname>size</defname></param>
+        <initializer>HAL_InvalidateDCache_by_Addr(<ref refid="lite__dac__proxy_8c_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref>, <ref refid="server_2disk__mem__urpc_8c_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/port/platform.h" line="7" column="9" bodyfile="components/ipclsf/port/platform.h" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="platform_8h_1a2ab9111201d22ac110b6bb9a7d03d7c5" prot="public" static="no">
+        <name>DISK_MEM_ENTER_CRITCAL</name>
+        <param></param>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/port/platform.h" line="8" column="9" bodyfile="components/ipclsf/port/platform.h" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="platform_8h_1a282c63b8517aab99a199b10d08dd5203" prot="public" static="no">
+        <name>DISK_MEM_EXIT_CRITCAL</name>
+        <param><defname>x</defname></param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/port/platform.h" line="9" column="9" bodyfile="components/ipclsf/port/platform.h" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>_DISK_MEM_PLATFORM_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>_DISK_MEM_PLATFORM_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;cache.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5" refid="platform_8h_1ae34de264b5fb9bf961df58310361f0ba" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_CACHE_FLUSH(addr,<sp/>size)<sp/>HAL_FlushInvalidateDCache_by_Addr(addr,<sp/>size)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6" refid="platform_8h_1a7469268102c86cf590f32d7e74ba4111" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_CACHE_CLEAN(addr,<sp/>size)<sp/>HAL_FlushDCache_by_Addr(addr,<sp/>size)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="platform_8h_1ab0eb9c4b8161925595af1ba1e6131a98" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_CACHE_INVALID(addr,<sp/>size)<sp/>HAL_InvalidateDCache_by_Addr(addr,<sp/>size)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8" refid="platform_8h_1a2ab9111201d22ac110b6bb9a7d03d7c5" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_ENTER_CRITCAL()<sp/><sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="platform_8h_1a282c63b8517aab99a199b10d08dd5203" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_EXIT_CRITCAL(x)<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="components/ipclsf/port/platform.h"/>
+  </compounddef>
+</doxygen>

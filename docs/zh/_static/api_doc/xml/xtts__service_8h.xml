@@ -1,0 +1,454 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="xtts__service_8h" kind="file" language="C++">
+    <compoundname>xtts_service.h</compoundname>
+    <includes local="no">stddef.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes refid="xtts__stream_8h" local="yes">xtts_stream.h</includes>
+    <includedby refid="xtts__app_8c" local="yes">components/lis_algo/algo/xttsservice/xtts_app.c</includedby>
+    <includedby refid="xtts__service_8c" local="yes">components/lis_algo/algo/xttsservice/xtts_service.c</includedby>
+    <incdepgraph>
+      <node id="12">
+        <label>assert.h</label>
+      </node>
+      <node id="5">
+        <label>ic_message.h</label>
+        <link refid="ic__message_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="6">
+        <label>lis_algo.h</label>
+        <link refid="lis__algo_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stddef.h</label>
+      </node>
+      <node id="4">
+        <label>xtts_stream.h</label>
+        <link refid="xtts__stream_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>syslog.h</label>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/algo/xttsservice/xtts_service.h</label>
+        <link refid="xtts__service_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>log_print.h</label>
+      </node>
+      <node id="7">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="8">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>components/lis_algo/algo/xttsservice/xtts_service.c</label>
+        <link refid="xtts__service_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/algo/xttsservice/xtts_service.h</label>
+        <link refid="xtts__service_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/lis_algo/algo/xttsservice/xtts_app.c</label>
+        <link refid="xtts__app_8c"/>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="xtts__service_8h_1a12595a0c4b59cb0492d5c3d0b3f876a7" prot="public" static="no">
+        <name>XTTSSERVICE_OK</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+<para>成功 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="11" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_service.h" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xtts__service_8h_1a8675ad4fbb46b0f51db799df96320cb5" prot="public" static="no">
+        <name>XTTSSERVICE_ERROR_GENERAL</name>
+        <initializer>(-1)</initializer>
+        <briefdescription>
+<para>一般错误 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="12" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_service.h" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="xtts__service_8h_1a01864c4665cfad5c9dd2c38ae017071c" prot="public" static="no">
+        <type>uint32_t(*</type>
+        <definition>typedef uint32_t(* XttsService_SignalEvent_t) (uint32_t event, uint32_t param, uint32_t user_data)</definition>
+        <argsstring>)(uint32_t event, uint32_t param, uint32_t user_data)</argsstring>
+        <name>XttsService_SignalEvent_t</name>
+        <briefdescription>
+<para>用户提供的事件回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">event</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>事件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">param</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>事件参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">user_data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>用户自定义参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="40" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_service.h" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="xtts__service_8h_1a009020853e5bcfe38c8140ac4d4b771f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsService_initialize</definition>
+        <argsstring>(void)</argsstring>
+        <name>XttsService_initialize</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>&lt; TTS成功, 其param (session | 字节数) </para>
+        </briefdescription>
+        <detaileddescription>
+<para>服务初始化, 内置核间通信初始化(一次性) <simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="24" column="16" bodyfile="components/lis_algo/algo/xttsservice/xtts_service.c" bodystart="84" bodyend="118" declfile="components/lis_algo/algo/xttsservice/xtts_service.h" declline="24" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__service_8h_1ad581a6b765f66d0c0c12f7610f8e18ed" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsService_uninitialize</definition>
+        <argsstring>(void)</argsstring>
+        <name>XttsService_uninitialize</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>服务销毁 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="32" column="16" declfile="components/lis_algo/algo/xttsservice/xtts_service.h" declline="32" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__service_8h_1a3bdf7b9f5e46adefb1ed133e4c847765" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsService_register</definition>
+        <argsstring>(XttsService_SignalEvent_t cb_event, uint32_t user_data)</argsstring>
+        <name>XttsService_register</name>
+        <param>
+          <type><ref refid="xtts__service_8h_1a01864c4665cfad5c9dd2c38ae017071c" kindref="member">XttsService_SignalEvent_t</ref></type>
+          <declname>cb_event</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>user_data</declname>
+        </param>
+        <briefdescription>
+<para>注册事件的监听回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">cb_event</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>用户提供的事件回调 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">user_data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>事件回调的用户自定义参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="50" column="16" bodyfile="components/lis_algo/algo/xttsservice/xtts_service.c" bodystart="144" bodyend="152" declfile="components/lis_algo/algo/xttsservice/xtts_service.h" declline="50" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__service_8h_1a8c7c33d8520b2df513a1ae6b51456c04" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsService_unregister</definition>
+        <argsstring>(XttsService_SignalEvent_t cb_event)</argsstring>
+        <name>XttsService_unregister</name>
+        <param>
+          <type><ref refid="xtts__service_8h_1a01864c4665cfad5c9dd2c38ae017071c" kindref="member">XttsService_SignalEvent_t</ref></type>
+          <declname>cb_event</declname>
+        </param>
+        <briefdescription>
+<para>注销事件的监听回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">cb_event</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>用户提供的事件回调 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="59" column="16" declfile="components/lis_algo/algo/xttsservice/xtts_service.h" declline="59" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__service_8h_1a0897f3d8ea97f5675e37f5f40bdba58a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsService_getXttsStream</definition>
+        <argsstring>(XttsStream **out_xtts_stream)</argsstring>
+        <name>XttsService_getXttsStream</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> **</type>
+          <declname>out_xtts_stream</declname>
+        </param>
+        <briefdescription>
+<para>获取内部对象引用, close 状态 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+</parameternamelist>
+<parameterdescription>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="68" column="16" bodyfile="components/lis_algo/algo/xttsservice/xtts_service.c" bodystart="229" bodyend="239" declfile="components/lis_algo/algo/xttsservice/xtts_service.h" declline="68" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__service_8h_1ab857c5d602821f642fe5c0a373f3aa4d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsService_start</definition>
+        <argsstring>(void)</argsstring>
+        <name>XttsService_start</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>启动服务, 在使能调度器之后, task中调用. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="76" column="16" bodyfile="components/lis_algo/algo/xttsservice/xtts_service.c" bodystart="123" bodyend="137" declfile="components/lis_algo/algo/xttsservice/xtts_service.h" declline="76" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__service_8h_1a87b097b7ac669a59298883a0a9d9714a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsService_stop</definition>
+        <argsstring>(void)</argsstring>
+        <name>XttsService_stop</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>停止服务, 停止内置的外设 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="84" column="16" declfile="components/lis_algo/algo/xttsservice/xtts_service.h" declline="84" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__service_8h_1a4eec2f0db620e98a4423d3cfbb671883" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int xtts_app_task</definition>
+        <argsstring>(void)</argsstring>
+        <name>xtts_app_task</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="86" column="5" bodyfile="components/lis_algo/algo/xttsservice/xtts_app.c" bodystart="277" bodyend="302" declfile="components/lis_algo/algo/xttsservice/xtts_service.h" declline="86" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__service_8h_1a302bf518c82f63d41c0e5b959193ddb8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void XttsService_remote_sync</definition>
+        <argsstring>(void)</argsstring>
+        <name>XttsService_remote_sync</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_service.h" line="88" column="6" bodyfile="components/lis_algo/algo/xttsservice/xtts_service.c" bodystart="241" bodyend="252" declfile="components/lis_algo/algo/xttsservice/xtts_service.h" declline="88" declcolumn="6"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__XTTSSERVICE_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__XTTSSERVICE_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stddef.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="xtts__stream_8h" kindref="compound">xtts_stream.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="comment">/******<sp/>XttsService<sp/>specific<sp/>error<sp/>codes<sp/>*****/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="xtts__service_8h_1a12595a0c4b59cb0492d5c3d0b3f876a7" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>XTTSSERVICE_OK<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="12" refid="xtts__service_8h_1a8675ad4fbb46b0f51db799df96320cb5" refkind="member"><highlight class="preprocessor">#define<sp/>XTTSSERVICE_ERROR_GENERAL<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(-1)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="13"><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">/******<sp/>XttsService<sp/>Event<sp/>*****/</highlight></codeline>
+<codeline lineno="16"><highlight class="comment">//<sp/>#define<sp/>XTTSSERVICE_EVENT_TTS_COMPLETE<sp/><sp/><sp/><sp/><sp/><sp/><sp/>(1UL<sp/>&lt;&lt;<sp/>0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__service_8h_1a009020853e5bcfe38c8140ac4d4b771f" kindref="member">XttsService_initialize</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__service_8h_1ad581a6b765f66d0c0c12f7610f8e18ed" kindref="member">XttsService_uninitialize</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40" refid="xtts__service_8h_1a01864c4665cfad5c9dd2c38ae017071c" refkind="member"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>uint32_t<sp/>(*<ref refid="xtts__service_8h_1a01864c4665cfad5c9dd2c38ae017071c" kindref="member">XttsService_SignalEvent_t</ref>)<sp/>(uint32_t<sp/>event,<sp/>uint32_t<sp/>param,<sp/>uint32_t<sp/>user_data);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__service_8h_1a3bdf7b9f5e46adefb1ed133e4c847765" kindref="member">XttsService_register</ref>(<ref refid="xtts__service_8h_1a01864c4665cfad5c9dd2c38ae017071c" kindref="member">XttsService_SignalEvent_t</ref><sp/>cb_event,<sp/>uint32_t<sp/>user_data);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__service_8h_1a8c7c33d8520b2df513a1ae6b51456c04" kindref="member">XttsService_unregister</ref>(<ref refid="xtts__service_8h_1a01864c4665cfad5c9dd2c38ae017071c" kindref="member">XttsService_SignalEvent_t</ref><sp/>cb_event);</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__service_8h_1a0897f3d8ea97f5675e37f5f40bdba58a" kindref="member">XttsService_getXttsStream</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>**out_xtts_stream);</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__service_8h_1ab857c5d602821f642fe5c0a373f3aa4d" kindref="member">XttsService_start</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__service_8h_1a87b097b7ac669a59298883a0a9d9714a" kindref="member">XttsService_stop</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="xtts__service_8h_1a4eec2f0db620e98a4423d3cfbb671883" kindref="member">xtts_app_task</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="xtts__service_8h_1a302bf518c82f63d41c0e5b959193ddb8" kindref="member">XttsService_remote_sync</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>__XTTSSERVICE_H<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
+    </programlisting>
+    <location file="components/lis_algo/algo/xttsservice/xtts_service.h"/>
+  </compounddef>
+</doxygen>

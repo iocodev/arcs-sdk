@@ -1,0 +1,497 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="spi__4line__trans_8c" kind="file" language="C++">
+    <compoundname>spi_4line_trans.c</compoundname>
+    <includes local="yes">Driver_Common.h</includes>
+    <includes local="yes">Driver_GPIO.h</includes>
+    <includes local="yes">IOMuxManager.h</includes>
+    <includes local="yes">Driver_SPI.h</includes>
+    <includes local="yes">ClockManager.h</includes>
+    <includes local="yes">dma.h</includes>
+    <includes refid="lisa__display_8h" local="yes">lisa_display.h</includes>
+    <includes refid="display__trans__ctx_8h" local="yes">display_trans_ctx.h</includes>
+    <includes refid="lisa__log_8h" local="yes">lisa_log.h</includes>
+    <incdepgraph>
+      <node id="13">
+        <label>stdbool.h</label>
+      </node>
+      <node id="7">
+        <label>dma.h</label>
+      </node>
+      <node id="19">
+        <label>assert.h</label>
+      </node>
+      <node id="3">
+        <label>Driver_GPIO.h</label>
+      </node>
+      <node id="10">
+        <label>stdint.h</label>
+      </node>
+      <node id="11">
+        <label>stdlib.h</label>
+      </node>
+      <node id="9">
+        <label>stddef.h</label>
+      </node>
+      <node id="18">
+        <label>syslog.h</label>
+      </node>
+      <node id="15">
+        <label>semphr.h</label>
+      </node>
+      <node id="8">
+        <label>lisa_display.h</label>
+        <link refid="lisa__display_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="16">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>components/display/trans_ctx/spi_4line_trans.c</label>
+        <link refid="spi__4line__trans_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Driver_Common.h</label>
+      </node>
+      <node id="12">
+        <label>display_trans_ctx.h</label>
+        <link refid="display__trans__ctx_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>log_print.h</label>
+      </node>
+      <node id="4">
+        <label>IOMuxManager.h</label>
+      </node>
+      <node id="14">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="5">
+        <label>Driver_SPI.h</label>
+      </node>
+      <node id="6">
+        <label>ClockManager.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="spi__4line__trans_8c_1a9c6730cd6a55b6ad0b5a0f6ea350e89e" prot="public" static="no" mutable="no">
+        <type>void *</type>
+        <definition>void* spi_dev</definition>
+        <argsstring></argsstring>
+        <name>spi_dev</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="14" column="6" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="spi__4line__trans_8c_1a7e558206cc9dec56c679a8b561fd8586" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t cs_pad</definition>
+        <argsstring></argsstring>
+        <name>cs_pad</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="15" column="9" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="spi__4line__trans_8c_1aed65b23a4e5c39c4267c5730833e70db" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t cs_pin</definition>
+        <argsstring></argsstring>
+        <name>cs_pin</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="15" column="16" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="spi__4line__trans_8c_1ab2292a53b08fdb937088a9a4328b87bc" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t dc_pad</definition>
+        <argsstring></argsstring>
+        <name>dc_pad</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="16" column="9" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="spi__4line__trans_8c_1a92ea7791bb26d80a0c045bfe95f7c778" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t dc_pin</definition>
+        <argsstring></argsstring>
+        <name>dc_pin</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="16" column="16" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="spi__4line__trans_8c_1aeb7bcb07cd564281d0ad7298632aba1a" prot="public" static="yes" mutable="no">
+        <type>SemaphoreHandle_t</type>
+        <definition>SemaphoreHandle_t send_done_sem</definition>
+        <argsstring></argsstring>
+        <name>send_done_sem</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="18" column="26" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="spi__4line__trans_8c_1af7134f8c8033d93dae365105b9d789d5" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="structdisplay__trans__ops" kindref="compound">display_trans_ops</ref></type>
+        <definition>struct display_trans_ops spi_4line_trans_ops</definition>
+        <argsstring></argsstring>
+        <name>spi_4line_trans_ops</name>
+        <initializer>= {
+    .trans_cmd        = <ref refid="spi__4line__trans_8c_1a9721aa4dc1cccecca2655f813d1a2724" kindref="member">spi_4line_trans_cmd</ref>,
+    .trans_init       = <ref refid="spi__4line__trans_8c_1a7129091eab9f69317824ae05d7bcabbf" kindref="member">spi_4line_trans_init</ref>,
+    .trans_image      = <ref refid="spi__4line__trans_8c_1a820a32ca055259bd4154932f1e1d83f7" kindref="member">spi_4line_trans_image</ref>,
+    .trans_image_wait = <ref refid="spi__4line__trans_8c_1a818721cacdcc37d102babe349c2e8f46" kindref="member">spi_4line_trans_image_wait</ref>,
+    .trans_cs_trig    = <ref refid="spi__4line__trans_8c_1aa49160ef4d31d430c20ff26966e15bee" kindref="member">spi_4line_trans_cs_trig</ref>,
+    .trans_dc_trig    = <ref refid="spi__4line__trans_8c_1a85207b6f2deefd2f163e4b677be04bb0" kindref="member">spi_4line_trans_dc_trig</ref>,
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="120" column="6" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="129" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="spi__4line__trans_8c_1a7129091eab9f69317824ae05d7bcabbf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int spi_4line_trans_init</definition>
+        <argsstring>(void *conf)</argsstring>
+        <name>spi_4line_trans_init</name>
+        <param>
+          <type>void *</type>
+          <declname>conf</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="32" column="5" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="32" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="spi__4line__trans_8c_1a9721aa4dc1cccecca2655f813d1a2724" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int spi_4line_trans_cmd</definition>
+        <argsstring>(uint8_t *data, uint32_t data_len)</argsstring>
+        <name>spi_4line_trans_cmd</name>
+        <param>
+          <type>uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>data_len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="74" column="5" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="74" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="spi__4line__trans_8c_1a820a32ca055259bd4154932f1e1d83f7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int spi_4line_trans_image</definition>
+        <argsstring>(void *buf, uint32_t size)</argsstring>
+        <name>spi_4line_trans_image</name>
+        <param>
+          <type>void *</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="88" column="5" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="88" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="spi__4line__trans_8c_1a818721cacdcc37d102babe349c2e8f46" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int spi_4line_trans_image_wait</definition>
+        <argsstring>(uint32_t timeout_ms)</argsstring>
+        <name>spi_4line_trans_image_wait</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>timeout_ms</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="101" column="5" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="101" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="spi__4line__trans_8c_1aa49160ef4d31d430c20ff26966e15bee" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void spi_4line_trans_cs_trig</definition>
+        <argsstring>(uint8_t level)</argsstring>
+        <name>spi_4line_trans_cs_trig</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>level</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="111" column="6" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="111" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="spi__4line__trans_8c_1a85207b6f2deefd2f163e4b677be04bb0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void spi_4line_trans_dc_trig</definition>
+        <argsstring>(uint8_t level)</argsstring>
+        <name>spi_4line_trans_dc_trig</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>level</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="120" column="6" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="120" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="spi__4line__trans_8c_1adaca32b020b4b0edb9b21a38080e145d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct <ref refid="structdisplay__trans__ops" kindref="compound">display_trans_ops</ref> *</type>
+        <definition>struct display_trans_ops* display_trans_ops_get</definition>
+        <argsstring>(void)</argsstring>
+        <name>display_trans_ops_get</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/display/trans_ctx/spi_4line_trans.c" line="138" column="24" bodyfile="components/display/trans_ctx/spi_4line_trans.c" bodystart="138" bodyend="141"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;Driver_Common.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Driver_GPIO.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;IOMuxManager.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Driver_SPI.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;ClockManager.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;dma.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__display_8h" kindref="compound">lisa_display.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="display__trans__ctx_8h" kindref="compound">display_trans_ctx.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__log_8h" kindref="compound">lisa_log.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>_PER_SPI_BUS_SPEED_DEFAULT<sp/>(50*1000*1000)<sp/>//<sp/>50MHz</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="spi__4line__trans_8c_1a9c6730cd6a55b6ad0b5a0f6ea350e89e" kindref="member">spi_dev</ref>;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal">uint8_t<sp/><ref refid="spi__4line__trans_8c_1a7e558206cc9dec56c679a8b561fd8586" kindref="member">cs_pad</ref>,<sp/><ref refid="spi__4line__trans_8c_1aed65b23a4e5c39c4267c5730833e70db" kindref="member">cs_pin</ref>;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal">uint8_t<sp/><ref refid="spi__4line__trans_8c_1ab2292a53b08fdb937088a9a4328b87bc" kindref="member">dc_pad</ref>,<sp/><ref refid="spi__4line__trans_8c_1a92ea7791bb26d80a0c045bfe95f7c778" kindref="member">dc_pin</ref>;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>SemaphoreHandle_t<sp/><ref refid="spi__4line__trans_8c_1aeb7bcb07cd564281d0ad7298632aba1a" kindref="member">send_done_sem</ref>;</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>_display_spi_drvevent(uint32_t<sp/>event,<sp/>uint32_t<sp/>usr_param)</highlight></codeline>
+<codeline lineno="21"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>BaseType_t<sp/>xHigherPriorityTaskWoken<sp/>=<sp/>pdFALSE;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGD(&quot;[%s]<sp/>event:%d&quot;,<sp/>__FUNCTION__,<sp/>event);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(event<sp/>&amp;<sp/>CSK_SPI_EVENT_TRANSFER_COMPLETE)<sp/>{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xSemaphoreGiveFromISR(<ref refid="spi__4line__trans_8c_1aeb7bcb07cd564281d0ad7298632aba1a" kindref="member">send_done_sem</ref>,<sp/>&amp;xHigherPriorityTaskWoken);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>portYIELD_FROM_ISR(xHigherPriorityTaskWoken);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="30"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="spi__4line__trans_8c_1a7129091eab9f69317824ae05d7bcabbf" kindref="member">spi_4line_trans_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*conf)</highlight></codeline>
+<codeline lineno="33"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structspi__4line__config" kindref="compound">spi_4line_config</ref><sp/>*config<sp/>=<sp/>conf;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="spi__4line__trans_8c_1aeb7bcb07cd564281d0ad7298632aba1a" kindref="member">send_done_sem</ref><sp/>=<sp/>xSemaphoreCreateBinary();</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="spi__4line__trans_8c_1aeb7bcb07cd564281d0ad7298632aba1a" kindref="member">send_done_sem</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGE(&quot;[%s]<sp/>Failed<sp/>to<sp/>create<sp/>done<sp/>semaphore&quot;,<sp/>__FUNCTION__);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="spi__4line__trans_8c_1a9c6730cd6a55b6ad0b5a0f6ea350e89e" kindref="member">spi_dev</ref><sp/>=<sp/>config-&gt;<ref refid="structspi__4line__config_1a96c8053706f832309435581beb728220" kindref="member">spi_dev</ref>;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="spi__4line__trans_8c_1a7e558206cc9dec56c679a8b561fd8586" kindref="member">cs_pad</ref><sp/>=<sp/>config-&gt;<ref refid="structspi__4line__config_1a7709150b652c3438376cf52956795b59" kindref="member">spi_pins</ref>.<ref refid="structspi__4line__config_1abddefdb0273c2cf3a69b1bf6cb6a8287" kindref="member">cs</ref>.<ref refid="structpin__info__t_1a75527a8def9660e0f9533b50ac10612c" kindref="member">pad</ref>;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="spi__4line__trans_8c_1aed65b23a4e5c39c4267c5730833e70db" kindref="member">cs_pin</ref><sp/>=<sp/>config-&gt;<ref refid="structspi__4line__config_1a7709150b652c3438376cf52956795b59" kindref="member">spi_pins</ref>.<ref refid="structspi__4line__config_1abddefdb0273c2cf3a69b1bf6cb6a8287" kindref="member">cs</ref>.<ref refid="structpin__info__t_1ac08513b798848f4caa111f55d06a5614" kindref="member">pin</ref>;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="spi__4line__trans_8c_1ab2292a53b08fdb937088a9a4328b87bc" kindref="member">dc_pad</ref><sp/>=<sp/>config-&gt;<ref refid="structspi__4line__config_1a7709150b652c3438376cf52956795b59" kindref="member">spi_pins</ref>.<ref refid="structspi__4line__config_1a59f16a2ae4438be910b9863e665051da" kindref="member">dc</ref>.<ref refid="structpin__info__t_1a75527a8def9660e0f9533b50ac10612c" kindref="member">pad</ref>;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="spi__4line__trans_8c_1a92ea7791bb26d80a0c045bfe95f7c778" kindref="member">dc_pin</ref><sp/>=<sp/>config-&gt;<ref refid="structspi__4line__config_1a7709150b652c3438376cf52956795b59" kindref="member">spi_pins</ref>.<ref refid="structspi__4line__config_1a59f16a2ae4438be910b9863e665051da" kindref="member">dc</ref>.<ref refid="structpin__info__t_1ac08513b798848f4caa111f55d06a5614" kindref="member">pin</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*gpio_dev<sp/>=<sp/>config-&gt;<ref refid="structspi__4line__config_1a7709150b652c3438376cf52956795b59" kindref="member">spi_pins</ref>.<ref refid="structspi__4line__config_1abddefdb0273c2cf3a69b1bf6cb6a8287" kindref="member">cs</ref>.<ref refid="structpin__info__t_1a75527a8def9660e0f9533b50ac10612c" kindref="member">pad</ref><sp/>==<sp/>CSK_IOMUX_PAD_A<sp/>?<sp/>GPIOA()<sp/>:<sp/>GPIOB();</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_SetDir(gpio_dev,<sp/>(1UL<sp/>&lt;&lt;<sp/>config-&gt;<ref refid="structspi__4line__config_1a7709150b652c3438376cf52956795b59" kindref="member">spi_pins</ref>.<ref refid="structspi__4line__config_1abddefdb0273c2cf3a69b1bf6cb6a8287" kindref="member">cs</ref>.<ref refid="structpin__info__t_1ac08513b798848f4caa111f55d06a5614" kindref="member">pin</ref>),<sp/>CSK_GPIO_DIR_OUTPUT);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_PinWrite(gpio_dev,<sp/>(1UL<sp/>&lt;&lt;<sp/>config-&gt;<ref refid="structspi__4line__config_1a7709150b652c3438376cf52956795b59" kindref="member">spi_pins</ref>.<ref refid="structspi__4line__config_1abddefdb0273c2cf3a69b1bf6cb6a8287" kindref="member">cs</ref>.<ref refid="structpin__info__t_1ac08513b798848f4caa111f55d06a5614" kindref="member">pin</ref>),<sp/>1);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>cmd/data</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>gpio_dev<sp/>=<sp/>config-&gt;<ref refid="structspi__4line__config_1a7709150b652c3438376cf52956795b59" kindref="member">spi_pins</ref>.<ref refid="structspi__4line__config_1a59f16a2ae4438be910b9863e665051da" kindref="member">dc</ref>.<ref refid="structpin__info__t_1a75527a8def9660e0f9533b50ac10612c" kindref="member">pad</ref><sp/>==<sp/>CSK_IOMUX_PAD_A<sp/>?<sp/>GPIOA()<sp/>:<sp/>GPIOB();</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_SetDir(gpio_dev,<sp/>(1UL<sp/>&lt;&lt;<sp/>config-&gt;<ref refid="structspi__4line__config_1a7709150b652c3438376cf52956795b59" kindref="member">spi_pins</ref>.<ref refid="structspi__4line__config_1a59f16a2ae4438be910b9863e665051da" kindref="member">dc</ref>.<ref refid="structpin__info__t_1ac08513b798848f4caa111f55d06a5614" kindref="member">pin</ref>),<sp/>CSK_GPIO_DIR_OUTPUT);</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>GPIO_PinWrite(gpio_dev,<sp/>(1UL<sp/>&lt;&lt;<sp/>config-&gt;<ref refid="structspi__4line__config_1a7709150b652c3438376cf52956795b59" kindref="member">spi_pins</ref>.<ref refid="structspi__4line__config_1a59f16a2ae4438be910b9863e665051da" kindref="member">dc</ref>.<ref refid="structpin__info__t_1ac08513b798848f4caa111f55d06a5614" kindref="member">pin</ref>),<sp/>1);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>HAL_CRM_SetSpi1ClkSrc(CRM_IpSrcPeriClk);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>SPI_Initialize(config-&gt;<ref refid="structspi__4line__config_1a96c8053706f832309435581beb728220" kindref="member">spi_dev</ref>,<sp/>_display_spi_drvevent,<sp/>0);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>SPI_PowerControl(config-&gt;<ref refid="structspi__4line__config_1a96c8053706f832309435581beb728220" kindref="member">spi_dev</ref>,<sp/>CSK_POWER_FULL);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>SPI_Control(config-&gt;<ref refid="structspi__4line__config_1a96c8053706f832309435581beb728220" kindref="member">spi_dev</ref>,</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CSK_SPI_MODE_MASTER<sp/>|<sp/>CSK_SPI_TXIO_PIO<sp/>|<sp/>CSK_SPI_CPOL1_CPHA1<sp/>|<sp/>CSK_SPI_DATA_BITS(8)<sp/>|<sp/>CSK_SPI_MSB_LSB,</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(config-&gt;<ref refid="structspi__4line__config_1a54af6c7b7bc19a7ba3cdcc7f3cdc88b8" kindref="member">spi_sck_freq</ref>&lt;=0)?_PER_SPI_BUS_SPEED_DEFAULT:config-&gt;<ref refid="structspi__4line__config_1a54af6c7b7bc19a7ba3cdcc7f3cdc88b8" kindref="member">spi_sck_freq</ref>);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>SPI_Control(config-&gt;<ref refid="structspi__4line__config_1a96c8053706f832309435581beb728220" kindref="member">spi_dev</ref>,<sp/>CSK_SPI_GET_BUS_SPEED,<sp/>0);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>SPI_ADV_ATTR<sp/>spi_attr<sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/>spi_attr.flags<sp/>=<sp/>SPI_ATTR_TX_DMACH_RSVD<sp/>|<sp/>SPI_ATTR_TX_NSYNCA<sp/>|<sp/>SPI_ATTR_TX_DMA_BSIZE;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>spi_attr.tx_dmach_rsvd<sp/>=<sp/>config-&gt;<ref refid="structspi__4line__config_1a05578e2b2901ae79d155728365c299cc" kindref="member">spi_tx_dma_ch</ref>;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>spi_attr.tx_nsynca<sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>spi_attr.tx_dma_bsize<sp/>=<sp/>DMA_WIDTH_HALFWORD;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>SPI_Control(config-&gt;<ref refid="structspi__4line__config_1a96c8053706f832309435581beb728220" kindref="member">spi_dev</ref>,<sp/>CSK_SPI_SET_ADV_ATTR,<sp/>(uint32_t)&amp;spi_attr);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="spi__4line__trans_8c_1a9721aa4dc1cccecca2655f813d1a2724" kindref="member">spi_4line_trans_cmd</ref>(uint8_t<sp/>*data,<sp/>uint32_t<sp/>data_len)</highlight></codeline>
+<codeline lineno="75"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(SPI_Send(<ref refid="spi__4line__trans_8c_1a9c6730cd6a55b6ad0b5a0f6ea350e89e" kindref="member">spi_dev</ref>,<sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)data,<sp/>data_len)<sp/>!=<sp/>CSK_DRIVER_OK)<sp/>{</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGE(&quot;[%s]<sp/>Failed<sp/>to<sp/>send<sp/>data&quot;,<sp/>__FUNCTION__);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(xSemaphoreTake(<ref refid="spi__4line__trans_8c_1aeb7bcb07cd564281d0ad7298632aba1a" kindref="member">send_done_sem</ref>,<sp/>pdMS_TO_TICKS(100))<sp/>!=<sp/>pdTRUE)<sp/>{</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGE(&quot;[%s]<sp/>Failed<sp/>to<sp/>take<sp/>send<sp/>done<sp/>semaphore&quot;,<sp/>__FUNCTION__);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="86"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="spi__4line__trans_8c_1a820a32ca055259bd4154932f1e1d83f7" kindref="member">spi_4line_trans_image</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="89"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/>SPI_Control(<ref refid="spi__4line__trans_8c_1a9c6730cd6a55b6ad0b5a0f6ea350e89e" kindref="member">spi_dev</ref>,<sp/>CSK_SPI_TXIO_DMA<sp/>|<sp/>CSK_SPI_DATA_BITS(16),<sp/>0);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(CSK_DRIVER_OK<sp/>!=<sp/>SPI_Send(<ref refid="spi__4line__trans_8c_1a9c6730cd6a55b6ad0b5a0f6ea350e89e" kindref="member">spi_dev</ref>,<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>/2))<sp/>{</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGE(&quot;[%s]<sp/>Failed<sp/>to<sp/>send<sp/>data&quot;,<sp/>__FUNCTION__);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="spi__4line__trans_8c_1a818721cacdcc37d102babe349c2e8f46" kindref="member">spi_4line_trans_image_wait</ref>(uint32_t<sp/>timeout_ms)</highlight></codeline>
+<codeline lineno="102"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(xSemaphoreTake(<ref refid="spi__4line__trans_8c_1aeb7bcb07cd564281d0ad7298632aba1a" kindref="member">send_done_sem</ref>,<sp/>pdMS_TO_TICKS(timeout_ms))<sp/>!=<sp/>pdTRUE)<sp/>{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGE(&quot;[%s]<sp/>Failed<sp/>to<sp/>take<sp/>send<sp/>done<sp/>semaphore&quot;,<sp/>__FUNCTION__);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/>SPI_Control(<ref refid="spi__4line__trans_8c_1a9c6730cd6a55b6ad0b5a0f6ea350e89e" kindref="member">spi_dev</ref>,<sp/>CSK_SPI_TXIO_PIO<sp/>|<sp/>CSK_SPI_DATA_BITS(8),<sp/>0);</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="spi__4line__trans_8c_1aa49160ef4d31d430c20ff26966e15bee" kindref="member">spi_4line_trans_cs_trig</ref>(uint8_t<sp/>level)</highlight></codeline>
+<codeline lineno="112"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*gpio_dev<sp/>=<sp/>(<ref refid="spi__4line__trans_8c_1a7e558206cc9dec56c679a8b561fd8586" kindref="member">cs_pad</ref><sp/>==<sp/>CSK_IOMUX_PAD_A)<sp/>?<sp/>GPIOA()<sp/>:<sp/>GPIOB();</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(level)</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>GPIO_PinWrite(gpio_dev,<sp/>(1UL<sp/>&lt;&lt;<sp/><ref refid="spi__4line__trans_8c_1aed65b23a4e5c39c4267c5730833e70db" kindref="member">cs_pin</ref>),<sp/>1);</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>GPIO_PinWrite(gpio_dev,<sp/>(1UL<sp/>&lt;&lt;<sp/><ref refid="spi__4line__trans_8c_1aed65b23a4e5c39c4267c5730833e70db" kindref="member">cs_pin</ref>),<sp/>0);</highlight></codeline>
+<codeline lineno="118"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="spi__4line__trans_8c_1a85207b6f2deefd2f163e4b677be04bb0" kindref="member">spi_4line_trans_dc_trig</ref>(uint8_t<sp/>level)</highlight></codeline>
+<codeline lineno="121"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*gpio_dev<sp/>=<sp/><ref refid="spi__4line__trans_8c_1a7e558206cc9dec56c679a8b561fd8586" kindref="member">cs_pad</ref><sp/>==<sp/>CSK_IOMUX_PAD_A<sp/>?<sp/>GPIOA()<sp/>:<sp/>GPIOB();</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(level)</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>GPIO_PinWrite(gpio_dev,<sp/>(1UL<sp/>&lt;&lt;<sp/><ref refid="spi__4line__trans_8c_1a92ea7791bb26d80a0c045bfe95f7c778" kindref="member">dc_pin</ref>),<sp/>1);</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>GPIO_PinWrite(gpio_dev,<sp/>(1UL<sp/>&lt;&lt;<sp/><ref refid="spi__4line__trans_8c_1a92ea7791bb26d80a0c045bfe95f7c778" kindref="member">dc_pin</ref>),<sp/>0);</highlight></codeline>
+<codeline lineno="127"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__trans__ops" kindref="compound">display_trans_ops</ref><sp/><ref refid="spi__4line__trans_8c_1af7134f8c8033d93dae365105b9d789d5" kindref="member">spi_4line_trans_ops</ref><sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/>.<ref refid="structdisplay__trans__ops_1a25cc930e42affae8594365acff37c388" kindref="member">trans_cmd</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="spi__4line__trans_8c_1a9721aa4dc1cccecca2655f813d1a2724" kindref="member">spi_4line_trans_cmd</ref>,</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>.trans_init<sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="spi__4line__trans_8c_1a7129091eab9f69317824ae05d7bcabbf" kindref="member">spi_4line_trans_init</ref>,</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/>.trans_image<sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="spi__4line__trans_8c_1a820a32ca055259bd4154932f1e1d83f7" kindref="member">spi_4line_trans_image</ref>,</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/>.trans_image_wait<sp/>=<sp/><ref refid="spi__4line__trans_8c_1a818721cacdcc37d102babe349c2e8f46" kindref="member">spi_4line_trans_image_wait</ref>,</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>.trans_cs_trig<sp/><sp/><sp/><sp/>=<sp/><ref refid="spi__4line__trans_8c_1aa49160ef4d31d430c20ff26966e15bee" kindref="member">spi_4line_trans_cs_trig</ref>,</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>.trans_dc_trig<sp/><sp/><sp/><sp/>=<sp/><ref refid="spi__4line__trans_8c_1a85207b6f2deefd2f163e4b677be04bb0" kindref="member">spi_4line_trans_dc_trig</ref>,</highlight></codeline>
+<codeline lineno="136"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisplay__trans__ops" kindref="compound">display_trans_ops</ref><sp/>*<ref refid="spi__4line__trans_8c_1adaca32b020b4b0edb9b21a38080e145d" kindref="member">display_trans_ops_get</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="139"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>&amp;<ref refid="spi__4line__trans_8c_1af7134f8c8033d93dae365105b9d789d5" kindref="member">spi_4line_trans_ops</ref>;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/display/trans_ctx/spi_4line_trans.c"/>
+  </compounddef>
+</doxygen>

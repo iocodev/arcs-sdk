@@ -1,0 +1,840 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="sensor_8c" kind="file" language="C++">
+    <compoundname>sensor.c</compoundname>
+    <includes local="no">stdbool.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes local="yes">arcs_ap.h</includes>
+    <includes local="yes">log_print.h</includes>
+    <includes refid="sensor_8h" local="yes">sensor.h</includes>
+    <includes local="yes">Driver_Common.h</includes>
+    <includes local="yes">Driver_I2C.h</includes>
+    <includes local="yes">IOMuxManager.h</includes>
+    <includes refid="lisa__log_8h" local="yes">lisa_log.h</includes>
+    <incdepgraph>
+      <node id="2">
+        <label>stdbool.h</label>
+      </node>
+      <node id="13">
+        <label>assert.h</label>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="4">
+        <label>arcs_ap.h</label>
+      </node>
+      <node id="12">
+        <label>syslog.h</label>
+      </node>
+      <node id="11">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>Driver_Common.h</label>
+      </node>
+      <node id="5">
+        <label>log_print.h</label>
+      </node>
+      <node id="9">
+        <label>Driver_I2C.h</label>
+      </node>
+      <node id="7">
+        <label>systick.h</label>
+      </node>
+      <node id="10">
+        <label>IOMuxManager.h</label>
+      </node>
+      <node id="1">
+        <label>components/camera/sensors/sensor.c</label>
+        <link refid="sensor_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>sensor.h</label>
+        <link refid="sensor_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="sensor_8c_1a4b5a15fba55bfdccaabb188b508c2d5b" prot="public" static="no">
+        <name>SPI_SENSOR_TWI_PIN_SDA</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="18" column="10" bodyfile="components/camera/sensors/sensor.c" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="sensor_8c_1adc3fec6bfa1fdef9df6c59ab651da3e6" prot="public" static="no">
+        <name>SPI_SENSOR_TWI_PIN_SCL</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="19" column="9" bodyfile="components/camera/sensors/sensor.c" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="sensor_8c_1a1dc99e1b2154267668d9c26fe38c0529" prot="public" static="no">
+        <name>IRQ_I2C_VECTOR</name>
+        <initializer>IRQ_I2C0_VECTOR</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="25" column="10" bodyfile="components/camera/sensors/sensor.c" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="sensor_8c_1a8e3b3080fc86baa73791e17cf72edfc2" prot="public" static="no">
+        <name>I2C_EVT_IDLE</name>
+        <initializer>XBIT(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="28" column="9" bodyfile="components/camera/sensors/sensor.c" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" prot="public" static="yes" mutable="no">
+        <type>void *</type>
+        <definition>void* i2c_dev</definition>
+        <argsstring></argsstring>
+        <name>i2c_dev</name>
+        <initializer>= <ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="34" column="13" bodyfile="components/camera/sensors/sensor.c" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="sensor_8c_1a9be566a72d55295643d3eda4255f499f" prot="public" static="no" mutable="no">
+        <type>const <ref refid="structcamera__sensor__info__t" kindref="compound">camera_sensor_info_t</ref></type>
+        <definition>const camera_sensor_info_t camera_sensor[CAMERA_MODEL_MAX]</definition>
+        <argsstring>[CAMERA_MODEL_MAX]</argsstring>
+        <name>camera_sensor</name>
+        <initializer>= {
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468ac1e26fcb2a430e587bb0ca98556985dc" kindref="member">CAMERA_OV7725</ref>, &quot;OV7725&quot;, OV7725_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da3fd53189a13880abb91bf47019b46939" kindref="member">OV7725_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468ad424bf1d37e5ecfc8ff5e9bd3e07827c" kindref="member">CAMERA_OV2640</ref>, &quot;OV2640&quot;, OV2640_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da7921fcb85506d9c8af8f5a7ec7d6269e" kindref="member">OV2640_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eaf9cd0010696fbc6134825892e0487d27" kindref="member">FRAMESIZE_UXGA</ref>, <ref refid="lisa__typedef_8h_1a41f9c5fb8b08eb5dc3edce4dcb37fee7" kindref="member">true</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a90609481185426429df8fda01aded57b" kindref="member">CAMERA_OV3660</ref>, &quot;OV3660&quot;, OV3660_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da0f4636d52e89e7352b00cc117278cabe" kindref="member">OV3660_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eaf7a250d906a7365954d68367e0090ef2" kindref="member">FRAMESIZE_QXGA</ref>, <ref refid="lisa__typedef_8h_1a41f9c5fb8b08eb5dc3edce4dcb37fee7" kindref="member">true</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468aea9870b4ffe119f905d8b0bbab351fb7" kindref="member">CAMERA_OV5640</ref>, &quot;OV5640&quot;, OV5640_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da3c9aae87390d072e52a010797c17b39d" kindref="member">OV5640_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea4629b3a5533c93da36697b6415bd367a" kindref="member">FRAMESIZE_QSXGA</ref>, <ref refid="lisa__typedef_8h_1a41f9c5fb8b08eb5dc3edce4dcb37fee7" kindref="member">true</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a0e727b5fa97b4d111c6f6d5005b2292b" kindref="member">CAMERA_OV7670</ref>, &quot;OV7670&quot;, OV7670_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707dacac014c9c60fe03c4001726bec6107d9" kindref="member">OV7670_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a599429f9f4a6a1eafa12645392060974" kindref="member">CAMERA_NT99141</ref>, &quot;NT99141&quot;, NT99141_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da1d5aff1e1ad6a874975d4c2e16592a12" kindref="member">NT99141_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eac864653d02d30615e99307dceaae315d" kindref="member">FRAMESIZE_HD</ref>, <ref refid="lisa__typedef_8h_1a41f9c5fb8b08eb5dc3edce4dcb37fee7" kindref="member">true</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468aa534833df5e580c4f0498423e06a0118" kindref="member">CAMERA_GC2145</ref>, &quot;GC2145&quot;, GC2145_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da0fa6d2d11fe88abf72d010eedf2a4232" kindref="member">GC2145_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eaf9cd0010696fbc6134825892e0487d27" kindref="member">FRAMESIZE_UXGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a5b90e6718cdf58bb91c29ea05208a6a4" kindref="member">CAMERA_GC032A</ref>, &quot;GC032A&quot;, GC032A_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707dae85911cec9a1e55f5b9188c911f061c4" kindref="member">GC032A_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a473a4585f61c1a69bcc406ed13d43b33" kindref="member">CAMERA_GC0328</ref>, &quot;GC0328&quot;, GC0328_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da02063418ef976dfa8ddeb6d0ba6b4c06" kindref="member">GC0328_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a176adc4542dc8643ae14f2b1107bba6c" kindref="member">CAMERA_GC0310</ref>, &quot;GC0310&quot;, GC0310_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da42cab5c975fc8a6cab4de55cfd36346a" kindref="member">GC0310_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a17f2e16cb02da617cf8e2e654cb7e070" kindref="member">CAMERA_GC0308</ref>, &quot;GC0308&quot;, GC0308_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707dadb1a7930a9ff8a429d3ef3b7fed4b6a7" kindref="member">GC0308_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468ad71e6cc20ffada8d8a2d62b75bfb17cb" kindref="member">CAMERA_BF3005</ref>, &quot;BF3005&quot;, BF3005_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707dae80031f23ceaba5ae8cb2b62bafff1ec" kindref="member">BF3005_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a11fa08c92c4a146e1f0ac523238b9ac0" kindref="member">CAMERA_BF20A6</ref>, &quot;BF20A6&quot;, BF20A6_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da26900c86f87f7bf0c8e0e98ee4a4c4df" kindref="member">BF20A6_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468acba5104aecd6fa10205afdec23442ef7" kindref="member">CAMERA_BF3901</ref>, &quot;BF3901&quot;, BF3901_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da1bbe6b0fab365647a3cad689fd85b3b8" kindref="member">BF3901_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eaf774a24ae3b0369f818eb8ecf97432f7" kindref="member">FRAMESIZE_QVGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a98bfcbeb8f072d98a5c35ae61e4986bc" kindref="member">CAMERA_SC101IOT</ref>, &quot;SC101IOT&quot;, SC101IOT_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da8b78c3417a44bff7f6379151529eaf42" kindref="member">SC101IOT_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eac864653d02d30615e99307dceaae315d" kindref="member">FRAMESIZE_HD</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a82214395f2ccb8f0c9b07df42139ebac" kindref="member">CAMERA_SC030IOT</ref>, &quot;SC030IOT&quot;, SC030IOT_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da3ea3dc1b83685f7fcbfa25263c4820b5" kindref="member">SC030IOT_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468ad6181b9281862525060690d39ec179e9" kindref="member">CAMERA_SC031GS</ref>, &quot;SC031GS&quot;, SC031GS_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da550339de9cb97c90a2e44a0406cb5023" kindref="member">SC031GS_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+    {<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468ac74a703d19d2a10f147f76381195a384" kindref="member">CAMERA_OV9655</ref>, &quot;OV9655&quot;, OV9655_SCCB_ADDR, <ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da1a59cab1601e370143c6591bb5afbaaa" kindref="member">OV9655_PID</ref>, <ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>, <ref refid="lisa__typedef_8h_1a65e9886d74aaee76545e83dd09011727" kindref="member">false</ref>},
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="36" column="28" bodyfile="components/camera/sensors/sensor.c" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="sensor_8c_1ae38ed1d0348fda8da5eb1531c099336a" prot="public" static="no" mutable="no">
+        <type>const <ref refid="structresolution__info__t" kindref="compound">resolution_info_t</ref></type>
+        <definition>const resolution_info_t resolution[FRAMESIZE_INVALID]</definition>
+        <argsstring>[FRAMESIZE_INVALID]</argsstring>
+        <name>resolution</name>
+        <initializer>= {
+    {   96,   96, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426caa71071cb0bd473b7b63162540a92aeea" kindref="member">ASPECT_RATIO_1X1</ref>   }, 
+    {  128,  180, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426caa71071cb0bd473b7b63162540a92aeea" kindref="member">ASPECT_RATIO_1X1</ref>   }, 
+    {  160,  120, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref>   }, 
+    {  176,  144, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca4fe970c2a8aa302b601e6ec112dd945e" kindref="member">ASPECT_RATIO_5X4</ref>   }, 
+    {  240,  176, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref>   }, 
+    {  240,  240, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426caa71071cb0bd473b7b63162540a92aeea" kindref="member">ASPECT_RATIO_1X1</ref>   }, 
+    {  320,  240, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref>   }, 
+    {  400,  296, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref>   }, 
+    {  480,  320, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca1508fefd32697c50b028063eac24d827" kindref="member">ASPECT_RATIO_3X2</ref>   }, 
+    {  640,  480, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref>   }, 
+    {  800,  600, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref>   }, 
+    { 1024,  768, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref>   }, 
+    { 1280,  720, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca015bd979365456d41e44bc2667b70554" kindref="member">ASPECT_RATIO_16X9</ref>  }, 
+    { 1280, 1024, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca4fe970c2a8aa302b601e6ec112dd945e" kindref="member">ASPECT_RATIO_5X4</ref>   }, 
+    { 1600, 1200, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref>   }, 
+    
+    { 1920, 1080, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca015bd979365456d41e44bc2667b70554" kindref="member">ASPECT_RATIO_16X9</ref>  }, 
+    {  720, 1280, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca91e71def38c17ab2376a4354cd2b2b3f" kindref="member">ASPECT_RATIO_9X16</ref>  }, 
+    {  864, 1536, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca91e71def38c17ab2376a4354cd2b2b3f" kindref="member">ASPECT_RATIO_9X16</ref>  }, 
+    { 2048, 1536, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref>   }, 
+    
+    { 2560, 1440, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca015bd979365456d41e44bc2667b70554" kindref="member">ASPECT_RATIO_16X9</ref>  }, 
+    { 2560, 1600, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca1ce958c4d7028f92f55ef109c96f7383" kindref="member">ASPECT_RATIO_16X10</ref> }, 
+    { 1088, 1920, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca91e71def38c17ab2376a4354cd2b2b3f" kindref="member">ASPECT_RATIO_9X16</ref>  }, 
+    { 2560, 1920, <ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref>   }, 
+}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="57" column="25" bodyfile="components/camera/sensors/sensor.c" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="sensor_8c_1adbed49f462e83da46d98d6d6a04656af" prot="public" static="yes" mutable="no">
+        <type>uint32_t</type>
+        <definition>volatile uint32_t i2c_event</definition>
+        <argsstring></argsstring>
+        <name>i2c_event</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="93" column="26" bodyfile="components/camera/sensors/sensor.c" bodystart="93" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="sensor_8c_1aab67968df87b82b613781a28ca7c026f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structcamera__sensor__info__t" kindref="compound">camera_sensor_info_t</ref> *</type>
+        <definition>camera_sensor_info_t* camera_sensor_get_info</definition>
+        <argsstring>(camera_model_t model)</argsstring>
+        <name>camera_sensor_get_info</name>
+        <param>
+          <type><ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468" kindref="member">camera_model_t</ref></type>
+          <declname>model</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="95" column="22" bodyfile="components/camera/sensors/sensor.c" bodystart="95" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="sensor_8c_1afbabbf60d6d2b2b0a71623e7efd91f0b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void twi_m_event_cb</definition>
+        <argsstring>(uint32_t event, void *workspace)</argsstring>
+        <name>twi_m_event_cb</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>event</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>workspace</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="105" column="13" bodyfile="components/camera/sensors/sensor.c" bodystart="105" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="sensor_8c_1a957519753ac59088822e869d3594518d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void sensor_twi_lock_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>sensor_twi_lock_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="111" column="6" bodyfile="components/camera/sensors/sensor.c" bodystart="111" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="sensor_8c_1a7beb95d95d9b226ebbd6136929414b79" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t sensor_twi_init</definition>
+        <argsstring>(const i2c_config_t *config)</argsstring>
+        <name>sensor_twi_init</name>
+        <param>
+          <type>const <ref refid="structi2c__config__t" kindref="compound">i2c_config_t</ref> *</type>
+          <declname>config</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="118" column="9" bodyfile="components/camera/sensors/sensor.c" bodystart="118" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="sensor_8c_1a3f14d25d5ee39be65ae964a3567bc77c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t sensor_twi_exit</definition>
+        <argsstring>(void)</argsstring>
+        <name>sensor_twi_exit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="167" column="9" bodyfile="components/camera/sensors/sensor.c" bodystart="167" bodyend="176"/>
+      </memberdef>
+      <memberdef kind="function" id="sensor_8c_1af01ac309a39686970159c18f9d4f3f0a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t sensor_twi_read_reg8</definition>
+        <argsstring>(uint8_t slv_addr, uint8_t reg)</argsstring>
+        <name>sensor_twi_read_reg8</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>slv_addr</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>reg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="288" column="9" bodyfile="components/camera/sensors/sensor.c" bodystart="288" bodyend="305"/>
+      </memberdef>
+      <memberdef kind="function" id="sensor_8c_1af2a8a0e90eb922ecdfebc4829302c0d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t sensor_twi_read_reg16</definition>
+        <argsstring>(uint8_t slv_addr, uint16_t reg)</argsstring>
+        <name>sensor_twi_read_reg16</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>slv_addr</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>reg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="307" column="9" bodyfile="components/camera/sensors/sensor.c" bodystart="307" bodyend="324"/>
+      </memberdef>
+      <memberdef kind="function" id="sensor_8c_1aac6fcd86fc03f58615d7f8454af8ecc2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int sensor_twi_write_reg8</definition>
+        <argsstring>(uint8_t slv_addr, uint8_t reg, uint8_t value)</argsstring>
+        <name>sensor_twi_write_reg8</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>slv_addr</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>reg</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="326" column="5" bodyfile="components/camera/sensors/sensor.c" bodystart="326" bodyend="339"/>
+      </memberdef>
+      <memberdef kind="function" id="sensor_8c_1a35ef73b8f96d9aa5b5df230f19236b81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int sensor_twi_write_reg16</definition>
+        <argsstring>(uint8_t slv_addr, uint16_t reg, uint8_t value)</argsstring>
+        <name>sensor_twi_write_reg16</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>slv_addr</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>reg</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="341" column="5" bodyfile="components/camera/sensors/sensor.c" bodystart="341" bodyend="354"/>
+      </memberdef>
+      <memberdef kind="function" id="sensor_8c_1ad13f52e5363ad06e61bc877cc0292223" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int sensor_twi_write_raw8</definition>
+        <argsstring>(uint8_t slvaddr, uint8_t *values, int count)</argsstring>
+        <name>sensor_twi_write_raw8</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>slvaddr</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/sensor.c" line="356" column="5" bodyfile="components/camera/sensors/sensor.c" bodystart="356" bodyend="359"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;arcs_ap.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;log_print.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="sensor_8h" kindref="compound">sensor.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Driver_Common.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;Driver_I2C.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;IOMuxManager.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__log_8h" kindref="compound">lisa_log.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="core__spinlock_8h" kindref="compound">core_spinlock.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_SENSOR_TWI_PIN_SDA<sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_SENSOR_TWI_PIN_SCL<sp/><sp/><sp/><sp/><sp/><sp/><sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_SENSOR_TWI_PIN_SDA<sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SPI_SENSOR_TWI_PIN_SCL<sp/><sp/><sp/><sp/><sp/><sp/><sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>IRQ_I2C_VECTOR<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>IRQ_I2C1_VECTOR</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>IRQ_I2C_VECTOR<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>IRQ_I2C0_VECTOR</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>I2C_EVT_IDLE<sp/><sp/>XBIT(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><ref refid="core__spinlock_8h_1a60ad5e6445c0fedbca0f2ad524cc01c1" kindref="member">SPINLOCK_DEFINE</ref>(i2c_spinlock);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" kindref="member">i2c_dev</ref><sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structcamera__sensor__info__t" kindref="compound">camera_sensor_info_t</ref><sp/><ref refid="sensor_8c_1a9be566a72d55295643d3eda4255f499f" kindref="member">camera_sensor</ref>[<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a3bd255a6261f36ccef0e2e4ea7b9e454" kindref="member">CAMERA_MODEL_MAX</ref>]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468ac1e26fcb2a430e587bb0ca98556985dc" kindref="member">CAMERA_OV7725</ref>,<sp/></highlight><highlight class="stringliteral">&quot;OV7725&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a37057934ed9d91f3e29c326ee2c6f6e8" kindref="member">OV7725_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da3fd53189a13880abb91bf47019b46939" kindref="member">OV7725_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468ad424bf1d37e5ecfc8ff5e9bd3e07827c" kindref="member">CAMERA_OV2640</ref>,<sp/></highlight><highlight class="stringliteral">&quot;OV2640&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a5c603e9d8961ac9078a585771a991f13" kindref="member">OV2640_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da7921fcb85506d9c8af8f5a7ec7d6269e" kindref="member">OV2640_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eaf9cd0010696fbc6134825892e0487d27" kindref="member">FRAMESIZE_UXGA</ref>,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a90609481185426429df8fda01aded57b" kindref="member">CAMERA_OV3660</ref>,<sp/></highlight><highlight class="stringliteral">&quot;OV3660&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a7589bc615d76785045dfea9479641c16" kindref="member">OV3660_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da0f4636d52e89e7352b00cc117278cabe" kindref="member">OV3660_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eaf7a250d906a7365954d68367e0090ef2" kindref="member">FRAMESIZE_QXGA</ref>,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468aea9870b4ffe119f905d8b0bbab351fb7" kindref="member">CAMERA_OV5640</ref>,<sp/></highlight><highlight class="stringliteral">&quot;OV5640&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a1f3dfb2a4fcbe335f8fc8087a692041b" kindref="member">OV5640_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da3c9aae87390d072e52a010797c17b39d" kindref="member">OV5640_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea4629b3a5533c93da36697b6415bd367a" kindref="member">FRAMESIZE_QSXGA</ref>,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a0e727b5fa97b4d111c6f6d5005b2292b" kindref="member">CAMERA_OV7670</ref>,<sp/></highlight><highlight class="stringliteral">&quot;OV7670&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264ab8bfa1a82b98c883b69fc97c35f4a809" kindref="member">OV7670_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707dacac014c9c60fe03c4001726bec6107d9" kindref="member">OV7670_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a599429f9f4a6a1eafa12645392060974" kindref="member">CAMERA_NT99141</ref>,<sp/></highlight><highlight class="stringliteral">&quot;NT99141&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a45ef2be5642791c1ca2cb2cb4e0abcc7" kindref="member">NT99141_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da1d5aff1e1ad6a874975d4c2e16592a12" kindref="member">NT99141_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eac864653d02d30615e99307dceaae315d" kindref="member">FRAMESIZE_HD</ref>,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468aa534833df5e580c4f0498423e06a0118" kindref="member">CAMERA_GC2145</ref>,<sp/></highlight><highlight class="stringliteral">&quot;GC2145&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a46317fa5084a8524f14925e68706b8f8" kindref="member">GC2145_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da0fa6d2d11fe88abf72d010eedf2a4232" kindref="member">GC2145_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eaf9cd0010696fbc6134825892e0487d27" kindref="member">FRAMESIZE_UXGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a5b90e6718cdf58bb91c29ea05208a6a4" kindref="member">CAMERA_GC032A</ref>,<sp/></highlight><highlight class="stringliteral">&quot;GC032A&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a9fe1253967574e903a9e9328e8dcce98" kindref="member">GC032A_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707dae85911cec9a1e55f5b9188c911f061c4" kindref="member">GC032A_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a473a4585f61c1a69bcc406ed13d43b33" kindref="member">CAMERA_GC0328</ref>,<sp/></highlight><highlight class="stringliteral">&quot;GC0328&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a114ade2ad16c10370023e7090843a3fe" kindref="member">GC0328_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da02063418ef976dfa8ddeb6d0ba6b4c06" kindref="member">GC0328_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a176adc4542dc8643ae14f2b1107bba6c" kindref="member">CAMERA_GC0310</ref>,<sp/></highlight><highlight class="stringliteral">&quot;GC0310&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264ac62e93f94bf6d63d6a1e3bccba1be7de" kindref="member">GC0310_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da42cab5c975fc8a6cab4de55cfd36346a" kindref="member">GC0310_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a17f2e16cb02da617cf8e2e654cb7e070" kindref="member">CAMERA_GC0308</ref>,<sp/></highlight><highlight class="stringliteral">&quot;GC0308&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a85938c16949d49642f2b55340ec5fe12" kindref="member">GC0308_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707dadb1a7930a9ff8a429d3ef3b7fed4b6a7" kindref="member">GC0308_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468ad71e6cc20ffada8d8a2d62b75bfb17cb" kindref="member">CAMERA_BF3005</ref>,<sp/></highlight><highlight class="stringliteral">&quot;BF3005&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a0117db4a2b2098b459c7bf1338aec720" kindref="member">BF3005_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707dae80031f23ceaba5ae8cb2b62bafff1ec" kindref="member">BF3005_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a11fa08c92c4a146e1f0ac523238b9ac0" kindref="member">CAMERA_BF20A6</ref>,<sp/></highlight><highlight class="stringliteral">&quot;BF20A6&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264aac68f62116865d0a85426f384eacebcf" kindref="member">BF20A6_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da26900c86f87f7bf0c8e0e98ee4a4c4df" kindref="member">BF20A6_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468acba5104aecd6fa10205afdec23442ef7" kindref="member">CAMERA_BF3901</ref>,<sp/></highlight><highlight class="stringliteral">&quot;BF3901&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a1a680b3b610eb3ec450ad8e1897f7d81" kindref="member">BF3901_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da1bbe6b0fab365647a3cad689fd85b3b8" kindref="member">BF3901_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eaf774a24ae3b0369f818eb8ecf97432f7" kindref="member">FRAMESIZE_QVGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a98bfcbeb8f072d98a5c35ae61e4986bc" kindref="member">CAMERA_SC101IOT</ref>,<sp/></highlight><highlight class="stringliteral">&quot;SC101IOT&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a268f6f0711b04732bae26463cf7e1442" kindref="member">SC101IOT_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da8b78c3417a44bff7f6379151529eaf42" kindref="member">SC101IOT_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eac864653d02d30615e99307dceaae315d" kindref="member">FRAMESIZE_HD</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a82214395f2ccb8f0c9b07df42139ebac" kindref="member">CAMERA_SC030IOT</ref>,<sp/></highlight><highlight class="stringliteral">&quot;SC030IOT&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264adcafc44edba106eda051fab433eaf3ed" kindref="member">SC030IOT_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da3ea3dc1b83685f7fcbfa25263c4820b5" kindref="member">SC030IOT_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468ad6181b9281862525060690d39ec179e9" kindref="member">CAMERA_SC031GS</ref>,<sp/></highlight><highlight class="stringliteral">&quot;SC031GS&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a4efe26944499f85d87dae173544495ab" kindref="member">SC031GS_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da550339de9cb97c90a2e44a0406cb5023" kindref="member">SC031GS_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>{<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468ac74a703d19d2a10f147f76381195a384" kindref="member">CAMERA_OV9655</ref>,<sp/></highlight><highlight class="stringliteral">&quot;OV9655&quot;</highlight><highlight class="normal">,<sp/><ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264a8cb22d6b23e36e651ef8a65b05b4a61d" kindref="member">OV9655_SCCB_ADDR</ref>,<sp/><ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da1a59cab1601e370143c6591bb5afbaaa" kindref="member">OV9655_PID</ref>,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">},</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structresolution__info__t" kindref="compound">resolution_info_t</ref><sp/><ref refid="sensor_8c_1ae38ed1d0348fda8da5eb1531c099336a" kindref="member">resolution</ref>[<ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69eaf917edc3fa81b7a1903f21f16fafbe9e" kindref="member">FRAMESIZE_INVALID</ref>]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/><sp/>96,<sp/><sp/><sp/>96,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426caa71071cb0bd473b7b63162540a92aeea" kindref="member">ASPECT_RATIO_1X1</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>96x96<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>128,<sp/><sp/>180,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426caa71071cb0bd473b7b63162540a92aeea" kindref="member">ASPECT_RATIO_1X1</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>128x180<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>160,<sp/><sp/>120,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>QQVGA<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>176,<sp/><sp/>144,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca4fe970c2a8aa302b601e6ec112dd945e" kindref="member">ASPECT_RATIO_5X4</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>QCIF<sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>240,<sp/><sp/>176,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>HQVGA<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>240,<sp/><sp/>240,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426caa71071cb0bd473b7b63162540a92aeea" kindref="member">ASPECT_RATIO_1X1</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>240x240<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>320,<sp/><sp/>240,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>QVGA<sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>400,<sp/><sp/>296,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>CIF<sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>480,<sp/><sp/>320,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca1508fefd32697c50b028063eac24d827" kindref="member">ASPECT_RATIO_3X2</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>HVGA<sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>640,<sp/><sp/>480,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>VGA<sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>800,<sp/><sp/>600,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>SVGA<sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>1024,<sp/><sp/>768,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>XGA<sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>1280,<sp/><sp/>720,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca015bd979365456d41e44bc2667b70554" kindref="member">ASPECT_RATIO_16X9</ref><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>HD<sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>1280,<sp/>1024,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca4fe970c2a8aa302b601e6ec112dd945e" kindref="member">ASPECT_RATIO_5X4</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>SXGA<sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>1600,<sp/>1200,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>UXGA<sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>3MP<sp/>Sensors</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>1920,<sp/>1080,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca015bd979365456d41e44bc2667b70554" kindref="member">ASPECT_RATIO_16X9</ref><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>FHD<sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>720,<sp/>1280,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca91e71def38c17ab2376a4354cd2b2b3f" kindref="member">ASPECT_RATIO_9X16</ref><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>Portrait<sp/>HD<sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>864,<sp/>1536,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca91e71def38c17ab2376a4354cd2b2b3f" kindref="member">ASPECT_RATIO_9X16</ref><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>Portrait<sp/>3MP<sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>2048,<sp/>1536,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>QXGA<sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>5MP<sp/>Sensors</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>2560,<sp/>1440,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca015bd979365456d41e44bc2667b70554" kindref="member">ASPECT_RATIO_16X9</ref><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>QHD<sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>2560,<sp/>1600,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca1ce958c4d7028f92f55ef109c96f7383" kindref="member">ASPECT_RATIO_16X10</ref><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>WQXGA<sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>1088,<sp/>1920,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426ca91e71def38c17ab2376a4354cd2b2b3f" kindref="member">ASPECT_RATIO_9X16</ref><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>Portrait<sp/>FHD<sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>2560,<sp/>1920,<sp/><ref refid="sensor_8h_1a44055c5b7c6ff2f5a6ae6f662b5f426cad5c9e3a4581af220aff7617d81745138" kindref="member">ASPECT_RATIO_4X3</ref><sp/><sp/><sp/>},<sp/></highlight><highlight class="comment">/*<sp/>QSXGA<sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="comment">//<sp/>struct<sp/>spi_sensor_twi<sp/>{</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>void<sp/>*twi_port;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>slave_addr;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight><highlight class="comment">//<sp/>};</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight><highlight class="comment">//<sp/>struct<sp/>spi_sensor_twi<sp/>sensor_twi_cfg;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>uint32_t<sp/><ref refid="sensor_8c_1adbed49f462e83da46d98d6d6a04656af" kindref="member">i2c_event</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><ref refid="structcamera__sensor__info__t" kindref="compound">camera_sensor_info_t</ref><sp/>*<ref refid="sensor_8c_1aab67968df87b82b613781a28ca7c026f" kindref="member">camera_sensor_get_info</ref>(<ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468" kindref="member">camera_model_t</ref><sp/>model)</highlight></codeline>
+<codeline lineno="96"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0;<sp/>i<sp/>&lt;<sp/><ref refid="sensor_8h_1aeea97bc7add44c20915a5c1433900468a3bd255a6261f36ccef0e2e4ea7b9e454" kindref="member">CAMERA_MODEL_MAX</ref>;<sp/>i++)<sp/>{</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="sensor_8c_1a9be566a72d55295643d3eda4255f499f" kindref="member">camera_sensor</ref>[i].model<sp/>==<sp/>model)<sp/>{</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="structcamera__sensor__info__t" kindref="compound">camera_sensor_info_t</ref><sp/>*)&amp;<ref refid="sensor_8c_1a9be566a72d55295643d3eda4255f499f" kindref="member">camera_sensor</ref>[i];</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="sensor_8c_1afbabbf60d6d2b2b0a71623e7efd91f0b" kindref="member">twi_m_event_cb</ref>(uint32_t<sp/>event,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*workspace)</highlight></codeline>
+<codeline lineno="106"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>LOGI(&quot;twi<sp/>event:<sp/>%x\n&quot;,<sp/>event);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8c_1adbed49f462e83da46d98d6d6a04656af" kindref="member">i2c_event</ref><sp/>|=<sp/>event;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="sensor_8c_1a957519753ac59088822e869d3594518d" kindref="member">sensor_twi_lock_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="112"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1a9c8675d2f59c3e21a77574b456ee9f02" kindref="member">spinlock_init</ref>((uint32_t<sp/>*)&amp;i2c_spinlock);</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal">int32_t<sp/><ref refid="sensor_8c_1a7beb95d95d9b226ebbd6136929414b79" kindref="member">sensor_twi_init</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structi2c__config__t" kindref="compound">i2c_config_t</ref><sp/>*config)</highlight></codeline>
+<codeline lineno="119"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/>memset((</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)&amp;i2c_spinlock,<sp/>0x0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(i2c_spinlock));</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" kindref="member">i2c_dev</ref><sp/>=<sp/>config-&gt;<ref refid="structi2c__config__t_1a58f2e8a5e64194422eaf81608dd7e145" kindref="member">i2c_dev</ref>;</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/>IOMuxManager_PinConfigure(config-&gt;<ref refid="structi2c__config__t_1a1e9d242e7be615003aa658ee30d87998" kindref="member">pins</ref>.<ref refid="structi2c__config__t_1a5974d2b5af27e0e00e09864cac8c36c2" kindref="member">sda</ref>.pad,<sp/>config-&gt;<ref refid="structi2c__config__t_1a1e9d242e7be615003aa658ee30d87998" kindref="member">pins</ref>.<ref refid="structi2c__config__t_1a5974d2b5af27e0e00e09864cac8c36c2" kindref="member">sda</ref>.pin,<sp/>config-&gt;<ref refid="structi2c__config__t_1a1e9d242e7be615003aa658ee30d87998" kindref="member">pins</ref>.<ref refid="structi2c__config__t_1a5974d2b5af27e0e00e09864cac8c36c2" kindref="member">sda</ref>.func);</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/>IOMuxManager_PinConfigure(config-&gt;<ref refid="structi2c__config__t_1a1e9d242e7be615003aa658ee30d87998" kindref="member">pins</ref>.<ref refid="structi2c__config__t_1a47df0e3a7f3de9d3a2ba144cddefc43e" kindref="member">scl</ref>.pad,<sp/>config-&gt;<ref refid="structi2c__config__t_1a1e9d242e7be615003aa658ee30d87998" kindref="member">pins</ref>.<ref refid="structi2c__config__t_1a47df0e3a7f3de9d3a2ba144cddefc43e" kindref="member">scl</ref>.pin,<sp/>config-&gt;<ref refid="structi2c__config__t_1a1e9d242e7be615003aa658ee30d87998" kindref="member">pins</ref>.<ref refid="structi2c__config__t_1a47df0e3a7f3de9d3a2ba144cddefc43e" kindref="member">scl</ref>.func);</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1a97db625164f5ae163b0ba7b8c8c5fe1f" kindref="member">spinlock_acquire</ref>(&amp;i2c_spinlock);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>I2C_Initialize(config-&gt;<ref refid="structi2c__config__t_1a58f2e8a5e64194422eaf81608dd7e145" kindref="member">i2c_dev</ref>,<sp/><ref refid="sensor_8c_1afbabbf60d6d2b2b0a71623e7efd91f0b" kindref="member">twi_m_event_cb</ref>,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>CSK_DRIVER_OK)<sp/>{</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;I2C_Initialize<sp/>failed<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>ret);</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>end;</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>I2C_PowerControl(config-&gt;<ref refid="structi2c__config__t_1a58f2e8a5e64194422eaf81608dd7e145" kindref="member">i2c_dev</ref>,<sp/>CSK_POWER_FULL);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>CSK_DRIVER_OK)<sp/>{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;I2C_PowerControl<sp/>failed<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>ret);</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>end;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>I2C_Control(config-&gt;<ref refid="structi2c__config__t_1a58f2e8a5e64194422eaf81608dd7e145" kindref="member">i2c_dev</ref>,<sp/>CSK_I2C_TRANSMIT_MODE,<sp/>0);</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>CSK_DRIVER_OK)<sp/>{</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;I2C_Control<sp/>CSK_I2C_TRANSMIT_MODE<sp/>failed<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>ret);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>end;</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>I2C_Control(config-&gt;<ref refid="structi2c__config__t_1a58f2e8a5e64194422eaf81608dd7e145" kindref="member">i2c_dev</ref>,<sp/>CSK_I2C_BUS_SPEED,<sp/>CSK_I2C_BUS_SPEED_FAST);</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>CSK_DRIVER_OK)<sp/>{</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;I2C_Control<sp/>CSK_I2C_BUS_SPEED<sp/>failed<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>ret);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>end;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_Control(config-&gt;<ref refid="structi2c__config__t_1a58f2e8a5e64194422eaf81608dd7e145" kindref="member">i2c_dev</ref>,<sp/>CSK_I2C_BUS_CLEAR,<sp/>0);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>CSK_DRIVER_OK)<sp/>{</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;I2C_Control<sp/>CSK_I2C_BUS_CLEAR<sp/>failed<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>ret);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>end;</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight></codeline>
+<codeline lineno="159"><highlight class="normal">end:</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/>disable_IRQ(<ref refid="sensor_8c_1a1dc99e1b2154267668d9c26fe38c0529" kindref="member">IRQ_I2C_VECTOR</ref>);</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1ad08f317ceb1dd01260218c759aea1d3b" kindref="member">spinlock_release</ref>(&amp;i2c_spinlock);</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight></codeline>
+<codeline lineno="167"><highlight class="normal">int32_t<sp/><ref refid="sensor_8c_1a3f14d25d5ee39be65ae964a3567bc77c" kindref="member">sensor_twi_exit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="168"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_PowerControl(<ref refid="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" kindref="member">i2c_dev</ref>,<sp/>CSK_POWER_OFF);</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"></highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>I2C_Uninitialize(<ref refid="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" kindref="member">i2c_dev</ref>);</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="176"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>_twi_write_raw8(uint8_t<sp/>slvaddr,<sp/>uint8_t<sp/>*values,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>count,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>xfstop)</highlight></codeline>
+<codeline lineno="179"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8c_1adbed49f462e83da46d98d6d6a04656af" kindref="member">i2c_event</ref><sp/>&amp;=<sp/>~CSK_I2C_EVENT_TRANSFER_DONE;</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1a97db625164f5ae163b0ba7b8c8c5fe1f" kindref="member">spinlock_acquire</ref>(&amp;i2c_spinlock);</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/>enable_IRQ(<ref refid="sensor_8c_1a1dc99e1b2154267668d9c26fe38c0529" kindref="member">IRQ_I2C_VECTOR</ref>);</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_Control(<ref refid="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" kindref="member">i2c_dev</ref>,<sp/>CSK_I2C_BUS_CLEAR,<sp/>0);</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>I2C_MasterTransmit(<ref refid="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" kindref="member">i2c_dev</ref>,<sp/>slvaddr,<sp/>values,<sp/>count,<sp/>xfstop<sp/>?<sp/>0<sp/>:<sp/>1);</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>==<sp/>CSK_DRIVER_OK)<sp/>{</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>((<ref refid="sensor_8c_1adbed49f462e83da46d98d6d6a04656af" kindref="member">i2c_event</ref><sp/>&amp;<sp/>CSK_I2C_EVENT_TRANSFER_DONE)<sp/>==<sp/>0);</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"></highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/>disable_IRQ(<ref refid="sensor_8c_1a1dc99e1b2154267668d9c26fe38c0529" kindref="member">IRQ_I2C_VECTOR</ref>);</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1ad08f317ceb1dd01260218c759aea1d3b" kindref="member">spinlock_release</ref>(&amp;i2c_spinlock);</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="198"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"></highlight></codeline>
+<codeline lineno="200"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>_twi_write(uint8_t<sp/>slv_addr,<sp/>uint16_t<sp/>reg,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>value,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>reg16_width)</highlight></codeline>
+<codeline lineno="201"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>[3];</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>num<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(reg16_width)<sp/>{</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>[0]<sp/>=<sp/>((reg<sp/>&gt;&gt;<sp/>8)<sp/>&amp;<sp/>0xff);</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>[1]<sp/>=<sp/>(reg<sp/>&amp;<sp/>0xff);</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>[2]<sp/>=<sp/>value;</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>num<sp/>=<sp/>3;</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>[0]<sp/>=<sp/>reg;</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>[1]<sp/>=<sp/>value;</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>num<sp/>=<sp/>2;</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"></highlight></codeline>
+<codeline lineno="218"><highlight class="normal"></highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8c_1adbed49f462e83da46d98d6d6a04656af" kindref="member">i2c_event</ref><sp/>&amp;=<sp/>~CSK_I2C_EVENT_TRANSFER_DONE;</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1a97db625164f5ae163b0ba7b8c8c5fe1f" kindref="member">spinlock_acquire</ref>(&amp;i2c_spinlock);</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/>enable_IRQ(<ref refid="sensor_8c_1a1dc99e1b2154267668d9c26fe38c0529" kindref="member">IRQ_I2C_VECTOR</ref>);</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_Control(<ref refid="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" kindref="member">i2c_dev</ref>,<sp/>CSK_I2C_BUS_CLEAR,<sp/>0);</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="225"><highlight class="normal"></highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>taskENTER_CRITICAL();</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>I2C_MasterTransmit(<ref refid="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" kindref="member">i2c_dev</ref>,<sp/>slv_addr,<sp/><ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>num,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>CSK_DRIVER_OK)<sp/>{</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>taskEXIT_CRITICAL();</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>end;</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>taskEXIT_CRITICAL();</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="233"><highlight class="normal"></highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>((<ref refid="sensor_8c_1adbed49f462e83da46d98d6d6a04656af" kindref="member">i2c_event</ref><sp/>&amp;<sp/>CSK_I2C_EVENT_TRANSFER_DONE)<sp/>==<sp/>0)<sp/>{}</highlight></codeline>
+<codeline lineno="235"><highlight class="normal"></highlight></codeline>
+<codeline lineno="236"><highlight class="normal">end:</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/>disable_IRQ(<ref refid="sensor_8c_1a1dc99e1b2154267668d9c26fe38c0529" kindref="member">IRQ_I2C_VECTOR</ref>);</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1ad08f317ceb1dd01260218c759aea1d3b" kindref="member">spinlock_release</ref>(&amp;i2c_spinlock);</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="241"><highlight class="normal"></highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="243"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight></codeline>
+<codeline lineno="245"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>_twi_read(uint8_t<sp/>slv_addr,<sp/>uint16_t<sp/>reg,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*value,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>reg16_width)</highlight></codeline>
+<codeline lineno="246"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>num<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"></highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/>num<sp/>=<sp/>reg16_width<sp/>?<sp/>2<sp/>:<sp/>1;</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"></highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>taskENTER_CRITICAL();</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8c_1adbed49f462e83da46d98d6d6a04656af" kindref="member">i2c_event</ref><sp/>&amp;=<sp/>~CSK_I2C_EVENT_TRANSFER_DONE;</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1a97db625164f5ae163b0ba7b8c8c5fe1f" kindref="member">spinlock_acquire</ref>(&amp;i2c_spinlock);</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/>enable_IRQ(<ref refid="sensor_8c_1a1dc99e1b2154267668d9c26fe38c0529" kindref="member">IRQ_I2C_VECTOR</ref>);</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/>I2C_Control(<ref refid="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" kindref="member">i2c_dev</ref>,<sp/>CSK_I2C_BUS_CLEAR,<sp/>0);</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="259"><highlight class="normal"></highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>I2C_MasterTransmit(<ref refid="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" kindref="member">i2c_dev</ref>,<sp/>slv_addr,<sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*)&amp;reg,<sp/>num,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>CSK_DRIVER_OK)<sp/>{</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;i2c<sp/>master<sp/>transmit<sp/>failed<sp/>%d\r\n&quot;</highlight><highlight class="normal">,<sp/>ret);</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>end;</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="265"><highlight class="normal"></highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>((<ref refid="sensor_8c_1adbed49f462e83da46d98d6d6a04656af" kindref="member">i2c_event</ref><sp/>&amp;<sp/>CSK_I2C_EVENT_TRANSFER_DONE)<sp/>==<sp/>0)<sp/>{}</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"></highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8c_1adbed49f462e83da46d98d6d6a04656af" kindref="member">i2c_event</ref><sp/>&amp;=<sp/>~CSK_I2C_EVENT_TRANSFER_DONE;</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>I2C_MasterReceive(<ref refid="sensor_8c_1ac55358bd4f6d7d341e2554f0aa810cfc" kindref="member">i2c_dev</ref>,<sp/>slv_addr,<sp/>value,<sp/>1,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>CSK_DRIVER_OK)<sp/>{</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;i2c<sp/>master<sp/>receive<sp/>failed<sp/>%d\r\n&quot;</highlight><highlight class="normal">,<sp/>ret);</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>end;</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"></highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>((<ref refid="sensor_8c_1adbed49f462e83da46d98d6d6a04656af" kindref="member">i2c_event</ref><sp/>&amp;<sp/>CSK_I2C_EVENT_TRANSFER_DONE)<sp/>==<sp/>0)<sp/>{}</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"></highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>taskEXIT_CRITICAL();</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="278"><highlight class="normal"></highlight></codeline>
+<codeline lineno="279"><highlight class="normal">end:</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#ifdef<sp/>CONFIG_CORE_SPINLOCK</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/>disable_IRQ(<ref refid="sensor_8c_1a1dc99e1b2154267668d9c26fe38c0529" kindref="member">IRQ_I2C_VECTOR</ref>);</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="core__spinlock_8c_1ad08f317ceb1dd01260218c759aea1d3b" kindref="member">spinlock_release</ref>(&amp;i2c_spinlock);</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"></highlight><highlight class="preprocessor"><sp/><sp/><sp/><sp/>#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>CLOGI(&quot;read<sp/>val:<sp/>%x\r\n&quot;,<sp/>*value);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="286"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="287"><highlight class="normal"></highlight></codeline>
+<codeline lineno="288"><highlight class="normal">uint8_t<sp/><ref refid="sensor_8c_1af01ac309a39686970159c18f9d4f3f0a" kindref="member">sensor_twi_read_reg8</ref>(uint8_t<sp/>slv_addr,<sp/>uint8_t<sp/>reg)</highlight></codeline>
+<codeline lineno="289"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>value<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>cnt<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"></highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>_twi_read(slv_addr,<sp/>reg,<sp/>&amp;value,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>0<sp/>&amp;&amp;<sp/>cnt<sp/>&lt;<sp/>2)<sp/>{</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGW(</highlight><highlight class="stringliteral">&quot;twi<sp/>read<sp/>retry<sp/>%d\r\n&quot;</highlight><highlight class="normal">,<sp/>cnt);</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>_twi_read(slv_addr,<sp/>reg,<sp/>&amp;value,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>log....</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cnt++;</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>if<sp/>(cnt<sp/>&gt;<sp/>0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="302"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>log...</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="303"><highlight class="normal"></highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>value;</highlight></codeline>
+<codeline lineno="305"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="306"><highlight class="normal"></highlight></codeline>
+<codeline lineno="307"><highlight class="normal">uint8_t<sp/><ref refid="sensor_8c_1af2a8a0e90eb922ecdfebc4829302c0d6" kindref="member">sensor_twi_read_reg16</ref>(uint8_t<sp/>slv_addr,<sp/>uint16_t<sp/>reg)</highlight></codeline>
+<codeline lineno="308"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>value<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>cnt<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"></highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>_twi_read(slv_addr,<sp/>reg,<sp/>&amp;value,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>0<sp/>&amp;&amp;<sp/>cnt<sp/>&lt;<sp/>2)<sp/>{</highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGW(</highlight><highlight class="stringliteral">&quot;twi<sp/>read<sp/>retry<sp/>%d\r\n&quot;</highlight><highlight class="normal">,<sp/>cnt);</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>_twi_read(slv_addr,<sp/>reg,<sp/>&amp;value,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="317"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>log....</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="318"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cnt++;</highlight></codeline>
+<codeline lineno="319"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>if<sp/>(cnt<sp/>&gt;<sp/>0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="321"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>log...</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="322"><highlight class="normal"></highlight></codeline>
+<codeline lineno="323"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>value;</highlight></codeline>
+<codeline lineno="324"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="325"><highlight class="normal"></highlight></codeline>
+<codeline lineno="326"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="sensor_8c_1aac6fcd86fc03f58615d7f8454af8ecc2" kindref="member">sensor_twi_write_reg8</ref>(uint8_t<sp/>slv_addr,<sp/>uint8_t<sp/>reg,<sp/>uint8_t<sp/>value)</highlight></codeline>
+<codeline lineno="327"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="329"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>cnt<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"></highlight></codeline>
+<codeline lineno="331"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>_twi_write(slv_addr,<sp/>reg,<sp/>value,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="332"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>0<sp/>&amp;&amp;<sp/>cnt<sp/>&lt;<sp/>2)<sp/>{</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>_twi_write(slv_addr,<sp/>reg,<sp/>value,<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="334"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cnt++;</highlight></codeline>
+<codeline lineno="335"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGW(</highlight><highlight class="stringliteral">&quot;twi<sp/>write<sp/>retry<sp/>%d<sp/>%d\r\n&quot;</highlight><highlight class="normal">,<sp/>cnt,<sp/>ret);</highlight></codeline>
+<codeline lineno="336"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="337"><highlight class="normal"></highlight></codeline>
+<codeline lineno="338"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="339"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="340"><highlight class="normal"></highlight></codeline>
+<codeline lineno="341"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="sensor_8c_1a35ef73b8f96d9aa5b5df230f19236b81" kindref="member">sensor_twi_write_reg16</ref>(uint8_t<sp/>slv_addr,<sp/>uint16_t<sp/>reg,<sp/>uint8_t<sp/>value)</highlight></codeline>
+<codeline lineno="342"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="343"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>cnt<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="345"><highlight class="normal"></highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>_twi_write(slv_addr,<sp/>reg,<sp/>value,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(ret<sp/>!=<sp/>0<sp/>&amp;&amp;<sp/>cnt<sp/>&lt;<sp/>2)<sp/>{</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>_twi_write(slv_addr,<sp/>reg,<sp/>value,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="349"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>cnt++;</highlight></codeline>
+<codeline lineno="350"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGW(</highlight><highlight class="stringliteral">&quot;twi<sp/>write<sp/>retry<sp/>%d<sp/>%d\r\n&quot;</highlight><highlight class="normal">,<sp/>cnt,<sp/>ret);</highlight></codeline>
+<codeline lineno="351"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="352"><highlight class="normal"></highlight></codeline>
+<codeline lineno="353"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="354"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="355"><highlight class="normal"></highlight></codeline>
+<codeline lineno="356"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="sensor_8c_1ad13f52e5363ad06e61bc877cc0292223" kindref="member">sensor_twi_write_raw8</ref>(uint8_t<sp/>slvaddr,<sp/>uint8_t<sp/>*values,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>count)</highlight></codeline>
+<codeline lineno="357"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="358"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_twi_write_raw8(slvaddr,<sp/>values,<sp/>count,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="359"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="360"><highlight class="normal"></highlight></codeline>
+<codeline lineno="361"><highlight class="normal"></highlight><highlight class="comment">//<sp/>int<sp/>sensor_twi_write_array(uint8_t<sp/>slv_addr,<sp/>struct<sp/>regval_list<sp/>*regs,<sp/>int<sp/>array_size)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="362"><highlight class="normal"></highlight><highlight class="comment">//<sp/>{</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="363"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>int<sp/>ret<sp/>=<sp/>0;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="364"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>int<sp/>i<sp/>=<sp/>0;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="365"><highlight class="normal"></highlight></codeline>
+<codeline lineno="366"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>if<sp/>(!regs)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="367"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>return<sp/>-1;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="368"><highlight class="normal"></highlight></codeline>
+<codeline lineno="369"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>while<sp/>(i<sp/>&lt;<sp/>array_size)<sp/>{</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="370"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>if<sp/>(regs-&gt;addr<sp/>==<sp/>REG_DLY)<sp/>{</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="371"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>//<sp/>hal_msleep(regs-&gt;data);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="372"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="373"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>else<sp/>{</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="374"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>sensor_twi_write_reg8(slv_addr,<sp/>regs-&gt;addr,<sp/>regs-&gt;data);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="375"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>if<sp/>(ret<sp/>!=<sp/>0)<sp/>{</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="376"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>//<sp/>Log....</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="377"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(&quot;spi_sensor_twi_write<sp/>failed<sp/>%d\r\n&quot;,<sp/>ret);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="378"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>return<sp/>ret;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="379"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="380"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="381"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>i++;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="382"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>regs++;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="383"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>}</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="384"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>return<sp/>ret;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="385"><highlight class="normal"></highlight><highlight class="comment">//<sp/>}</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="components/camera/sensors/sensor.c"/>
+  </compounddef>
+</doxygen>

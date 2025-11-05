@@ -1,0 +1,27 @@
+var camera__core_8c =
+[
+    [ "camera_state_t", "structcamera__state__t.html", "structcamera__state__t" ],
+    [ "sensor_func_t", "structsensor__func__t.html", "structsensor__func__t" ],
+    [ "CAMERA_DETECT_WHILE", "camera__core_8c.html#ae617a9d109c4280f586a3dfebc9c1996", null ],
+    [ "CAMERA_PWDN_PAD", "camera__core_8c.html#a412da8704bfd0f5d19a45cb55c3b796e", null ],
+    [ "CAMERA_PWDN_PIN", "camera__core_8c.html#ab6b4f2cc7a17eb2d8c26c01117716dfa", null ],
+    [ "CAMERA_XCLK_OUT_PAD", "camera__core_8c.html#abd3f68689a75c8bb31722607ddc2bdf9", null ],
+    [ "CAMERA_XCLK_OUT_PIN", "camera__core_8c.html#a89b464c4b2e4a01ee7309f8fcf8b1bc7", null ],
+    [ "aligned", "camera__core_8c.html#ae54c0f7486052b301df5743a6657a414", null ],
+    [ "camera_deinit", "camera__core_8c.html#a2d05f2715c5d5e0eba284b14e47de906", null ],
+    [ "camera_dqbuf", "camera__core_8c.html#ad7aa30b3ee3e9331b53884b69be47577", null ],
+    [ "camera_get_sensor_reg", "camera__core_8c.html#ac2eacef4a7794d73860d84051303db9b", null ],
+    [ "camera_get_window", "camera__core_8c.html#a91cb158de6a5c01a1d22995c8a900001", null ],
+    [ "camera_hw_init", "camera__core_8c.html#a6fa7ea2aae0b0f0489a8b64fc4a7db3f", null ],
+    [ "camera_init", "camera__core_8c.html#ae16e4ed0586528fc6da546e5c50c4f40", null ],
+    [ "camera_qbuf", "camera__core_8c.html#ab305c15f6e9ebe106fa0b6c38f686e0e", null ],
+    [ "camera_qreset", "camera__core_8c.html#a2d61ce5360e032b30d6b81e94a8f1963", null ],
+    [ "camera_set_gainceiling", "camera__core_8c.html#a38db1aaa355b3ee1a80d5e87cbd3ffee", null ],
+    [ "camera_set_handle_mode", "camera__core_8c.html#af8b71a471f6cfa9ed5d6058a449942f7", null ],
+    [ "camera_set_sensor_reg", "camera__core_8c.html#a5335ef54124888fecfee85797eb2ebb7", null ],
+    [ "camera_set_window", "camera__core_8c.html#aedc29af9040075361ee6ee1f3ac8a58d", null ],
+    [ "camera_start", "camera__core_8c.html#ab3f898c194593e8add7757b167b60088", null ],
+    [ "camera_stop", "camera__core_8c.html#aac0062beba2dd0c25760e8c968c1e787", null ],
+    [ "g_sensors", "camera__core_8c.html#abc7097db38f09dd3989647bf0d8952ae", null ],
+    [ "s_state", "camera__core_8c.html#a93c595c3232dbe4783de325bfa0435a6", null ]
+];

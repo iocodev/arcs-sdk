@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="adb__utils_8h" kind="file" language="C++">
+    <compoundname>adb_utils.h</compoundname>
+    <includes local="yes">sysheap.h</includes>
+    <includedby refid="adb_8c" local="yes">components/tinyusb-appclass/adb/adb.c</includedby>
+    <includedby refid="adb__device_8c" local="yes">components/tinyusb-appclass/adb/adb_device.c</includedby>
+    <includedby refid="adb__services_8c" local="yes">components/tinyusb-appclass/adb/adb_services.c</includedby>
+    <includedby refid="adb__shell_8c" local="yes">components/tinyusb-appclass/adb/adb_shell.c</includedby>
+    <includedby refid="adb__sync_8c" local="yes">components/tinyusb-appclass/adb/adb_sync.c</includedby>
+    <includedby refid="adb__sync__ext__disk_8c" local="yes">components/tinyusb-appclass/adb/adb_sync_ext_disk.c</includedby>
+    <incdepgraph>
+      <node id="2">
+        <label>sysheap.h</label>
+      </node>
+      <node id="1">
+        <label>components/tinyusb-appclass/adb/adb_utils.h</label>
+        <link refid="adb__utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="7">
+        <label>components/tinyusb-appclass/adb/adb_sync_ext_disk.c</label>
+        <link refid="adb__sync__ext__disk_8c"/>
+      </node>
+      <node id="2">
+        <label>components/tinyusb-appclass/adb/adb.c</label>
+        <link refid="adb_8c"/>
+      </node>
+      <node id="6">
+        <label>components/tinyusb-appclass/adb/adb_sync.c</label>
+        <link refid="adb__sync_8c"/>
+      </node>
+      <node id="3">
+        <label>components/tinyusb-appclass/adb/adb_device.c</label>
+        <link refid="adb__device_8c"/>
+      </node>
+      <node id="4">
+        <label>components/tinyusb-appclass/adb/adb_services.c</label>
+        <link refid="adb__services_8c"/>
+      </node>
+      <node id="5">
+        <label>components/tinyusb-appclass/adb/adb_shell.c</label>
+        <link refid="adb__shell_8c"/>
+      </node>
+      <node id="1">
+        <label>components/tinyusb-appclass/adb/adb_utils.h</label>
+        <link refid="adb__utils_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" prot="public" static="no">
+        <name>ADB_LOGE</name>
+        <param><defname>fmt</defname></param>
+        <param><defname>args...</defname></param>
+        <initializer>printk(fmt, ##args)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_utils.h" line="11" column="10" bodyfile="components/tinyusb-appclass/adb/adb_utils.h" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="adb__utils_8h_1a614d8136d7083846c021937e1100e193" prot="public" static="no">
+        <name>ADB_LOGW</name>
+        <param><defname>fmt</defname></param>
+        <param><defname>args...</defname></param>
+        <initializer>printk(fmt, ##args)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_utils.h" line="12" column="9" bodyfile="components/tinyusb-appclass/adb/adb_utils.h" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" prot="public" static="no">
+        <name>ADB_LOGI</name>
+        <param><defname>fmt</defname></param>
+        <param><defname>args...</defname></param>
+        <initializer>printk(fmt, ##args)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_utils.h" line="13" column="9" bodyfile="components/tinyusb-appclass/adb/adb_utils.h" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="adb__utils_8h_1ae3098051e298fe8773e8487490a14508" prot="public" static="no">
+        <name>ADB_LOGD</name>
+        <param><defname>fmt</defname></param>
+        <param><defname>args...</defname></param>
+        <initializer>printk(fmt, ##args)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_utils.h" line="14" column="9" bodyfile="components/tinyusb-appclass/adb/adb_utils.h" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="adb__utils_8h_1adc330651534072b5a5c786c6acd6b07f" prot="public" static="no">
+        <name>ADB_MEM_TRACE</name>
+        <initializer>0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_utils.h" line="18" column="10" bodyfile="components/tinyusb-appclass/adb/adb_utils.h" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="adb__utils_8h_1ae1346691ffe5e42506a5b2950de1bd6e" prot="public" static="no">
+        <name>ADB_MALLOC</name>
+        <param><defname>size</defname></param>
+        <initializer>exram_malloc(4, <ref refid="server_2disk__mem__urpc_8c_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_utils.h" line="37" column="10" bodyfile="components/tinyusb-appclass/adb/adb_utils.h" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="adb__utils_8h_1ab71eca18f5a09213d63341d57f2b1ec8" prot="public" static="no">
+        <name>ADB_FREE</name>
+        <param><defname>ptr</defname></param>
+        <initializer>exram_free(ptr)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_utils.h" line="38" column="9" bodyfile="components/tinyusb-appclass/adb/adb_utils.h" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__ADB_UTILS_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__ADB_UTILS_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>CONFIG_LOG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;elog.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_LOGE(fmt,<sp/>args...)<sp/>log_e(fmt,<sp/>##args)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_LOGW(fmt,<sp/>args...)<sp/>log_w(fmt,<sp/>##args)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_LOGI(fmt,<sp/>args...)<sp/>log_i(fmt,<sp/>##args)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_LOGD(fmt,<sp/>args...)<sp/>log_d(fmt,<sp/>##args)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_LOGE(fmt,<sp/>args...)<sp/>printk(fmt,<sp/>##args)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="adb__utils_8h_1a614d8136d7083846c021937e1100e193" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_LOGW(fmt,<sp/>args...)<sp/>printk(fmt,<sp/>##args)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13" refid="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_LOGI(fmt,<sp/>args...)<sp/>printk(fmt,<sp/>##args)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="adb__utils_8h_1ae3098051e298fe8773e8487490a14508" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_LOGD(fmt,<sp/>args...)<sp/>printk(fmt,<sp/>##args)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;sysheap.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="adb__utils_8h_1adc330651534072b5a5c786c6acd6b07f" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_MEM_TRACE<sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>ADB_MEM_TRACE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>adb_malloc_trace(uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="22"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*ptr<sp/>=<sp/>exram_malloc(4,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" kindref="member">ADB_LOGI</ref>(</highlight><highlight class="stringliteral">&quot;adb<sp/>malloc,<sp/>size:%d,<sp/>ptr:%p,<sp/>caller:%p\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/>ptr,<sp/>__builtin_return_address(0));</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ptr;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>adb_free_trace(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*ptr)</highlight></codeline>
+<codeline lineno="29"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" kindref="member">ADB_LOGI</ref>(</highlight><highlight class="stringliteral">&quot;adb<sp/>free,<sp/>ptr:%p,<sp/>caller:%p\n&quot;</highlight><highlight class="normal">,<sp/>ptr,<sp/>__builtin_return_address(0));</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>exram_free(ptr);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_MALLOC(size)<sp/>adb_malloc_trace(size)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_FREE(ptr)<sp/>adb_free_trace(ptr)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37" refid="adb__utils_8h_1ae1346691ffe5e42506a5b2950de1bd6e" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_MALLOC(size)<sp/>exram_malloc(4,<sp/>size)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38" refid="adb__utils_8h_1ab71eca18f5a09213d63341d57f2b1ec8" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_FREE(ptr)<sp/>exram_free(ptr)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/tinyusb-appclass/adb/adb_utils.h"/>
+  </compounddef>
+</doxygen>

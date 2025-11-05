@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['x_7981',['x',['../structcamera__window.html#a1410eefb1d1c5f282aef526b8ed9f075',1,'camera_window::x()'],['../structdisp__mem__area__input.html#a0361e570337e0a7796dc4e37791cf78a',1,'disp_mem_area_input::x()'],['../structdisp__mem__area__output.html#aabfe19465e9fb3b24369a51f7fcda3a7',1,'disp_mem_area_output::x()'],['../structocr__roi__t.html#a0bca309ec64e3da4a9982ae8db3b98bf',1,'ocr_roi_t::x()']]],
+  ['x86_5fprev_5fmask_7982',['x86_prev_mask',['../structxz__dec__bcj.html#a4be53dce6e02149346992cf790658dc8',1,'xz_dec_bcj']]],
+  ['x_5foffset_7983',['x_offset',['../structdisp__mem__area__input.html#a19a4c49dbaabce396947351171fc7c20',1,'disp_mem_area_input']]],
+  ['x_5fres_7984',['x_res',['../structsitronix__ts__device__info.html#a84aba3e94df84b0d0285ac2786fba7be',1,'sitronix_ts_device_info']]],
+  ['x_5fresolution_7985',['x_resolution',['../structdisplay__capabilities.html#a09fa14e2c53126d5602cb7b51e21145f',1,'display_capabilities']]],
+  ['xclk_5fdelay_5fus_7986',['xclk_delay_us',['../structhw__config__t.html#a46633c5f122865f63570046b6965c598',1,'hw_config_t']]],
+  ['xclk_5ffreq_5fhz_7987',['xclk_freq_hz',['../structhw__config__t.html#a20394ddbd41e166fb58cf385bfd49520',1,'hw_config_t::xclk_freq_hz()'],['../structcamera__config__t.html#acc6c37de5923463ee0734c8f4378da7f',1,'camera_config_t::xclk_freq_hz()']]],
+  ['xclk_5fout_7988',['xclk_out',['../structhw__pin__config__t.html#ac79b91ec43939f18c5823143c8674e2f',1,'hw_pin_config_t']]],
+  ['xevt_7989',['xevt',['../lite__dac_8c.html#a6788cb8503d2ec4c4e72e8c26608e59a',1,'lite_dac.c']]],
+  ['xfer_7990',['xfer',['../lite__adc_8c.html#af64794c498f631635e1ffbb9f1ccb5f4',1,'lite_adc.c']]],
+  ['xfer_5fconfig_7991',['xfer_config',['../structcamera__config__t.html#a513517bada0387fe091bc4fc56417334',1,'camera_config_t']]],
+  ['xpos_7992',['xpos',['../lite__adc_8c.html#a4c8fb3f1c1ae597ee856290390ebc274',1,'lite_adc.c']]],
+  ['xque_7993',['xque',['../lite__adc_8c.html#a575a1787a882a063b31584c64fca6038',1,'xque():&#160;lite_adc.c'],['../lite__dac_8c.html#a575a1787a882a063b31584c64fca6038',1,'xque():&#160;lite_dac.c']]],
+  ['xque_5fbuf_7994',['xque_buf',['../lite__dac_8c.html#a4c1d065c43944f0190837f54735ab30b',1,'lite_dac.c']]],
+  ['xtts_5fstream_5fbuffer_5finst_7995',['xtts_stream_buffer_inst',['../xtts__app_8c.html#ab0e1bd50a68ac975d819610266161230',1,'xtts_app.c']]],
+  ['xz_5fcrc32_5ftable_7996',['xz_crc32_table',['../xz__crc32_8c.html#a273bd410e057befb973737cd7db9f4a9',1,'xz_crc32.c']]],
+  ['xz_5fcrc64_5ftable_7997',['xz_crc64_table',['../xz__crc64_8c.html#a904635290a5985d7e928a9da1264b8aa',1,'xz_crc64.c']]]
+];

@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="base64_8h" kind="file" language="C++">
+    <compoundname>base64.h</compoundname>
+    <includedby refid="fs_2lisa__kv_8c" local="yes">components/lisa_porting/kv/fs/lisa_kv.c</includedby>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/lisa_porting/kv/fs/lisa_kv.c</label>
+        <link refid="fs_2lisa__kv_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/kv/fs/pri/base64.h</label>
+        <link refid="base64_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="base64_8h_1af8cc8d02764805aad7e115b49c1505a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned char *</type>
+        <definition>unsigned char* lisa_kv_base64_encode</definition>
+        <argsstring>(uint8_t *str, int str_len)</argsstring>
+        <name>lisa_kv_base64_encode</name>
+        <param>
+          <type>uint8_t *</type>
+          <declname>str</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>str_len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>decode base64 encoded data</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the source data (zero terminated) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>pointer to the target buffer </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/pri/base64.h" line="18" column="15" bodyfile="components/lisa_porting/kv/fs/pri/base64.c" bodystart="132" bodyend="175" declfile="components/lisa_porting/kv/fs/pri/base64.h" declline="18" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="base64_8h_1adb2f2234b566e3417496dfcb9d5a168d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_base64_decode</definition>
+        <argsstring>(const char *indata, int inlen, char *outdata, int *outlen)</argsstring>
+        <name>lisa_kv_base64_decode</name>
+        <param>
+          <type>const char *</type>
+          <declname>indata</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>inlen</declname>
+        </param>
+        <param>
+          <type>char *</type>
+          <declname>outdata</declname>
+        </param>
+        <param>
+          <type>int *</type>
+          <declname>outlen</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>decode base64 encoded data</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>indata</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the encoded data (zero terminated) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>inlen</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>length of the target buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>target</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>pointer to the target buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>outlen</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>length of the target buffer </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>length of converted data on success, -1 otherwise </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/pri/base64.h" line="29" column="5" declfile="components/lisa_porting/kv/fs/pri/base64.h" declline="29" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>BASE64__H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>BASE64__H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdio.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;stdint.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;C&quot;</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="base64_8h_1af8cc8d02764805aad7e115b49c1505a0" kindref="member">lisa_kv_base64_encode</ref>(uint8_t<sp/>*str,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>str_len);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="base64_8h_1adb2f2234b566e3417496dfcb9d5a168d" kindref="member">lisa_kv_base64_decode</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*indata,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>inlen,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*outdata,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>*outlen);</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_porting/kv/fs/pri/base64.h"/>
+  </compounddef>
+</doxygen>

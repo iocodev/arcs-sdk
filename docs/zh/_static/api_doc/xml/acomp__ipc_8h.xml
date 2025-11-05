@@ -1,0 +1,639 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="acomp__ipc_8h" kind="file" language="C++">
+    <compoundname>acomp_ipc.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includedby refid="acomp_8c" local="yes">components/acomp/acomp.c</includedby>
+    <includedby refid="acomp__ipc_8c" local="yes">components/acomp/ipc/acomp_ipc.c</includedby>
+    <includedby refid="acomp__wsp_8c" local="yes">components/acomp/wsp/acomp_wsp.c</includedby>
+    <incdepgraph>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/acomp/ipc/acomp_ipc.h</label>
+        <link refid="acomp__ipc_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/acomp/acomp.c</label>
+        <link refid="acomp_8c"/>
+      </node>
+      <node id="4">
+        <label>components/acomp/wsp/acomp_wsp.c</label>
+        <link refid="acomp__wsp_8c"/>
+      </node>
+      <node id="3">
+        <label>components/acomp/ipc/acomp_ipc.c</label>
+        <link refid="acomp__ipc_8c"/>
+      </node>
+      <node id="1">
+        <label>components/acomp/ipc/acomp_ipc.h</label>
+        <link refid="acomp__ipc_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="unionacomp__res__item__attr__t" prot="public">acomp_res_item_attr_t</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="acomp__ipc_8h_1afb7183c59e7af813a170430dc232bc28" prot="public" static="no">
+        <name>IPC_ALIGN_SIZE</name>
+        <initializer>(32)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="5" column="10" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="5" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1ae944ede91129caacb32fbeb5dedf9692" prot="public" static="no">
+        <name>ACOMP_DEV_NAME_MAX_LEN</name>
+        <initializer>(16)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="6" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="6" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1ad27cc17b25bb93134368d5eb21126eae" prot="public" static="no">
+        <name>BIT</name>
+        <param><defname>x</defname></param>
+        <initializer>(1&lt;&lt;x)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="21" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a6365e5893d4f77406aaab2f7193b54e0" prot="public" static="no">
+        <name>IPC_HEADER_REQ_REPALY</name>
+        <initializer><ref refid="acomp__wsp_8h_1ad27cc17b25bb93134368d5eb21126eae" kindref="member">BIT</ref>(4)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="23" column="10" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a9903a4c12234c133116564848d95d12e" prot="public" static="no">
+        <name>IPC_HEADER_GLB_CMD</name>
+        <param><defname>cmd</defname></param>
+        <initializer>(cmd &amp; 0x0f)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="24" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1ac104cb55f20987cfe4d1fbdd04ec8f4a" prot="public" static="no">
+        <name>ACOMP_CONTEXT_IPC_GLB_REPLY</name>
+        <initializer>(0x00)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="27" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a896711a9955aeed40cce33e5027832be" prot="public" static="no">
+        <name>ACOMP_CONTEXT_IPC_GLB_NEW</name>
+        <initializer>(0x01)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="31" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a87d378a9c4a86448d5a97fc3293ba8a5" prot="public" static="no">
+        <name>ACOMP_CONTEXT_IPC_GLB_FREE</name>
+        <initializer>(0x02)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="32" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a4aa01ee8041d78e147f2cc31c301c372" prot="public" static="no">
+        <name>ACOMP_CONTEXT_IPC_GLB_CONTROL</name>
+        <initializer>(0x03)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="33" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a56583ca4f07fa001130b5b59400859de" prot="public" static="no">
+        <name>ACOMP_CONTEXT_IPC_GLB_DEVINFO_QUERY</name>
+        <initializer>(0x04)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="34" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a937b2e8a0aa647fe95c594b692f50f6e" prot="public" static="no">
+        <name>ACOMP_CONTEXT_IPC_GLB_NOTIFY</name>
+        <initializer>(0x01)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="38" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1af2c65ace4c0b37a5451c53d67063ca5a" prot="public" static="no">
+        <name>ACOMP_CONTEXT_IPC_GLB_DEVINFO_QUERY_RESP</name>
+        <initializer>(0x02)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="39" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a82bc8d74cc55b9f2e1db432ac03f099d" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_PREPARE</name>
+        <initializer>(0x00)  /*sync prepare load resource ,init memory ...*/</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="42" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1ad28cc641bbb8331ddc9c9143c04ff234" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_CLEANUP</name>
+        <initializer>(0x01)  /*sync cleanup free resource ,free memory ...*/</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="43" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a110e8b8fa8b775baf132cc21a274482e" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_START</name>
+        <initializer>(0x02)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="44" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a9a78261cb8f6883911e8b49e62ec9845" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_STOP</name>
+        <initializer>(0x03)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="45" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a175bd7204a6cfbd854ebcd9c27b49d2f" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_ABORT</name>
+        <initializer>(0x04)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="46" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a77af8536cad427120b59afc97622071b" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_CONTROL</name>
+        <initializer>(0x05)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="47" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a2666d2b9610cc638e475fe4436b2e373" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_STREAM_CREATE</name>
+        <initializer>(0x06)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="48" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a77d4639f64b9143713057597d2330a6b" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_STREAM_DESTROY</name>
+        <initializer>(0x07)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="49" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a3b533c302a363f723a1eaf9abed4734c" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_STREAM_UPDATE</name>
+        <initializer>(0x08) /*sync stream update*/</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="50" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a65051120c1e6000cc376014c38bf0492" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_NOTIFY_RESULT</name>
+        <initializer>(0x01) /*async notify <ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref>*/</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="54" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a31d5b4fc50011268525769757e8e2899" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_NOTIFY_STREAM_UPDATE</name>
+        <initializer>(0x02) /*async notify data write*/</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="55" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1a871a4ad8035a65bd71a906740328dbc8" prot="public" static="no">
+        <name>ACOMP_IPC_CMD_NOTIFY_SUBCMD</name>
+        <initializer>(0x03) /*async notify subcmd*/</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="56" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__ipc_8h_1ad33547c5350c6715cddfbc659deb833c" prot="public" static="no">
+        <name>ACOMP_IPC_NOTIFY_DATA_ALIGN</name>
+        <param><defname>len</defname></param>
+        <initializer>ACOMP_IPC_ALIGN(offsetof(acomp_ipc_notify_t,data)+ len)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="155" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="acomp__ipc_8h_1aabec0e021f8e467b90fb42f49558330d" prot="public" static="no">
+        <type>struct __attribute__</type>
+        <definition>aligned</definition>
+        <argsstring></argsstring>
+        <name>aligned</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="106" column="1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="acomp__ipc_8h_1a44f8103622bd1e5eff63c0b1446b5e62" prot="public" static="no">
+        <type>void(*</type>
+        <definition>typedef void(* ipc_event_cb_t) (acomp_ipc_message_t *message, void *priv)</definition>
+        <argsstring>)(acomp_ipc_message_t *message, void *priv)</argsstring>
+        <name>ipc_event_cb_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="158" column="9" bodyfile="components/acomp/ipc/acomp_ipc.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="acomp__ipc_8h_1a1bec2b17de9646fc06751c87db96f942" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>aligned</definition>
+        <argsstring>(32))) acomp_ipc_prepare_t</argsstring>
+        <name>aligned</name>
+        <param>
+          <type>32</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="1" column="0" declfile="components/acomp/ipc/acomp_ipc.h" declline="1" declcolumn="0"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__ipc_8h_1aed9bb54c73900fd44d5a9887462be2a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_ipc_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_ipc_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="160" column="12" bodyfile="components/acomp/ipc/acomp_ipc.c" bodystart="98" bodyend="122" declfile="components/acomp/ipc/acomp_ipc.h" declline="160" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__ipc_8h_1a6f79aaedadccb80511990cfc86b32c20" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_ipc_add_callback</definition>
+        <argsstring>(uint32_t dev_index, ipc_event_cb_t cb, void *priv)</argsstring>
+        <name>acomp_ipc_add_callback</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>dev_index</declname>
+        </param>
+        <param>
+          <type><ref refid="acomp__ipc_8h_1a44f8103622bd1e5eff63c0b1446b5e62" kindref="member">ipc_event_cb_t</ref></type>
+          <declname>cb</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>priv</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="161" column="12" bodyfile="components/acomp/ipc/acomp_ipc.c" bodystart="124" bodyend="139" declfile="components/acomp/ipc/acomp_ipc.h" declline="161" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__ipc_8h_1a72e6b3fb8167921ffb628ee3ae70861a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_ipc_build_frame_send_sync</definition>
+        <argsstring>(int dev_index, int cmd, int acomp_cmd, uint8_t flags, void *data, uint16_t len)</argsstring>
+        <name>acomp_ipc_build_frame_send_sync</name>
+        <param>
+          <type>int</type>
+          <declname>dev_index</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>cmd</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>acomp_cmd</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>flags</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="162" column="12" bodyfile="components/acomp/ipc/acomp_ipc.c" bodystart="165" bodyend="196" declfile="components/acomp/ipc/acomp_ipc.h" declline="162" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__ipc_8h_1a8811e55490d500df4f0674e31ab29a80" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_ipc_get_dev_index</definition>
+        <argsstring>(const char *name)</argsstring>
+        <name>acomp_ipc_get_dev_index</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/ipc/acomp_ipc.h" line="163" column="12" bodyfile="components/acomp/ipc/acomp_ipc.c" bodystart="198" bodyend="212" declfile="components/acomp/ipc/acomp_ipc.h" declline="163" declcolumn="12"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__ACOMP_IPC_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__ACOMP_IPC_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5" refid="acomp__ipc_8h_1afb7183c59e7af813a170430dc232bc28" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>IPC_ALIGN_SIZE<sp/><sp/><sp/><sp/>(32)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6" refid="acomp__ipc_8h_1ae944ede91129caacb32fbeb5dedf9692" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_DEV_NAME_MAX_LEN<sp/>(16)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="comment">/*components<sp/>ipc<sp/>global<sp/>define*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">union</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>glb_cmd;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>cmd:4;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*global<sp/>cmd*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>req_reply:1;<sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*request<sp/>global<sp/>reply*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>resp:1;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*resp<sp/>0:成功，1：失败*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="client_2disk__mem_8h_1aa43c4c21b173ada1b6b7568956f0d650" kindref="member">reserved</ref>:2;<sp/></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>}hdr;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal">}__attribute__((packed))<sp/>acomp_ipc_header_t;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="comment">/*components<sp/>ipc<sp/>global<sp/>define*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>BIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21" refid="acomp__ipc_8h_1ad27cc17b25bb93134368d5eb21126eae" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>BIT(x)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(1&lt;&lt;x)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23" refid="acomp__ipc_8h_1a6365e5893d4f77406aaab2f7193b54e0" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>IPC_HEADER_REQ_REPALY<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>BIT(4)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="acomp__ipc_8h_1a9903a4c12234c133116564848d95d12e" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>IPC_HEADER_GLB_CMD(cmd)<sp/><sp/><sp/><sp/><sp/><sp/>(cmd<sp/>&amp;<sp/>0x0f)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="comment">/*components<sp/>global<sp/>commands<sp/><sp/>APP<sp/>CORE<sp/><sp/>&lt;-&gt;<sp/>ALGO<sp/>CORE<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="acomp__ipc_8h_1ac104cb55f20987cfe4d1fbdd04ec8f4a" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_CONTEXT_IPC_GLB_REPLY<sp/><sp/><sp/>(0x00)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="comment">/*components<sp/>global<sp/>commands<sp/><sp/>APP<sp/>CORE<sp/><sp/>-&gt;<sp/><sp/>ALGO<sp/>CORE*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31" refid="acomp__ipc_8h_1a896711a9955aeed40cce33e5027832be" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_CONTEXT_IPC_GLB_NEW<sp/><sp/><sp/><sp/><sp/>(0x01)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32" refid="acomp__ipc_8h_1a87d378a9c4a86448d5a97fc3293ba8a5" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_CONTEXT_IPC_GLB_FREE<sp/><sp/><sp/><sp/>(0x02)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33" refid="acomp__ipc_8h_1a4aa01ee8041d78e147f2cc31c301c372" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_CONTEXT_IPC_GLB_CONTROL<sp/>(0x03)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34" refid="acomp__ipc_8h_1a56583ca4f07fa001130b5b59400859de" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_CONTEXT_IPC_GLB_DEVINFO_QUERY<sp/>(0x04)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="comment">/*components<sp/>global<sp/>commands<sp/><sp/>ALGO<sp/>CORE<sp/>-&gt;<sp/><sp/>APP<sp/>CORE*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38" refid="acomp__ipc_8h_1a937b2e8a0aa647fe95c594b692f50f6e" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_CONTEXT_IPC_GLB_NOTIFY<sp/><sp/><sp/>(0x01)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="acomp__ipc_8h_1af2c65ace4c0b37a5451c53d67063ca5a" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_CONTEXT_IPC_GLB_DEVINFO_QUERY_RESP<sp/>(0x02)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="comment">/*components<sp/>subcmd<sp/>define<sp/><sp/>APP<sp/>CORE<sp/>-&gt;<sp/><sp/>ALGO<sp/>CORE*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="acomp__ipc_8h_1a82bc8d74cc55b9f2e1db432ac03f099d" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_PREPARE<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x00)<sp/><sp/></highlight><highlight class="comment">/*sync<sp/>prepare<sp/>load<sp/>resource<sp/>,init<sp/>memory<sp/>...*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43" refid="acomp__ipc_8h_1ad28cc641bbb8331ddc9c9143c04ff234" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_CLEANUP<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x01)<sp/><sp/></highlight><highlight class="comment">/*sync<sp/>cleanup<sp/>free<sp/>resource<sp/>,free<sp/>memory<sp/>...*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44" refid="acomp__ipc_8h_1a110e8b8fa8b775baf132cc21a274482e" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_START<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x02)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45" refid="acomp__ipc_8h_1a9a78261cb8f6883911e8b49e62ec9845" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_STOP<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x03)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46" refid="acomp__ipc_8h_1a175bd7204a6cfbd854ebcd9c27b49d2f" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_ABORT<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x04)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="acomp__ipc_8h_1a77af8536cad427120b59afc97622071b" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_CONTROL<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x05)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48" refid="acomp__ipc_8h_1a2666d2b9610cc638e475fe4436b2e373" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_STREAM_CREATE<sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x06)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49" refid="acomp__ipc_8h_1a77d4639f64b9143713057597d2330a6b" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_STREAM_DESTROY<sp/><sp/><sp/><sp/><sp/><sp/>(0x07)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50" refid="acomp__ipc_8h_1a3b533c302a363f723a1eaf9abed4734c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_STREAM_UPDATE<sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x08)<sp/></highlight><highlight class="comment">/*sync<sp/>stream<sp/>update*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="comment">/*components<sp/>subcmd<sp/><sp/>ALGO<sp/>CORE<sp/>-&gt;<sp/><sp/>APP<sp/>CORE*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54" refid="acomp__ipc_8h_1a65051120c1e6000cc376014c38bf0492" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_NOTIFY_RESULT<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x01)<sp/></highlight><highlight class="comment">/*async<sp/>notify<sp/>result*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="acomp__ipc_8h_1a31d5b4fc50011268525769757e8e2899" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_NOTIFY_STREAM_UPDATE<sp/><sp/>(0x02)<sp/></highlight><highlight class="comment">/*async<sp/>notify<sp/>data<sp/>write*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56" refid="acomp__ipc_8h_1a871a4ad8035a65bd71a906740328dbc8" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_CMD_NOTIFY_SUBCMD<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0x03)<sp/></highlight><highlight class="comment">/*async<sp/>notify<sp/>subcmd*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/>acomp_ipc_header_t<sp/>hdr;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>dev_index;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>acomp_cmd;</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">union<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>flags;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}req;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}reply;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint16_t<sp/>len;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>address;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal">}<sp/>__attribute__((packed))<sp/>acomp_ipc_message_t;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78" refid="unionacomp__res__item__attr__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">union</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="79" refid="unionacomp__res__item__attr__t_1afaab7f717929cb7a4a7008126029e706" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="unionacomp__res__item__attr__t_1afaab7f717929cb7a4a7008126029e706" kindref="member">data</ref>;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="81" refid="unionacomp__res__item__attr__t_1a8a44f077d8e296db9ad3aa3304323d5d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="unionacomp__res__item__attr__t_1a8a44f077d8e296db9ad3aa3304323d5d" kindref="member">storage</ref>:3;<sp/></highlight><highlight class="comment">/*0:FLASH;1:SD;2:PSRAM;*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="82" refid="unionacomp__res__item__attr__t_1a3b86c7199e638ae4302d4afbb159b93b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="unionacomp__res__item__attr__t_1a3b86c7199e638ae4302d4afbb159b93b" kindref="member">reserved</ref>:29;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>}hdr;</highlight></codeline>
+<codeline lineno="84"><highlight class="normal">}<ref refid="unionacomp__res__item__attr__t" kindref="compound">acomp_res_item_attr_t</ref>;</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>index;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="unionacomp__res__item__attr__t" kindref="compound">acomp_res_item_attr_t</ref><sp/>attr;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="img__stream_8h_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref>;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>offset;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal">}__attribute__((packed))acomp_res_item_t;</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>number;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>acomp_res_item_t<sp/>item[0];</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal">}__attribute__((packed,<ref refid="acomp__ipc_8h_1aabec0e021f8e467b90fb42f49558330d" kindref="member">aligned</ref>(32)))acomp_ipc_prepare_t;</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal">typedef<sp/>struct{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>index;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>name[<ref refid="acomp__ipc_8h_1ae944ede91129caacb32fbeb5dedf9692" kindref="member">ACOMP_DEV_NAME_MAX_LEN</ref>];</highlight></codeline>
+<codeline lineno="106"><highlight class="normal">}__attribute__((packed))acomp_ipc_dev_info_t;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>number;</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/>acomp_ipc_dev_info_t<sp/>item[0];</highlight></codeline>
+<codeline lineno="111"><highlight class="normal">}__attribute__((packed,<ref refid="acomp__ipc_8h_1aabec0e021f8e467b90fb42f49558330d" kindref="member">aligned</ref>(32)))acomp_ipc_dev_info_query_msg_t;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal">typedef<sp/>struct{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>control;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>len;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>data[0];</highlight></codeline>
+<codeline lineno="118"><highlight class="normal">}__attribute__((packed,<ref refid="acomp__ipc_8h_1aabec0e021f8e467b90fb42f49558330d" kindref="member">aligned</ref>(32)))acomp_ipc_control_t;</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal">typedef<sp/>struct{</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>len;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>data[];</highlight></codeline>
+<codeline lineno="125"><highlight class="normal">}__attribute__((packed,<ref refid="acomp__ipc_8h_1aabec0e021f8e467b90fb42f49558330d" kindref="member">aligned</ref>(32)))acomp_ipc_notify_result_t;</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight></codeline>
+<codeline lineno="127"><highlight class="normal">typedef<sp/>struct{</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>len;</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>data[];</highlight></codeline>
+<codeline lineno="130"><highlight class="normal">}__attribute__((packed,<ref refid="acomp__ipc_8h_1aabec0e021f8e467b90fb42f49558330d" kindref="member">aligned</ref>(32)))acomp_ipc_notify_subcmd_t;</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal">typedef<sp/>struct{</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>name[16];</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>direction;<sp/></highlight><highlight class="comment">/*0:<sp/>m2r,1:<sp/>r2m*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>index;</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>kick_policy;<sp/><sp/></highlight><highlight class="comment">/*<sp/>Kick<sp/>policy:<sp/>0:manual/<sp/>&gt;0:<sp/>buffer<sp/>count<sp/>to<sp/>kick<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>vring<sp/>memory*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*phy_addr;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>mem_size;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>align;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>buffer_size;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal">}__attribute__((packed,<ref refid="acomp__ipc_8h_1aabec0e021f8e467b90fb42f49558330d" kindref="member">aligned</ref>(32)))acomp_ipc_stream_create_desc_t;</highlight></codeline>
+<codeline lineno="145"><highlight class="normal">typedef<sp/>struct{</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>index;</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal">}__attribute__((packed,<ref refid="acomp__ipc_8h_1aabec0e021f8e467b90fb42f49558330d" kindref="member">aligned</ref>(32)))acomp_ipc_stream_destroy_desc_t;</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="normal">typedef<sp/>struct{</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>index;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal">}__attribute__((packed,<ref refid="acomp__ipc_8h_1aabec0e021f8e467b90fb42f49558330d" kindref="member">aligned</ref>(32)))acomp_ipc_stream_update_t;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155" refid="acomp__ipc_8h_1ad33547c5350c6715cddfbc659deb833c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_IPC_NOTIFY_DATA_ALIGN(len)<sp/>ACOMP_IPC_ALIGN(offsetof(acomp_ipc_notify_t,data)+<sp/>len)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="158" refid="acomp__ipc_8h_1a44f8103622bd1e5eff63c0b1446b5e62" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>void(*<ref refid="acomp__ipc_8h_1a44f8103622bd1e5eff63c0b1446b5e62" kindref="member">ipc_event_cb_t</ref>)<sp/>(acomp_ipc_message_t<sp/>*<ref refid="structmessage" kindref="compound">message</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*priv);</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__ipc_8h_1aed9bb54c73900fd44d5a9887462be2a2" kindref="member">acomp_ipc_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__ipc_8h_1a6f79aaedadccb80511990cfc86b32c20" kindref="member">acomp_ipc_add_callback</ref>(uint32_t<sp/>dev_index,<sp/><ref refid="acomp__ipc_8h_1a44f8103622bd1e5eff63c0b1446b5e62" kindref="member">ipc_event_cb_t</ref><sp/>cb,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*priv);</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__ipc_8h_1a72e6b3fb8167921ffb628ee3ae70861a" kindref="member">acomp_ipc_build_frame_send_sync</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>dev_index,</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>cmd,</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>acomp_cmd,uint8_t<sp/>flags,</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/>data,uint16_t<sp/>len);</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__ipc_8h_1a8811e55490d500df4f0674e31ab29a80" kindref="member">acomp_ipc_get_dev_index</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*name);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/acomp/ipc/acomp_ipc.h"/>
+  </compounddef>
+</doxygen>

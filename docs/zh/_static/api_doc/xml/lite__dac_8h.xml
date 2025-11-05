@@ -1,0 +1,381 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lite__dac_8h" kind="file" language="C++">
+    <compoundname>lite_dac.h</compoundname>
+    <includes local="no">FreeRTOS.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">stdbool.h</includes>
+    <includedby refid="playmp3_8c" local="yes">components/lisa_evs/lisa_evs_app/playmp3.c</includedby>
+    <includedby refid="lite__dac_8c" local="yes">components/lite_dac/lite_dac.c</includedby>
+    <includedby refid="lite__dac__proxy_8c" local="yes">components/lite_dac/lite_dac_proxy.c</includedby>
+    <incdepgraph>
+      <node id="4">
+        <label>stdbool.h</label>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="2">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="1">
+        <label>components/lite_dac/lite_dac.h</label>
+        <link refid="lite__dac_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs_app/playmp3.c</label>
+        <link refid="playmp3_8c"/>
+      </node>
+      <node id="3">
+        <label>components/lite_dac/lite_dac.c</label>
+        <link refid="lite__dac_8c"/>
+      </node>
+      <node id="4">
+        <label>components/lite_dac/lite_dac_proxy.c</label>
+        <link refid="lite__dac__proxy_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lite_dac/lite_dac.h</label>
+        <link refid="lite__dac_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structdac__gain__t" prot="public">dac_gain_t</innerclass>
+    <innerclass refid="structdac__aud__t" prot="public">dac_aud_t</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lite__dac_8h_1a7d76ea245451b720f8197603db703198" prot="public" static="no">
+        <name>ADAC_PA_OPEN</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="8" column="9" bodyfile="components/lite_dac/lite_dac.h" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__dac_8h_1a650312039f33a044c186c6441ecb023e" prot="public" static="no">
+        <name>ADAC_PA_CLOSE</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="9" column="9" bodyfile="components/lite_dac/lite_dac.h" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__dac_8h_1af7f6e251097486389d71771758a6e04c" prot="public" static="no">
+        <name>ADAC_CTRL_START</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="11" column="9" bodyfile="components/lite_dac/lite_dac.h" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__dac_8h_1acefea6f46ecb8645b54874209f8999db" prot="public" static="no">
+        <name>ADAC_CTRL_STOP</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="12" column="9" bodyfile="components/lite_dac/lite_dac.h" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__dac_8h_1a1416c0550efd2118e3315a54763332c9" prot="public" static="no">
+        <name>ADAC_CTRL_VOLUME</name>
+        <initializer>(2)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="13" column="9" bodyfile="components/lite_dac/lite_dac.h" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__dac_8h_1a25cf93feaf41058a316e445d8716493d" prot="public" static="no">
+        <name>ADAC_CTRL_AUD_CFG</name>
+        <initializer>(3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="14" column="9" bodyfile="components/lite_dac/lite_dac.h" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__dac_8h_1a9019183469cc84e8bc45fce6eeca92dd" prot="public" static="no">
+        <name>ADAC_CTRL_EQ_PARAM</name>
+        <initializer>(4)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="15" column="9" bodyfile="components/lite_dac/lite_dac.h" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lite__dac_8h_1a86ab5bed7e8516a6ebfeec84c7c8552b" prot="public" static="no">
+        <name>ADAC_CTRL_EQ_LIMITER</name>
+        <initializer>(5)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="16" column="9" bodyfile="components/lite_dac/lite_dac.h" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lite__dac_8h_1a3e56835ca771d717c6c569e6f7879fe0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_dac_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="31" column="5" bodyfile="components/lite_dac/lite_dac.c" bodystart="381" bodyend="416" declfile="components/lite_dac/lite_dac.h" declline="31" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac_8h_1add20070c69992e3f760e377df343dff2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_dac_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="32" column="5" bodyfile="components/lite_dac/lite_dac.c" bodystart="418" bodyend="436" declfile="components/lite_dac/lite_dac.h" declline="32" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac_8h_1aca547dc9d5b467ae83fc1416891fbeb1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_left_sample</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_dac_left_sample</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="33" column="5" bodyfile="components/lite_dac/lite_dac.c" bodystart="255" bodyend="267" declfile="components/lite_dac/lite_dac.h" declline="33" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac_8h_1a7d6bc8d71b9296e2b6e479890bb5427d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void dac_pa_ctrl</definition>
+        <argsstring>(int enable)</argsstring>
+        <name>dac_pa_ctrl</name>
+        <param>
+          <type>int</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="34" column="6" bodyfile="components/lite_dac/lite_dac.c" bodystart="81" bodyend="99" declfile="components/lite_dac/lite_dac.h" declline="34" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac_8h_1a5bba4093f1f1709f540cf8f382839a4d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_ctrl</definition>
+        <argsstring>(uint32_t uarg, void *parg)</argsstring>
+        <name>lite_dac_ctrl</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>uarg</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>parg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="35" column="5" bodyfile="components/lite_dac/lite_dac.c" bodystart="269" bodyend="379" declfile="components/lite_dac/lite_dac.h" declline="35" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac_8h_1ac829b9f67d0926bf00b3f173c3baa54a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_get_buf</definition>
+        <argsstring>(uint8_t **buf, TickType_t xTicksToWait)</argsstring>
+        <name>lite_dac_get_buf</name>
+        <param>
+          <type>uint8_t **</type>
+          <declname>buf</declname>
+        </param>
+        <param>
+          <type>TickType_t</type>
+          <declname>xTicksToWait</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="36" column="5" bodyfile="components/lite_dac/lite_dac.c" bodystart="236" bodyend="241" declfile="components/lite_dac/lite_dac.h" declline="36" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac_8h_1a3959907877be9fc5fefd8307d559211d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_write</definition>
+        <argsstring>(void *src, int size, TickType_t xTicksToWait)</argsstring>
+        <name>lite_dac_write</name>
+        <param>
+          <type>void *</type>
+          <declname>src</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>TickType_t</type>
+          <declname>xTicksToWait</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="37" column="5" bodyfile="components/lite_dac/lite_dac.c" bodystart="243" bodyend="248" declfile="components/lite_dac/lite_dac.h" declline="37" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac_8h_1a985c068e4df8059c6d46dd6cc300118b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool lite_dac_queue_empty</definition>
+        <argsstring>(void)</argsstring>
+        <name>lite_dac_queue_empty</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="38" column="6" bodyfile="components/lite_dac/lite_dac.c" bodystart="250" bodyend="253" declfile="components/lite_dac/lite_dac.h" declline="38" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac_8h_1a3086ac4add4c1e87248433f1f657aa81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lite_dac_pa_pulse_set</definition>
+        <argsstring>(int pulse)</argsstring>
+        <name>lite_dac_pa_pulse_set</name>
+        <param>
+          <type>int</type>
+          <declname>pulse</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="39" column="6" bodyfile="components/lite_dac/lite_dac.c" bodystart="100" bodyend="105" declfile="components/lite_dac/lite_dac.h" declline="39" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lite__dac_8h_1a125af41de824063a4a1d1aede5b9ab95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lite_dac_eq_swtich</definition>
+        <argsstring>(int sw)</argsstring>
+        <name>lite_dac_eq_swtich</name>
+        <param>
+          <type>int</type>
+          <declname>sw</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lite_dac/lite_dac.h" line="40" column="5" bodyfile="components/lite_dac/lite_dac_proxy.c" bodystart="179" bodyend="181" declfile="components/lite_dac/lite_dac.h" declline="40" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LITE_DAC__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LITE_DAC__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;FreeRTOS.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8" refid="lite__dac_8h_1a7d76ea245451b720f8197603db703198" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADAC_PA_OPEN<sp/><sp/><sp/><sp/><sp/><sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="lite__dac_8h_1a650312039f33a044c186c6441ecb023e" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADAC_PA_CLOSE<sp/><sp/><sp/><sp/><sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11" refid="lite__dac_8h_1af7f6e251097486389d71771758a6e04c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADAC_CTRL_START<sp/><sp/><sp/><sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="lite__dac_8h_1acefea6f46ecb8645b54874209f8999db" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADAC_CTRL_STOP<sp/><sp/><sp/><sp/><sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13" refid="lite__dac_8h_1a1416c0550efd2118e3315a54763332c9" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADAC_CTRL_VOLUME<sp/><sp/><sp/>(2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="lite__dac_8h_1a25cf93feaf41058a316e445d8716493d" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADAC_CTRL_AUD_CFG<sp/><sp/>(3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="lite__dac_8h_1a9019183469cc84e8bc45fce6eeca92dd" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADAC_CTRL_EQ_PARAM<sp/><sp/><sp/><sp/><sp/>(4)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="lite__dac_8h_1a86ab5bed7e8516a6ebfeec84c7c8552b" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADAC_CTRL_EQ_LIMITER<sp/><sp/><sp/>(5)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="structdac__gain__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="20" refid="structdac__gain__t_1a06cebbaa2e0d985e049b7d3762c31fa3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structdac__gain__t_1a06cebbaa2e0d985e049b7d3762c31fa3" kindref="member">a_gain</ref>;</highlight></codeline>
+<codeline lineno="21" refid="structdac__gain__t_1afbf01e2b92ffc03dfe892005d511e63f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structdac__gain__t_1afbf01e2b92ffc03dfe892005d511e63f" kindref="member">d_gain</ref>;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal">}<ref refid="structdac__gain__t" kindref="compound">dac_gain_t</ref>;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="structdac__aud__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="25" refid="structdac__aud__t_1a6abd4c798eddc93a72da35d53cae6d38" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structdac__aud__t_1a6abd4c798eddc93a72da35d53cae6d38" kindref="member">channel</ref>;<sp/><sp/><sp/><sp/></highlight><highlight class="comment">//音频声道</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="structdac__aud__t_1aad2cd52c43cc4677e15b665a4a67af27" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structdac__aud__t_1aad2cd52c43cc4677e15b665a4a67af27" kindref="member">rate</ref>;<sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//采样率</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="structdac__aud__t_1a0c893806b4f7e0bb3448ee05986dca8d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structdac__aud__t_1a0c893806b4f7e0bb3448ee05986dca8d" kindref="member">bit</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//sample的位宽</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="structdac__aud__t_1ab69e76c605509f5b543df46995ae3c2c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structdac__gain__t" kindref="compound">dac_gain_t</ref><sp/><ref refid="structdac__aud__t_1ab69e76c605509f5b543df46995ae3c2c" kindref="member">gain</ref>;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal">}<ref refid="structdac__aud__t" kindref="compound">dac_aud_t</ref>;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac_8h_1a3e56835ca771d717c6c569e6f7879fe0" kindref="member">lite_dac_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac_8h_1add20070c69992e3f760e377df343dff2" kindref="member">lite_dac_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac_8h_1aca547dc9d5b467ae83fc1416891fbeb1" kindref="member">lite_dac_left_sample</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lite__dac_8h_1a7d6bc8d71b9296e2b6e479890bb5427d" kindref="member">dac_pa_ctrl</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>enable);</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac_8h_1a5bba4093f1f1709f540cf8f382839a4d" kindref="member">lite_dac_ctrl</ref>(uint32_t<sp/><ref refid="lite__adc__proxy_8c_1a9a75c2d826af04c3bd71bd6cdc0d5189" kindref="member">uarg</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*parg);</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac_8h_1ac829b9f67d0926bf00b3f173c3baa54a" kindref="member">lite_dac_get_buf</ref>(uint8_t<sp/>**<ref refid="client_2disk__mem_8h_1ace6e76a08169ab4b51b724b55de6847d" kindref="member">buf</ref>,<sp/>TickType_t<sp/>xTicksToWait);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac_8h_1a3959907877be9fc5fefd8307d559211d" kindref="member">lite_dac_write</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*src,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>,<sp/>TickType_t<sp/>xTicksToWait);</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="lite__dac_8h_1a985c068e4df8059c6d46dd6cc300118b" kindref="member">lite_dac_queue_empty</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lite__dac_8h_1a3086ac4add4c1e87248433f1f657aa81" kindref="member">lite_dac_pa_pulse_set</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>pulse);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lite__dac_8h_1a125af41de824063a4a1d1aede5b9ab95" kindref="member">lite_dac_eq_swtich</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>sw);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/lite_dac/lite_dac.h"/>
+  </compounddef>
+</doxygen>

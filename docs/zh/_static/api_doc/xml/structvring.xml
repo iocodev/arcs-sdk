@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structvring" kind="struct" language="C++" prot="public">
+    <compoundname>vring</compoundname>
+    <includes refid="virtio__ring_8h" local="no">virtio_ring.h</includes>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structvring_1adad12750981c16187838ed8697ea6ff4" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t vring::num</definition>
+        <argsstring></argsstring>
+        <name>num</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtio_ring.h" line="91" column="14" bodyfile="components/acomp/comm/virtio/virtio_ring.h" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structvring_1a631a4d1e3208b63191f420929429c659" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="structvring__desc" kindref="compound">vring_desc</ref> *</type>
+        <definition>struct vring_desc* vring::desc</definition>
+        <argsstring></argsstring>
+        <name>desc</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtio_ring.h" line="93" column="21" bodyfile="components/acomp/comm/virtio/virtio_ring.h" bodystart="93" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="structvring__avail" kindref="compound">vring_avail</ref> *</type>
+        <definition>struct vring_avail* vring::avail</definition>
+        <argsstring></argsstring>
+        <name>avail</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtio_ring.h" line="94" column="22" bodyfile="components/acomp/comm/virtio/virtio_ring.h" bodystart="94" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="structvring__used" kindref="compound">vring_used</ref> *</type>
+        <definition>struct vring_used* vring::used</definition>
+        <argsstring></argsstring>
+        <name>used</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtio_ring.h" line="95" column="21" bodyfile="components/acomp/comm/virtio/virtio_ring.h" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="2">
+        <label>vring_used</label>
+        <link refid="structvring__used"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>ring</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>vring</label>
+        <link refid="structvring"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>used</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>avail</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>desc</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>vring_used_elem</label>
+        <link refid="structvring__used__elem"/>
+      </node>
+      <node id="4">
+        <label>vring_avail</label>
+        <link refid="structvring__avail"/>
+      </node>
+      <node id="5">
+        <label>vring_desc</label>
+        <link refid="structvring__desc"/>
+      </node>
+    </collaborationgraph>
+    <location file="components/acomp/comm/virtio/virtio_ring.h" line="90" column="1" bodyfile="components/acomp/comm/virtio/virtio_ring.h" bodystart="89" bodyend="96"/>
+    <listofallmembers>
+      <member refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" prot="public" virt="non-virtual"><scope>vring</scope><name>avail</name></member>
+      <member refid="structvring_1a631a4d1e3208b63191f420929429c659" prot="public" virt="non-virtual"><scope>vring</scope><name>desc</name></member>
+      <member refid="structvring_1adad12750981c16187838ed8697ea6ff4" prot="public" virt="non-virtual"><scope>vring</scope><name>num</name></member>
+      <member refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" prot="public" virt="non-virtual"><scope>vring</scope><name>used</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

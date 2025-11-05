@@ -1,0 +1,23 @@
+var searchData=
+[
+  ['background_8197',['BACKGROUND',['../lisa__evs__audiomgr_8h.html#a3bfb3a8c917f01d673274484f9611483aa44b734476c2f3d073ee7aca08660a0e',1,'lisa_evs_audiomgr.h']]],
+  ['bank_5fdsp_8198',['BANK_DSP',['../ov2640__regs_8h.html#ab4c5d258a67d7432eeb0af23c53d5e75aaf1df3af64b0cf957bd45e364fec6aca',1,'ov2640_regs.h']]],
+  ['bank_5fmax_8199',['BANK_MAX',['../ov2640__regs_8h.html#ab4c5d258a67d7432eeb0af23c53d5e75ad795b9c51a086f89c08e7b29cc8a0cc9',1,'ov2640_regs.h']]],
+  ['bank_5fsensor_8200',['BANK_SENSOR',['../ov2640__regs_8h.html#ab4c5d258a67d7432eeb0af23c53d5e75a09a40a68d370d4dd2028698c667e14cb',1,'ov2640_regs.h']]],
+  ['bcj_5farm_8201',['BCJ_ARM',['../structxz__dec__bcj.html#aa25f028fde128b38807be2f99464799dab522ae10dcece2714a8b52edeac93673',1,'xz_dec_bcj']]],
+  ['bcj_5farmthumb_8202',['BCJ_ARMTHUMB',['../structxz__dec__bcj.html#aa25f028fde128b38807be2f99464799dacb0ab3b353aa76dfbaef8d6447bffc61',1,'xz_dec_bcj']]],
+  ['bcj_5fia64_8203',['BCJ_IA64',['../structxz__dec__bcj.html#aa25f028fde128b38807be2f99464799da7da08995116bd0846e90027a24ef8273',1,'xz_dec_bcj']]],
+  ['bcj_5fpowerpc_8204',['BCJ_POWERPC',['../structxz__dec__bcj.html#aa25f028fde128b38807be2f99464799daffa7d25e55369cbc4e7f27481f042211',1,'xz_dec_bcj']]],
+  ['bcj_5fsparc_8205',['BCJ_SPARC',['../structxz__dec__bcj.html#aa25f028fde128b38807be2f99464799da3933b33e41f3d2ba7b31ff3671a26cd0',1,'xz_dec_bcj']]],
+  ['bcj_5fx86_8206',['BCJ_X86',['../structxz__dec__bcj.html#aa25f028fde128b38807be2f99464799da6173e17440821da059f7be5551dd449e',1,'xz_dec_bcj']]],
+  ['bf20a6_5fpid_8207',['BF20A6_PID',['../sensor_8h.html#a5efc159d443ad029c34bd415b1f6707da26900c86f87f7bf0c8e0e98ee4a4c4df',1,'sensor.h']]],
+  ['bf20a6_5fsccb_5faddr_8208',['BF20A6_SCCB_ADDR',['../sensor_8h.html#ada7ef233b04b601869cf56d898862264aac68f62116865d0a85426f384eacebcf',1,'sensor.h']]],
+  ['bf3005_5fpid_8209',['BF3005_PID',['../sensor_8h.html#a5efc159d443ad029c34bd415b1f6707dae80031f23ceaba5ae8cb2b62bafff1ec',1,'sensor.h']]],
+  ['bf3005_5fsccb_5faddr_8210',['BF3005_SCCB_ADDR',['../sensor_8h.html#ada7ef233b04b601869cf56d898862264a0117db4a2b2098b459c7bf1338aec720',1,'sensor.h']]],
+  ['bf3901_5fpid_8211',['BF3901_PID',['../sensor_8h.html#a5efc159d443ad029c34bd415b1f6707da1bbe6b0fab365647a3cad689fd85b3b8',1,'sensor.h']]],
+  ['bf3901_5fsccb_5faddr_8212',['BF3901_SCCB_ADDR',['../sensor_8h.html#ada7ef233b04b601869cf56d898862264a1a680b3b610eb3ec450ad8e1897f7d81',1,'sensor.h']]],
+  ['bl6xxx_5ftouch_5fevent_5fcontact_5for_5fmove_8213',['BL6XXX_TOUCH_EVENT_CONTACT_OR_MOVE',['../touch__bl6133_8c.html#a109bfaad92bd6d348dab484aec11edbba2ee60fb610e04bd10b67f6b532662ed7',1,'touch_bl6133.c']]],
+  ['bl6xxx_5ftouch_5fevent_5fdown_8214',['BL6XXX_TOUCH_EVENT_DOWN',['../touch__bl6133_8c.html#a109bfaad92bd6d348dab484aec11edbba0676f6d16a4ac653cb18404791c21a63',1,'touch_bl6133.c']]],
+  ['bl6xxx_5ftouch_5fevent_5fnone_8215',['BL6XXX_TOUCH_EVENT_NONE',['../touch__bl6133_8c.html#a109bfaad92bd6d348dab484aec11edbbafd61d74fc71b576aaa447da09da54dad',1,'touch_bl6133.c']]],
+  ['bl6xxx_5ftouch_5fevent_5fup_8216',['BL6XXX_TOUCH_EVENT_UP',['../touch__bl6133_8c.html#a109bfaad92bd6d348dab484aec11edbbaeb15bc6189b753e447c1fc00f37c8ca6',1,'touch_bl6133.c']]]
+];

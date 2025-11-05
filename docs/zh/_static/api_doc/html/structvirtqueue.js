@@ -1,0 +1,26 @@
+var structvirtqueue =
+[
+    [ "avail_read", "structvirtqueue.html#afa07114ebececd2e27d519b267b5e6fd", null ],
+    [ "avail_write", "structvirtqueue.html#a8b4194a51909a193cae5d32864c4fd37", null ],
+    [ "callback_fc", "structvirtqueue.html#a3b15b8a9ec2faace15f7da6cfafa76b8", null ],
+    [ "notify_fc", "structvirtqueue.html#a1787348a3f7bbacc36e375641938ecc0", null ],
+    [ "padd", "structvirtqueue.html#ac48fec59392d44a60372d715f96f4d6a", null ],
+    [ "priv", "structvirtqueue.html#acbe65522adbb62106533c293c759f588", null ],
+    [ "used_read", "structvirtqueue.html#adb42979b1b03f9dbc00226cb53df17c6", null ],
+    [ "used_write", "structvirtqueue.html#a781251a26fb4f1e9501956a41a732082", null ],
+    [ "vq_alignment", "structvirtqueue.html#a17c68b9eb84455baffd0ba0d53d286a1", null ],
+    [ "vq_available_idx", "structvirtqueue.html#aa2c8d43186244cbc1484e23c99f04902", null ],
+    [ "vq_desc_head_idx", "structvirtqueue.html#ac685007325a80119a8d1efe762c6e59c", null ],
+    [ "vq_flags", "structvirtqueue.html#add9695870f12880669e27978ece86877", null ],
+    [ "vq_free_cnt", "structvirtqueue.html#ae3d3f572ff3010f33b204c704b4938d8", null ],
+    [ "vq_indirect_mem_size", "structvirtqueue.html#af103c7e3aff2fd64512841c65a423337", null ],
+    [ "vq_max_indirect_size", "structvirtqueue.html#a555644a744dc1aee6c36feb4c0fed341", null ],
+    [ "vq_name", "structvirtqueue.html#ab0dcf12cb2e7608f107a44e44ca4b2bf", null ],
+    [ "vq_nentries", "structvirtqueue.html#acb69a365c83be9236e93d527d988cb21", null ],
+    [ "vq_queue_index", "structvirtqueue.html#a7e95451b434f978023eb1ac8a2409321", null ],
+    [ "vq_queued_cnt", "structvirtqueue.html#aa21909ae706690f6a5ce5c6d905b5359", null ],
+    [ "vq_ring", "structvirtqueue.html#afca5a24f2340698895e252e8cfe98846", null ],
+    [ "vq_ring_mem", "structvirtqueue.html#ac173a62a4e1e6e13551307e3326d037d", null ],
+    [ "vq_ring_size", "structvirtqueue.html#a987c65a4b868631199647c2ba031ef49", null ],
+    [ "vq_used_cons_idx", "structvirtqueue.html#aafc488c3ee4b0bd26fd6c8f6b95509fe", null ]
+];

@@ -1,0 +1,791 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__queue_8h" kind="file" language="C++">
+    <compoundname>lisa_queue.h</compoundname>
+    <includes local="no">stdbool.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes refid="lisa__err_8h" local="no">lisa_err.h</includes>
+    <includedby refid="lisa__evs__websocket_8h" local="yes">components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h</includedby>
+    <includedby refid="lisa__evs__rec_8c" local="yes">components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</includedby>
+    <includedby refid="evs__event_8c" local="yes">components/lisa_evs/lisa_evs/utils/evs_event.c</includedby>
+    <includedby refid="lisa__evs__app_8c" local="yes">components/lisa_evs/lisa_evs_app/lisa_evs_app.c</includedby>
+    <includedby refid="lisa__websocket_8h" local="yes">components/lisa_porting/net/lisa_websocket.h</includedby>
+    <includedby refid="lisa__websocket_8c" local="yes">components/lisa_porting/net/lisa_websocket.c</includedby>
+    <includedby refid="lisa__queue_8c" local="no">components/lisa_porting/os/lisa_queue.c</includedby>
+    <incdepgraph>
+      <node id="2">
+        <label>stdbool.h</label>
+      </node>
+      <node id="4">
+        <label>lisa_err.h</label>
+        <link refid="lisa__err_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/os/inc/lisa_queue.h</label>
+        <link refid="lisa__queue_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>lisa_typedef.h</label>
+        <link refid="lisa__typedef_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="11">
+        <label>components/lisa_porting/net/lisa_websocket.c</label>
+        <link refid="lisa__websocket_8c"/>
+      </node>
+      <node id="10">
+        <label>components/lisa_porting/net/lisa_websocket.h</label>
+        <link refid="lisa__websocket_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h</label>
+        <link refid="lisa__evs__websocket_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>components/lisa_evs/lisa_evs/lisa_evs.c</label>
+        <link refid="lisa__evs_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/os/inc/lisa_queue.h</label>
+        <link refid="lisa__queue_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>components/lisa_evs/lisa_evs/lisa_evs_sync.c</label>
+        <link refid="lisa__evs__sync_8c"/>
+      </node>
+      <node id="9">
+        <label>components/lisa_evs/lisa_evs/utils/evs_event.c</label>
+        <link refid="evs__event_8c"/>
+      </node>
+      <node id="6">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c</label>
+        <link refid="lisa__evs__ws_8c"/>
+      </node>
+      <node id="12">
+        <label>components/lisa_porting/os/lisa_queue.c</label>
+        <link refid="lisa__queue_8c"/>
+      </node>
+      <node id="8">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+      <node id="5">
+        <label>components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</label>
+        <link refid="lisa__evs__rec_8c"/>
+      </node>
+      <node id="7">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.h</label>
+        <link refid="lisa__evs__app_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structlisa__queue__t" prot="public">lisa_queue_t</innerclass>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="lisa__queue_8h_1a75e3048749023dcca014f74dfb583d28" prot="public" static="no">
+        <type>void *</type>
+        <definition>typedef void* lisa_queuehandle_t</definition>
+        <argsstring></argsstring>
+        <name>lisa_queuehandle_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_queue.h" line="8" column="14" bodyfile="components/lisa_porting/os/inc/lisa_queue.h" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__queue_8h_1a0929220a96e08a04002890b85876709d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref> *</type>
+        <definition>lisa_queue_t* lisa_queue_create</definition>
+        <argsstring>(uint32_t count, uint8_t *queue_name, uint32_t item_size)</argsstring>
+        <name>lisa_queue_create</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>queue_name</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>item_size</declname>
+        </param>
+        <briefdescription>
+<para>create </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>queue_name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_queue_t*</para>
+</simplesect>
+create</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>queue_name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_queue_t* </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_queue.h" line="23" column="14" bodyfile="components/lisa_porting/os/lisa_queue.c" bodystart="18" bodyend="33" declfile="components/lisa_porting/os/inc/lisa_queue.h" declline="23" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__queue_8h_1ac4b4056f39b63f540a742469c20c7a16" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_queue_push</definition>
+        <argsstring>(lisa_queue_t *queue, void *item, uint32_t item_size, int32_t wait)</argsstring>
+        <name>lisa_queue_push</name>
+        <param>
+          <type><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref> *</type>
+          <declname>queue</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>item</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>item_size</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>wait</declname>
+        </param>
+        <briefdescription>
+<para>Push item to queue back. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Queue Handle </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Item </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Item Size </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>wait</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Wait ticks </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t Result</para>
+</simplesect>
+Push item to queue back.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>wait</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_queue.h" line="33" column="12" bodyfile="components/lisa_porting/os/lisa_queue.c" bodystart="44" bodyend="60" declfile="components/lisa_porting/os/inc/lisa_queue.h" declline="33" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__queue_8h_1a43b654d199ea9351ef2c6dfb85d045d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_queue_push_front</definition>
+        <argsstring>(lisa_queue_t *queue, void *item, uint32_t item_size, int32_t wait)</argsstring>
+        <name>lisa_queue_push_front</name>
+        <param>
+          <type><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref> *</type>
+          <declname>queue</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>item</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>item_size</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>wait</declname>
+        </param>
+        <briefdescription>
+<para>Push item to queue front. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Queue Handle </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Item </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Item Size </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>wait</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Wait ticks </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t Result </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_queue.h" line="43" column="12" bodyfile="components/lisa_porting/os/lisa_queue.c" bodystart="62" bodyend="78" declfile="components/lisa_porting/os/inc/lisa_queue.h" declline="43" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__queue_8h_1a6eca6f1949589209d8bbec5a7f358d9d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_queue_pop</definition>
+        <argsstring>(lisa_queue_t *queue, void *item, uint32_t item_size, int32_t wait)</argsstring>
+        <name>lisa_queue_pop</name>
+        <param>
+          <type><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref> *</type>
+          <declname>queue</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>item</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>item_size</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>wait</declname>
+        </param>
+        <briefdescription>
+<para>receive </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>wait</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t</para>
+</simplesect>
+receive</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>wait</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_queue.h" line="53" column="12" bodyfile="components/lisa_porting/os/lisa_queue.c" bodystart="89" bodyend="105" declfile="components/lisa_porting/os/inc/lisa_queue.h" declline="53" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__queue_8h_1ad749edfc2513fa0ee784cec68a8cee37" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_queue_expand</definition>
+        <argsstring>(lisa_queue_t *queue, uint32_t expand_count, uint32_t item_size)</argsstring>
+        <name>lisa_queue_expand</name>
+        <param>
+          <type><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref> *</type>
+          <declname>queue</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>expand_count</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>item_size</declname>
+        </param>
+        <briefdescription>
+<para>expand queue </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>expand_count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>item_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_queue.h" line="62" column="12" bodyfile="components/lisa_porting/os/lisa_queue.c" bodystart="107" bodyend="126" declfile="components/lisa_porting/os/inc/lisa_queue.h" declline="62" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__queue_8h_1aad1edd39cb1ef53d5cb3b6029b256a5f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool lisa_queue_full</definition>
+        <argsstring>(lisa_queue_t *queue)</argsstring>
+        <name>lisa_queue_full</name>
+        <param>
+          <type><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref> *</type>
+          <declname>queue</declname>
+        </param>
+        <briefdescription>
+<para>queue full </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_queue.h" line="69" column="6" bodyfile="components/lisa_porting/os/lisa_queue.c" bodystart="128" bodyend="134" declfile="components/lisa_porting/os/inc/lisa_queue.h" declline="69" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__queue_8h_1a8033c2673c75cbcbff014a9fa157f22a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_queue_delete</definition>
+        <argsstring>(lisa_queue_t *queue)</argsstring>
+        <name>lisa_queue_delete</name>
+        <param>
+          <type><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref> *</type>
+          <declname>queue</declname>
+        </param>
+        <briefdescription>
+<para>delete </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t</para>
+</simplesect>
+delete</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_queue.h" line="76" column="12" bodyfile="components/lisa_porting/os/lisa_queue.c" bodystart="142" bodyend="152" declfile="components/lisa_porting/os/inc/lisa_queue.h" declline="76" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__queue_8h_1a5c2e6880f7a0b0e232e5ff0527bba5cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t lisa_queue_waiting</definition>
+        <argsstring>(lisa_queue_t *queue)</argsstring>
+        <name>lisa_queue_waiting</name>
+        <param>
+          <type><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref> *</type>
+          <declname>queue</declname>
+        </param>
+        <briefdescription>
+<para>waiting size </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>uint32_t</para>
+</simplesect>
+waiting size</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>uint32_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_queue.h" line="83" column="10" bodyfile="components/lisa_porting/os/lisa_queue.c" bodystart="160" bodyend="167" declfile="components/lisa_porting/os/inc/lisa_queue.h" declline="83" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__queue_8h_1ad2ffaf6bcd8c3ad56df832dd9d42f306" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref></type>
+        <definition>lisa_err_t lisa_queue_clear</definition>
+        <argsstring>(lisa_queue_t *queue)</argsstring>
+        <name>lisa_queue_clear</name>
+        <param>
+          <type><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref> *</type>
+          <declname>queue</declname>
+        </param>
+        <briefdescription>
+<para>clear </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t</para>
+</simplesect>
+clear</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>lisa_err_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_queue.h" line="90" column="12" bodyfile="components/lisa_porting/os/lisa_queue.c" bodystart="175" bodyend="188" declfile="components/lisa_porting/os/inc/lisa_queue.h" declline="90" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__queue_8h_1af7c9fbcd2f1ee5abca999a4856ce9761" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t lisa_queue_size</definition>
+        <argsstring>(lisa_queue_t *queue)</argsstring>
+        <name>lisa_queue_size</name>
+        <param>
+          <type><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref> *</type>
+          <declname>queue</declname>
+        </param>
+        <briefdescription>
+<para>get size </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>queue size </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_queue.h" line="97" column="10" bodyfile="components/lisa_porting/os/lisa_queue.c" bodystart="190" bodyend="196" declfile="components/lisa_porting/os/inc/lisa_queue.h" declline="97" declcolumn="10"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LISA_OS_QUEUE__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_OS_QUEUE__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="lisa__err_8h" kindref="compound">lisa_err.h</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8" refid="lisa__queue_8h_1a75e3048749023dcca014f74dfb583d28" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="lisa__queue_8h_1a75e3048749023dcca014f74dfb583d28" kindref="member">lisa_queuehandle_t</ref>;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="structlisa__queue__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="11" refid="structlisa__queue__t_1ac33e43ec2f3c99cf6a587b18d54dbf93" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__queue_8h_1a75e3048749023dcca014f74dfb583d28" kindref="member">lisa_queuehandle_t</ref><sp/><ref refid="structlisa__queue__t_1ac33e43ec2f3c99cf6a587b18d54dbf93" kindref="member">handle</ref>;</highlight></codeline>
+<codeline lineno="12" refid="structlisa__queue__t_1ab733e8aa2b07d0fd67bbd38aecec4d9f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structlisa__queue__t_1ab733e8aa2b07d0fd67bbd38aecec4d9f" kindref="member">count</ref>;</highlight></codeline>
+<codeline lineno="13" refid="structlisa__queue__t_1ab0bd5b90d089d3779a00fb3e2ac18ebe" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structlisa__queue__t_1ab0bd5b90d089d3779a00fb3e2ac18ebe" kindref="member">item_size</ref>;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal">}<sp/><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref>;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*<ref refid="lisa__queue_8h_1a0929220a96e08a04002890b85876709d" kindref="member">lisa_queue_create</ref>(uint32_t<sp/>count,<sp/>uint8_t<sp/>*queue_name,<sp/>uint32_t<sp/>item_size);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__queue_8h_1ac4b4056f39b63f540a742469c20c7a16" kindref="member">lisa_queue_push</ref>(<ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*queue,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*item,<sp/>uint32_t<sp/>item_size,<sp/>int32_t<sp/>wait);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__queue_8h_1a43b654d199ea9351ef2c6dfb85d045d6" kindref="member">lisa_queue_push_front</ref>(<ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*queue,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*item,<sp/>uint32_t<sp/>item_size,<sp/>int32_t<sp/>wait);</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__queue_8h_1a6eca6f1949589209d8bbec5a7f358d9d" kindref="member">lisa_queue_pop</ref>(<ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*queue,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*item,<sp/>uint32_t<sp/>item_size,<sp/>int32_t<sp/>wait);</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__queue_8h_1ad749edfc2513fa0ee784cec68a8cee37" kindref="member">lisa_queue_expand</ref>(<ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*queue,<sp/>uint32_t<sp/>expand_count,<sp/>uint32_t<sp/>item_size);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="lisa__queue_8h_1aad1edd39cb1ef53d5cb3b6029b256a5f" kindref="member">lisa_queue_full</ref>(<ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*queue);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__queue_8h_1a8033c2673c75cbcbff014a9fa157f22a" kindref="member">lisa_queue_delete</ref>(<ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*queue);</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal">uint32_t<sp/><ref refid="lisa__queue_8h_1a5c2e6880f7a0b0e232e5ff0527bba5cb" kindref="member">lisa_queue_waiting</ref>(<ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*queue);</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><ref refid="lisa__err_8h_1ab7dbdd21a94e872a328172da33f49488" kindref="member">lisa_err_t</ref><sp/><ref refid="lisa__queue_8h_1ad2ffaf6bcd8c3ad56df832dd9d42f306" kindref="member">lisa_queue_clear</ref>(<ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*queue);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal">uint32_t<sp/><ref refid="lisa__queue_8h_1af7c9fbcd2f1ee5abca999a4856ce9761" kindref="member">lisa_queue_size</ref>(<ref refid="structlisa__queue__t" kindref="compound">lisa_queue_t</ref><sp/>*queue);</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/><sp/>//__LISA_OS_QUEUE__</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_porting/os/inc/lisa_queue.h"/>
+  </compounddef>
+</doxygen>

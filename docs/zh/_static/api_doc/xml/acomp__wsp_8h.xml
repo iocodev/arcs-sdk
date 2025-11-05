@@ -1,0 +1,760 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="acomp__wsp_8h" kind="file" language="C++">
+    <compoundname>acomp_wsp.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes refid="acomp__stream__ipc_8h" local="yes">comm/stream/acomp_stream_ipc.h</includes>
+    <includes refid="acomp__err_8h" local="yes">utils/acomp_err.h</includes>
+    <includedby refid="acomp_8c" local="yes">components/acomp/acomp.c</includedby>
+    <includedby refid="acomp__sample_8c" local="yes">components/acomp/acomp_sample.c</includedby>
+    <includedby refid="acomp__wsp_8c" local="yes">components/acomp/wsp/acomp_wsp.c</includedby>
+    <incdepgraph>
+      <node id="8">
+        <label>utils/list.h</label>
+        <link refid="list_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>stdbool.h</label>
+      </node>
+      <node id="7">
+        <label>virtio_ring.h</label>
+        <link refid="virtio__ring_8h"/>
+      </node>
+      <node id="11">
+        <label>utils/acomp_err.h</label>
+        <link refid="acomp__err_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="6">
+        <label>../virtio/virtqueue.h</label>
+        <link refid="virtqueue_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>../ipc/acomp_ipc.h</label>
+      </node>
+      <node id="1">
+        <label>components/acomp/wsp/acomp_wsp.h</label>
+        <link refid="acomp__wsp_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>stddef.h</label>
+      </node>
+      <node id="4">
+        <label>comm/stream/acomp_stream.h</label>
+        <link refid="acomp__stream_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>comm/stream/acomp_stream_ipc.h</label>
+        <link refid="acomp__stream__ipc_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/acomp/acomp.c</label>
+        <link refid="acomp_8c"/>
+      </node>
+      <node id="4">
+        <label>components/acomp/wsp/acomp_wsp.c</label>
+        <link refid="acomp__wsp_8c"/>
+      </node>
+      <node id="1">
+        <label>components/acomp/wsp/acomp_wsp.h</label>
+        <link refid="acomp__wsp_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>components/acomp/acomp_sample.c</label>
+        <link refid="acomp__sample_8c"/>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="acomp__wsp_8h_1ad27cc17b25bb93134368d5eb21126eae" prot="public" static="no">
+        <name>BIT</name>
+        <param><defname>x</defname></param>
+        <initializer>(1 &lt;&lt; (x))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="14" column="9" bodyfile="components/acomp/wsp/acomp_wsp.h" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__wsp_8h_1ab920920ae10a2fad3f1b3b69a98d03f3" prot="public" static="no">
+        <name>WSP_FRAME_BYTES</name>
+        <initializer>(320)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="17" column="9" bodyfile="components/acomp/wsp/acomp_wsp.h" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__wsp_8h_1aaf189882d813ec3bc7f32b4e8954ca52" prot="public" static="no">
+        <name>WSP_CB_EVENT_STREAM_UPDATE</name>
+        <initializer><ref refid="acomp__wsp_8h_1ad27cc17b25bb93134368d5eb21126eae" kindref="member">BIT</ref>(0) /*音频数据流更新*/</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="53" column="9" bodyfile="components/acomp/wsp/acomp_wsp.h" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__wsp_8h_1a5c3cf996f59fdea7595c4a55ba054c45" prot="public" static="no">
+        <name>WSP_CB_EVENT_ENGINE_RLT</name>
+        <initializer><ref refid="acomp__wsp_8h_1ad27cc17b25bb93134368d5eb21126eae" kindref="member">BIT</ref>(4) /*发音拼读引擎结果返回*/</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="54" column="9" bodyfile="components/acomp/wsp/acomp_wsp.h" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__wsp_8h_1a7a4ede73ec0c2372dfd395b0c6ea8886" prot="public" static="no">
+        <name>WSP_CB_EVENT_ENGINE_VAD_BEGIN</name>
+        <initializer><ref refid="acomp__wsp_8h_1ad27cc17b25bb93134368d5eb21126eae" kindref="member">BIT</ref>(5) /*VAD检测起始*/</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="55" column="9" bodyfile="components/acomp/wsp/acomp_wsp.h" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__wsp_8h_1a0256c75709826ac1c54d14bd5e040272" prot="public" static="no">
+        <name>WSP_CB_EVENT_ENGINE_VAD_END</name>
+        <initializer><ref refid="acomp__wsp_8h_1ad27cc17b25bb93134368d5eb21126eae" kindref="member">BIT</ref>(6) /*VAD检测结束*/</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="56" column="9" bodyfile="components/acomp/wsp/acomp_wsp.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__wsp_8h_1aec3fa67df7f16ca1f01464657a0fb158" prot="public" static="no">
+        <name>WSP_CB_EVENT_ENGINE_WR_ERR</name>
+        <initializer><ref refid="acomp__wsp_8h_1ad27cc17b25bb93134368d5eb21126eae" kindref="member">BIT</ref>(7) /*算法引擎数据写入出错*/</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="57" column="9" bodyfile="components/acomp/wsp/acomp_wsp.h" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709c" prot="public" static="no" strong="no">
+        <type></type>
+        <name>comp_wsp_result_type_e</name>
+        <enumvalue id="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709ca4be4b8c308e0a6bdfd839dbb19c6fad3" prot="public">
+          <name>COMP_WSP_RESULT_TYPE_UNKNOWN</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709ca92d2cd2cafc02997824a045e3432e536" prot="public">
+          <name>COMP_WSP_RESULT_TYPE_STREAM</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709ca8a9bac5dfb75db269af3ab985d771da6" prot="public">
+          <name>COMP_WSP_RESULT_TYPE_FINISH</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="34" column="14" bodyfile="components/acomp/wsp/acomp_wsp.h" bodystart="34" bodyend="38"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="acomp__wsp_8h_1aa5142ea826ed4c09105b9de96bb48c83" prot="public" static="no">
+        <type>void(*</type>
+        <definition>typedef void(* wsp_event_cb_t) (uint32_t event, void *event_data, uint32_t event_data_len, void *priv)</definition>
+        <argsstring>)(uint32_t event, void *event_data, uint32_t event_data_len, void *priv)</argsstring>
+        <name>wsp_event_cb_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="59" column="9" bodyfile="components/acomp/wsp/acomp_wsp.h" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="acomp__wsp_8h_1a7b107d09395f716893a941b143e0b8f0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_wsp_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>初始化发音拼读组件（WSP） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NOT_FOUND</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 设备未找到 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="70" column="12" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="85" bodyend="127" declfile="components/acomp/wsp/acomp_wsp.h" declline="70" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8h_1a8304e0fd803ab679922f42d2418764fd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_prepare</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_wsp_prepare</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>就绪发音拼读组件（WSP） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>该函数会初始化内存块及算法资源，在调用wsp_gcl_start之前，必须调用该函数让组件进入就绪状态。</para>
+</simplesect>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="91" column="12" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="135" bodyend="165" declfile="components/acomp/wsp/acomp_wsp.h" declline="91" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8h_1a1a44870b5998ec206765accbb7f44747" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_cleanup</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_wsp_cleanup</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>复位发音拼读组件（WSP） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>该函数会释放内存块及算法资源。</para>
+</simplesect>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="102" column="12" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="167" bodyend="174" declfile="components/acomp/wsp/acomp_wsp.h" declline="102" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8h_1ae908be7df7562bdf0b0a74977af38a87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_start</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_wsp_start</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>启动发音拼读组件（WSP） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>该函数会启动发音拼读组件，同步会启动音频流传输</para>
+</simplesect>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="114" column="12" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="176" bodyend="183" declfile="components/acomp/wsp/acomp_wsp.h" declline="114" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8h_1aa236f4359b43ad4d8df00daf40695627" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_stop</definition>
+        <argsstring>(void)</argsstring>
+        <name>acomp_wsp_stop</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>停止发音拼读组件（WSP） </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>该函数会停止发音拼读组件，同步会停止音频流传输</para>
+</simplesect>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="126" column="12" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="185" bodyend="192" declfile="components/acomp/wsp/acomp_wsp.h" declline="126" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8h_1a8405251f9abcabe9774ed144d9fbeaaa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_params_set</definition>
+        <argsstring>(acomp_wsp_params_t *params)</argsstring>
+        <name>acomp_wsp_params_set</name>
+        <param>
+          <type>acomp_wsp_params_t *</type>
+          <declname>params</declname>
+        </param>
+        <briefdescription>
+<para>设置组件参数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>设置组件参数信息，该参数项将在组件进入就绪态时生效（调用wsp_gcl_prepare（））。</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>params[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>存储参数的结构指针</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_ARG</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 错误参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="140" column="12" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="194" bodyend="201" declfile="components/acomp/wsp/acomp_wsp.h" declline="140" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8h_1a77afe11deb649df7f594c41c2442e674" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_add_callback</definition>
+        <argsstring>(uint32_t events, wsp_event_cb_t cb, void *priv)</argsstring>
+        <name>acomp_wsp_add_callback</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>events</declname>
+        </param>
+        <param>
+          <type><ref refid="acomp__wsp_8h_1aa5142ea826ed4c09105b9de96bb48c83" kindref="member">wsp_event_cb_t</ref></type>
+          <declname>cb</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>priv</declname>
+        </param>
+        <briefdescription>
+<para>写入音频数据 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>只有当参数（stream_direction）设置为1（playback）时，可以使用该接口向engine输入音频数据</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>data[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>音频数据指针 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>数据长度，固定为WSP_FRAME_BYTES（320 bytes）</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_ARG</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 错误参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+给组件增加事件回调函数</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>events[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待增加的事件位，可以同步注册多个事件位; </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cb[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回调的函数指针; </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>priv[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>回调函数的私有数据指针;</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NO_MEM</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 没有足够内存 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_ARG</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 错误参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="171" column="12" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="203" bodyend="213" declfile="components/acomp/wsp/acomp_wsp.h" declline="171" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__wsp_8h_1af6d33fd85d698e48c259fca8eeb9b61c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_wsp_remove_callback</definition>
+        <argsstring>(wsp_event_cb_t cb)</argsstring>
+        <name>acomp_wsp_remove_callback</name>
+        <param>
+          <type><ref refid="acomp__wsp_8h_1aa5142ea826ed4c09105b9de96bb48c83" kindref="member">wsp_event_cb_t</ref></type>
+          <declname>cb</declname>
+        </param>
+        <briefdescription>
+<para>移除组件的毁掉函数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cb[in]</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>待移除的回调函数</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>ACOMP_ERR_OK : 成功 </para>
+</simplesect>
+<parameterlist kind="retval"><parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_ARG</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 错误参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_INVALID_STATE</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效状态 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ACOMP_ERR_NOT_SUPPORTED</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>: 无效操作 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/wsp/acomp_wsp.h" line="185" column="12" bodyfile="components/acomp/wsp/acomp_wsp.c" bodystart="215" bodyend="224" declfile="components/acomp/wsp/acomp_wsp.h" declline="185" declcolumn="12"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>SPDX-License-Identifier:<sp/>Apache-2.0</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="acomp__stream__ipc_8h" kindref="compound">comm/stream/acomp_stream_ipc.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="acomp__err_8h" kindref="compound">utils/acomp_err.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;C&quot;</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>BIT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="acomp__wsp_8h_1ad27cc17b25bb93134368d5eb21126eae" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>BIT(x)<sp/>(1<sp/>&lt;&lt;<sp/>(x))</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="comment">/*WSP组件音频帧大小<sp/>BYTES*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="acomp__wsp_8h_1ab920920ae10a2fad3f1b3b69a98d03f3" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>WSP_FRAME_BYTES<sp/>(320)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>alg_wsp_en;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>0-CSP<sp/>OFF;<sp/>1-CSP<sp/>ON<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>alg_vad_en;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>0-VAD<sp/>OFF;<sp/>1-VAD<sp/>ON<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>alg_vad_threshold;<sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Vad门限<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>alg_vad_gap;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Vad的末端点GAP<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>adc_a_gain;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>ADC<sp/>模块的模拟增益*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>adc_d_gain;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>ADC<sp/>模块的数字增益*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>stream_cut_front_ms;<sp/></highlight><highlight class="comment">/*<sp/>裁剪启动后音频数据的长度，单位为ms*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>stream_cut_last_ms;<sp/><sp/></highlight><highlight class="comment">/*<sp/>裁剪停止前音频数据的长度，单位为ms*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>stream_direction;<sp/></highlight><highlight class="comment">/*<sp/>音频流方向，0：Capture使用MIC采集音频，1：playback外部输入音频*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>stream_channel_index;<sp/></highlight><highlight class="comment">/*<sp/>录音通道号，0:左声道有效，1：右声道有效*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal">}<sp/>__attribute__((packed))<sp/>acomp_wsp_params_t;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34" refid="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709c" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="35" refid="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709ca4be4b8c308e0a6bdfd839dbb19c6fad3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709ca4be4b8c308e0a6bdfd839dbb19c6fad3" kindref="member">COMP_WSP_RESULT_TYPE_UNKNOWN</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="36" refid="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709ca92d2cd2cafc02997824a045e3432e536" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709ca92d2cd2cafc02997824a045e3432e536" kindref="member">COMP_WSP_RESULT_TYPE_STREAM</ref>,</highlight></codeline>
+<codeline lineno="37" refid="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709ca8a9bac5dfb75db269af3ab985d771da6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709ca8a9bac5dfb75db269af3ab985d771da6" kindref="member">COMP_WSP_RESULT_TYPE_FINISH</ref>,</highlight></codeline>
+<codeline lineno="38"><highlight class="normal">}<ref refid="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709c" kindref="member">comp_wsp_result_type_e</ref>;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__wsp_8h_1a98211f96557d6c2b3bb51afa6b06709c" kindref="member">comp_wsp_result_type_e</ref><sp/><ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>len;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>data[];</highlight></codeline>
+<codeline lineno="44"><highlight class="normal">}__attribute__((packed))<sp/>comp_wsp_result_t;</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>mlp_res_type;<sp/></highlight><highlight class="comment">/*<sp/>引擎声学模型类型*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>version[64];<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>引擎版本信息*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal">}<sp/>__attribute__((packed))<sp/>wsp_gcl_info_t;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="comment">/*发音拼读组件回调事件定义*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53" refid="acomp__wsp_8h_1aaf189882d813ec3bc7f32b4e8954ca52" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>WSP_CB_EVENT_STREAM_UPDATE<sp/><sp/><sp/><sp/>BIT(0)<sp/></highlight><highlight class="comment">/*音频数据流更新*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54" refid="acomp__wsp_8h_1a5c3cf996f59fdea7595c4a55ba054c45" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>WSP_CB_EVENT_ENGINE_RLT<sp/><sp/><sp/><sp/><sp/><sp/><sp/>BIT(4)<sp/></highlight><highlight class="comment">/*发音拼读引擎结果返回*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="acomp__wsp_8h_1a7a4ede73ec0c2372dfd395b0c6ea8886" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>WSP_CB_EVENT_ENGINE_VAD_BEGIN<sp/>BIT(5)<sp/></highlight><highlight class="comment">/*VAD检测起始*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56" refid="acomp__wsp_8h_1a0256c75709826ac1c54d14bd5e040272" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>WSP_CB_EVENT_ENGINE_VAD_END<sp/><sp/><sp/>BIT(6)<sp/></highlight><highlight class="comment">/*VAD检测结束*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57" refid="acomp__wsp_8h_1aec3fa67df7f16ca1f01464657a0fb158" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>WSP_CB_EVENT_ENGINE_WR_ERR<sp/><sp/><sp/><sp/>BIT(7)<sp/></highlight><highlight class="comment">/*算法引擎数据写入出错*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59" refid="acomp__wsp_8h_1aa5142ea826ed4c09105b9de96bb48c83" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>void<sp/>(*<ref refid="acomp__wsp_8h_1aa5142ea826ed4c09105b9de96bb48c83" kindref="member">wsp_event_cb_t</ref>)(uint32_t<sp/>event,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*event_data,<sp/>uint32_t<sp/>event_data_len,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*priv);</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8h_1a7b107d09395f716893a941b143e0b8f0" kindref="member">acomp_wsp_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="comment">//<sp/>/**</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/>*<sp/>@brief<sp/>逆初始化发音拼读组件（WSP）</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/>*</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/>*<sp/>@return<sp/>GCL_OK<sp/>:<sp/>成功</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/>*<sp/>@retval<sp/>-GCL_ERR_COMM_FAIL(209)<sp/>:<sp/>通讯失败</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/>*</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight><highlight class="comment">//<sp/>extern<sp/>int<sp/>acomp_wsp_deinit(void);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8h_1a8304e0fd803ab679922f42d2418764fd" kindref="member">acomp_wsp_prepare</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8h_1a1a44870b5998ec206765accbb7f44747" kindref="member">acomp_wsp_cleanup</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8h_1ae908be7df7562bdf0b0a74977af38a87" kindref="member">acomp_wsp_start</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8h_1aa236f4359b43ad4d8df00daf40695627" kindref="member">acomp_wsp_stop</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8h_1a8405251f9abcabe9774ed144d9fbeaaa" kindref="member">acomp_wsp_params_set</ref>(acomp_wsp_params_t<sp/>*params);</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="comment">//<sp/>extern<sp/>int<sp/>acomp_wsp_stream_write(uint8_t*<sp/>data,uint32_t<sp/>len);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8h_1a77afe11deb649df7f594c41c2442e674" kindref="member">acomp_wsp_add_callback</ref>(uint32_t<sp/>events,<sp/><ref refid="acomp__wsp_8h_1aa5142ea826ed4c09105b9de96bb48c83" kindref="member">wsp_event_cb_t</ref><sp/>cb,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*priv);</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__wsp_8h_1af6d33fd85d698e48c259fca8eeb9b61c" kindref="member">acomp_wsp_remove_callback</ref>(<ref refid="acomp__wsp_8h_1aa5142ea826ed4c09105b9de96bb48c83" kindref="member">wsp_event_cb_t</ref><sp/>cb);</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="188"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/acomp/wsp/acomp_wsp.h"/>
+  </compounddef>
+</doxygen>

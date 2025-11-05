@@ -1,0 +1,478 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="list_8h" kind="file" language="C++">
+    <compoundname>list.h</compoundname>
+    <includes local="no">stddef.h</includes>
+    <includedby refid="virtqueue_8h" local="yes">components/acomp/comm/virtio/virtqueue.h</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>components/acomp/utils/list.h</label>
+        <link refid="list_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stddef.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>components/acomp/utils/list.h</label>
+        <link refid="list_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>components/acomp/acomp.c</label>
+        <link refid="acomp_8c"/>
+      </node>
+      <node id="12">
+        <label>components/acomp/comm/virtio/virtqueue.c</label>
+        <link refid="virtqueue_8c"/>
+      </node>
+      <node id="2">
+        <label>components/acomp/comm/virtio/virtqueue.h</label>
+        <link refid="virtqueue_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>components/acomp/wsp/acomp_wsp.c</label>
+        <link refid="acomp__wsp_8c"/>
+      </node>
+      <node id="6">
+        <label>components/acomp/wsp/acomp_wsp.h</label>
+        <link refid="acomp__wsp_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>components/acomp/comm/stream/acomp_stream.c</label>
+        <link refid="acomp__stream_8c"/>
+      </node>
+      <node id="3">
+        <label>components/acomp/comm/stream/acomp_stream.h</label>
+        <link refid="acomp__stream_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>components/acomp/comm/virtio/virtio_port.c</label>
+        <link refid="virtio__port_8c"/>
+      </node>
+      <node id="8">
+        <label>components/acomp/acomp_sample.c</label>
+        <link refid="acomp__sample_8c"/>
+      </node>
+      <node id="10">
+        <label>components/acomp/comm/stream/acomp_stream_ipc.c</label>
+        <link refid="acomp__stream__ipc_8c"/>
+      </node>
+      <node id="5">
+        <label>components/acomp/comm/stream/acomp_stream_ipc.h</label>
+        <link refid="acomp__stream__ipc_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structlist__item" prot="public">list_item</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="list_8h_1af8c317a42292b61c93aae91e59118a46" prot="public" static="no">
+        <name>container_of</name>
+        <param><defname>ptr</defname></param>
+        <param><defname>type</defname></param>
+        <param><defname>member</defname></param>
+        <initializer>	({const __typeof__(((<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref> *)0)-&gt;member)*__memberptr = (ptr); \
+	(<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref> *)((char *)__memberptr - offsetof(<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>, member)); })</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="16" column="9" bodyfile="components/acomp/utils/list.h" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="list_8h_1a21e57c2f32debef924ad09638c3ec1d0" prot="public" static="no">
+        <name>list_is_empty</name>
+        <param><defname>item</defname></param>
+        <initializer>((item)-&gt;next == item)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="76" column="9" bodyfile="components/acomp/utils/list.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="list_8h_1aa5dcc48c67e4c1a252216b5a00901f77" prot="public" static="no">
+        <name>list_item</name>
+        <param><defname>item</defname></param>
+        <param><defname>type</defname></param>
+        <param><defname>member</defname></param>
+        <initializer>__list_object(item, <ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>, offsetof(<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>, member))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="83" column="9" bodyfile="components/acomp/utils/list.h" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="list_8h_1ab3c454c14b91c94438aa1bfdd91fe79e" prot="public" static="no">
+        <name>list_first_item</name>
+        <param><defname>list</defname></param>
+        <param><defname>type</defname></param>
+        <param><defname>member</defname></param>
+        <initializer>__list_object((list)-&gt;next, <ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>, offsetof(<ref refid="img__stream_8h_1a1d127017fb298b889f4ba24752d08b8e" kindref="member">type</ref>, member))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="87" column="9" bodyfile="components/acomp/utils/list.h" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="list_8h_1a519f58ab7185d4728924cffc813c6c58" prot="public" static="no">
+        <name>list_next_item</name>
+        <param><defname>object</defname></param>
+        <param><defname>member</defname></param>
+        <initializer><ref refid="structlist__item" kindref="compound">list_item</ref>((object)-&gt;member.next, typeof(*(object)), member)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="91" column="9" bodyfile="components/acomp/utils/list.h" bodystart="91" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="list_8h_1aef5533a590537c3dd7cb9c167475744b" prot="public" static="no">
+        <name>list_for_item</name>
+        <param><defname>item</defname></param>
+        <param><defname>list</defname></param>
+        <initializer>for (item = (list)-&gt;next; item != (list); item = item-&gt;next)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="95" column="9" bodyfile="components/acomp/utils/list.h" bodystart="95" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="list_8h_1a62e1986bb0766aa0244c999bb087eb66" prot="public" static="no">
+        <name>list_for_item_prev</name>
+        <param><defname>item</defname></param>
+        <param><defname>list</defname></param>
+        <initializer>for (item = (list)-&gt;prev; item != (list); item = item-&gt;prev)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="99" column="9" bodyfile="components/acomp/utils/list.h" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="list_8h_1a340cc2f56a067d6b6074f011ab70fc89" prot="public" static="no">
+        <name>list_for_item_safe</name>
+        <param><defname>item</defname></param>
+        <param><defname>tmp</defname></param>
+        <param><defname>list</defname></param>
+        <initializer>	for (item = (list)-&gt;next, tmp = item-&gt;next;\
+		item != (list); \
+		item = tmp, tmp = item-&gt;next)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="103" column="9" bodyfile="components/acomp/utils/list.h" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="list_8h_1a8bbd930555ee063f9510f0c88d63e8a8" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void list_init</definition>
+        <argsstring>(struct list_item *list)</argsstring>
+        <name>list_init</name>
+        <param>
+          <type>struct <ref refid="structlist__item" kindref="compound">list_item</ref> *</type>
+          <declname>list</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="28" column="20" bodyfile="components/acomp/utils/list.h" bodystart="28" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="function" id="list_8h_1af75fbe65c6126b889d2de625b6197fef" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void list_item_prepend</definition>
+        <argsstring>(struct list_item *item, struct list_item *list)</argsstring>
+        <name>list_item_prepend</name>
+        <param>
+          <type>struct <ref refid="structlist__item" kindref="compound">list_item</ref> *</type>
+          <declname>item</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structlist__item" kindref="compound">list_item</ref> *</type>
+          <declname>list</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="35" column="20" bodyfile="components/acomp/utils/list.h" bodystart="35" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="list_8h_1a91cf1a620f6d13a3322142b6f015a4d0" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void list_item_append</definition>
+        <argsstring>(struct list_item *item, struct list_item *list)</argsstring>
+        <name>list_item_append</name>
+        <param>
+          <type>struct <ref refid="structlist__item" kindref="compound">list_item</ref> *</type>
+          <declname>item</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structlist__item" kindref="compound">list_item</ref> *</type>
+          <declname>list</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="47" column="20" bodyfile="components/acomp/utils/list.h" bodystart="47" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="list_8h_1a8edd0a08d1fbcdf0f9d8d102f49786e6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void list_item_del</definition>
+        <argsstring>(struct list_item *item)</argsstring>
+        <name>list_item_del</name>
+        <param>
+          <type>struct <ref refid="structlist__item" kindref="compound">list_item</ref> *</type>
+          <declname>item</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="61" column="20" bodyfile="components/acomp/utils/list.h" bodystart="61" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="list_8h_1a3acb668c7fa499f3171e564a03851134" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int list_item_is_last</definition>
+        <argsstring>(struct list_item *item, struct list_item *list)</argsstring>
+        <name>list_item_is_last</name>
+        <param>
+          <type>struct <ref refid="structlist__item" kindref="compound">list_item</ref> *</type>
+          <declname>item</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structlist__item" kindref="compound">list_item</ref> *</type>
+          <declname>list</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="69" column="19" bodyfile="components/acomp/utils/list.h" bodystart="69" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="list_8h_1a3a20e3e1be2f58cf0a5f361a84fda8d5" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void list_relink</definition>
+        <argsstring>(struct list_item *new_list, struct list_item *old_list)</argsstring>
+        <name>list_relink</name>
+        <param>
+          <type>struct <ref refid="structlist__item" kindref="compound">list_item</ref> *</type>
+          <declname>new_list</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structlist__item" kindref="compound">list_item</ref> *</type>
+          <declname>old_list</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Re-links the list when head address changed (list moved). <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>new_list</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>New address of the head. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>old_list</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Old address of the head. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/list.h" line="113" column="20" bodyfile="components/acomp/utils/list.h" bodystart="113" bodyend="128"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*<sp/>SPDX-License-Identifier:<sp/>BSD-3-Clause</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>Copyright(c)<sp/>2016<sp/>Intel<sp/>Corporation.<sp/>All<sp/>rights<sp/>reserved.</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>Author:<sp/>Liam<sp/>Girdwood<sp/>&lt;liam.r.girdwood@linux.intel.com&gt;</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Keyon<sp/>Jie<sp/>&lt;yang.jie@linux.intel.com&gt;</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>__SOF_LIST_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__SOF_LIST_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stddef.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Really<sp/>simple<sp/>list<sp/>manipulation<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="list_8h_1af8c317a42292b61c93aae91e59118a46" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>container_of(ptr,<sp/>type,<sp/>member)<sp/>\</highlight></codeline>
+<codeline lineno="17"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>({const<sp/>__typeof__(((type<sp/>*)0)-&gt;member)*__memberptr<sp/>=<sp/>(ptr);<sp/>\</highlight></codeline>
+<codeline lineno="18"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(type<sp/>*)((char<sp/>*)__memberptr<sp/>-<sp/>offsetof(type,<sp/>member));<sp/>})</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlist__item" kindref="compound">list_item</ref>;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22" refid="structlist__item" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>{</highlight></codeline>
+<codeline lineno="23" refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref>;</highlight></codeline>
+<codeline lineno="24" refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref>;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>initialise<sp/>list<sp/>before<sp/>any<sp/>use<sp/>-<sp/>list<sp/>will<sp/>point<sp/>to<sp/>itself<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="list_8h_1a8bbd930555ee063f9510f0c88d63e8a8" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="list_8h_1a8bbd930555ee063f9510f0c88d63e8a8" kindref="member">list_init</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*list)</highlight></codeline>
+<codeline lineno="29"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>list-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref><sp/>=<sp/>list;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>list-&gt;<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref><sp/>=<sp/>list;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>add<sp/>new<sp/>item<sp/>to<sp/>the<sp/>start<sp/>or<sp/>head<sp/>of<sp/>the<sp/>list<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="list_8h_1af75fbe65c6126b889d2de625b6197fef" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="list_8h_1af75fbe65c6126b889d2de625b6197fef" kindref="member">list_item_prepend</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*item,</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*list)</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref><sp/>=<sp/>list-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref>;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref>-&gt;<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref><sp/>=<sp/>item;</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>item-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref><sp/>=<sp/><ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref>;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>item-&gt;<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref><sp/>=<sp/>list;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>list-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref><sp/>=<sp/>item;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>add<sp/>new<sp/>item<sp/>to<sp/>the<sp/>end<sp/>or<sp/>tail<sp/>of<sp/>the<sp/>list<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="list_8h_1a91cf1a620f6d13a3322142b6f015a4d0" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="list_8h_1a91cf1a620f6d13a3322142b6f015a4d0" kindref="member">list_item_append</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*item,</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*list)</highlight></codeline>
+<codeline lineno="49"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*tail<sp/>=<sp/>list-&gt;<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref>;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>tail-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref><sp/>=<sp/>item;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>item-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref><sp/>=<sp/>list;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>item-&gt;<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref><sp/>=<sp/>tail;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>list-&gt;<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref><sp/>=<sp/>item;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>delete<sp/>item<sp/>from<sp/>the<sp/>list<sp/>leaves<sp/>deleted<sp/>list<sp/>item</highlight></codeline>
+<codeline lineno="59"><highlight class="comment"><sp/>*in<sp/>undefined<sp/>state<sp/>list_is_empty<sp/>will<sp/>return<sp/>true</highlight></codeline>
+<codeline lineno="60"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61" refid="list_8h_1a8edd0a08d1fbcdf0f9d8d102f49786e6" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="list_8h_1a8edd0a08d1fbcdf0f9d8d102f49786e6" kindref="member">list_item_del</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*item)</highlight></codeline>
+<codeline lineno="62"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>item-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref>-&gt;<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref><sp/>=<sp/>item-&gt;<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref>;</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>item-&gt;<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref>-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref><sp/>=<sp/>item-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref>;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="list_8h_1a8bbd930555ee063f9510f0c88d63e8a8" kindref="member">list_init</ref>(item);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>is<sp/>list<sp/>item<sp/>the<sp/>last<sp/>item<sp/>in<sp/>list<sp/>?<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69" refid="list_8h_1a3acb668c7fa499f3171e564a03851134" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="list_8h_1a3acb668c7fa499f3171e564a03851134" kindref="member">list_item_is_last</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*item,</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*list)</highlight></codeline>
+<codeline lineno="71"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>item-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref><sp/>==<sp/>list;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>is<sp/>list<sp/>empty<sp/>?<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="76" refid="list_8h_1a21e57c2f32debef924ad09638c3ec1d0" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>list_is_empty(item)<sp/>\</highlight></codeline>
+<codeline lineno="77"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>((item)-&gt;next<sp/>==<sp/>item)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__list_object(item,<sp/>type,<sp/>offset)<sp/>\</highlight></codeline>
+<codeline lineno="80"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>((type<sp/>*)((char<sp/>*)(item)<sp/>-<sp/>(offset)))</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>get<sp/>the<sp/>container<sp/>object<sp/>of<sp/>the<sp/>list<sp/>item<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83" refid="list_8h_1aa5dcc48c67e4c1a252216b5a00901f77" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>list_item(item,<sp/>type,<sp/>member)<sp/>\</highlight></codeline>
+<codeline lineno="84"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__list_object(item,<sp/>type,<sp/>offsetof(type,<sp/>member))</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>get<sp/>the<sp/>container<sp/>object<sp/>of<sp/>the<sp/>first<sp/>item<sp/>in<sp/>the<sp/>list<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87" refid="list_8h_1ab3c454c14b91c94438aa1bfdd91fe79e" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>list_first_item(list,<sp/>type,<sp/>member)<sp/>\</highlight></codeline>
+<codeline lineno="88"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>__list_object((list)-&gt;next,<sp/>type,<sp/>offsetof(type,<sp/>member))</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>get<sp/>the<sp/>next<sp/>container<sp/>object<sp/>in<sp/>the<sp/>list<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="91" refid="list_8h_1a519f58ab7185d4728924cffc813c6c58" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>list_next_item(object,<sp/>member)<sp/>\</highlight></codeline>
+<codeline lineno="92"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>list_item((object)-&gt;member.next,<sp/>typeof(*(object)),<sp/>member)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>list<sp/>iterator<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="95" refid="list_8h_1aef5533a590537c3dd7cb9c167475744b" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>list_for_item(item,<sp/>list)<sp/>\</highlight></codeline>
+<codeline lineno="96"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>for<sp/>(item<sp/>=<sp/>(list)-&gt;next;<sp/>item<sp/>!=<sp/>(list);<sp/>item<sp/>=<sp/>item-&gt;next)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>list<sp/>iterator<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="99" refid="list_8h_1a62e1986bb0766aa0244c999bb087eb66" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>list_for_item_prev(item,<sp/>list)<sp/>\</highlight></codeline>
+<codeline lineno="100"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>for<sp/>(item<sp/>=<sp/>(list)-&gt;prev;<sp/>item<sp/>!=<sp/>(list);<sp/>item<sp/>=<sp/>item-&gt;prev)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>list<sp/>iterator<sp/>-<sp/>safe<sp/>to<sp/>delete<sp/>items<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="103" refid="list_8h_1a340cc2f56a067d6b6074f011ab70fc89" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>list_for_item_safe(item,<sp/>tmp,<sp/>list)<sp/>\</highlight></codeline>
+<codeline lineno="104"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>for<sp/>(item<sp/>=<sp/>(list)-&gt;next,<sp/>tmp<sp/>=<sp/>item-&gt;next;\</highlight></codeline>
+<codeline lineno="105"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>item<sp/>!=<sp/>(list);<sp/>\</highlight></codeline>
+<codeline lineno="106"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>item<sp/>=<sp/>tmp,<sp/>tmp<sp/>=<sp/>item-&gt;next)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113" refid="list_8h_1a3a20e3e1be2f58cf0a5f361a84fda8d5" refkind="member"><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="list_8h_1a3a20e3e1be2f58cf0a5f361a84fda8d5" kindref="member">list_relink</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*new_list,</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*old_list)</highlight></codeline>
+<codeline lineno="115"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlist__item" kindref="compound">list_item</ref><sp/>*li;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(new_list-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref><sp/>==<sp/>old_list)<sp/>{</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="list_8h_1a8bbd930555ee063f9510f0c88d63e8a8" kindref="member">list_init</ref>(new_list);</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="list_8h_1aef5533a590537c3dd7cb9c167475744b" kindref="member">list_for_item</ref>(li,<sp/>new_list)</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(li-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref><sp/>==<sp/>old_list)</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>li-&gt;<ref refid="structlist__item_1a79b7523985d96bcd35399c5132c6e0c9" kindref="member">next</ref><sp/>=<sp/>new_list;<sp/></highlight><highlight class="comment">/*<sp/>for<sp/>stops<sp/>here<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="list_8h_1a62e1986bb0766aa0244c999bb087eb66" kindref="member">list_for_item_prev</ref>(li,<sp/>new_list)</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(li-&gt;<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref><sp/>==<sp/>old_list)</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>li-&gt;<ref refid="structlist__item_1a9b038218efb6d47f04c59d6b43a5e347" kindref="member">prev</ref><sp/>=<sp/>new_list;<sp/></highlight><highlight class="comment">/*<sp/>for<sp/>stops<sp/>here<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="128"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>__SOF_LIST_H__<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
+    </programlisting>
+    <location file="components/acomp/utils/list.h"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="structxfer__hw__config__t" kind="struct" language="C++" prot="public">
+    <compoundname>xfer_hw_config_t</compoundname>
+    <includes refid="camera__xfer_8h" local="no">camera_xfer.h</includes>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structxfer__hw__config__t_1a21b3f71f8c9d9b343b99247330f842a6" prot="public" static="no" mutable="no">
+        <type><ref refid="structspi__config__t" kindref="compound">spi_config_t</ref></type>
+        <definition>spi_config_t xfer_hw_config_t::spi_config</definition>
+        <argsstring></argsstring>
+        <name>spi_config</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.h" line="67" column="22" bodyfile="components/camera/camera_xfer.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structxfer__hw__config__t_1a43dbebddef3834a07c92ead16fba9bc2" prot="public" static="no" mutable="no">
+        <type><ref refid="structdvp__config__t" kindref="compound">dvp_config_t</ref></type>
+        <definition>dvp_config_t xfer_hw_config_t::dvp_config</definition>
+        <argsstring></argsstring>
+        <name>dvp_config</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.h" line="68" column="22" bodyfile="components/camera/camera_xfer.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structxfer__hw__config__t_1a13cd88579af9fd98dceb085c88abbb2b" prot="public" static="no" mutable="no">
+        <type>union xfer_hw_config_t::@12</type>
+        <definition>union xfer_hw_config_t::@12 xfer_hw_config_t::@13</definition>
+        <argsstring></argsstring>
+        <name>@13</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/camera_xfer.h" line="69" column="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+<para>Camera数据传输接口配置结构体 (仅包含数据传输相关接口) </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="4">
+        <label>spi_config_t</label>
+        <link refid="structspi__config__t"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>miso</edgelabel>
+          <edgelabel>mosi</edgelabel>
+          <edgelabel>clk</edgelabel>
+          <edgelabel>cs</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>xfer_hw_config_t</label>
+        <link refid="structxfer__hw__config__t"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>dvp_config</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>spi_config</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>pin_info</label>
+        <link refid="structpin__info"/>
+      </node>
+      <node id="2">
+        <label>dvp_config_t</label>
+        <link refid="structdvp__config__t"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>pclk</edgelabel>
+          <edgelabel>vsync</edgelabel>
+          <edgelabel>data</edgelabel>
+          <edgelabel>hsync</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="components/camera/camera_xfer.h" line="65" column="15" bodyfile="components/camera/camera_xfer.h" bodystart="65" bodyend="70"/>
+    <listofallmembers>
+      <member refid="structxfer__hw__config__t_1a43dbebddef3834a07c92ead16fba9bc2" prot="public" virt="non-virtual"><scope>xfer_hw_config_t</scope><name>dvp_config</name></member>
+      <member refid="structxfer__hw__config__t_1a21b3f71f8c9d9b343b99247330f842a6" prot="public" virt="non-virtual"><scope>xfer_hw_config_t</scope><name>spi_config</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

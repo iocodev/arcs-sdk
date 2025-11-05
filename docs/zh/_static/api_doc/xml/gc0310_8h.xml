@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="gc0310_8h" kind="file" language="C++">
+    <compoundname>gc0310.h</compoundname>
+    <includes refid="sensor_8h" local="yes">sensor.h</includes>
+    <includedby refid="gc0310_8c" local="yes">components/camera/sensors/src/gc0310.c</includedby>
+    <incdepgraph>
+      <node id="4">
+        <label>stdbool.h</label>
+      </node>
+      <node id="1">
+        <label>components/camera/sensors/inc/gc0310.h</label>
+        <link refid="gc0310_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="6">
+        <label>log_print.h</label>
+      </node>
+      <node id="5">
+        <label>systick.h</label>
+      </node>
+      <node id="2">
+        <label>sensor.h</label>
+        <link refid="sensor_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>components/camera/sensors/inc/gc0310.h</label>
+        <link refid="gc0310_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/camera/sensors/src/gc0310.c</label>
+        <link refid="gc0310_8c"/>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="gc0310_8h_1a5be3117a28db1b38beef6dd62508aa79" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int gc0310_detect</definition>
+        <argsstring>(int slv_addr, sensor_id_t *id)</argsstring>
+        <name>gc0310_detect</name>
+        <param>
+          <type>int</type>
+          <declname>slv_addr</declname>
+        </param>
+        <param>
+          <type><ref refid="structsensor__id__t" kindref="compound">sensor_id_t</ref> *</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Detect sensor pid. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>slv_addr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SCCB address </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Detection result </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>0: Can&apos;t detect this sensor Nonzero: This sensor has been detected </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/gc0310.h" line="22" column="5" bodyfile="components/camera/sensors/src/gc0310.c" bodystart="342" bodyend="357" declfile="components/camera/sensors/inc/gc0310.h" declline="22" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="gc0310_8h_1afc127d39b247bffb5c8a6866924657bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int gc0310_init</definition>
+        <argsstring>(sensor_t *sensor)</argsstring>
+        <name>gc0310_init</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <briefdescription>
+<para>initialize sensor function pointers </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sensor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>pointer of sensor </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Always 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/inc/gc0310.h" line="31" column="5" bodyfile="components/camera/sensors/src/gc0310.c" bodystart="360" bodyend="404" declfile="components/camera/sensors/inc/gc0310.h" declline="31" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*<sp/>Define<sp/>to<sp/>prevent<sp/>recursive<sp/>inclusion<sp/>-------------------------------------*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>__GC0310_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__GC0310_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;C&quot;</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Includes<sp/>------------------------------------------------------------------*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="sensor_8h" kindref="compound">sensor.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="gc0310_8h_1a5be3117a28db1b38beef6dd62508aa79" kindref="member">gc0310_detect</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>slv_addr,<sp/><ref refid="structsensor__id__t" kindref="compound">sensor_id_t</ref><sp/>*</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="gc0310_8h_1afc127d39b247bffb5c8a6866924657bb" kindref="member">gc0310_init</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>__GC0310_H<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
+    </programlisting>
+    <location file="components/camera/sensors/inc/gc0310.h"/>
+  </compounddef>
+</doxygen>

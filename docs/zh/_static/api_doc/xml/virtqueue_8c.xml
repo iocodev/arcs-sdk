@@ -1,0 +1,1521 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="virtqueue_8c" kind="file" language="C++">
+    <compoundname>virtqueue.c</compoundname>
+    <includes refid="virtqueue_8h" local="yes">virtqueue.h</includes>
+    <incdepgraph>
+      <node id="6">
+        <label>utils/list.h</label>
+        <link refid="list_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>stdbool.h</label>
+      </node>
+      <node id="5">
+        <label>virtio_ring.h</label>
+        <link refid="virtio__ring_8h"/>
+      </node>
+      <node id="4">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/acomp/comm/virtio/virtqueue.c</label>
+        <link refid="virtqueue_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>virtqueue.h</label>
+        <link refid="virtqueue_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>stddef.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="virtqueue_8c_1a46b845f7d95352498ac26ace3c3186ec" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void vq_ring_update_avail</definition>
+        <argsstring>(struct virtqueue *vq, uint16_t desc_idx)</argsstring>
+        <name>vq_ring_update_avail</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>desc_idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>vq_ring_update_avail </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="647" column="13" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="647" bodyend="675" declfile="components/acomp/comm/virtio/virtqueue.c" declline="33" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1aa9b560959e9c7bd01b4d595ce97c1576" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void vq_ring_update_used</definition>
+        <argsstring>(struct virtqueue *vq, uint16_t head_idx, uint32_t len)</argsstring>
+        <name>vq_ring_update_used</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>head_idx</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>vq_ring_update_used </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="682" column="13" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="682" bodyend="710" declfile="components/acomp/comm/virtio/virtqueue.c" declline="34" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1aae24dc3adbe768eb13794a46cabc9726" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>static uint16_t vq_ring_add_buffer</definition>
+        <argsstring>(struct virtqueue *vq, struct vring_desc *desc, uint16_t head_idx, void *buffer, uint32_t length)</argsstring>
+        <name>vq_ring_add_buffer</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structvring__desc" kindref="compound">vring_desc</ref> *</type>
+          <declname>desc</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>head_idx</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>vq_ring_add_buffer </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="593" column="17" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="593" bodyend="620" declfile="components/acomp/comm/virtio/virtqueue.c" declline="35" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a225b5574f4ea2cba950c6949c13b2e06" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>static int32_t vq_ring_enable_interrupt</definition>
+        <argsstring>(struct virtqueue *vq, uint16_t ndesc)</argsstring>
+        <name>vq_ring_enable_interrupt</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>ndesc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>vq_ring_enable_interrupt </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="717" column="16" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="717" bodyend="749" declfile="components/acomp/comm/virtio/virtqueue.c" declline="37" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a003db8d706e46e38fb7f3744c511b865" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>static int32_t vq_ring_must_notify_host</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>vq_ring_must_notify_host</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>vq_ring_must_notify_host </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="773" column="16" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="773" bodyend="796" declfile="components/acomp/comm/virtio/virtqueue.c" declline="38" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a8670651296d5e67706a84620c8b8bf35" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void vq_ring_notify_host</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>vq_ring_notify_host</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>vq_ring_notify_host </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="803" column="13" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="803" bodyend="809" declfile="components/acomp/comm/virtio/virtqueue.c" declline="39" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a0e0b9b637f6ea20766f70730d017d91a" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>static uint16_t virtqueue_nused</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_nused</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_nused </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="816" column="17" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="816" bodyend="830" declfile="components/acomp/comm/virtio/virtqueue.c" declline="40" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a502a41a0ac8850f9a4c4160cabe9169f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_create</definition>
+        <argsstring>(uint16_t id, const char *name, struct vring_alloc_info *ring, void(*callback_fc)(struct virtqueue *vq), void(*notify_fc)(struct virtqueue *vq), struct virtqueue **v_queue)</argsstring>
+        <name>virtqueue_create</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structvring__alloc__info" kindref="compound">vring_alloc_info</ref> *</type>
+          <declname>ring</declname>
+        </param>
+        <param>
+          <type>void(*)(struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *vq)</type>
+          <declname>callback_fc</declname>
+        </param>
+        <param>
+          <type>void(*)(struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *vq)</type>
+          <declname>notify_fc</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> **</type>
+          <declname>v_queue</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_create - Creates new VirtIO queue</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- VirtIO queue ID , must be unique </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Name of VirtIO queue </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ring</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to <ref refid="structvring__alloc__info" kindref="compound">vring_alloc_info</ref> control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>callback</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to callback function, invoked when message is available on VirtIO queue </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>notify</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to notify function, used to notify other side that there is job available for it </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>v_queue</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Created VirtIO queue.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="120" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="120" bodyend="169"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a6f78fc9e32079a0ac4bfcd877572155d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_add_buffer</definition>
+        <argsstring>(struct virtqueue *vq, uint16_t head_idx)</argsstring>
+        <name>virtqueue_add_buffer</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>head_idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><ref refid="virtqueue_8c_1a6f78fc9e32079a0ac4bfcd877572155d" kindref="member">virtqueue_add_buffer()</ref> - Enqueues new buffer in vring for consumption by other side.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>head_idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Index of buffer to be added to the avail ring</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="181" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="181" bodyend="203"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a935b75ab96aa13e98761770fe30fc8d6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_fill_avail_buffers</definition>
+        <argsstring>(struct virtqueue *vq, void *buffer, uint32_t len)</argsstring>
+        <name>virtqueue_fill_avail_buffers</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_fill_avail_buffers - Enqueues single buffer in vring, updates avail</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Address of buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Length of buffer</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="214" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="214" bodyend="248"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a9a3a71caf1e9f0fdbabd8cf494297493" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* virtqueue_get_buffer</definition>
+        <argsstring>(struct virtqueue *vq, uint32_t *len, uint16_t *idx)</argsstring>
+        <name>virtqueue_get_buffer</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>len</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_get_buffer - Returns used buffers from VirtIO queue</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Length of consumed buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Index to buffer descriptor pool</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Pointer to used buffer </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="259" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="259" bodyend="300"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a45d24916b6f99e70d889e805c447c011" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t virtqueue_get_buffer_length</definition>
+        <argsstring>(struct virtqueue *vq, uint16_t idx)</argsstring>
+        <name>virtqueue_get_buffer_length</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_get_buffer_length - Returns size of a buffer</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Index to buffer descriptor pool</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Buffer length </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="310" column="10" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="310" bodyend="315"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a4c6e4afa4624a4cbace73062e793ac29" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void virtqueue_free</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_free</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_free - Frees VirtIO queue resources</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="342" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="342" bodyend="354"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a9844f0d6b8eb05ae5f17026d5a1287ab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* virtqueue_get_available_buffer</definition>
+        <argsstring>(struct virtqueue *vq, uint16_t *avail_idx, uint32_t *len)</argsstring>
+        <name>virtqueue_get_available_buffer</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>avail_idx</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_get_available_buffer - Returns buffer available for use in the VirtIO queue</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>avail_idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to index used in vring desc table </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Length of buffer</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Pointer to available buffer </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="367" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="367" bodyend="400"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1ab1f9df1de2ff20da9abc0301e3579d2a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_add_consumed_buffer</definition>
+        <argsstring>(struct virtqueue *vq, uint16_t head_idx, uint32_t len)</argsstring>
+        <name>virtqueue_add_consumed_buffer</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>head_idx</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_add_consumed_buffer - Returns consumed buffer back to VirtIO queue</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>head_idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Index of vring desc containing used buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Length of buffer</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="411" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="411" bodyend="423"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1ad1f04995f606a14132b4c24edb20c4cf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_fill_used_buffers</definition>
+        <argsstring>(struct virtqueue *vq, void *buffer, uint32_t len)</argsstring>
+        <name>virtqueue_fill_used_buffers</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_fill_used_buffers - Fill used buffer ring</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Buffer to add </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Length of buffer</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="434" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="434" bodyend="454"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a3d531b9713d7f134c5b16ddf9f122bd5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t virtqueue_enable_cb</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_enable_cb</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_enable_cb - Enables callback generation</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Function status </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="463" column="9" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="463" bodyend="468"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1aa6ce2767400e2490f1b32ad627e96cad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void virtqueue_disable_cb</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_disable_cb</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_enable_cb - Disables callback generation</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="476" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="476" bodyend="495"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a59a8292576171bc5724834a98fcbf8a0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void virtqueue_kick</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_kick</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_kick - Notifies other side that there is buffer available for it.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="502" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="502" bodyend="516"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a3bc3f4d3de6d8a5fabf2fcb1fdff8ab4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void virtqueue_dump</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_dump</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_dump Dumps important virtqueue fields , use for debugging purposes</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="523" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="523" bodyend="542"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a1eedfd879771d88b39ef33429071a971" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t virtqueue_get_desc_size</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_get_desc_size</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_get_desc_size - Returns vring descriptor size</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vq</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>- Pointer to VirtIO queue control block</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>- Descriptor length </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="552" column="10" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="552" bodyend="581"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1ab998c62d0d61cb623cb09be850c2dfc8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void vq_ring_init</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>vq_ring_init</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>vq_ring_init </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="627" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="627" bodyend="640"/>
+      </memberdef>
+      <memberdef kind="function" id="virtqueue_8c_1a3fec990e5acf2ffb656d1fe786fd6e64" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void virtqueue_notification</definition>
+        <argsstring>(struct virtqueue *vq)</argsstring>
+        <name>virtqueue_notification</name>
+        <param>
+          <type>struct <ref refid="structvirtqueue" kindref="compound">virtqueue</ref> *</type>
+          <declname>vq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>virtqueue_interrupt </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/virtio/virtqueue.c" line="757" column="6" bodyfile="components/acomp/comm/virtio/virtqueue.c" bodystart="757" bodyend="766"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*-</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(c)<sp/>2011,<sp/>Bryan<sp/>Venteicher<sp/>&lt;bryanv@FreeBSD.org&gt;</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(c)<sp/>2016<sp/>Freescale<sp/>Semiconductor,<sp/>Inc.</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>2016-2024<sp/>NXP</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>All<sp/>rights<sp/>reserved.</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>Redistribution<sp/>and<sp/>use<sp/>in<sp/>source<sp/>and<sp/>binary<sp/>forms,<sp/>with<sp/>or<sp/>without</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>modification,<sp/>are<sp/>permitted<sp/>provided<sp/>that<sp/>the<sp/>following<sp/>conditions</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>are<sp/>met:</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>1.<sp/>Redistributions<sp/>of<sp/>source<sp/>code<sp/>must<sp/>retain<sp/>the<sp/>above<sp/>copyright</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/>notice<sp/>unmodified,<sp/>this<sp/>list<sp/>of<sp/>conditions,<sp/>and<sp/>the<sp/>following</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/>disclaimer.</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/>2.<sp/>Redistributions<sp/>in<sp/>binary<sp/>form<sp/>must<sp/>reproduce<sp/>the<sp/>above<sp/>copyright</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/>notice,<sp/>this<sp/>list<sp/>of<sp/>conditions<sp/>and<sp/>the<sp/>following<sp/>disclaimer<sp/>in<sp/>the</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/>documentation<sp/>and/or<sp/>other<sp/>materials<sp/>provided<sp/>with<sp/>the<sp/>distribution.</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/>THIS<sp/>SOFTWARE<sp/>IS<sp/>PROVIDED<sp/>BY<sp/>THE<sp/>AUTHOR<sp/>``AS<sp/>IS&apos;&apos;<sp/>AND<sp/>ANY<sp/>EXPRESS<sp/>OR</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>IMPLIED<sp/>WARRANTIES,<sp/>INCLUDING,<sp/>BUT<sp/>NOT<sp/>LIMITED<sp/>TO,<sp/>THE<sp/>IMPLIED<sp/>WARRANTIES</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/>OF<sp/>MERCHANTABILITY<sp/>AND<sp/>FITNESS<sp/>FOR<sp/>A<sp/>PARTICULAR<sp/>PURPOSE<sp/>ARE<sp/>DISCLAIMED.</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/>IN<sp/>NO<sp/>EVENT<sp/>SHALL<sp/>THE<sp/>AUTHOR<sp/>BE<sp/>LIABLE<sp/>FOR<sp/>ANY<sp/>DIRECT,<sp/>INDIRECT,</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*<sp/>INCIDENTAL,<sp/>SPECIAL,<sp/>EXEMPLARY,<sp/>OR<sp/>CONSEQUENTIAL<sp/>DAMAGES<sp/>(INCLUDING,<sp/>BUT</highlight></codeline>
+<codeline lineno="23"><highlight class="comment"><sp/>*<sp/>NOT<sp/>LIMITED<sp/>TO,<sp/>PROCUREMENT<sp/>OF<sp/>SUBSTITUTE<sp/>GOODS<sp/>OR<sp/>SERVICES;<sp/>LOSS<sp/>OF<sp/>USE,</highlight></codeline>
+<codeline lineno="24"><highlight class="comment"><sp/>*<sp/>DATA,<sp/>OR<sp/>PROFITS;<sp/>OR<sp/>BUSINESS<sp/>INTERRUPTION)<sp/>HOWEVER<sp/>CAUSED<sp/>AND<sp/>ON<sp/>ANY</highlight></codeline>
+<codeline lineno="25"><highlight class="comment"><sp/>*<sp/>THEORY<sp/>OF<sp/>LIABILITY,<sp/>WHETHER<sp/>IN<sp/>CONTRACT,<sp/>STRICT<sp/>LIABILITY,<sp/>OR<sp/>TORT</highlight></codeline>
+<codeline lineno="26"><highlight class="comment"><sp/>*<sp/>(INCLUDING<sp/>NEGLIGENCE<sp/>OR<sp/>OTHERWISE)<sp/>ARISING<sp/>IN<sp/>ANY<sp/>WAY<sp/>OUT<sp/>OF<sp/>THE<sp/>USE<sp/>OF</highlight></codeline>
+<codeline lineno="27"><highlight class="comment"><sp/>*<sp/>THIS<sp/>SOFTWARE,<sp/>EVEN<sp/>IF<sp/>ADVISED<sp/>OF<sp/>THE<sp/>POSSIBILITY<sp/>OF<sp/>SUCH<sp/>DAMAGE.</highlight></codeline>
+<codeline lineno="28"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="virtqueue_8h" kindref="compound">virtqueue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Prototype<sp/>for<sp/>internal<sp/>functions.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1a46b845f7d95352498ac26ace3c3186ec" kindref="member">vq_ring_update_avail</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>desc_idx);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1aa9b560959e9c7bd01b4d595ce97c1576" kindref="member">vq_ring_update_used</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>head_idx,<sp/>uint32_t<sp/>len);</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint16_t<sp/><ref refid="virtqueue_8c_1aae24dc3adbe768eb13794a46cabc9726" kindref="member">vq_ring_add_buffer</ref>(</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__desc" kindref="compound">vring_desc</ref><sp/>*desc,<sp/>uint16_t<sp/>head_idx,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>uint32_t<sp/>length);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="virtqueue_8c_1a225b5574f4ea2cba950c6949c13b2e06" kindref="member">vq_ring_enable_interrupt</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>ndesc);</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="virtqueue_8c_1a003db8d706e46e38fb7f3744c511b865" kindref="member">vq_ring_must_notify_host</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1a8670651296d5e67706a84620c8b8bf35" kindref="member">vq_ring_notify_host</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint16_t<sp/><ref refid="virtqueue_8c_1a0e0b9b637f6ea20766f70730d017d91a" kindref="member">virtqueue_nused</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(RL_USE_STATIC_API)<sp/>&amp;&amp;<sp/>(RL_USE_STATIC_API<sp/>==<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal">int32_t<sp/>virtqueue_create_static(uint16_t<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*name,</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__alloc__info" kindref="compound">vring_alloc_info</ref><sp/>*<ref refid="structvring__used_1ad0c550a48aa4a2b8120023c2b0b985b4" kindref="member">ring</ref>,</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*callback_fc)(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq),</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*notify_fc)(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq),</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>**v_queue,</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/>vq_static_context<sp/>*vq_ctxt)</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq<sp/><sp/><sp/><sp/>=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>int32_t<sp/>status<sp/>=<sp/><ref refid="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" kindref="member">VQUEUE_SUCCESS</ref>;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>vq_size<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0U;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" kindref="member">VQ_PARAM_CHK</ref>(vq_ctxt<sp/>==<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>,<sp/>status,<sp/><ref refid="virtqueue_8h_1a77977af423174be3e3c18b54d2cce5f2" kindref="member">ERROR_VQUEUE_INVLD_PARAM</ref>);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" kindref="member">VQ_PARAM_CHK</ref>(ring<sp/>==<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>,<sp/>status,<sp/><ref refid="virtqueue_8h_1a77977af423174be3e3c18b54d2cce5f2" kindref="member">ERROR_VQUEUE_INVLD_PARAM</ref>);</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" kindref="member">VQ_PARAM_CHK</ref>(ring-&gt;<ref refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" kindref="member">num_descs</ref><sp/>==<sp/>0U,<sp/>status,<sp/><ref refid="virtqueue_8h_1a77977af423174be3e3c18b54d2cce5f2" kindref="member">ERROR_VQUEUE_INVLD_PARAM</ref>);</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" kindref="member">VQ_PARAM_CHK</ref>(ring-&gt;<ref refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" kindref="member">num_descs</ref><sp/>&amp;<sp/>(ring-&gt;<ref refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" kindref="member">num_descs</ref><sp/>-<sp/>1U),<sp/>status,<sp/><ref refid="virtqueue_8h_1a7c246656db8d0fef7300a1e29b74773d" kindref="member">ERROR_VRING_ALIGN</ref>);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" kindref="member">VQ_PARAM_CHK</ref>(ring-&gt;<ref refid="structvring__alloc__info_1a781143b24c8e4ef9c2b2cf58c2ffd5f3" kindref="member">align</ref><sp/>&gt;<sp/>INT32_MAX,<sp/>status,<sp/><ref refid="virtqueue_8h_1a77977af423174be3e3c18b54d2cce5f2" kindref="member">ERROR_VQUEUE_INVLD_PARAM</ref>);</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(status<sp/>==<sp/><ref refid="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" kindref="member">VQUEUE_SUCCESS</ref>)</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq_size<sp/>=<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvirtqueue" kindref="compound">virtqueue</ref>);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq<sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>&amp;vq_ctxt-&gt;vq;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtio__port_8c_1a60b365cff271786ec3a990c2012796a6" kindref="member">env_memset</ref>(vq,<sp/>0x00,<sp/>vq_size);</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtio__port_8c_1a9308a78a02f608781f9eb251c7bc658c" kindref="member">env_strncpy</ref>(vq-&gt;<ref refid="structvirtqueue_1ab0dcf12cb2e7608f107a44e44ca4b2bf" kindref="member">vq_name</ref>,<sp/>name,<sp/><ref refid="virtqueue_8h_1af19c66d5509d20d5a64e9edb875ce7d5" kindref="member">VIRTQUEUE_MAX_NAME_SZ</ref>);</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a7e95451b434f978023eb1ac8a2409321" kindref="member">vq_queue_index</ref><sp/>=<sp/><ref refid="ic__message_8c_1a1e6927fa1486224044e568f9c370519b" kindref="member">id</ref>;</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a17c68b9eb84455baffd0ba0d53d286a1" kindref="member">vq_alignment</ref><sp/><sp/><sp/>=<sp/>(int32_t)(ring-&gt;<ref refid="structvring__alloc__info_1a781143b24c8e4ef9c2b2cf58c2ffd5f3" kindref="member">align</ref>);</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref><sp/><sp/><sp/><sp/>=<sp/>ring-&gt;<ref refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" kindref="member">num_descs</ref>;</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a3b15b8a9ec2faace15f7da6cfafa76b8" kindref="member">callback_fc</ref><sp/><sp/><sp/><sp/>=<sp/><ref refid="structvirtqueue_1a3b15b8a9ec2faace15f7da6cfafa76b8" kindref="member">callback_fc</ref>;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a1787348a3f7bbacc36e375641938ecc0" kindref="member">notify_fc</ref><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structvirtqueue_1a1787348a3f7bbacc36e375641938ecc0" kindref="member">notify_fc</ref>;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>indirect<sp/>addition<sp/><sp/>is<sp/>not<sp/>supported</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a987c65a4b868631199647c2ba031ef49" kindref="member">vq_ring_size</ref><sp/>=<sp/><ref refid="virtio__ring_8h_1a116877945cb73e0f901ad4d87df8e4f8" kindref="member">vring_size</ref>(ring-&gt;<ref refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" kindref="member">num_descs</ref>,<sp/>ring-&gt;<ref refid="structvring__alloc__info_1a781143b24c8e4ef9c2b2cf58c2ffd5f3" kindref="member">align</ref>);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1ac173a62a4e1e6e13551307e3326d037d" kindref="member">vq_ring_mem</ref><sp/><sp/>=<sp/>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)ring-&gt;<ref refid="structvring__alloc__info_1a9be000b102aca8a2a829f90f1acf76f0" kindref="member">phy_addr</ref>;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtio__ring_8h_1a6bf94e52cdd84d2ef169d75f3087c5f9" kindref="member">vring_init</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>,<sp/>vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref>,<sp/>vq-&gt;<ref refid="structvirtqueue_1ac173a62a4e1e6e13551307e3326d037d" kindref="member">vq_ring_mem</ref>,<sp/>(uint32_t)vq-&gt;<ref refid="structvirtqueue_1a17c68b9eb84455baffd0ba0d53d286a1" kindref="member">vq_alignment</ref>);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Cache<sp/>flush<sp/>initialized<sp/>virt<sp/>queue<sp/>ring<sp/>pointers<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__avail" kindref="compound">vring_avail</ref>));</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__used" kindref="compound">vring_used</ref>));</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*v_queue<sp/>=<sp/>vq;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(status);</highlight></codeline>
+<codeline lineno="104"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8c_1a502a41a0ac8850f9a4c4160cabe9169f" kindref="member">virtqueue_create</ref>(uint16_t<sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*name,</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__alloc__info" kindref="compound">vring_alloc_info</ref><sp/>*ring,</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*<ref refid="structvirtqueue_1a3b15b8a9ec2faace15f7da6cfafa76b8" kindref="member">callback_fc</ref>)(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq),</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>(*<ref refid="structvirtqueue_1a1787348a3f7bbacc36e375641938ecc0" kindref="member">notify_fc</ref>)(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq),</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>**v_queue)</highlight></codeline>
+<codeline lineno="126"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq<sp/><sp/><sp/><sp/>=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>;</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>int32_t<sp/>status<sp/>=<sp/><ref refid="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" kindref="member">VQUEUE_SUCCESS</ref>;</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>vq_size<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>0U;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" kindref="member">VQ_PARAM_CHK</ref>(ring<sp/>==<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>,<sp/>status,<sp/><ref refid="virtqueue_8h_1a77977af423174be3e3c18b54d2cce5f2" kindref="member">ERROR_VQUEUE_INVLD_PARAM</ref>);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" kindref="member">VQ_PARAM_CHK</ref>(ring-&gt;<ref refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" kindref="member">num_descs</ref><sp/>==<sp/>0U,<sp/>status,<sp/><ref refid="virtqueue_8h_1a77977af423174be3e3c18b54d2cce5f2" kindref="member">ERROR_VQUEUE_INVLD_PARAM</ref>);</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" kindref="member">VQ_PARAM_CHK</ref>(ring-&gt;<ref refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" kindref="member">num_descs</ref><sp/>&amp;<sp/>(ring-&gt;<ref refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" kindref="member">num_descs</ref><sp/>-<sp/>1U),<sp/>status,<sp/><ref refid="virtqueue_8h_1a7c246656db8d0fef7300a1e29b74773d" kindref="member">ERROR_VRING_ALIGN</ref>);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" kindref="member">VQ_PARAM_CHK</ref>(ring-&gt;<ref refid="structvring__alloc__info_1a781143b24c8e4ef9c2b2cf58c2ffd5f3" kindref="member">align</ref><sp/>&gt;<sp/>INT32_MAX,<sp/>status,<sp/><ref refid="virtqueue_8h_1a77977af423174be3e3c18b54d2cce5f2" kindref="member">ERROR_VQUEUE_INVLD_PARAM</ref>);</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(status<sp/>==<sp/><ref refid="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" kindref="member">VQUEUE_SUCCESS</ref>)</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq_size<sp/>=<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvirtqueue" kindref="compound">virtqueue</ref>);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq<sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*)<ref refid="virtio__port_8c_1a82f3834455ed7dcf65390e6d32919b17" kindref="member">env_allocate_memory</ref>(vq_size);</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vq<sp/>==<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="virtqueue_8h_1abd3e116ab912ee607e7e7a1cc3e50d04" kindref="member">ERROR_NO_MEM</ref>);</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtio__port_8c_1a60b365cff271786ec3a990c2012796a6" kindref="member">env_memset</ref>(vq,<sp/>0x00,<sp/>vq_size);</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtio__port_8c_1a9308a78a02f608781f9eb251c7bc658c" kindref="member">env_strncpy</ref>(vq-&gt;<ref refid="structvirtqueue_1ab0dcf12cb2e7608f107a44e44ca4b2bf" kindref="member">vq_name</ref>,<sp/>name,<sp/><ref refid="virtqueue_8h_1af19c66d5509d20d5a64e9edb875ce7d5" kindref="member">VIRTQUEUE_MAX_NAME_SZ</ref>);</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a7e95451b434f978023eb1ac8a2409321" kindref="member">vq_queue_index</ref><sp/>=<sp/><ref refid="ic__message_8c_1a1e6927fa1486224044e568f9c370519b" kindref="member">id</ref>;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a17c68b9eb84455baffd0ba0d53d286a1" kindref="member">vq_alignment</ref><sp/><sp/><sp/>=<sp/>(int32_t)(ring-&gt;<ref refid="structvring__alloc__info_1a781143b24c8e4ef9c2b2cf58c2ffd5f3" kindref="member">align</ref>);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref><sp/><sp/><sp/><sp/>=<sp/>ring-&gt;<ref refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" kindref="member">num_descs</ref>;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a3b15b8a9ec2faace15f7da6cfafa76b8" kindref="member">callback_fc</ref><sp/><sp/><sp/><sp/>=<sp/><ref refid="structvirtqueue_1a3b15b8a9ec2faace15f7da6cfafa76b8" kindref="member">callback_fc</ref>;</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a1787348a3f7bbacc36e375641938ecc0" kindref="member">notify_fc</ref><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structvirtqueue_1a1787348a3f7bbacc36e375641938ecc0" kindref="member">notify_fc</ref>;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>indirect<sp/>addition<sp/><sp/>is<sp/>not<sp/>supported</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a987c65a4b868631199647c2ba031ef49" kindref="member">vq_ring_size</ref><sp/>=<sp/><ref refid="virtio__ring_8h_1a116877945cb73e0f901ad4d87df8e4f8" kindref="member">vring_size</ref>(ring-&gt;<ref refid="structvring__alloc__info_1a60ca0f12eeea1842c3ae1c2d62d3b965" kindref="member">num_descs</ref>,<sp/>ring-&gt;<ref refid="structvring__alloc__info_1a781143b24c8e4ef9c2b2cf58c2ffd5f3" kindref="member">align</ref>);</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1ac173a62a4e1e6e13551307e3326d037d" kindref="member">vq_ring_mem</ref><sp/><sp/>=<sp/>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)ring-&gt;<ref refid="structvring__alloc__info_1a9be000b102aca8a2a829f90f1acf76f0" kindref="member">phy_addr</ref>;</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtio__ring_8h_1a6bf94e52cdd84d2ef169d75f3087c5f9" kindref="member">vring_init</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>,<sp/>vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref>,<sp/>vq-&gt;<ref refid="structvirtqueue_1ac173a62a4e1e6e13551307e3326d037d" kindref="member">vq_ring_mem</ref>,<sp/>(uint32_t)vq-&gt;<ref refid="structvirtqueue_1a17c68b9eb84455baffd0ba0d53d286a1" kindref="member">vq_alignment</ref>);</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Cache<sp/>flush<sp/>initialized<sp/>virt<sp/>queue<sp/>ring<sp/>pointers<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__avail" kindref="compound">vring_avail</ref>));</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__used" kindref="compound">vring_used</ref>));</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*v_queue<sp/>=<sp/>vq;</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"></highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(status);</highlight></codeline>
+<codeline lineno="169"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>RL_USE_STATIC_API<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8c_1a6f78fc9e32079a0ac4bfcd877572155d" kindref="member">virtqueue_add_buffer</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>head_idx)</highlight></codeline>
+<codeline lineno="182"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>int32_t<sp/>status<sp/>=<sp/><ref refid="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" kindref="member">VQUEUE_SUCCESS</ref>;</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" kindref="member">VQ_PARAM_CHK</ref>(vq<sp/>==<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>,<sp/>status,<sp/><ref refid="virtqueue_8h_1a77977af423174be3e3c18b54d2cce5f2" kindref="member">ERROR_VQUEUE_INVLD_PARAM</ref>);</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a10eca1bcba62d8a2df2430af148b52d5" kindref="member">VQUEUE_BUSY</ref>(vq,<sp/><ref refid="structvirtqueue_1a8b4194a51909a193cae5d32864c4fd37" kindref="member">avail_write</ref>);</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(status<sp/>==<sp/><ref refid="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" kindref="member">VQUEUE_SUCCESS</ref>)</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a9b5fe21c6d40bcebb20417a41fefcc15" kindref="member">VQ_RING_ASSERT_VALID_IDX</ref>(vq,<sp/>head_idx);</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="194"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*<sp/>Update<sp/>vring_avail<sp/>control<sp/>block<sp/>fields<sp/>so<sp/>that<sp/>other</highlight></codeline>
+<codeline lineno="195"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*<sp/>side<sp/>can<sp/>get<sp/>buffer<sp/>using<sp/>it.</highlight></codeline>
+<codeline lineno="196"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8c_1a46b845f7d95352498ac26ace3c3186ec" kindref="member">vq_ring_update_avail</ref>(vq,<sp/>head_idx);</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"></highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a2d71dca0fd7079f4545a4de1d1c0e49b" kindref="member">VQUEUE_IDLE</ref>(vq,<sp/><ref refid="structvirtqueue_1a8b4194a51909a193cae5d32864c4fd37" kindref="member">avail_write</ref>);</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"></highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(status);</highlight></codeline>
+<codeline lineno="203"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight></codeline>
+<codeline lineno="214"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8c_1a935b75ab96aa13e98761770fe30fc8d6" kindref="member">virtqueue_fill_avail_buffers</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>uint32_t<sp/>len)</highlight></codeline>
+<codeline lineno="215"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvring__desc" kindref="compound">vring_desc</ref><sp/>*dp;</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>head_idx;</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"></highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">volatile</highlight><highlight class="normal"><sp/>int32_t<sp/>status<sp/>=<sp/><ref refid="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" kindref="member">VQUEUE_SUCCESS</ref>;</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a980aa679e854e8d126ffc678bda6a3d9" kindref="member">VQ_PARAM_CHK</ref>(vq<sp/>==<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>,<sp/>status,<sp/><ref refid="virtqueue_8h_1a77977af423174be3e3c18b54d2cce5f2" kindref="member">ERROR_VQUEUE_INVLD_PARAM</ref>);</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"></highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a10eca1bcba62d8a2df2430af148b52d5" kindref="member">VQUEUE_BUSY</ref>(vq,<sp/>avail_write);</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"></highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(status<sp/>==<sp/><ref refid="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" kindref="member">VQUEUE_SUCCESS</ref>)</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>head_idx<sp/>=<sp/>vq-&gt;<ref refid="structvirtqueue_1ac685007325a80119a8d1efe762c6e59c" kindref="member">vq_desc_head_idx</ref>;</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"></highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dp<sp/>=<sp/>&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[head_idx];</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(RL_USE_ENVIRONMENT_CONTEXT)<sp/>&amp;&amp;<sp/>(RL_USE_ENVIRONMENT_CONTEXT<sp/>==<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dp-&gt;<ref refid="structvring__desc_1a24012b95247951b86e962f1acf538aa5" kindref="member">addr</ref><sp/>=<sp/><ref refid="virtio__port_8c_1ab55dc33b879c6cea6ab9f7501315ee34" kindref="member">env_map_vatopa</ref>(vq-&gt;env,<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>);</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dp-&gt;<ref refid="structvring__desc_1a24012b95247951b86e962f1acf538aa5" kindref="member">addr</ref><sp/>=<sp/><ref refid="virtio__port_8c_1ab55dc33b879c6cea6ab9f7501315ee34" kindref="member">env_map_vatopa</ref>(<ref refid="structbuffer" kindref="compound">buffer</ref>);</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dp-&gt;<ref refid="structvring__desc_1ac1c5fe0c5e1e8e28f2c38263e28a82ce" kindref="member">len</ref><sp/><sp/><sp/>=<sp/><ref refid="structvring__desc_1ac1c5fe0c5e1e8e28f2c38263e28a82ce" kindref="member">len</ref>;</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dp-&gt;<ref refid="structvring__desc_1a81a7d7268f146217db8d91886ec6502e" kindref="member">flags</ref><sp/>=<sp/><ref refid="virtio__ring_8h_1a74fe2dbfe07fd3d386e87e7e7a921691" kindref="member">VRING_DESC_F_WRITE</ref>;</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"></highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[head_idx],<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[head_idx]));</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"></highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1ac685007325a80119a8d1efe762c6e59c" kindref="member">vq_desc_head_idx</ref>++;</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"></highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8c_1a46b845f7d95352498ac26ace3c3186ec" kindref="member">vq_ring_update_avail</ref>(vq,<sp/>head_idx);</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a2d71dca0fd7079f4545a4de1d1c0e49b" kindref="member">VQUEUE_IDLE</ref>(vq,<sp/>avail_write);</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"></highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(status);</highlight></codeline>
+<codeline lineno="248"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"></highlight></codeline>
+<codeline lineno="259"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="virtqueue_8c_1a9a3a71caf1e9f0fdbabd8cf494297493" kindref="member">virtqueue_get_buffer</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint32_t<sp/>*<ref refid="structvring__desc_1ac1c5fe0c5e1e8e28f2c38263e28a82ce" kindref="member">len</ref>,<sp/>uint16_t<sp/>*idx)</highlight></codeline>
+<codeline lineno="260"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvring__used__elem" kindref="compound">vring_used_elem</ref><sp/>*uep;</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>used_idx,<sp/>desc_idx;</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"></highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>used-&gt;idx<sp/>before<sp/>it<sp/>is<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>));</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"></highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((vq<sp/>==<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)<sp/>||<sp/>(vq-&gt;<ref refid="structvirtqueue_1aafc488c3ee4b0bd26fd6c8f6b95509fe" kindref="member">vq_used_cons_idx</ref><sp/>==<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>))</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>);</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a10eca1bcba62d8a2df2430af148b52d5" kindref="member">VQUEUE_BUSY</ref>(vq,<sp/>used_read);</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"></highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/>used_idx<sp/>=<sp/>(uint16_t)(vq-&gt;<ref refid="structvirtqueue_1aafc488c3ee4b0bd26fd6c8f6b95509fe" kindref="member">vq_used_cons_idx</ref><sp/>&amp;<sp/>((uint16_t)(vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref><sp/>-<sp/>1U)));</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/>uep<sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ad0c550a48aa4a2b8120023c2b0b985b4" kindref="member">ring</ref>[used_idx];</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"></highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtio__port_8c_1a9a6ca2de21375e55402abeae0da1993e" kindref="member">env_rmb</ref>();</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"></highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>used-&gt;ring<sp/>before<sp/>it<sp/>is<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ad0c550a48aa4a2b8120023c2b0b985b4" kindref="member">ring</ref>[used_idx],<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ad0c550a48aa4a2b8120023c2b0b985b4" kindref="member">ring</ref>[used_idx]));</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/>desc_idx<sp/>=<sp/>(uint16_t)uep-&gt;<ref refid="structvring__used__elem_1a5115f759f587665de0faa818693786d2" kindref="member">id</ref>;</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/>if<sp/>(<ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref><sp/>!=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*<ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref><sp/>=<sp/>uep-&gt;<ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref>;</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"></highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(idx<sp/>!=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*idx<sp/>=<sp/>desc_idx;</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"></highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1aafc488c3ee4b0bd26fd6c8f6b95509fe" kindref="member">vq_used_cons_idx</ref>++;</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"></highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a2d71dca0fd7079f4545a4de1d1c0e49b" kindref="member">VQUEUE_IDLE</ref>(vq,<sp/>used_read);</highlight></codeline>
+<codeline lineno="294"><highlight class="normal"></highlight></codeline>
+<codeline lineno="295"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(RL_USE_ENVIRONMENT_CONTEXT)<sp/>&amp;&amp;<sp/>(RL_USE_ENVIRONMENT_CONTEXT<sp/>==<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="virtio__port_8c_1ae48c462255a649d26b1d8bb135b7e2a0" kindref="member">env_map_patova</ref>(vq-&gt;env,<sp/>((uint32_t)(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[desc_idx].<ref refid="structvring__desc_1a24012b95247951b86e962f1acf538aa5" kindref="member">addr</ref>)));</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="virtio__port_8c_1ae48c462255a649d26b1d8bb135b7e2a0" kindref="member">env_map_patova</ref>((uint32_t)(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[desc_idx].<ref refid="structvring__desc_1a24012b95247951b86e962f1acf538aa5" kindref="member">addr</ref>));</highlight></codeline>
+<codeline lineno="299"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="300"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"></highlight></codeline>
+<codeline lineno="310"><highlight class="normal">uint32_t<sp/><ref refid="virtqueue_8c_1a45d24916b6f99e70d889e805c447c011" kindref="member">virtqueue_get_buffer_length</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>idx)</highlight></codeline>
+<codeline lineno="311"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>used-&gt;ring<sp/>before<sp/>it<sp/>is<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[idx].<ref refid="structvring__desc_1ac1c5fe0c5e1e8e28f2c38263e28a82ce" kindref="member">len</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[idx].<ref refid="structvring__desc_1ac1c5fe0c5e1e8e28f2c38263e28a82ce" kindref="member">len</ref>));</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[idx].<ref refid="structvring__desc_1ac1c5fe0c5e1e8e28f2c38263e28a82ce" kindref="member">len</ref>;</highlight></codeline>
+<codeline lineno="315"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"></highlight></codeline>
+<codeline lineno="317"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(RL_USE_STATIC_API)<sp/>&amp;&amp;<sp/>(RL_USE_STATIC_API<sp/>==<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="318"><highlight class="normal"></highlight></codeline>
+<codeline lineno="324"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>virtqueue_free_static(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="325"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vq<sp/>!=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="327"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vq-&gt;<ref refid="structvirtqueue_1ac173a62a4e1e6e13551307e3326d037d" kindref="member">vq_ring_mem</ref><sp/>!=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="329"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a987c65a4b868631199647c2ba031ef49" kindref="member">vq_ring_size</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="331"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1ac173a62a4e1e6e13551307e3326d037d" kindref="member">vq_ring_mem</ref><sp/><sp/>=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>;</highlight></codeline>
+<codeline lineno="332"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="334"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="335"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="336"><highlight class="normal"></highlight></codeline>
+<codeline lineno="342"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1a4c6e4afa4624a4cbace73062e793ac29" kindref="member">virtqueue_free</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="343"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vq<sp/>!=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vq-&gt;<ref refid="structvirtqueue_1ac173a62a4e1e6e13551307e3326d037d" kindref="member">vq_ring_mem</ref><sp/>!=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a987c65a4b868631199647c2ba031ef49" kindref="member">vq_ring_size</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="349"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1ac173a62a4e1e6e13551307e3326d037d" kindref="member">vq_ring_mem</ref><sp/><sp/>=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>;</highlight></codeline>
+<codeline lineno="350"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="351"><highlight class="normal"></highlight></codeline>
+<codeline lineno="352"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtio__port_8c_1aa523f0618ab30b5647b13f35b6a354cb" kindref="member">env_free_memory</ref>(vq);</highlight></codeline>
+<codeline lineno="353"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="354"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="355"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>RL_USE_STATIC_API<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="356"><highlight class="normal"></highlight></codeline>
+<codeline lineno="367"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="virtqueue_8c_1a9844f0d6b8eb05ae5f17026d5a1287ab" kindref="member">virtqueue_get_available_buffer</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>*avail_idx,<sp/>uint32_t<sp/>*<ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref>)</highlight></codeline>
+<codeline lineno="368"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>head_idx<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="370"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="playmp3_8c_1a56ed84df35de10bdb65e72b184309497" kindref="member">buffer</ref>;</highlight></codeline>
+<codeline lineno="371"><highlight class="normal"></highlight></codeline>
+<codeline lineno="372"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>avail-&gt;idx<sp/>before<sp/>it<sp/>is<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="373"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>));</highlight></codeline>
+<codeline lineno="374"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vq-&gt;<ref refid="structvirtqueue_1aa2c8d43186244cbc1484e23c99f04902" kindref="member">vq_available_idx</ref><sp/>==<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>)</highlight></codeline>
+<codeline lineno="375"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="376"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>);</highlight></codeline>
+<codeline lineno="377"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="378"><highlight class="normal"></highlight></codeline>
+<codeline lineno="379"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a10eca1bcba62d8a2df2430af148b52d5" kindref="member">VQUEUE_BUSY</ref>(vq,<sp/>avail_read);</highlight></codeline>
+<codeline lineno="380"><highlight class="normal"></highlight></codeline>
+<codeline lineno="381"><highlight class="normal"><sp/><sp/><sp/><sp/>head_idx<sp/>=<sp/>(uint16_t)(vq-&gt;<ref refid="structvirtqueue_1aa2c8d43186244cbc1484e23c99f04902" kindref="member">vq_available_idx</ref>++<sp/>&amp;<sp/>((uint16_t)(vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref><sp/>-<sp/>1U)));</highlight></codeline>
+<codeline lineno="382"><highlight class="normal"></highlight></codeline>
+<codeline lineno="383"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>avail-&gt;ring<sp/>before<sp/>it<sp/>is<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="384"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4ed8aef1e80d50f69d4115d348f8d11e" kindref="member">ring</ref>[head_idx],<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4ed8aef1e80d50f69d4115d348f8d11e" kindref="member">ring</ref>[head_idx]));</highlight></codeline>
+<codeline lineno="385"><highlight class="normal"></highlight></codeline>
+<codeline lineno="386"><highlight class="normal"><sp/><sp/><sp/><sp/>*avail_idx<sp/>=<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4ed8aef1e80d50f69d4115d348f8d11e" kindref="member">ring</ref>[head_idx];</highlight></codeline>
+<codeline lineno="387"><highlight class="normal"></highlight></codeline>
+<codeline lineno="388"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtio__port_8c_1a9a6ca2de21375e55402abeae0da1993e" kindref="member">env_rmb</ref>();</highlight></codeline>
+<codeline lineno="389"><highlight class="normal"></highlight></codeline>
+<codeline lineno="390"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(RL_USE_ENVIRONMENT_CONTEXT)<sp/>&amp;&amp;<sp/>(RL_USE_ENVIRONMENT_CONTEXT<sp/>==<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="391"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structbuffer" kindref="compound">buffer</ref><sp/>=<sp/><ref refid="virtio__port_8c_1ae48c462255a649d26b1d8bb135b7e2a0" kindref="member">env_map_patova</ref>(vq-&gt;env,<sp/>((uint32_t)(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[*avail_idx].<ref refid="structvring__desc_1a24012b95247951b86e962f1acf538aa5" kindref="member">addr</ref>)));</highlight></codeline>
+<codeline lineno="392"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="393"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structbuffer" kindref="compound">buffer</ref><sp/><sp/><sp/>=<sp/><ref refid="virtio__port_8c_1ae48c462255a649d26b1d8bb135b7e2a0" kindref="member">env_map_patova</ref>((uint32_t)(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[*avail_idx].<ref refid="structvring__desc_1a24012b95247951b86e962f1acf538aa5" kindref="member">addr</ref>));</highlight></codeline>
+<codeline lineno="394"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="395"><highlight class="normal"><sp/><sp/><sp/><sp/>*<ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref><sp/>=<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[*avail_idx].<ref refid="structvring__desc_1ac1c5fe0c5e1e8e28f2c38263e28a82ce" kindref="member">len</ref>;</highlight></codeline>
+<codeline lineno="396"><highlight class="normal"></highlight></codeline>
+<codeline lineno="397"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a2d71dca0fd7079f4545a4de1d1c0e49b" kindref="member">VQUEUE_IDLE</ref>(vq,<sp/>avail_read);</highlight></codeline>
+<codeline lineno="398"><highlight class="normal"></highlight></codeline>
+<codeline lineno="399"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="structbuffer" kindref="compound">buffer</ref>);</highlight></codeline>
+<codeline lineno="400"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="401"><highlight class="normal"></highlight></codeline>
+<codeline lineno="411"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8c_1ab1f9df1de2ff20da9abc0301e3579d2a" kindref="member">virtqueue_add_consumed_buffer</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>head_idx,<sp/>uint32_t<sp/><ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref>)</highlight></codeline>
+<codeline lineno="412"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="413"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(head_idx<sp/>&gt;<sp/>vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref>)</highlight></codeline>
+<codeline lineno="414"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="415"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="virtqueue_8h_1a21bbe10cfe8f0486c992ccb598c1df0b" kindref="member">ERROR_VRING_NO_BUFF</ref>);</highlight></codeline>
+<codeline lineno="416"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="417"><highlight class="normal"></highlight></codeline>
+<codeline lineno="418"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a10eca1bcba62d8a2df2430af148b52d5" kindref="member">VQUEUE_BUSY</ref>(vq,<sp/>used_write);</highlight></codeline>
+<codeline lineno="419"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8c_1aa9b560959e9c7bd01b4d595ce97c1576" kindref="member">vq_ring_update_used</ref>(vq,<sp/>head_idx,<sp/><ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref>);</highlight></codeline>
+<codeline lineno="420"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a2d71dca0fd7079f4545a4de1d1c0e49b" kindref="member">VQUEUE_IDLE</ref>(vq,<sp/>used_write);</highlight></codeline>
+<codeline lineno="421"><highlight class="normal"></highlight></codeline>
+<codeline lineno="422"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" kindref="member">VQUEUE_SUCCESS</ref>);</highlight></codeline>
+<codeline lineno="423"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="424"><highlight class="normal"></highlight></codeline>
+<codeline lineno="434"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8c_1ad1f04995f606a14132b4c24edb20c4cf" kindref="member">virtqueue_fill_used_buffers</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>uint32_t<sp/><ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref>)</highlight></codeline>
+<codeline lineno="435"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="436"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>head_idx;</highlight></codeline>
+<codeline lineno="437"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>idx;</highlight></codeline>
+<codeline lineno="438"><highlight class="normal"></highlight></codeline>
+<codeline lineno="439"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a10eca1bcba62d8a2df2430af148b52d5" kindref="member">VQUEUE_BUSY</ref>(vq,<sp/>used_write);</highlight></codeline>
+<codeline lineno="440"><highlight class="normal"></highlight></codeline>
+<codeline lineno="441"><highlight class="normal"><sp/><sp/><sp/><sp/>head_idx<sp/>=<sp/>vq-&gt;<ref refid="structvirtqueue_1ac685007325a80119a8d1efe762c6e59c" kindref="member">vq_desc_head_idx</ref>;</highlight></codeline>
+<codeline lineno="442"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a9b5fe21c6d40bcebb20417a41fefcc15" kindref="member">VQ_RING_ASSERT_VALID_IDX</ref>(vq,<sp/>head_idx);</highlight></codeline>
+<codeline lineno="443"><highlight class="normal"></highlight></codeline>
+<codeline lineno="444"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Enqueue<sp/>buffer<sp/>onto<sp/>the<sp/>ring.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="445"><highlight class="normal"><sp/><sp/><sp/><sp/>idx<sp/>=<sp/><ref refid="virtqueue_8c_1aae24dc3adbe768eb13794a46cabc9726" kindref="member">vq_ring_add_buffer</ref>(vq,<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>,<sp/>head_idx,<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/><ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref>);</highlight></codeline>
+<codeline lineno="446"><highlight class="normal"></highlight></codeline>
+<codeline lineno="447"><highlight class="normal"><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1ac685007325a80119a8d1efe762c6e59c" kindref="member">vq_desc_head_idx</ref><sp/>=<sp/>idx;</highlight></codeline>
+<codeline lineno="448"><highlight class="normal"></highlight></codeline>
+<codeline lineno="449"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8c_1aa9b560959e9c7bd01b4d595ce97c1576" kindref="member">vq_ring_update_used</ref>(vq,<sp/>head_idx,<sp/><ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref>);</highlight></codeline>
+<codeline lineno="450"><highlight class="normal"></highlight></codeline>
+<codeline lineno="451"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a2d71dca0fd7079f4545a4de1d1c0e49b" kindref="member">VQUEUE_IDLE</ref>(vq,<sp/>used_write);</highlight></codeline>
+<codeline lineno="452"><highlight class="normal"></highlight></codeline>
+<codeline lineno="453"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="virtqueue_8h_1ab6ad1d9229f290887ee400215074a479" kindref="member">VQUEUE_SUCCESS</ref>);</highlight></codeline>
+<codeline lineno="454"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="455"><highlight class="normal"></highlight></codeline>
+<codeline lineno="463"><highlight class="normal">int32_t<sp/><ref refid="virtqueue_8c_1a3d531b9713d7f134c5b16ddf9f122bd5" kindref="member">virtqueue_enable_cb</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="464"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="465"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>coco<sp/>begin<sp/>validated:<sp/>This<sp/>virtqueue<sp/>function<sp/>does<sp/>not<sp/>need<sp/>to<sp/>be<sp/>tested<sp/>because<sp/>it<sp/>is<sp/>not<sp/>used<sp/>in<sp/>rpmsg_lite</highlight></codeline>
+<codeline lineno="466"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>implementation<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="467"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="virtqueue_8c_1a225b5574f4ea2cba950c6949c13b2e06" kindref="member">vq_ring_enable_interrupt</ref>(vq,<sp/>0));</highlight></codeline>
+<codeline lineno="468"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="469"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>coco<sp/>end<sp/>*/</highlight></codeline>
+<codeline lineno="476"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1aa6ce2767400e2490f1b32ad627e96cad" kindref="member">virtqueue_disable_cb</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="477"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="478"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a10eca1bcba62d8a2df2430af148b52d5" kindref="member">VQUEUE_BUSY</ref>(vq,<sp/>avail_write);</highlight></codeline>
+<codeline lineno="479"><highlight class="normal"></highlight></codeline>
+<codeline lineno="480"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((vq-&gt;<ref refid="structvirtqueue_1add9695870f12880669e27978ece86877" kindref="member">vq_flags</ref><sp/>&amp;<sp/><ref refid="virtqueue_8h_1abf03124a9434188b828d52372a3abd1c" kindref="member">VIRTQUEUE_FLAG_EVENT_IDX</ref>)<sp/>!=<sp/>0UL)</highlight></codeline>
+<codeline lineno="481"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="482"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>coco<sp/>begin<sp/>validated:<sp/>This<sp/>part<sp/>does<sp/>not<sp/>need<sp/>to<sp/>be<sp/>tested<sp/>because<sp/>VIRTQUEUE_FLAG_EVENT_IDX<sp/>is<sp/>not<sp/>being</highlight></codeline>
+<codeline lineno="483"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*<sp/>utilized<sp/>in<sp/>rpmsg_lite<sp/>implementation<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="484"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtio__ring_8h_1a9075fdf54818233af1ef91993e726363" kindref="member">vring_used_event</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>)<sp/>=<sp/>vq-&gt;<ref refid="structvirtqueue_1aafc488c3ee4b0bd26fd6c8f6b95509fe" kindref="member">vq_used_cons_idx</ref><sp/>-<sp/>vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref><sp/>-<sp/>1U;</highlight></codeline>
+<codeline lineno="485"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(&amp;<ref refid="virtio__ring_8h_1a9075fdf54818233af1ef91993e726363" kindref="member">vring_used_event</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>),<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="virtio__ring_8h_1a9075fdf54818233af1ef91993e726363" kindref="member">vring_used_event</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>)));</highlight></codeline>
+<codeline lineno="486"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="487"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>coco<sp/>end<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="488"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="489"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="490"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a74b4159176103be88d546c10a1f1348d" kindref="member">flags</ref><sp/>|=<sp/>(uint16_t)<ref refid="virtio__ring_8h_1a64e9f121802a3edfb537d9f97c5f3cd6" kindref="member">VRING_AVAIL_F_NO_INTERRUPT</ref>;</highlight></codeline>
+<codeline lineno="491"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a74b4159176103be88d546c10a1f1348d" kindref="member">flags</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a74b4159176103be88d546c10a1f1348d" kindref="member">flags</ref>));</highlight></codeline>
+<codeline lineno="492"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="493"><highlight class="normal"></highlight></codeline>
+<codeline lineno="494"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a2d71dca0fd7079f4545a4de1d1c0e49b" kindref="member">VQUEUE_IDLE</ref>(vq,<sp/>avail_write);</highlight></codeline>
+<codeline lineno="495"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="496"><highlight class="normal"></highlight></codeline>
+<codeline lineno="502"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1a59a8292576171bc5724834a98fcbf8a0" kindref="member">virtqueue_kick</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="503"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="504"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a10eca1bcba62d8a2df2430af148b52d5" kindref="member">VQUEUE_BUSY</ref>(vq,<sp/>avail_write);</highlight></codeline>
+<codeline lineno="505"><highlight class="normal"></highlight></codeline>
+<codeline lineno="506"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Ensure<sp/>updated<sp/>avail-&gt;idx<sp/>is<sp/>visible<sp/>to<sp/>host.<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="507"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtio__port_8c_1a7d2db23e79acd519404ff6036664896b" kindref="member">env_mb</ref>();</highlight></codeline>
+<codeline lineno="508"><highlight class="normal"></highlight></codeline>
+<codeline lineno="509"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(0<sp/>!=<sp/><ref refid="virtqueue_8c_1a003db8d706e46e38fb7f3744c511b865" kindref="member">vq_ring_must_notify_host</ref>(vq))</highlight></codeline>
+<codeline lineno="510"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="511"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8c_1a8670651296d5e67706a84620c8b8bf35" kindref="member">vq_ring_notify_host</ref>(vq);</highlight></codeline>
+<codeline lineno="512"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="513"><highlight class="normal"><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1aa21909ae706690f6a5ce5c6d905b5359" kindref="member">vq_queued_cnt</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="514"><highlight class="normal"></highlight></codeline>
+<codeline lineno="515"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a2d71dca0fd7079f4545a4de1d1c0e49b" kindref="member">VQUEUE_IDLE</ref>(vq,<sp/>avail_write);</highlight></codeline>
+<codeline lineno="516"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="517"><highlight class="normal"></highlight></codeline>
+<codeline lineno="523"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1a3bc3f4d3de6d8a5fabf2fcb1fdff8ab4" kindref="member">virtqueue_dump</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="524"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="525"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>coco<sp/>begin<sp/>validated:<sp/>This<sp/>virtqueue<sp/>function<sp/>does<sp/>not<sp/>need<sp/>to<sp/>be<sp/>tested<sp/>because<sp/>it<sp/>is<sp/>not<sp/>used<sp/>in<sp/>rpmsg_lite</highlight></codeline>
+<codeline lineno="526"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>implementation<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="527"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vq<sp/>==<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="528"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="529"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="530"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="531"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>avail<sp/>and<sp/>used<sp/>before<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="532"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__avail" kindref="compound">vring_avail</ref>));</highlight></codeline>
+<codeline lineno="533"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__used" kindref="compound">vring_used</ref>));</highlight></codeline>
+<codeline lineno="534"><highlight class="normal"></highlight></codeline>
+<codeline lineno="535"><highlight class="normal"><sp/><sp/><sp/><sp/>env_print(</highlight></codeline>
+<codeline lineno="536"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;VQ:<sp/>%s<sp/>-<sp/>size=%d;<sp/>used=%d;<sp/>queued=%d;<sp/>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="537"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;desc_head_idx=%d;<sp/>avail.idx=%d;<sp/>used_cons_idx=%d;<sp/>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="538"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;used.idx=%d;<sp/>avail.flags=0x%x;<sp/>used.flags=0x%x\r\n&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="539"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1ab0dcf12cb2e7608f107a44e44ca4b2bf" kindref="member">vq_name</ref>,<sp/>vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref>,<sp/><ref refid="virtqueue_8c_1a0e0b9b637f6ea20766f70730d017d91a" kindref="member">virtqueue_nused</ref>(vq),<sp/>vq-&gt;<ref refid="structvirtqueue_1aa21909ae706690f6a5ce5c6d905b5359" kindref="member">vq_queued_cnt</ref>,<sp/>vq-&gt;<ref refid="structvirtqueue_1ac685007325a80119a8d1efe762c6e59c" kindref="member">vq_desc_head_idx</ref>,</highlight></codeline>
+<codeline lineno="540"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>,<sp/>vq-&gt;<ref refid="structvirtqueue_1aafc488c3ee4b0bd26fd6c8f6b95509fe" kindref="member">vq_used_cons_idx</ref>,<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>,<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a74b4159176103be88d546c10a1f1348d" kindref="member">flags</ref>,</highlight></codeline>
+<codeline lineno="541"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1aeefec88e574be3a0d06ec2012a013133" kindref="member">flags</ref>);</highlight></codeline>
+<codeline lineno="542"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="543"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>coco<sp/>end<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="544"><highlight class="normal"></highlight></codeline>
+<codeline lineno="552"><highlight class="normal">uint32_t<sp/><ref refid="virtqueue_8c_1a1eedfd879771d88b39ef33429071a971" kindref="member">virtqueue_get_desc_size</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="553"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="554"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>coco<sp/>begin<sp/>validated:<sp/>This<sp/>virtqueue<sp/>function<sp/>does<sp/>not<sp/>need<sp/>to<sp/>be<sp/>tested<sp/>because<sp/>it<sp/>is<sp/>not<sp/>used<sp/>in<sp/>rpmsg_lite</highlight></codeline>
+<codeline lineno="555"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>implementation<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="556"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>head_idx;</highlight></codeline>
+<codeline lineno="557"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>avail_idx;</highlight></codeline>
+<codeline lineno="558"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref>;</highlight></codeline>
+<codeline lineno="559"><highlight class="normal"></highlight></codeline>
+<codeline lineno="560"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>avail-&gt;idx<sp/>before<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="561"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>));</highlight></codeline>
+<codeline lineno="562"><highlight class="normal"></highlight></codeline>
+<codeline lineno="563"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vq-&gt;<ref refid="structvirtqueue_1aa2c8d43186244cbc1484e23c99f04902" kindref="member">vq_available_idx</ref><sp/>==<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>)</highlight></codeline>
+<codeline lineno="564"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="565"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="566"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="567"><highlight class="normal"></highlight></codeline>
+<codeline lineno="568"><highlight class="normal"><sp/><sp/><sp/><sp/>head_idx<sp/>=<sp/>(uint16_t)(vq-&gt;<ref refid="structvirtqueue_1aa2c8d43186244cbc1484e23c99f04902" kindref="member">vq_available_idx</ref><sp/>&amp;<sp/>((uint16_t)(vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref><sp/>-<sp/>1U)));</highlight></codeline>
+<codeline lineno="569"><highlight class="normal"></highlight></codeline>
+<codeline lineno="570"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>avail-&gt;ring<sp/>before<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="571"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4ed8aef1e80d50f69d4115d348f8d11e" kindref="member">ring</ref>[head_idx],<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4ed8aef1e80d50f69d4115d348f8d11e" kindref="member">ring</ref>[head_idx]));</highlight></codeline>
+<codeline lineno="572"><highlight class="normal"></highlight></codeline>
+<codeline lineno="573"><highlight class="normal"><sp/><sp/><sp/><sp/>avail_idx<sp/>=<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4ed8aef1e80d50f69d4115d348f8d11e" kindref="member">ring</ref>[head_idx];</highlight></codeline>
+<codeline lineno="574"><highlight class="normal"></highlight></codeline>
+<codeline lineno="575"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>len<sp/>before<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="576"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[avail_idx].<ref refid="structvring__desc_1ac1c5fe0c5e1e8e28f2c38263e28a82ce" kindref="member">len</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[avail_idx].<ref refid="structvring__desc_1ac1c5fe0c5e1e8e28f2c38263e28a82ce" kindref="member">len</ref>));</highlight></codeline>
+<codeline lineno="577"><highlight class="normal"></highlight></codeline>
+<codeline lineno="578"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref><sp/>=<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[avail_idx].<ref refid="structvring__desc_1ac1c5fe0c5e1e8e28f2c38263e28a82ce" kindref="member">len</ref>;</highlight></codeline>
+<codeline lineno="579"><highlight class="normal"></highlight></codeline>
+<codeline lineno="580"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref>);</highlight></codeline>
+<codeline lineno="581"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="582"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>coco<sp/>end<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="583"><highlight class="normal"></highlight></codeline>
+<codeline lineno="584"><highlight class="normal"></highlight><highlight class="comment">/**************************************************************************</highlight></codeline>
+<codeline lineno="585"><highlight class="comment"><sp/>*<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Helper<sp/>Functions<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*</highlight></codeline>
+<codeline lineno="586"><highlight class="comment"><sp/>**************************************************************************/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="587"><highlight class="normal"></highlight></codeline>
+<codeline lineno="593"><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint16_t<sp/><ref refid="virtqueue_8c_1aae24dc3adbe768eb13794a46cabc9726" kindref="member">vq_ring_add_buffer</ref>(</highlight></codeline>
+<codeline lineno="594"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvring__desc" kindref="compound">vring_desc</ref><sp/>*desc,<sp/>uint16_t<sp/>head_idx,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/>uint32_t<sp/>length)</highlight></codeline>
+<codeline lineno="595"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="596"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvring__desc" kindref="compound">vring_desc</ref><sp/>*dp;</highlight></codeline>
+<codeline lineno="597"><highlight class="normal"></highlight></codeline>
+<codeline lineno="598"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structbuffer" kindref="compound">buffer</ref><sp/>==<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="599"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="600"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>head_idx;<sp/></highlight><highlight class="comment">/*<sp/>coco<sp/>validated:<sp/>line<sp/>never<sp/>reached,<sp/>vq_ring_add_buffer()<sp/>is<sp/>called<sp/>from</highlight></codeline>
+<codeline lineno="601"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>rpmsg_lite_master_init()<sp/>only<sp/>and<sp/>the<sp/>buffer<sp/>parameter<sp/>not<sp/>being<sp/>null<sp/>check<sp/>is<sp/>done<sp/>before</highlight></codeline>
+<codeline lineno="602"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>passing<sp/>the<sp/>parameter<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="603"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="604"><highlight class="normal"></highlight></codeline>
+<codeline lineno="605"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1ab39963d34c5493a5f1f66e936afedc8c" kindref="member">VQASSERT</ref>(vq,<sp/>head_idx<sp/>!=<sp/><ref refid="virtqueue_8h_1a288b0ed9c3be7c6b0235d7826a3ec8fe" kindref="member">VQ_RING_DESC_CHAIN_END</ref>,<sp/></highlight><highlight class="stringliteral">&quot;premature<sp/>end<sp/>of<sp/>free<sp/>desc<sp/>chain&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="606"><highlight class="normal"></highlight></codeline>
+<codeline lineno="607"><highlight class="normal"><sp/><sp/><sp/><sp/>dp<sp/>=<sp/>&amp;desc[head_idx];</highlight></codeline>
+<codeline lineno="608"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(RL_USE_ENVIRONMENT_CONTEXT)<sp/>&amp;&amp;<sp/>(RL_USE_ENVIRONMENT_CONTEXT<sp/>==<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="609"><highlight class="normal"><sp/><sp/><sp/><sp/>dp-&gt;<ref refid="structvring__desc_1a24012b95247951b86e962f1acf538aa5" kindref="member">addr</ref><sp/>=<sp/><ref refid="virtio__port_8c_1ab55dc33b879c6cea6ab9f7501315ee34" kindref="member">env_map_vatopa</ref>(vq-&gt;env,<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>);</highlight></codeline>
+<codeline lineno="610"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="611"><highlight class="normal"><sp/><sp/><sp/><sp/>dp-&gt;<ref refid="structvring__desc_1a24012b95247951b86e962f1acf538aa5" kindref="member">addr</ref><sp/>=<sp/><ref refid="virtio__port_8c_1ab55dc33b879c6cea6ab9f7501315ee34" kindref="member">env_map_vatopa</ref>(<ref refid="structbuffer" kindref="compound">buffer</ref>);</highlight></codeline>
+<codeline lineno="612"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="613"><highlight class="normal"><sp/><sp/><sp/><sp/>dp-&gt;<ref refid="structvring__desc_1ac1c5fe0c5e1e8e28f2c38263e28a82ce" kindref="member">len</ref><sp/><sp/><sp/>=<sp/>length;</highlight></codeline>
+<codeline lineno="614"><highlight class="normal"><sp/><sp/><sp/><sp/>dp-&gt;<ref refid="structvring__desc_1a81a7d7268f146217db8d91886ec6502e" kindref="member">flags</ref><sp/>=<sp/><ref refid="virtio__ring_8h_1a74fe2dbfe07fd3d386e87e7e7a921691" kindref="member">VRING_DESC_F_WRITE</ref>;</highlight></codeline>
+<codeline lineno="615"><highlight class="normal"></highlight></codeline>
+<codeline lineno="616"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Flush<sp/>desc<sp/>after<sp/>write<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="617"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(&amp;desc[head_idx],<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(desc[head_idx]));</highlight></codeline>
+<codeline lineno="618"><highlight class="normal"></highlight></codeline>
+<codeline lineno="619"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(head_idx<sp/>+<sp/>1U);</highlight></codeline>
+<codeline lineno="620"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="621"><highlight class="normal"></highlight></codeline>
+<codeline lineno="627"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1ab998c62d0d61cb623cb09be850c2dfc8" kindref="member">vq_ring_init</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="628"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="629"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvring" kindref="compound">vring</ref><sp/>*vr;</highlight></codeline>
+<codeline lineno="630"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>i,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="631"><highlight class="normal"></highlight></codeline>
+<codeline lineno="632"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/>(uint32_t)(vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref>);</highlight></codeline>
+<codeline lineno="633"><highlight class="normal"><sp/><sp/><sp/><sp/>vr<sp/><sp/><sp/>=<sp/>&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>;</highlight></codeline>
+<codeline lineno="634"><highlight class="normal"></highlight></codeline>
+<codeline lineno="635"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(i<sp/>=<sp/>0U;<sp/>i<sp/>&lt;<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>-<sp/>1U;<sp/>i++)</highlight></codeline>
+<codeline lineno="636"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="637"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vr-&gt;<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[i].<ref refid="structvring__desc_1a7d1a05acc86ccc917fe06b2f81d0e0d8" kindref="member">next</ref><sp/>=<sp/>(uint16_t)(i<sp/>+<sp/>1U);</highlight></codeline>
+<codeline lineno="638"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="639"><highlight class="normal"><sp/><sp/><sp/><sp/>vr-&gt;<ref refid="structvring_1a631a4d1e3208b63191f420929429c659" kindref="member">desc</ref>[i].<ref refid="structvring__desc_1a7d1a05acc86ccc917fe06b2f81d0e0d8" kindref="member">next</ref><sp/>=<sp/>(uint16_t)<ref refid="virtqueue_8h_1a288b0ed9c3be7c6b0235d7826a3ec8fe" kindref="member">VQ_RING_DESC_CHAIN_END</ref>;</highlight></codeline>
+<codeline lineno="640"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="641"><highlight class="normal"></highlight></codeline>
+<codeline lineno="647"><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1a46b845f7d95352498ac26ace3c3186ec" kindref="member">vq_ring_update_avail</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>desc_idx)</highlight></codeline>
+<codeline lineno="648"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="649"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>avail_idx;</highlight></codeline>
+<codeline lineno="650"><highlight class="normal"></highlight></codeline>
+<codeline lineno="651"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="652"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>Place<sp/>the<sp/>head<sp/>of<sp/>the<sp/>descriptor<sp/>chain<sp/>into<sp/>the<sp/>next<sp/>slot<sp/>and<sp/>make</highlight></codeline>
+<codeline lineno="653"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>it<sp/>usable<sp/>to<sp/>the<sp/>host.<sp/>The<sp/>chain<sp/>is<sp/>made<sp/>available<sp/>now<sp/>rather<sp/>than</highlight></codeline>
+<codeline lineno="654"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>deferring<sp/>to<sp/>virtqueue_notify()<sp/>in<sp/>the<sp/>hopes<sp/>that<sp/>if<sp/>the<sp/>host<sp/>is</highlight></codeline>
+<codeline lineno="655"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>currently<sp/>running<sp/>on<sp/>another<sp/>CPU,<sp/>we<sp/>can<sp/>keep<sp/>it<sp/>processing<sp/>the<sp/>new</highlight></codeline>
+<codeline lineno="656"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>descriptor.</highlight></codeline>
+<codeline lineno="657"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="658"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>avail-&gt;idx<sp/>before<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="659"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>));</highlight></codeline>
+<codeline lineno="660"><highlight class="normal"><sp/><sp/><sp/><sp/>avail_idx<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>(uint16_t)(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref><sp/>&amp;<sp/>((uint16_t)(vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref><sp/>-<sp/>1U)));</highlight></codeline>
+<codeline lineno="661"><highlight class="normal"><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4ed8aef1e80d50f69d4115d348f8d11e" kindref="member">ring</ref>[avail_idx]<sp/>=<sp/>desc_idx;</highlight></codeline>
+<codeline lineno="662"><highlight class="normal"></highlight></codeline>
+<codeline lineno="663"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Flush<sp/>avail-&gt;ring<sp/>after<sp/>write<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="664"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4ed8aef1e80d50f69d4115d348f8d11e" kindref="member">ring</ref>[avail_idx],<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4ed8aef1e80d50f69d4115d348f8d11e" kindref="member">ring</ref>[avail_idx]));</highlight></codeline>
+<codeline lineno="665"><highlight class="normal"></highlight></codeline>
+<codeline lineno="666"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtio__port_8c_1a827adab48845372d6e151c317470b531" kindref="member">env_wmb</ref>();</highlight></codeline>
+<codeline lineno="667"><highlight class="normal"></highlight></codeline>
+<codeline lineno="668"><highlight class="normal"><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>++;</highlight></codeline>
+<codeline lineno="669"><highlight class="normal"></highlight></codeline>
+<codeline lineno="670"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Flush<sp/>idx<sp/>after<sp/>write<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="671"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>));</highlight></codeline>
+<codeline lineno="672"><highlight class="normal"></highlight></codeline>
+<codeline lineno="673"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Keep<sp/>pending<sp/>count<sp/>until<sp/>virtqueue_notify().<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="674"><highlight class="normal"><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1aa21909ae706690f6a5ce5c6d905b5359" kindref="member">vq_queued_cnt</ref>++;</highlight></codeline>
+<codeline lineno="675"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="676"><highlight class="normal"></highlight></codeline>
+<codeline lineno="682"><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1aa9b560959e9c7bd01b4d595ce97c1576" kindref="member">vq_ring_update_used</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>head_idx,<sp/>uint32_t<sp/>len)</highlight></codeline>
+<codeline lineno="683"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="684"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>used_idx;</highlight></codeline>
+<codeline lineno="685"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvring__used__elem" kindref="compound">vring_used_elem</ref><sp/>*used_desc<sp/>=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>;</highlight></codeline>
+<codeline lineno="686"><highlight class="normal"></highlight></codeline>
+<codeline lineno="687"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="688"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>Place<sp/>the<sp/>head<sp/>of<sp/>the<sp/>descriptor<sp/>chain<sp/>into<sp/>the<sp/>next<sp/>slot<sp/>and<sp/>make</highlight></codeline>
+<codeline lineno="689"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>it<sp/>usable<sp/>to<sp/>the<sp/>host.<sp/>The<sp/>chain<sp/>is<sp/>made<sp/>available<sp/>now<sp/>rather<sp/>than</highlight></codeline>
+<codeline lineno="690"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>deferring<sp/>to<sp/>virtqueue_notify()<sp/>in<sp/>the<sp/>hopes<sp/>that<sp/>if<sp/>the<sp/>host<sp/>is</highlight></codeline>
+<codeline lineno="691"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>currently<sp/>running<sp/>on<sp/>another<sp/>CPU,<sp/>we<sp/>can<sp/>keep<sp/>it<sp/>processing<sp/>the<sp/>new</highlight></codeline>
+<codeline lineno="692"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>descriptor.</highlight></codeline>
+<codeline lineno="693"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="694"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>used-&gt;idx<sp/>before<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="695"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>));</highlight></codeline>
+<codeline lineno="696"><highlight class="normal"><sp/><sp/><sp/><sp/>used_idx<sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref><sp/>&amp;<sp/>(vq-&gt;<ref refid="structvirtqueue_1acb69a365c83be9236e93d527d988cb21" kindref="member">vq_nentries</ref><sp/>-<sp/>1U);</highlight></codeline>
+<codeline lineno="697"><highlight class="normal"><sp/><sp/><sp/><sp/>used_desc<sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>&amp;(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ad0c550a48aa4a2b8120023c2b0b985b4" kindref="member">ring</ref>[used_idx]);</highlight></codeline>
+<codeline lineno="698"><highlight class="normal"><sp/><sp/><sp/><sp/>used_desc-&gt;<ref refid="structvring__used__elem_1a5115f759f587665de0faa818693786d2" kindref="member">id</ref><sp/><sp/>=<sp/>head_idx;</highlight></codeline>
+<codeline lineno="699"><highlight class="normal"><sp/><sp/><sp/><sp/>used_desc-&gt;<ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref><sp/>=<sp/><ref refid="structvring__used__elem_1a5145ffe72f7fa5528199b3e47d48ab77" kindref="member">len</ref>;</highlight></codeline>
+<codeline lineno="700"><highlight class="normal"></highlight></codeline>
+<codeline lineno="701"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Flush<sp/>used-&gt;ring<sp/>after<sp/>write<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="702"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(&amp;(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ad0c550a48aa4a2b8120023c2b0b985b4" kindref="member">ring</ref>[used_idx]),<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ad0c550a48aa4a2b8120023c2b0b985b4" kindref="member">ring</ref>[used_idx]));</highlight></codeline>
+<codeline lineno="703"><highlight class="normal"></highlight></codeline>
+<codeline lineno="704"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtio__port_8c_1a827adab48845372d6e151c317470b531" kindref="member">env_wmb</ref>();</highlight></codeline>
+<codeline lineno="705"><highlight class="normal"></highlight></codeline>
+<codeline lineno="706"><highlight class="normal"><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>++;</highlight></codeline>
+<codeline lineno="707"><highlight class="normal"></highlight></codeline>
+<codeline lineno="708"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Flush<sp/>used-&gt;idx<sp/>after<sp/>write<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="709"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>));</highlight></codeline>
+<codeline lineno="710"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="711"><highlight class="normal"></highlight></codeline>
+<codeline lineno="717"><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="virtqueue_8c_1a225b5574f4ea2cba950c6949c13b2e06" kindref="member">vq_ring_enable_interrupt</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq,<sp/>uint16_t<sp/>ndesc)</highlight></codeline>
+<codeline lineno="718"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="719"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>coco<sp/>begin<sp/>validated:<sp/>This<sp/>virtqueue<sp/>function<sp/>does<sp/>not<sp/>need<sp/>to<sp/>be<sp/>tested<sp/>because<sp/>it<sp/>is<sp/>not<sp/>used<sp/>in<sp/>rpmsg_lite</highlight></codeline>
+<codeline lineno="720"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>implementation<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="721"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="722"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>Enable<sp/>interrupts,<sp/>making<sp/>sure<sp/>we<sp/>get<sp/>the<sp/>latest<sp/>index<sp/>of</highlight></codeline>
+<codeline lineno="723"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>what&apos;s<sp/>already<sp/>been<sp/>consumed.</highlight></codeline>
+<codeline lineno="724"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="725"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((vq-&gt;<ref refid="structvirtqueue_1add9695870f12880669e27978ece86877" kindref="member">vq_flags</ref><sp/>&amp;<sp/><ref refid="virtqueue_8h_1abf03124a9434188b828d52372a3abd1c" kindref="member">VIRTQUEUE_FLAG_EVENT_IDX</ref>)<sp/>!=<sp/>0UL)</highlight></codeline>
+<codeline lineno="726"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="727"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtio__ring_8h_1a9075fdf54818233af1ef91993e726363" kindref="member">vring_used_event</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>)<sp/>=<sp/>vq-&gt;<ref refid="structvirtqueue_1aafc488c3ee4b0bd26fd6c8f6b95509fe" kindref="member">vq_used_cons_idx</ref><sp/>+<sp/>ndesc;</highlight></codeline>
+<codeline lineno="728"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(&amp;<ref refid="virtio__ring_8h_1a9075fdf54818233af1ef91993e726363" kindref="member">vring_used_event</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>),<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="virtio__ring_8h_1a9075fdf54818233af1ef91993e726363" kindref="member">vring_used_event</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>)));</highlight></codeline>
+<codeline lineno="729"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="730"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="731"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="732"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a74b4159176103be88d546c10a1f1348d" kindref="member">flags</ref><sp/>&amp;=<sp/>~(uint16_t)<ref refid="virtio__ring_8h_1a64e9f121802a3edfb537d9f97c5f3cd6" kindref="member">VRING_AVAIL_F_NO_INTERRUPT</ref>;</highlight></codeline>
+<codeline lineno="733"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a209474d451c5dc174474b2a3bea74bd4" kindref="member">VQUEUE_FLUSH</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a74b4159176103be88d546c10a1f1348d" kindref="member">flags</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a74b4159176103be88d546c10a1f1348d" kindref="member">flags</ref>));</highlight></codeline>
+<codeline lineno="734"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="735"><highlight class="normal"></highlight></codeline>
+<codeline lineno="736"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtio__port_8c_1a7d2db23e79acd519404ff6036664896b" kindref="member">env_mb</ref>();</highlight></codeline>
+<codeline lineno="737"><highlight class="normal"></highlight></codeline>
+<codeline lineno="738"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="739"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>Enough<sp/>items<sp/>may<sp/>have<sp/>already<sp/>been<sp/>consumed<sp/>to<sp/>meet<sp/>our<sp/>threshold</highlight></codeline>
+<codeline lineno="740"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>since<sp/>we<sp/>last<sp/>checked.<sp/>Let<sp/>our<sp/>caller<sp/>know<sp/>so<sp/>it<sp/>processes<sp/>the<sp/>new</highlight></codeline>
+<codeline lineno="741"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>entries.</highlight></codeline>
+<codeline lineno="742"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="743"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="virtqueue_8c_1a0e0b9b637f6ea20766f70730d017d91a" kindref="member">virtqueue_nused</ref>(vq)<sp/>&gt;<sp/>ndesc)</highlight></codeline>
+<codeline lineno="744"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="745"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(1);</highlight></codeline>
+<codeline lineno="746"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="747"><highlight class="normal"></highlight></codeline>
+<codeline lineno="748"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(0);</highlight></codeline>
+<codeline lineno="749"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="750"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>coco<sp/>end<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="751"><highlight class="normal"></highlight></codeline>
+<codeline lineno="757"><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1a3fec990e5acf2ffb656d1fe786fd6e64" kindref="member">virtqueue_notification</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="758"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="759"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vq<sp/>!=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="760"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="761"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vq-&gt;<ref refid="structvirtqueue_1a3b15b8a9ec2faace15f7da6cfafa76b8" kindref="member">callback_fc</ref><sp/>!=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="762"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="763"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a3b15b8a9ec2faace15f7da6cfafa76b8" kindref="member">callback_fc</ref>(vq);</highlight></codeline>
+<codeline lineno="764"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="765"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="766"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="767"><highlight class="normal"></highlight></codeline>
+<codeline lineno="773"><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="virtqueue_8c_1a003db8d706e46e38fb7f3744c511b865" kindref="member">vq_ring_must_notify_host</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="774"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="775"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>new_idx,<sp/>prev_idx;</highlight></codeline>
+<codeline lineno="776"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>event_idx;</highlight></codeline>
+<codeline lineno="777"><highlight class="normal"></highlight></codeline>
+<codeline lineno="778"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((vq-&gt;<ref refid="structvirtqueue_1add9695870f12880669e27978ece86877" kindref="member">vq_flags</ref><sp/>&amp;<sp/><ref refid="virtqueue_8h_1abf03124a9434188b828d52372a3abd1c" kindref="member">VIRTQUEUE_FLAG_EVENT_IDX</ref>)<sp/>!=<sp/>0UL)</highlight></codeline>
+<codeline lineno="779"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="780"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>coco<sp/>begin<sp/>validated:<sp/>This<sp/>part<sp/>does<sp/>not<sp/>need<sp/>to<sp/>be<sp/>tested<sp/>because<sp/>VIRTQUEUE_FLAG_EVENT_IDX<sp/>is<sp/>not<sp/>being</highlight></codeline>
+<codeline lineno="781"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*<sp/>utilized<sp/>in<sp/>rpmsg_lite<sp/>implementation<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="782"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>avail-&gt;idx<sp/>before<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="783"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>));</highlight></codeline>
+<codeline lineno="784"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>new_idx<sp/><sp/>=<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1a66e01c52cba641a1df4fa8bb94f71ac8" kindref="member">avail</ref>-&gt;<ref refid="structvring__avail_1a4d9912f1a4d260ba7bcb5f03df945540" kindref="member">idx</ref>;</highlight></codeline>
+<codeline lineno="785"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>prev_idx<sp/>=<sp/>new_idx<sp/>-<sp/>vq-&gt;<ref refid="structvirtqueue_1aa21909ae706690f6a5ce5c6d905b5359" kindref="member">vq_queued_cnt</ref>;</highlight></codeline>
+<codeline lineno="786"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;<ref refid="virtio__ring_8h_1a7478cc1866c3aa217c0adc8be3f00f5d" kindref="member">vring_avail_event</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>),<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="virtio__ring_8h_1a7478cc1866c3aa217c0adc8be3f00f5d" kindref="member">vring_avail_event</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>)));</highlight></codeline>
+<codeline lineno="787"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>event_idx<sp/>=<sp/>(uint16_t)<ref refid="virtio__ring_8h_1a7478cc1866c3aa217c0adc8be3f00f5d" kindref="member">vring_avail_event</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>);</highlight></codeline>
+<codeline lineno="788"><highlight class="normal"></highlight></codeline>
+<codeline lineno="789"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>((<ref refid="virtio__ring_8h_1a92649d240da11923a9fdf293d3ff89d0" kindref="member">vring_need_event</ref>(event_idx,<sp/>new_idx,<sp/>prev_idx)<sp/>!=<sp/>0)<sp/>?<sp/>1<sp/>:<sp/>0);</highlight></codeline>
+<codeline lineno="790"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="791"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>coco<sp/>end<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="792"><highlight class="normal"></highlight></codeline>
+<codeline lineno="793"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>flags<sp/>before<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="794"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1aeefec88e574be3a0d06ec2012a013133" kindref="member">flags</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1aeefec88e574be3a0d06ec2012a013133" kindref="member">flags</ref>));</highlight></codeline>
+<codeline lineno="795"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(((vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1aeefec88e574be3a0d06ec2012a013133" kindref="member">flags</ref><sp/>&amp;<sp/>((uint16_t)<ref refid="virtio__ring_8h_1abdbff1789e8adeb8c2aa533d6096cafb" kindref="member">VRING_USED_F_NO_NOTIFY</ref>))<sp/>==<sp/>0U)<sp/>?<sp/>1<sp/>:<sp/>0);</highlight></codeline>
+<codeline lineno="796"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="797"><highlight class="normal"></highlight></codeline>
+<codeline lineno="803"><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="virtqueue_8c_1a8670651296d5e67706a84620c8b8bf35" kindref="member">vq_ring_notify_host</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="804"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="805"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(vq-&gt;<ref refid="structvirtqueue_1a1787348a3f7bbacc36e375641938ecc0" kindref="member">notify_fc</ref><sp/>!=<sp/><ref refid="virtqueue_8h_1a27fdd33103f40600f4384d5ab353350e" kindref="member">VQ_NULL</ref>)</highlight></codeline>
+<codeline lineno="806"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="807"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vq-&gt;<ref refid="structvirtqueue_1a1787348a3f7bbacc36e375641938ecc0" kindref="member">notify_fc</ref>(vq);</highlight></codeline>
+<codeline lineno="808"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="809"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="810"><highlight class="normal"></highlight></codeline>
+<codeline lineno="816"><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint16_t<sp/><ref refid="virtqueue_8c_1a0e0b9b637f6ea20766f70730d017d91a" kindref="member">virtqueue_nused</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structvirtqueue" kindref="compound">virtqueue</ref><sp/>*vq)</highlight></codeline>
+<codeline lineno="817"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="818"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>coco<sp/>begin<sp/>validated:<sp/>This<sp/>virtqueue<sp/>function<sp/>does<sp/>not<sp/>need<sp/>to<sp/>be<sp/>tested<sp/>because<sp/>it<sp/>is<sp/>not<sp/>used<sp/>in<sp/>rpmsg_lite</highlight></codeline>
+<codeline lineno="819"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>implementation<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="820"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>used_idx,<sp/>nused;</highlight></codeline>
+<codeline lineno="821"><highlight class="normal"></highlight></codeline>
+<codeline lineno="822"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Invalidate<sp/>used-idx<sp/>before<sp/>read<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="823"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1a02e75a1ff02f59afa51d250b603e7df3" kindref="member">VQUEUE_INVALIDATE</ref>(&amp;vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>));</highlight></codeline>
+<codeline lineno="824"><highlight class="normal"><sp/><sp/><sp/><sp/>used_idx<sp/>=<sp/>vq-&gt;<ref refid="structvirtqueue_1afca5a24f2340698895e252e8cfe98846" kindref="member">vq_ring</ref>.<ref refid="structvring_1aefac82e55f9230a48e2a095b4d76f0d2" kindref="member">used</ref>-&gt;<ref refid="structvring__used_1ac41f5bf590dcc43fabb34e42c28bfe0a" kindref="member">idx</ref>;</highlight></codeline>
+<codeline lineno="825"><highlight class="normal"></highlight></codeline>
+<codeline lineno="826"><highlight class="normal"><sp/><sp/><sp/><sp/>nused<sp/>=<sp/>(uint16_t)(used_idx<sp/>-<sp/>vq-&gt;<ref refid="structvirtqueue_1aafc488c3ee4b0bd26fd6c8f6b95509fe" kindref="member">vq_used_cons_idx</ref>);</highlight></codeline>
+<codeline lineno="827"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1ab39963d34c5493a5f1f66e936afedc8c" kindref="member">VQASSERT</ref>(vq,<sp/>nused<sp/>&lt;=<sp/>vq-&gt;vq_nentries,<sp/></highlight><highlight class="stringliteral">&quot;used<sp/>more<sp/>than<sp/>available&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="828"><highlight class="normal"></highlight></codeline>
+<codeline lineno="829"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(nused);</highlight></codeline>
+<codeline lineno="830"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="831"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>coco<sp/>end<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="components/acomp/comm/virtio/virtqueue.c"/>
+  </compounddef>
+</doxygen>

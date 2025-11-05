@@ -1,0 +1,232 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__ring__buffer_8h" kind="file" language="C++">
+    <compoundname>lisa_ring_buffer.h</compoundname>
+    <includes local="no">inttypes.h</includes>
+    <includes local="no">string.h</includes>
+    <includes local="no">stdlib.h</includes>
+    <includes local="no">stdio.h</includes>
+    <includedby refid="lisa__ring__buffer_8c" local="yes">components/lisa_evs/lisa_evs/utils/lisa_ring_buffer.c</includedby>
+    <includedby refid="playmp3_8c" local="yes">components/lisa_evs/lisa_evs_app/playmp3.c</includedby>
+    <incdepgraph>
+      <node id="4">
+        <label>stdlib.h</label>
+      </node>
+      <node id="3">
+        <label>string.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h</label>
+        <link refid="lisa__ring__buffer_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>stdio.h</label>
+      </node>
+      <node id="2">
+        <label>inttypes.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs/utils/lisa_ring_buffer.c</label>
+        <link refid="lisa__ring__buffer_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h</label>
+        <link refid="lisa__ring__buffer_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>components/lisa_evs/lisa_evs_app/playmp3.c</label>
+        <link refid="playmp3_8c"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structlisa__ring__buffer" prot="public">lisa_ring_buffer</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lisa__ring__buffer_8h_1af483c0422874781bf45af08c9703cc0c" prot="public" static="no">
+        <name>is_power_of_2</name>
+        <param><defname>x</defname></param>
+        <initializer>((x) != 0 &amp;&amp; (((x) &amp; ((x) - 1)) == 0))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" line="10" column="9" bodyfile="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__ring__buffer_8h_1ac6afabdc09a49a433ee19d8a9486056d" prot="public" static="no">
+        <name>min</name>
+        <param><defname>a</defname></param>
+        <param><defname>b</defname></param>
+        <initializer>(((a) &lt; (b)) ? (a) : (b))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" line="12" column="9" bodyfile="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__ring__buffer_8h_1ad74895cd79e8b43319eb5bc56293d07d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct <ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref> *</type>
+        <definition>struct lisa_ring_buffer* lisa_ring_buffer_init</definition>
+        <argsstring>(uint8_t *buffer, unsigned int size)</argsstring>
+        <name>lisa_ring_buffer_init</name>
+        <param>
+          <type>uint8_t *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" line="23" column="24" bodyfile="components/lisa_evs/lisa_evs/utils/lisa_ring_buffer.c" bodystart="12" bodyend="32" declfile="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" declline="23" declcolumn="24"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__ring__buffer_8h_1a7af5d3a1030b669ace1a011dc6a8a208" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_ring_buffer_free</definition>
+        <argsstring>(struct lisa_ring_buffer *ring_buf)</argsstring>
+        <name>lisa_ring_buffer_free</name>
+        <param>
+          <type>struct <ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" line="26" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/lisa_ring_buffer.c" bodystart="35" bodyend="45" declfile="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" declline="26" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__ring__buffer_8h_1a5facf31ba7b677962e043a7b8ea88d7c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int lisa_ring_buffer_len</definition>
+        <argsstring>(const struct lisa_ring_buffer *ring_buf)</argsstring>
+        <name>lisa_ring_buffer_len</name>
+        <param>
+          <type>const struct <ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" line="28" column="14" bodyfile="components/lisa_evs/lisa_evs/utils/lisa_ring_buffer.c" bodystart="86" bodyend="91" declfile="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" declline="28" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__ring__buffer_8h_1a6ba88b61a3214d00bff8fdfa61fdbc3f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int lisa_ring_buffer_get</definition>
+        <argsstring>(struct lisa_ring_buffer *ring_buf, uint8_t *buffer, unsigned int size)</argsstring>
+        <name>lisa_ring_buffer_get</name>
+        <param>
+          <type>struct <ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" line="30" column="14" declfile="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" declline="30" declcolumn="14"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__ring__buffer_8h_1a8189ab967d186be9042c6461ac809c6d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned int</type>
+        <definition>unsigned int lisa_ring_buffer_put</definition>
+        <argsstring>(struct lisa_ring_buffer *ring_buf, uint8_t *buffer, unsigned int size)</argsstring>
+        <name>lisa_ring_buffer_put</name>
+        <param>
+          <type>struct <ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref> *</type>
+          <declname>ring_buf</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>unsigned int</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" line="32" column="14" bodyfile="components/lisa_evs/lisa_evs/utils/lisa_ring_buffer.c" bodystart="70" bodyend="84" declfile="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h" declline="32" declcolumn="14"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>_KFIFO_HEADER_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>_KFIFO_HEADER_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;inttypes.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdlib.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdio.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">//判断x是否是2的次方</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="lisa__ring__buffer_8h_1af483c0422874781bf45af08c9703cc0c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>is_power_of_2(x)<sp/>((x)<sp/>!=<sp/>0<sp/>&amp;&amp;<sp/>(((x)<sp/>&amp;<sp/>((x)<sp/>-<sp/>1))<sp/>==<sp/>0))</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">//取a和b中最小值</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="lisa__ring__buffer_8h_1ac6afabdc09a49a433ee19d8a9486056d" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>min(a,<sp/>b)<sp/>(((a)<sp/>&lt;<sp/>(b))<sp/>?<sp/>(a)<sp/>:<sp/>(b))</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="structlisa__ring__buffer" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref></highlight></codeline>
+<codeline lineno="15"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="16" refid="structlisa__ring__buffer_1a8f89914b2bf61412a45e69049d72b65d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*<ref refid="structlisa__ring__buffer_1a8f89914b2bf61412a45e69049d72b65d" kindref="member">buffer</ref>;<sp/></highlight><highlight class="comment">//缓冲区</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="structlisa__ring__buffer_1a8bf01e7f27bde482d66073d3504bcf25" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structlisa__ring__buffer_1a8bf01e7f27bde482d66073d3504bcf25" kindref="member">size</ref>;<sp/></highlight><highlight class="comment">//大小</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="structlisa__ring__buffer_1a5dea2ecd19b01229a5d9d10a1bdf4c17" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structlisa__ring__buffer_1a5dea2ecd19b01229a5d9d10a1bdf4c17" kindref="member">in</ref>;<sp/></highlight><highlight class="comment">//入口位置</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="structlisa__ring__buffer_1a53e603e133afa06c3c55d11df0f3cca2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structlisa__ring__buffer_1a53e603e133afa06c3c55d11df0f3cca2" kindref="member">out</ref>;<sp/></highlight><highlight class="comment">//出口位置</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="comment">//初始化缓冲区</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref>*<sp/><ref refid="lisa__ring__buffer_8h_1ad74895cd79e8b43319eb5bc56293d07d" kindref="member">lisa_ring_buffer_init</ref>(uint8_t<sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="comment">//释放缓冲区</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__ring__buffer_8h_1a7af5d3a1030b669ace1a011dc6a8a208" kindref="member">lisa_ring_buffer_free</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>);</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__ring__buffer_8h_1a5facf31ba7b677962e043a7b8ea88d7c" kindref="member">lisa_ring_buffer_len</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__ring__buffer_8h_1a6ba88b61a3214d00bff8fdfa61fdbc3f" kindref="member">lisa_ring_buffer_get</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/>uint8_t<sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__ring__buffer_8h_1a8189ab967d186be9042c6461ac809c6d" kindref="member">lisa_ring_buffer_put</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref><sp/>*<ref refid="structring__buf" kindref="compound">ring_buf</ref>,<sp/>uint8_t<sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref>,<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//_KFIFO_HEADER_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs/include/utils/lisa_ring_buffer.h"/>
+  </compounddef>
+</doxygen>

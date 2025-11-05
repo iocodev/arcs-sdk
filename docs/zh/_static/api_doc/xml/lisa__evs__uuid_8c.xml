@@ -1,0 +1,214 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__evs__uuid_8c" kind="file" language="C++">
+    <compoundname>lisa_evs_uuid.c</compoundname>
+    <includes local="no">string.h</includes>
+    <includes local="no">stdio.h</includes>
+    <includes refid="lisa__evs__uuid_8h" local="yes">lisa_evs_uuid.h</includes>
+    <includes refid="lisa__time_8h" local="yes">lisa_time.h</includes>
+    <includes refid="lisa__log_8h" local="yes">lisa_log.h</includes>
+    <incdepgraph>
+      <node id="11">
+        <label>assert.h</label>
+      </node>
+      <node id="4">
+        <label>lisa_evs_uuid.h</label>
+        <link refid="lisa__evs__uuid_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>stdint.h</label>
+      </node>
+      <node id="6">
+        <label>lisa_time.h</label>
+        <link refid="lisa__time_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>stddef.h</label>
+      </node>
+      <node id="10">
+        <label>syslog.h</label>
+      </node>
+      <node id="2">
+        <label>string.h</label>
+      </node>
+      <node id="8">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c</label>
+        <link refid="lisa__evs__uuid_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>log_print.h</label>
+      </node>
+      <node id="3">
+        <label>stdio.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structuuid__decomposed__s" prot="public">uuid_decomposed_s</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lisa__evs__uuid_8c_1afc3d101f633a076cc1ca84b85b6224b2" prot="public" static="no">
+        <name>TAG</name>
+        <initializer>&quot;lisa_uuid&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" line="7" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="lisa__evs__uuid_8c_1ab5213c0d925a9480f96b69e9789d8b11" prot="public" static="no">
+        <type>struct <ref refid="structuuid__decomposed__s" kindref="compound">uuid_decomposed_s</ref></type>
+        <definition>typedef struct uuid_decomposed_s uuid_decomposed_t</definition>
+        <argsstring></argsstring>
+        <name>uuid_decomposed_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" line="16" column="19"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__evs__uuid_8c_1afc722f8e06e0f55bbe1682dac52813c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_evs_uuid_generate_random</definition>
+        <argsstring>(uuid_t *uuid)</argsstring>
+        <name>lisa_evs_uuid_generate_random</name>
+        <param>
+          <type><ref refid="lisa__evs__uuid_8h_1a5e59449bdde24869af87e882be6ca580" kindref="member">uuid_t</ref> *</type>
+          <declname>uuid</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" line="18" column="5" bodyfile="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" bodystart="18" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__uuid_8c_1a61070e38e17fb23b316933a1c2427ce8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="lisa__evs__uuid_8h_1acd16ab783893c2c2b24e82013db6caf3" kindref="member">uuid_string_t</ref></type>
+        <definition>uuid_string_t lisa_evs_uuid_to_string</definition>
+        <argsstring>(uuid_t const *uuid)</argsstring>
+        <name>lisa_evs_uuid_to_string</name>
+        <param>
+          <type><ref refid="lisa__evs__uuid_8h_1a5e59449bdde24869af87e882be6ca580" kindref="member">uuid_t</ref> const *</type>
+          <declname>uuid</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" line="32" column="15" bodyfile="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" bodystart="32" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__evs__uuid_8c_1a7f45b3c9ebdd2e6a997fd05c292bfdde" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_evs_uuid_generate_string</definition>
+        <argsstring>(uint8_t *out)</argsstring>
+        <name>lisa_evs_uuid_generate_string</name>
+        <param>
+          <type>uint8_t *</type>
+          <declname>out</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" line="44" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c" bodystart="44" bodyend="51"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdio.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__evs__uuid_8h" kindref="compound">lisa_evs_uuid.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__time_8h" kindref="compound">lisa_time.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__log_8h" kindref="compound">lisa_log.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TAG<sp/>&quot;lisa_uuid&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="structuuid__decomposed__s" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structuuid__decomposed__s" kindref="compound">uuid_decomposed_s</ref><sp/>{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structuuid__decomposed__s_1a6caf876e6f680dbe018deb244eea9a1d" kindref="member">time_low</ref>;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structuuid__decomposed__s_1a80761aa0a3d3e435e40618080a81ca54" kindref="member">time_mid</ref>;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structuuid__decomposed__s_1adcdd6d4693fdef6950a59f7b9ce35acd" kindref="member">time_hi_and_version</ref>;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structuuid__decomposed__s_1a09aaac0c11eba68de3265dfbfe4d6d3a" kindref="member">clock_seq_hi_and_reserved</ref>;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structuuid__decomposed__s_1a099c6b034015b292fe0c77e721593c41" kindref="member">clock_seq_low</ref>;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structuuid__decomposed__s_1a9f833c2e07acb763854753f3e83395eb" kindref="member">node</ref>[6];</highlight></codeline>
+<codeline lineno="16"><highlight class="normal">}<sp/><ref refid="lisa__evs__uuid_8c_1ab5213c0d925a9480f96b69e9789d8b11" kindref="member">uuid_decomposed_t</ref>;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__uuid_8c_1afc722f8e06e0f55bbe1682dac52813c0" kindref="member">lisa_evs_uuid_generate_random</ref>(<ref refid="structuuid__s" kindref="compound">uuid_t</ref><sp/>*uuid)</highlight></codeline>
+<codeline lineno="19"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint16_t<sp/>*p<sp/>=<sp/>(uint16_t<sp/>*)uuid;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>((</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*)p<sp/>&lt;<sp/>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*)(uuid<sp/>+<sp/>1))<sp/>{</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*p++<sp/>=<sp/><ref refid="lisa__time_8h_1a22a28e606d1e6abbfe65ab6d262db8dd" kindref="member">lisa_rand32</ref>();</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uuid-&gt;<ref refid="structuuid__s_1af4baf85f30e146fa749a56b3283eb4df" kindref="member">uuid</ref>[6]<sp/>&amp;=<sp/>0x0F;</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uuid-&gt;<ref refid="structuuid__s_1af4baf85f30e146fa749a56b3283eb4df" kindref="member">uuid</ref>[6]<sp/>|=<sp/>0x40;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uuid-&gt;<ref refid="structuuid__s_1af4baf85f30e146fa749a56b3283eb4df" kindref="member">uuid</ref>[8]<sp/>&amp;=<sp/>0x3F;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uuid-&gt;<ref refid="structuuid__s_1af4baf85f30e146fa749a56b3283eb4df" kindref="member">uuid</ref>[8]<sp/>|=<sp/>0x80;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><ref refid="structuuid__string__s" kindref="compound">uuid_string_t</ref><sp/><ref refid="lisa__evs__uuid_8c_1a61070e38e17fb23b316933a1c2427ce8" kindref="member">lisa_evs_uuid_to_string</ref>(<ref refid="structuuid__s" kindref="compound">uuid_t</ref><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*uuid)</highlight></codeline>
+<codeline lineno="33"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structuuid__string__s" kindref="compound">uuid_string_t</ref><sp/>rslt;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structuuid__decomposed__s" kindref="compound">uuid_decomposed_t</ref><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*u<sp/>=<sp/>(<ref refid="structuuid__decomposed__s" kindref="compound">uuid_decomposed_t</ref><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*)uuid;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>snprintf(rslt.<ref refid="structuuid__string__s_1a729b5ea64aecd2f8f859a883eac0dd4e" kindref="member">uuid</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(rslt.<ref refid="structuuid__string__s_1a729b5ea64aecd2f8f859a883eac0dd4e" kindref="member">uuid</ref>),</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;%8.8x-%4.4x-%4.4x-%2.2x%2.2x-%2.2x%2.2x%2.2x%2.2x%2.2x%2.2x&quot;</highlight><highlight class="normal">,<sp/>u-&gt;<ref refid="structuuid__decomposed__s_1a6caf876e6f680dbe018deb244eea9a1d" kindref="member">time_low</ref>,<sp/>u-&gt;<ref refid="structuuid__decomposed__s_1a80761aa0a3d3e435e40618080a81ca54" kindref="member">time_mid</ref>,</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>u-&gt;<ref refid="structuuid__decomposed__s_1adcdd6d4693fdef6950a59f7b9ce35acd" kindref="member">time_hi_and_version</ref>,<sp/>u-&gt;<ref refid="structuuid__decomposed__s_1a09aaac0c11eba68de3265dfbfe4d6d3a" kindref="member">clock_seq_hi_and_reserved</ref>,<sp/>u-&gt;<ref refid="structuuid__decomposed__s_1a099c6b034015b292fe0c77e721593c41" kindref="member">clock_seq_low</ref>,<sp/>u-&gt;<ref refid="structuuid__decomposed__s_1a9f833c2e07acb763854753f3e83395eb" kindref="member">node</ref>[0],</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>u-&gt;<ref refid="structuuid__decomposed__s_1a9f833c2e07acb763854753f3e83395eb" kindref="member">node</ref>[1],<sp/>u-&gt;<ref refid="structuuid__decomposed__s_1a9f833c2e07acb763854753f3e83395eb" kindref="member">node</ref>[2],<sp/>u-&gt;<ref refid="structuuid__decomposed__s_1a9f833c2e07acb763854753f3e83395eb" kindref="member">node</ref>[3],<sp/>u-&gt;<ref refid="structuuid__decomposed__s_1a9f833c2e07acb763854753f3e83395eb" kindref="member">node</ref>[4],<sp/>u-&gt;<ref refid="structuuid__decomposed__s_1a9f833c2e07acb763854753f3e83395eb" kindref="member">node</ref>[5]);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>rslt;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="lisa__evs__uuid_8c_1a7f45b3c9ebdd2e6a997fd05c292bfdde" kindref="member">lisa_evs_uuid_generate_string</ref>(uint8_t<sp/>*out)</highlight></codeline>
+<codeline lineno="45"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structuuid__s" kindref="compound">uuid_t</ref><sp/>uuid<sp/>=<sp/>{{0}};</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__evs__uuid_8c_1afc722f8e06e0f55bbe1682dac52813c0" kindref="member">lisa_evs_uuid_generate_random</ref>(&amp;uuid);</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structuuid__string__s" kindref="compound">uuid_string_t</ref><sp/>uuidStr<sp/>=<sp/><ref refid="lisa__evs__uuid_8c_1a61070e38e17fb23b316933a1c2427ce8" kindref="member">lisa_evs_uuid_to_string</ref>(&amp;uuid);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>strcpy(out,<sp/>uuidStr.<ref refid="structuuid__string__s_1a729b5ea64aecd2f8f859a883eac0dd4e" kindref="member">uuid</ref>);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a7762376a410a77e2419da23dc7c6f9c3" kindref="member">LISA_LOGD</ref>(<ref refid="lisa__evs__uuid_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;out<sp/>uuid<sp/>%s,<sp/>len:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>out,<sp/>strlen(out));</highlight></codeline>
+<codeline lineno="51"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c"/>
+  </compounddef>
+</doxygen>

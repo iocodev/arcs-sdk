@@ -1,0 +1,585 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="acomp__stream_8h" kind="file" language="C++">
+    <compoundname>acomp_stream.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">stdbool.h</includes>
+    <includes refid="virtqueue_8h" local="yes">../virtio/virtqueue.h</includes>
+    <includes local="yes">../ipc/acomp_ipc.h</includes>
+    <includedby refid="acomp__stream_8c" local="yes">components/acomp/comm/stream/acomp_stream.c</includedby>
+    <includedby refid="acomp__stream__ipc_8h" local="yes">components/acomp/comm/stream/acomp_stream_ipc.h</includedby>
+    <incdepgraph>
+      <node id="6">
+        <label>utils/list.h</label>
+        <link refid="list_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>stdbool.h</label>
+      </node>
+      <node id="5">
+        <label>virtio_ring.h</label>
+        <link refid="virtio__ring_8h"/>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="4">
+        <label>../virtio/virtqueue.h</label>
+        <link refid="virtqueue_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>../ipc/acomp_ipc.h</label>
+      </node>
+      <node id="7">
+        <label>stddef.h</label>
+      </node>
+      <node id="1">
+        <label>components/acomp/comm/stream/acomp_stream.h</label>
+        <link refid="acomp__stream_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="5">
+        <label>components/acomp/acomp.c</label>
+        <link refid="acomp_8c"/>
+      </node>
+      <node id="7">
+        <label>components/acomp/wsp/acomp_wsp.c</label>
+        <link refid="acomp__wsp_8c"/>
+      </node>
+      <node id="4">
+        <label>components/acomp/wsp/acomp_wsp.h</label>
+        <link refid="acomp__wsp_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>components/acomp/comm/stream/acomp_stream.c</label>
+        <link refid="acomp__stream_8c"/>
+      </node>
+      <node id="1">
+        <label>components/acomp/comm/stream/acomp_stream.h</label>
+        <link refid="acomp__stream_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>components/acomp/acomp_sample.c</label>
+        <link refid="acomp__sample_8c"/>
+      </node>
+      <node id="8">
+        <label>components/acomp/comm/stream/acomp_stream_ipc.c</label>
+        <link refid="acomp__stream__ipc_8c"/>
+      </node>
+      <node id="3">
+        <label>components/acomp/comm/stream/acomp_stream_ipc.h</label>
+        <link refid="acomp__stream__ipc_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structacomp__stream__channel__t" prot="public">acomp_stream_channel_t</innerclass>
+    <innerclass refid="structacomp__stream__channel__desc__t" prot="public">acomp_stream_channel_desc_t</innerclass>
+    <innerclass refid="structacomp__stream__ops__t" prot="public">acomp_stream_ops_t</innerclass>
+    <innerclass refid="structacomp__stream" prot="public">acomp_stream</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="acomp__stream_8h_1ade94662fa229104adf91e25aa3b39777" prot="public" static="no">
+        <name>ACOMP_STREAM_ROLE_MASTER</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="27" column="10" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1a7d49dd0152ce848aea1e1510c909950f" prot="public" static="no">
+        <name>ACOMP_STREAM_NAME_MAX_LEN</name>
+        <initializer>(16)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="34" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1aa50cb0609f701ae806e659b9721f69d5" prot="public" static="no">
+        <name>ACOMP_STREAM_MAX_CHANNEL</name>
+        <initializer>(4)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="35" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1a06f278d4d001a36ee7c6bbc2b7c31ec2" prot="public" static="no">
+        <name>ACOMP_STREAM_KICK_IMMEDIATE</name>
+        <initializer>(0)  /* Kick immediately after each <ref refid="structbuffer" kindref="compound">buffer</ref> */</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="38" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1a8d023ea74f4032eae01118f6eba322c2" prot="public" static="no">
+        <name>ACOMP_STREAM_KICK_BATCH</name>
+        <initializer>(1)  /* Kick after multiple buffers */</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="39" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1a5ac01f8d903d3fefead469701aa15784" prot="public" static="no">
+        <name>ACOMP_STREAM_KICK_MANUAL</name>
+        <initializer>(2)  /* Manual kick by upper layer */</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="40" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1ab1bea694730f629d5cb654f5dc6e6e12" prot="public" static="no">
+        <name>ACOMP_STREAM_SUCCESS</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="97" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1a43d42de8bb851a623611b5742f058b5a" prot="public" static="no">
+        <name>ACOMP_STREAM_ERROR_INVALID_PARAM</name>
+        <initializer>(-1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="98" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1aea630be235cffaab814f638a1dc28f31" prot="public" static="no">
+        <name>ACOMP_STREAM_ERROR_NO_MEMORY</name>
+        <initializer>(-2)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="99" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1ad3099ec97686719edcd0927c3dc647ae" prot="public" static="no">
+        <name>ACOMP_STREAM_ERROR_CHANNEL_FULL</name>
+        <initializer>(-3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="100" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1a732c16a35a317ea041385d9d1acdca62" prot="public" static="no">
+        <name>ACOMP_STREAM_ERROR_WRONG_DIRECTION</name>
+        <initializer>(-4)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="101" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1acb2e3231eae3949bd2778a562460a32b" prot="public" static="no">
+        <name>ACOMP_STREAM_ERROR_NO_BUFFER</name>
+        <initializer>(-5)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="102" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="acomp__stream_8h_1a359ff3d11cabb48022f02e9b91c569ed" prot="public" static="no">
+        <name>ACOMP_STREAM_ERROR_CREATE_FAILED</name>
+        <initializer>(-6)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="103" column="9" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638" prot="public" static="no" strong="no">
+        <type></type>
+        <name>acomp_stream_direction_e</name>
+        <enumvalue id="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638a74bf84558a5f1829784918e702050694" prot="public">
+          <name>ACOMP_STREAM_DIRECTION_M2R</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638a01d87f30182b5bac823a54b57cd5abb7" prot="public">
+          <name>ACOMP_STREAM_DIRECTION_R2M</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="42" column="14" bodyfile="components/acomp/comm/stream/acomp_stream.h" bodystart="42" bodyend="45"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="acomp__stream_8h_1a0576c134c7078423acb53b70eb1baea8" prot="public" static="no">
+        <type>struct <ref refid="structacomp__stream" kindref="compound">acomp_stream</ref></type>
+        <definition>typedef struct acomp_stream acomp_stream_t</definition>
+        <argsstring></argsstring>
+        <name>acomp_stream_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="93" column="15"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="acomp__stream_8h_1a86b5fd7d198c5e401deb31d289be7991" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="acomp__stream_8h_1a0576c134c7078423acb53b70eb1baea8" kindref="member">acomp_stream_t</ref> *</type>
+        <definition>acomp_stream_t* acomp_stream_create</definition>
+        <argsstring>(void *dev)</argsstring>
+        <name>acomp_stream_create</name>
+        <param>
+          <type>void *</type>
+          <declname>dev</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Initialize <ref refid="structacomp__stream" kindref="compound">acomp_stream</ref> component <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="structacomp__stream" kindref="compound">acomp_stream</ref> instance to initialize </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>: ACOMP_STREAM_SUCCESS on success, error code otherwise </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="106" column="16" bodyfile="components/acomp/comm/stream/acomp_stream.c" bodystart="126" bodyend="155" declfile="components/acomp/comm/stream/acomp_stream.h" declline="106" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__stream_8h_1ad888416d087b67c6f825847034f5871b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int acomp_stream_destroy</definition>
+        <argsstring>(acomp_stream_t *stream)</argsstring>
+        <name>acomp_stream_destroy</name>
+        <param>
+          <type><ref refid="acomp__stream_8h_1a0576c134c7078423acb53b70eb1baea8" kindref="member">acomp_stream_t</ref> *</type>
+          <declname>stream</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Deinitialize <ref refid="structacomp__stream" kindref="compound">acomp_stream</ref> component <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>stream</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="structacomp__stream" kindref="compound">acomp_stream</ref> instance to deinitialize </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>: ACOMP_STREAM_SUCCESS on success, error code otherwise </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="107" column="5" bodyfile="components/acomp/comm/stream/acomp_stream.c" bodystart="162" bodyend="178" declfile="components/acomp/comm/stream/acomp_stream.h" declline="107" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__stream_8h_1a78b5605b00797ef50731c7162ba5ca8f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t acomp_stream_calc_buffer_num</definition>
+        <argsstring>(uint32_t mem_size, uint32_t buffer_size, uint32_t align)</argsstring>
+        <name>acomp_stream_calc_buffer_num</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>mem_size</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>buffer_size</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>align</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Calculate number of buffers that can fit in given memory <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>mem_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Total shared memory size in bytes </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Size of each buffer in bytes </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>align</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Alignment requirement (typically 32 or 64) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>: Number of buffers (must be power of 2), 0 if memory too small</para>
+</simplesect>
+Memory layout: [vring metadata][buffer0][buffer1]...[bufferN-1] vring metadata includes: descriptor table, available ring, used ring Each buffer is aligned to &apos;align&apos; boundary </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="108" column="10" bodyfile="components/acomp/comm/stream/acomp_stream.c" bodystart="41" bodyend="75" declfile="components/acomp/comm/stream/acomp_stream.h" declline="108" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="acomp__stream_8h_1aa2b93c291339aa817f146a0a3726dba1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t acomp_stream_calc_mem_size</definition>
+        <argsstring>(uint32_t num_descs, uint32_t buffer_size, uint32_t align)</argsstring>
+        <name>acomp_stream_calc_mem_size</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>num_descs</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>buffer_size</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>align</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Calculate required memory size for given number of buffers <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>num_descs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of descriptors (must be power of 2) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Size of each buffer in bytes </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>align</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Alignment requirement (typically 32 or 64) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>: Total memory size required in bytes, 0 on error</para>
+</simplesect>
+This is the inverse of <ref refid="acomp__stream_8c_1a78b5605b00797ef50731c7162ba5ca8f" kindref="member">acomp_stream_calc_buffer_num()</ref> Memory layout: [vring metadata][buffer0][buffer1]...[bufferN-1] Each buffer is aligned to &apos;align&apos; boundary </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream.h" line="109" column="10" bodyfile="components/acomp/comm/stream/acomp_stream.c" bodystart="88" bodyend="118" declfile="components/acomp/comm/stream/acomp_stream.h" declline="109" declcolumn="10"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__ACOMP_STREAM_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__ACOMP_STREAM_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;../virtio/virtqueue.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>IMPORTANT:<sp/>Compile-time<sp/>role<sp/>definition</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>Define<sp/>ACOMP_STREAM_ROLE_MASTER<sp/>to<sp/>indicate<sp/>current<sp/>program<sp/>runs<sp/>on<sp/>Master<sp/>core</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>-<sp/>If<sp/>defined:<sp/>Master<sp/>role<sp/>(device<sp/>side<sp/>for<sp/>M2R,<sp/>driver<sp/>side<sp/>for<sp/>R2M)</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/>-<sp/>If<sp/>NOT<sp/>defined:<sp/>Remote<sp/>role<sp/>(driver<sp/>side<sp/>for<sp/>M2R,<sp/>device<sp/>side<sp/>for<sp/>R2M)</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>This<sp/>macro<sp/>determines<sp/>automatic<sp/>buffer<sp/>pre-filling<sp/>behavior:</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*<sp/>-<sp/>Driver<sp/>side<sp/>(RX):<sp/>Pre-fills<sp/>available<sp/>ring<sp/>with<sp/>empty<sp/>buffers</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/>*<sp/>-<sp/>Device<sp/>side<sp/>(TX):<sp/>Gets<sp/>buffers<sp/>from<sp/>available<sp/>ring<sp/>to<sp/>write<sp/>data</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/>*<sp/></highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*<sp/>Example<sp/>usage<sp/>in<sp/>build<sp/>system:</highlight></codeline>
+<codeline lineno="20"><highlight class="comment"><sp/>*<sp/><sp/><sp/>Master<sp/>build:<sp/>-DACOMP_STREAM_ROLE_MASTER</highlight></codeline>
+<codeline lineno="21"><highlight class="comment"><sp/>*<sp/><sp/><sp/>Remote<sp/>build:<sp/>(no<sp/>flag<sp/>needed,<sp/>defaults<sp/>to<sp/>Remote)</highlight></codeline>
+<codeline lineno="22"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined(CONFIG_ACOMP_REMOTE)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_ROLE_REMOTE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="acomp__stream_8h_1ade94662fa229104adf91e25aa3b39777" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_ROLE_MASTER<sp/><sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>defined<sp/>(ACOMP_STREAM_ROLE_MASTER)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;../ipc/acomp_ipc.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34" refid="acomp__stream_8h_1a7d49dd0152ce848aea1e1510c909950f" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_NAME_MAX_LEN<sp/><sp/><sp/><sp/>(16)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35" refid="acomp__stream_8h_1aa50cb0609f701ae806e659b9721f69d5" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_MAX_CHANNEL<sp/><sp/><sp/>(4)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Kick<sp/>policy<sp/>definitions<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38" refid="acomp__stream_8h_1a06f278d4d001a36ee7c6bbc2b7c31ec2" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_KICK_IMMEDIATE<sp/><sp/>(0)<sp/><sp/></highlight><highlight class="comment">/*<sp/>Kick<sp/>immediately<sp/>after<sp/>each<sp/>buffer<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="acomp__stream_8h_1a8d023ea74f4032eae01118f6eba322c2" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_KICK_BATCH<sp/><sp/><sp/><sp/><sp/><sp/>(1)<sp/><sp/></highlight><highlight class="comment">/*<sp/>Kick<sp/>after<sp/>multiple<sp/>buffers<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40" refid="acomp__stream_8h_1a5ac01f8d903d3fefead469701aa15784" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_KICK_MANUAL<sp/><sp/><sp/><sp/><sp/>(2)<sp/><sp/></highlight><highlight class="comment">/*<sp/>Manual<sp/>kick<sp/>by<sp/>upper<sp/>layer<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structacomp__stream" kindref="compound">acomp_stream</ref>;</highlight></codeline>
+<codeline lineno="42" refid="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="43" refid="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638a74bf84558a5f1829784918e702050694" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638a74bf84558a5f1829784918e702050694" kindref="member">ACOMP_STREAM_DIRECTION_M2R</ref>,<sp/></highlight><highlight class="comment">/*<sp/>master<sp/>to<sp/>remote<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44" refid="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638a01d87f30182b5bac823a54b57cd5abb7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638a01d87f30182b5bac823a54b57cd5abb7" kindref="member">ACOMP_STREAM_DIRECTION_R2M</ref>,<sp/></highlight><highlight class="comment">/*<sp/>remote<sp/>to<sp/>master<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal">}<ref refid="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638" kindref="member">acomp_stream_direction_e</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47" refid="structacomp__stream__channel__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="48" refid="structacomp__stream__channel__t_1aaa59460ad4d2aa6baa3d0f427c29baab" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>name[<ref refid="acomp__stream_8h_1a7d49dd0152ce848aea1e1510c909950f" kindref="member">ACOMP_STREAM_NAME_MAX_LEN</ref>];</highlight></codeline>
+<codeline lineno="49" refid="structacomp__stream__channel__t_1ad8eccf7be9ad4324b5b942b588558d2b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638" kindref="member">acomp_stream_direction_e</ref><sp/><ref refid="structacomp__stream__channel__t_1ad8eccf7be9ad4324b5b942b588558d2b" kindref="member">direction</ref>;</highlight></codeline>
+<codeline lineno="50" refid="structacomp__stream__channel__t_1af9b7d6ddba722bd4b51947a1b60f8a03" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structacomp__stream__channel__t_1af9b7d6ddba722bd4b51947a1b60f8a03" kindref="member">idx</ref>;</highlight></codeline>
+<codeline lineno="51" refid="structacomp__stream__channel__t_1ab7f30cb6cad9721158fe75d3acc7a9fd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvirtqueue" kindref="compound">virtqueue</ref>*<sp/><ref refid="structacomp__stream__channel__t_1ab7f30cb6cad9721158fe75d3acc7a9fd" kindref="member">vq</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Associated<sp/>virtqueue<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52" refid="structacomp__stream__channel__t_1add5e2efd0d00def475df4b7df1193b51" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structacomp__stream__channel__t_1add5e2efd0d00def475df4b7df1193b51" kindref="member">kick_policy</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Kick<sp/>policy<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53" refid="structacomp__stream__channel__t_1a2c109a9c783398108d903e3bb1c4bb26" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structacomp__stream__channel__t_1a2c109a9c783398108d903e3bb1c4bb26" kindref="member">kick_count</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Kick<sp/>count<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54" refid="structacomp__stream__channel__t_1a45f76780ac4a2b067ae2c542fccfde92" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="structacomp__stream__channel__t_1a45f76780ac4a2b067ae2c542fccfde92" kindref="member">user_priv</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>User<sp/>private<sp/>data<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="structacomp__stream__channel__t_1a93712addb2a42735a0d6739af8280cd7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="structacomp__stream__channel__t_1a93712addb2a42735a0d6739af8280cd7" kindref="member">priv</ref>;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal">}<ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref>;</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59" refid="structacomp__stream__channel__desc__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="60" refid="structacomp__stream__channel__desc__t_1a8c3209d9f84772fdd5193a438933a185" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal">*<sp/><ref refid="structacomp__stream__channel__desc__t_1a8c3209d9f84772fdd5193a438933a185" kindref="member">cname</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Channel<sp/>name<sp/>for<sp/>debugging<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61" refid="structacomp__stream__channel__desc__t_1aa4a2558d27b64cbc40b90fc906f15688" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638" kindref="member">acomp_stream_direction_e</ref><sp/><ref refid="structacomp__stream__channel__desc__t_1aa4a2558d27b64cbc40b90fc906f15688" kindref="member">direction</ref>;<sp/></highlight><highlight class="comment">/*<sp/>Channel<sp/>direction<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="62" refid="structacomp__stream__channel__desc__t_1aa55bcc1b8063f329a53908daeb14c930" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structacomp__stream__channel__desc__t_1aa55bcc1b8063f329a53908daeb14c930" kindref="member">vq_id</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>VirtQueue<sp/>ID<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="63" refid="structacomp__stream__channel__desc__t_1a2108a39f9489061aaf6048ea250d4349" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structvring__alloc__info" kindref="compound">vring_alloc_info</ref><sp/>ring;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>VirtQueue<sp/>ring<sp/>memory<sp/>info<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64" refid="structacomp__stream__channel__desc__t_1a7a5125ef3a0b69a4c9fe6a0de7dfc019" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structacomp__stream__channel__desc__t_1a7a5125ef3a0b69a4c9fe6a0de7dfc019" kindref="member">buffer_size</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Size<sp/>of<sp/>each<sp/>buffer<sp/>(required<sp/>for<sp/>R2M<sp/>channels)<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="65" refid="structacomp__stream__channel__desc__t_1ac28f8172da6bdf6337867edc0742d327" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1aeaec9b56a5bf350949147fd3106f2f7a" kindref="member">vq_callback</ref><sp/>*<ref refid="structacomp__stream__channel__desc__t_1ac28f8172da6bdf6337867edc0742d327" kindref="member">callback_fc</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Optional:<sp/>callback<sp/>when<sp/>data<sp/>available<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="66" refid="structacomp__stream__channel__desc__t_1a443fbe0809354b0d31032ac3247e3ab3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="virtqueue_8h_1ae4758c2579c68913a172c390a87fdc91" kindref="member">vq_notify</ref><sp/>*<ref refid="structacomp__stream__channel__desc__t_1a443fbe0809354b0d31032ac3247e3ab3" kindref="member">notify_fc</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Optional:<sp/>notify<sp/>function<sp/>to<sp/>peer<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="67" refid="structacomp__stream__channel__desc__t_1a0404568139ea7f33c77ae7bb4561de76" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structacomp__stream__channel__desc__t_1a0404568139ea7f33c77ae7bb4561de76" kindref="member">kick_policy</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Kick<sp/>policy:<sp/>0:manual/<sp/>&gt;0:<sp/>buffer<sp/>count<sp/>to<sp/>kick<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68" refid="structacomp__stream__channel__desc__t_1a56db761b36e3d43bbfd31cdf67ca204d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="structacomp__stream__channel__desc__t_1a56db761b36e3d43bbfd31cdf67ca204d" kindref="member">user_priv</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>User<sp/>private<sp/>data<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal">}<ref refid="structacomp__stream__channel__desc__t" kindref="compound">acomp_stream_channel_desc_t</ref>;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71" refid="structacomp__stream__ops__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Channel<sp/>management<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73" refid="structacomp__stream__ops__t_1a0ae34cdff268bdc339edecc654ca7280" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref><sp/>*(*channel_create)(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structacomp__stream" kindref="compound">acomp_stream</ref>*<sp/>stream,<sp/><ref refid="structacomp__stream__channel__desc__t" kindref="compound">acomp_stream_channel_desc_t</ref><sp/>*desc);</highlight></codeline>
+<codeline lineno="74" refid="structacomp__stream__ops__t_1ac036b74a30e7e5d79bde4a421f1c43ef" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*channel_destroy)(<ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref>*<sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>);</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Zero-copy<sp/>buffer<sp/>operations<sp/>(symmetric<sp/>for<sp/>TX<sp/>and<sp/>RX)<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77" refid="structacomp__stream__ops__t_1ae31336c6e228f2e654db37b276e1f9cd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*(*tx_buffer_alloc)(<ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref>*<sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>,<sp/>uint32_t*<sp/>len,<sp/>uint16_t*<sp/>desc_idx);</highlight></codeline>
+<codeline lineno="78" refid="structacomp__stream__ops__t_1aadf9dcd1b2fbcc18cba8791f1caa616f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*tx_buffer_submit)(<ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref>*<sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="playmp3_8c_1a56ed84df35de10bdb65e72b184309497" kindref="member">buffer</ref>,<sp/>uint32_t<sp/>len,<sp/>uint16_t<sp/>desc_idx);</highlight></codeline>
+<codeline lineno="79" refid="structacomp__stream__ops__t_1aba53364b3037a9d4e16ecd277e13a491" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*(*rx_buffer_get)(<ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref>*<sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>,<sp/>uint32_t*<sp/>len,<sp/>uint16_t*<sp/>desc_idx);</highlight></codeline>
+<codeline lineno="80" refid="structacomp__stream__ops__t_1a5aaf007f79e73fc0cb679a77e1df54e2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*rx_buffer_release)(<ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref>*<sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="playmp3_8c_1a56ed84df35de10bdb65e72b184309497" kindref="member">buffer</ref>,<sp/>uint32_t<sp/>len,<sp/>uint16_t<sp/>desc_idx);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Control<sp/>operations<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83" refid="structacomp__stream__ops__t_1aba58f9a20ce0f823935023dff9bcfd85" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int<sp/>(*kick)(<ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref>*<sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>);</highlight></codeline>
+<codeline lineno="84" refid="structacomp__stream__ops__t_1a28bc0232a9741b58761491469c5745be" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>(*get_buffer_len)(<ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref>*<sp/><ref refid="lite__dac__proxy_8c_1a0802695ebb6d296b0321e87c5021a37f" kindref="member">channel</ref>,<sp/>uint16_t<sp/>desc_idx);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="86"><highlight class="normal">}<ref refid="structacomp__stream__ops__t" kindref="compound">acomp_stream_ops_t</ref>;</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88" refid="structacomp__stream" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structacomp__stream" kindref="compound">acomp_stream</ref>{</highlight></codeline>
+<codeline lineno="89" refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref><sp/>*<ref refid="structacomp__stream_1a86721bea84031fed624ca65018e97cdf" kindref="member">ch</ref>[<ref refid="acomp__stream_8h_1aa50cb0609f701ae806e659b9721f69d5" kindref="member">ACOMP_STREAM_MAX_CHANNEL</ref>];</highlight></codeline>
+<codeline lineno="90" refid="structacomp__stream_1a84510eed6a60570c4646ee01f9c7ec79" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structacomp__stream__ops__t" kindref="compound">acomp_stream_ops_t</ref><sp/><ref refid="structacomp__stream_1a84510eed6a60570c4646ee01f9c7ec79" kindref="member">ops</ref>;</highlight></codeline>
+<codeline lineno="91" refid="structacomp__stream_1a8470ec90d7e98571920b625e4854c93b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structacomp__stream_1a8470ec90d7e98571920b625e4854c93b" kindref="member">channel_count</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Number<sp/>of<sp/>active<sp/>channels<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="92" refid="structacomp__stream_1af6f2bd78018cc82edfa9f9c533c94064" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="structacomp__stream_1af6f2bd78018cc82edfa9f9c533c94064" kindref="member">dev</ref>;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal">}<ref refid="acomp__stream_8h_1a0576c134c7078423acb53b70eb1baea8" kindref="member">acomp_stream_t</ref>;</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Error<sp/>codes<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="97" refid="acomp__stream_8h_1ab1bea694730f629d5cb654f5dc6e6e12" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_SUCCESS<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="98" refid="acomp__stream_8h_1a43d42de8bb851a623611b5742f058b5a" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_ERROR_INVALID_PARAM<sp/>(-1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="99" refid="acomp__stream_8h_1aea630be235cffaab814f638a1dc28f31" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_ERROR_NO_MEMORY<sp/><sp/><sp/><sp/><sp/>(-2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="100" refid="acomp__stream_8h_1ad3099ec97686719edcd0927c3dc647ae" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_ERROR_CHANNEL_FULL<sp/><sp/>(-3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="101" refid="acomp__stream_8h_1a732c16a35a317ea041385d9d1acdca62" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_ERROR_WRONG_DIRECTION<sp/>(-4)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="102" refid="acomp__stream_8h_1acb2e3231eae3949bd2778a562460a32b" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_ERROR_NO_BUFFER<sp/><sp/><sp/><sp/><sp/>(-5)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="103" refid="acomp__stream_8h_1a359ff3d11cabb48022f02e9b91c569ed" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ACOMP_STREAM_ERROR_CREATE_FAILED<sp/><sp/>(-6)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Function<sp/>declarations<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><ref refid="structacomp__stream" kindref="compound">acomp_stream_t</ref>*<sp/><ref refid="acomp__stream_8h_1a86b5fd7d198c5e401deb31d289be7991" kindref="member">acomp_stream_create</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="lisa__display_8c_1a342972ac4d7c4c97cfe8b391b8b9edeb" kindref="member">dev</ref>);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="acomp__stream_8h_1ad888416d087b67c6f825847034f5871b" kindref="member">acomp_stream_destroy</ref>(<ref refid="structacomp__stream" kindref="compound">acomp_stream_t</ref>*<sp/>stream);</highlight></codeline>
+<codeline lineno="108"><highlight class="normal">uint16_t<sp/><ref refid="acomp__stream_8h_1a78b5605b00797ef50731c7162ba5ca8f" kindref="member">acomp_stream_calc_buffer_num</ref>(uint32_t<sp/>mem_size,<sp/>uint32_t<sp/>buffer_size,<sp/>uint32_t<sp/>align);</highlight></codeline>
+<codeline lineno="109"><highlight class="normal">uint32_t<sp/><ref refid="acomp__stream_8h_1aa2b93c291339aa817f146a0a3726dba1" kindref="member">acomp_stream_calc_mem_size</ref>(uint32_t<sp/>num_descs,<sp/>uint32_t<sp/>buffer_size,<sp/>uint32_t<sp/>align);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/acomp/comm/stream/acomp_stream.h"/>
+  </compounddef>
+</doxygen>

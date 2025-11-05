@@ -1,0 +1,501 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="memorypool_8h" kind="file" language="C++">
+    <compoundname>memorypool.h</compoundname>
+    <includes local="no">stdlib.h</includes>
+    <includes local="no">string.h</includes>
+    <includes refid="lisa__mutex_8h" local="yes">lisa_mutex.h</includes>
+    <includes refid="lisa__err_8h" local="yes">lisa_err.h</includes>
+    <includedby refid="evs__utils_8c" local="yes">components/lisa_evs/lisa_evs/utils/evs_utils.c</includedby>
+    <includedby refid="memorypool_8c" local="yes">components/lisa_evs/lisa_evs/utils/memorypool.c</includedby>
+    <incdepgraph>
+      <node id="9">
+        <label>stdbool.h</label>
+      </node>
+      <node id="6">
+        <label>lisa_err.h</label>
+        <link refid="lisa__err_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>stdint.h</label>
+      </node>
+      <node id="2">
+        <label>stdlib.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/utils/memorypool.h</label>
+        <link refid="memorypool_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>string.h</label>
+      </node>
+      <node id="4">
+        <label>lisa_mutex.h</label>
+        <link refid="lisa__mutex_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>lisa_typedef.h</label>
+        <link refid="lisa__typedef_8h"/>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>FreeRTOS.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs/utils/evs_utils.c</label>
+        <link refid="evs__utils_8c"/>
+      </node>
+      <node id="3">
+        <label>components/lisa_evs/lisa_evs/utils/memorypool.c</label>
+        <link refid="memorypool_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs/utils/memorypool.h</label>
+        <link refid="memorypool_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" prot="public" static="no">
+        <name>mem_size_t</name>
+        <initializer>unsigned long long</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="14" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.h" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="memorypool_8h_1a1841fd1a462d245d8c73dce55e2f45da" prot="public" static="no">
+        <name>KB</name>
+        <initializer>(<ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref>)(1 &lt;&lt; 10)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="15" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.h" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="memorypool_8h_1aa6b38d492364d98453284934ed7caee9" prot="public" static="no">
+        <name>MB</name>
+        <initializer>(<ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref>)(1 &lt;&lt; 20)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="16" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.h" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="memorypool_8h_1a44172ac633c517cb4c9e278cef36b000" prot="public" static="no">
+        <name>GB</name>
+        <initializer>(<ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref>)(1 &lt;&lt; 30)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="17" column="9" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.h" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" prot="public" static="no">
+        <type>struct _mp_mem_pool</type>
+        <definition>typedef struct _mp_mem_pool MemoryPool</definition>
+        <argsstring></argsstring>
+        <name>MemoryPool</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="43" column="12"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="memorypool_8h_1a1a3dee8e23be80532b506c1e465d7b3a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void get_memory_list_count</definition>
+        <argsstring>(MemoryPool *mp, unsigned long long *mlist_len)</argsstring>
+        <name>get_memory_list_count</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <param>
+          <type>unsigned long long *</type>
+          <declname>mlist_len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="50" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="57" bodyend="73" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="50" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1abaca49728bcfe5a267feea45464a5e9c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void get_memory_info</definition>
+        <argsstring>(MemoryPool *mp, _MP_Memory *mm, unsigned long long *free_list_len, unsigned long long *alloc_list_len)</argsstring>
+        <name>get_memory_info</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <param>
+          <type>_MP_Memory *</type>
+          <declname>mm</declname>
+        </param>
+        <param>
+          <type>unsigned long long *</type>
+          <declname>free_list_len</declname>
+        </param>
+        <param>
+          <type>unsigned long long *</type>
+          <declname>alloc_list_len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="52" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="75" bodyend="98" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="52" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1a60847ed47a4669a2db7190f90c0e3665" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int get_memory_id</definition>
+        <argsstring>(_MP_Memory *mm)</argsstring>
+        <name>get_memory_id</name>
+        <param>
+          <type>_MP_Memory *</type>
+          <declname>mm</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="54" column="5" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="100" bodyend="103" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="54" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1a1585e1d8a90c239453b0defae5470d08" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+        <definition>MemoryPool* MemoryPoolInit</definition>
+        <argsstring>(unsigned long long maxmempoolsize, unsigned long long mempoolsize)</argsstring>
+        <name>MemoryPoolInit</name>
+        <param>
+          <type>unsigned long long</type>
+          <declname>maxmempoolsize</declname>
+        </param>
+        <param>
+          <type>unsigned long long</type>
+          <declname>mempoolsize</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="60" column="12" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="154" bodyend="194" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="60" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1ab487c780d8d0577d875a3bd194205800" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void *</type>
+        <definition>void* MemoryPoolAlloc</definition>
+        <argsstring>(MemoryPool *mp, unsigned long long wantsize)</argsstring>
+        <name>MemoryPoolAlloc</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <param>
+          <type>unsigned long long</type>
+          <declname>wantsize</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="61" column="6" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="196" bodyend="287" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="61" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1a4dc9114c0aafb263d1c399a2b9d17f1e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int MemoryPoolFree</definition>
+        <argsstring>(MemoryPool *mp, void *p)</argsstring>
+        <name>MemoryPoolFree</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>p</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="62" column="5" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="289" bodyend="308" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="62" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1a7ac5b2e55b03b455cfc0e2e6a34136af" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+        <definition>MemoryPool* MemoryPoolClear</definition>
+        <argsstring>(MemoryPool *mp)</argsstring>
+        <name>MemoryPoolClear</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="63" column="12" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="310" bodyend="325" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="63" declcolumn="12"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1a0a8c6d726dc023c87b2bb5d09055f7d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int MemoryPoolDestroy</definition>
+        <argsstring>(MemoryPool *mp)</argsstring>
+        <name>MemoryPoolDestroy</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="64" column="5" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="327" bodyend="347" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="64" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1af986e82c0abedb50a36af61b1c30a55b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int MemoryPoolSetThreadSafe</definition>
+        <argsstring>(MemoryPool *mp, int thread_safe)</argsstring>
+        <name>MemoryPoolSetThreadSafe</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>thread_safe</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="65" column="5" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="65" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1ac81d8c0a2c95277739aa368e37749729" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned long long</type>
+        <definition>unsigned long long GetTotalMemory</definition>
+        <argsstring>(MemoryPool *mp)</argsstring>
+        <name>GetTotalMemory</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="72" column="22" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="349" bodyend="352" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="72" declcolumn="22"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1a122b4cd54c64e6d38364f831c7c65142" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned long long</type>
+        <definition>unsigned long long GetUsedMemory</definition>
+        <argsstring>(MemoryPool *mp)</argsstring>
+        <name>GetUsedMemory</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="74" column="22" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="354" bodyend="369" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="74" declcolumn="22"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1ae795119ff172d0a089f39c6da34715f4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float MemoryPoolGetUsage</definition>
+        <argsstring>(MemoryPool *mp)</argsstring>
+        <name>MemoryPoolGetUsage</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="75" column="7" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="388" bodyend="391" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="75" declcolumn="7"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1a6b322bbd7b8afb30a6858f51e2c54d87" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>unsigned long long</type>
+        <definition>unsigned long long GetProgMemory</definition>
+        <argsstring>(MemoryPool *mp)</argsstring>
+        <name>GetProgMemory</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="77" column="22" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="371" bodyend="386" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="77" declcolumn="22"/>
+      </memberdef>
+      <memberdef kind="function" id="memorypool_8h_1a27e4d7751a0031a8493eb23827e4f281" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float MemoryPoolGetProgUsage</definition>
+        <argsstring>(MemoryPool *mp)</argsstring>
+        <name>MemoryPoolGetProgUsage</name>
+        <param>
+          <type><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref> *</type>
+          <declname>mp</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs/utils/memorypool.h" line="78" column="7" bodyfile="components/lisa_evs/lisa_evs/utils/memorypool.c" bodystart="393" bodyend="396" declfile="components/lisa_evs/lisa_evs/utils/memorypool.h" declline="78" declcolumn="7"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>_Z_MEMORYPOOL_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>_Z_MEMORYPOOL_H_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdlib.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//<sp/>内存池添加同步锁</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>_Z_MEMORYPOOL_THREAD_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>_Z_MEMORYPOOL_THREAD_</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__mutex_8h" kindref="compound">lisa_mutex.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__err_8h" kindref="compound">lisa_err.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>mem_size_t<sp/>unsigned<sp/>long<sp/>long</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="memorypool_8h_1a1841fd1a462d245d8c73dce55e2f45da" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>KB<sp/>(mem_size_t)(1<sp/>&lt;&lt;<sp/>10)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16" refid="memorypool_8h_1aa6b38d492364d98453284934ed7caee9" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MB<sp/>(mem_size_t)(1<sp/>&lt;&lt;<sp/>20)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="memorypool_8h_1a44172ac633c517cb4c9e278cef36b000" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>GB<sp/>(mem_size_t)(1<sp/>&lt;&lt;<sp/>30)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">_mp_chunk<sp/>{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/>alloc_mem;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">_mp_chunk<sp/>*prev,<sp/>*next;</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>is_free;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal">}<sp/>_MP_Chunk;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">_mp_mem_pool_list<sp/>{</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="bf3901_8c_1aaafab785093516341e250d96e2d62459" kindref="member">start</ref>;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a1e6927fa1486224044e568f9c370519b" kindref="member">id</ref>;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/>mem_pool_size;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/>alloc_mem;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/>alloc_prog_mem;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>_MP_Chunk<sp/>*free_list,<sp/>*alloc_list;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">_mp_mem_pool_list<sp/>*next;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal">}<sp/>_MP_Memory;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">_mp_mem_pool<sp/>{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>last_id;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>auto_extend;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/>mem_pool_size,<sp/>total_mem_pool_size,<sp/>max_mem_pool_size;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">_mp_mem_pool_list<sp/>*mlist;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>_Z_MEMORYPOOL_THREAD_<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structlisa__mutex__t" kindref="compound">lisa_mutex_t</ref><sp/>*lock;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal">}<sp/><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref>;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="46"><highlight class="comment"><sp/>*<sp/><sp/>内部工具函数(调试用)</highlight></codeline>
+<codeline lineno="47"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="comment">//<sp/>所有Memory的数量</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="memorypool_8h_1a1a3dee8e23be80532b506c1e465d7b3a" kindref="member">get_memory_list_count</ref>(<ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp,<sp/><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/>*mlist_len);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="comment">//<sp/>每个Memory的统计信息</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="memorypool_8h_1abaca49728bcfe5a267feea45464a5e9c" kindref="member">get_memory_info</ref>(</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp,<sp/>_MP_Memory<sp/>*mm,<sp/><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/>*free_list_len,<sp/><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/>*alloc_list_len);</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="memorypool_8h_1a60847ed47a4669a2db7190f90c0e3665" kindref="member">get_memory_id</ref>(_MP_Memory<sp/>*mm);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/>*<sp/><sp/>内存池API</highlight></codeline>
+<codeline lineno="58"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*<ref refid="memorypool_8h_1a1585e1d8a90c239453b0defae5470d08" kindref="member">MemoryPoolInit</ref>(<ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/>maxmempoolsize,<sp/><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/>mempoolsize);</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="memorypool_8h_1ab487c780d8d0577d875a3bd194205800" kindref="member">MemoryPoolAlloc</ref>(<ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp,<sp/><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/>wantsize);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="memorypool_8h_1a4dc9114c0aafb263d1c399a2b9d17f1e" kindref="member">MemoryPoolFree</ref>(<ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*p);</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*<ref refid="memorypool_8h_1a7ac5b2e55b03b455cfc0e2e6a34136af" kindref="member">MemoryPoolClear</ref>(<ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp);</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="memorypool_8h_1a0a8c6d726dc023c87b2bb5d09055f7d4" kindref="member">MemoryPoolDestroy</ref>(<ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="memorypool_8h_1af986e82c0abedb50a36af61b1c30a55b" kindref="member">MemoryPoolSetThreadSafe</ref>(<ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>thread_safe);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="68"><highlight class="comment"><sp/>*<sp/><sp/>内存池信息API</highlight></codeline>
+<codeline lineno="69"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="comment">//<sp/>总空间</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/><ref refid="memorypool_8h_1ac81d8c0a2c95277739aa368e37749729" kindref="member">GetTotalMemory</ref>(<ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp);</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="comment">//<sp/>实际分配空间</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/><ref refid="memorypool_8h_1a122b4cd54c64e6d38364f831c7c65142" kindref="member">GetUsedMemory</ref>(<ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp);</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="memorypool_8h_1ae795119ff172d0a089f39c6da34715f4" kindref="member">MemoryPoolGetUsage</ref>(<ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp);</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight><highlight class="comment">//<sp/>数据占用空间</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><ref refid="memorypool_8h_1aa5343da3320179eb2ad8b3d5fcb33a0f" kindref="member">mem_size_t</ref><sp/><ref refid="memorypool_8h_1a6b322bbd7b8afb30a6858f51e2c54d87" kindref="member">GetProgMemory</ref>(<ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="memorypool_8h_1a27e4d7751a0031a8493eb23827e4f281" kindref="member">MemoryPoolGetProgUsage</ref>(<ref refid="memorypool_8h_1a0f73306f7ae981d14cacc1ed56d174d4" kindref="member">MemoryPool</ref><sp/>*mp);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/><sp/>//<sp/>!_Z_MEMORYPOOL_H_</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs/utils/memorypool.h"/>
+  </compounddef>
+</doxygen>

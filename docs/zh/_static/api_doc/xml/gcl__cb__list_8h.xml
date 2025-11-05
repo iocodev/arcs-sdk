@@ -1,0 +1,265 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="gcl__cb__list_8h" kind="file" language="C++">
+    <compoundname>gcl_cb_list.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">stddef.h</includes>
+    <includedby refid="acomp__ipc_8c" local="yes">components/acomp/ipc/acomp_ipc.c</includedby>
+    <includedby refid="gcl__cb__list_8c" local="yes">components/acomp/utils/gcl_cb_list/gcl_cb_list.c</includedby>
+    <includedby refid="acomp__wsp_8c" local="yes">components/acomp/wsp/acomp_wsp.c</includedby>
+    <incdepgraph>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="3">
+        <label>stddef.h</label>
+      </node>
+      <node id="1">
+        <label>components/acomp/utils/gcl_cb_list/gcl_cb_list.h</label>
+        <link refid="gcl__cb__list_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="4">
+        <label>components/acomp/wsp/acomp_wsp.c</label>
+        <link refid="acomp__wsp_8c"/>
+      </node>
+      <node id="2">
+        <label>components/acomp/ipc/acomp_ipc.c</label>
+        <link refid="acomp__ipc_8c"/>
+      </node>
+      <node id="3">
+        <label>components/acomp/utils/gcl_cb_list/gcl_cb_list.c</label>
+        <link refid="gcl__cb__list_8c"/>
+      </node>
+      <node id="1">
+        <label>components/acomp/utils/gcl_cb_list/gcl_cb_list.h</label>
+        <link refid="gcl__cb__list_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" prot="public" static="no">
+        <type>void *</type>
+        <definition>typedef void* gcl_cb_list_t</definition>
+        <argsstring></argsstring>
+        <name>gcl_cb_list_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" line="10" column="14" bodyfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="gcl__cb__list_8h_1ac9e413d1233a012f90cbc61ef1a770e7" prot="public" static="no">
+        <type>void(*</type>
+        <definition>typedef void(* gcl_event_cb_t) (uint32_t event, void *event_data, uint32_t event_data_len, void *arg)</definition>
+        <argsstring>)(uint32_t event, void *event_data, uint32_t event_data_len, void *arg)</argsstring>
+        <name>gcl_event_cb_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" line="12" column="9" bodyfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="gcl__cb__list_8h_1afac79b6b1a9feaad199f2826a6159d20" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref></type>
+        <definition>gcl_cb_list_t gcl_cb_list_create</definition>
+        <argsstring>(void)</argsstring>
+        <name>gcl_cb_list_create</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" line="14" column="15" bodyfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.c" bodystart="37" bodyend="46" declfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" declline="14" declcolumn="15"/>
+      </memberdef>
+      <memberdef kind="function" id="gcl__cb__list_8h_1adefa52ab2290b9b21f37f4887bf391b6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int gcl_cb_event_dispatch</definition>
+        <argsstring>(gcl_cb_list_t gcl_cb_list, uint32_t event, void *event_data, uint32_t event_data_len)</argsstring>
+        <name>gcl_cb_event_dispatch</name>
+        <param>
+          <type><ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref></type>
+          <declname>gcl_cb_list</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>event</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>event_data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>event_data_len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" line="16" column="5" bodyfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.c" bodystart="48" bodyend="66" declfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" declline="16" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="gcl__cb__list_8h_1ac585744dc212e75ae4d72d4a1e6c424b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int gcl_cb_list_add_callback</definition>
+        <argsstring>(gcl_cb_list_t gcl_cb_list, uint32_t events, gcl_event_cb_t callback, void *arg)</argsstring>
+        <name>gcl_cb_list_add_callback</name>
+        <param>
+          <type><ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref></type>
+          <declname>gcl_cb_list</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>events</declname>
+        </param>
+        <param>
+          <type><ref refid="gcl__cb__list_8h_1ac9e413d1233a012f90cbc61ef1a770e7" kindref="member">gcl_event_cb_t</ref></type>
+          <declname>callback</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>arg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" line="18" column="5" bodyfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.c" bodystart="68" bodyend="80" declfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" declline="18" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="gcl__cb__list_8h_1a2a104d1ef603643df5060eb9c9a97cd2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int gcl_cb_list_remove_callback</definition>
+        <argsstring>(gcl_cb_list_t gcl_cb_list, gcl_event_cb_t callback)</argsstring>
+        <name>gcl_cb_list_remove_callback</name>
+        <param>
+          <type><ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref></type>
+          <declname>gcl_cb_list</declname>
+        </param>
+        <param>
+          <type><ref refid="gcl__cb__list_8h_1ac9e413d1233a012f90cbc61ef1a770e7" kindref="member">gcl_event_cb_t</ref></type>
+          <declname>callback</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" line="19" column="5" bodyfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.c" bodystart="82" bodyend="102" declfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" declline="19" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="gcl__cb__list_8h_1a0b5b5bf092d08624b0e823b1443cdaf0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void gcl_cb_list_clean_callbacks</definition>
+        <argsstring>(gcl_cb_list_t gcl_cb_list)</argsstring>
+        <name>gcl_cb_list_clean_callbacks</name>
+        <param>
+          <type><ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref></type>
+          <declname>gcl_cb_list</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" line="20" column="6" bodyfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.c" bodystart="104" bodyend="118" declfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" declline="20" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="gcl__cb__list_8h_1a0dcfd3823d0aa3743c7742faf71a4f8c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void gcl_cb_list_delete</definition>
+        <argsstring>(gcl_cb_list_t gcl_cb_list)</argsstring>
+        <name>gcl_cb_list_delete</name>
+        <param>
+          <type><ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref></type>
+          <declname>gcl_cb_list</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" line="22" column="6" bodyfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.c" bodystart="120" bodyend="126" declfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" declline="22" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="gcl__cb__list_8h_1ae9eb77576fd69584c812d34a02ac6833" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int gcl_cb_event_dispatch_nodata</definition>
+        <argsstring>(gcl_cb_list_t gcl_cb_list, uint32_t event)</argsstring>
+        <name>gcl_cb_event_dispatch_nodata</name>
+        <param>
+          <type><ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref></type>
+          <declname>gcl_cb_list</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>event</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" line="24" column="19" bodyfile="components/acomp/utils/gcl_cb_list/gcl_cb_list.h" bodystart="24" bodyend="27"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment">*<sp/>SPDX-License-Identifier:<sp/>Apache-2.0</highlight></codeline>
+<codeline lineno="3"><highlight class="comment">*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stddef.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">*<sp/><ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref>;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="gcl__cb__list_8h_1ac9e413d1233a012f90cbc61ef1a770e7" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>void(*<ref refid="gcl__cb__list_8h_1ac9e413d1233a012f90cbc61ef1a770e7" kindref="member">gcl_event_cb_t</ref>)<sp/>(uint32_t<sp/>event,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*event_data,<sp/>uint32_t<sp/>event_data_len,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*arg);</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref><sp/><ref refid="gcl__cb__list_8h_1afac79b6b1a9feaad199f2826a6159d20" kindref="member">gcl_cb_list_create</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="gcl__cb__list_8h_1adefa52ab2290b9b21f37f4887bf391b6" kindref="member">gcl_cb_event_dispatch</ref>(<ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref><sp/>gcl_cb_list,<sp/>uint32_t<sp/>event,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*event_data,<sp/>uint32_t<sp/>event_data_len);</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="gcl__cb__list_8h_1ac585744dc212e75ae4d72d4a1e6c424b" kindref="member">gcl_cb_list_add_callback</ref>(<ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref><sp/>gcl_cb_list,<sp/>uint32_t<sp/>events,<sp/><ref refid="gcl__cb__list_8h_1ac9e413d1233a012f90cbc61ef1a770e7" kindref="member">gcl_event_cb_t</ref><sp/><ref refid="touch__axs15231b_8c_1abda0f37dcac959823ce934ab3326e329" kindref="member">callback</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*arg);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="gcl__cb__list_8h_1a2a104d1ef603643df5060eb9c9a97cd2" kindref="member">gcl_cb_list_remove_callback</ref>(<ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref><sp/>gcl_cb_list,<sp/><ref refid="gcl__cb__list_8h_1ac9e413d1233a012f90cbc61ef1a770e7" kindref="member">gcl_event_cb_t</ref><sp/><ref refid="touch__axs15231b_8c_1abda0f37dcac959823ce934ab3326e329" kindref="member">callback</ref>);</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="gcl__cb__list_8h_1a0b5b5bf092d08624b0e823b1443cdaf0" kindref="member">gcl_cb_list_clean_callbacks</ref>(<ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref><sp/>gcl_cb_list);</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="gcl__cb__list_8h_1a0dcfd3823d0aa3743c7742faf71a4f8c" kindref="member">gcl_cb_list_delete</ref>(<ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref><sp/>gcl_cb_list);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24" refid="gcl__cb__list_8h_1ae9eb77576fd69584c812d34a02ac6833" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="gcl__cb__list_8h_1ae9eb77576fd69584c812d34a02ac6833" kindref="member">gcl_cb_event_dispatch_nodata</ref>(<ref refid="gcl__cb__list_8h_1a1c9c972f8582f6321e930b9ff2978835" kindref="member">gcl_cb_list_t</ref><sp/>gcl_cb_list,<sp/>uint32_t<sp/>event)</highlight></codeline>
+<codeline lineno="25"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="gcl__cb__list_8h_1adefa52ab2290b9b21f37f4887bf391b6" kindref="member">gcl_cb_event_dispatch</ref>(gcl_cb_list,<sp/>event,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="27"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/acomp/utils/gcl_cb_list/gcl_cb_list.h"/>
+  </compounddef>
+</doxygen>

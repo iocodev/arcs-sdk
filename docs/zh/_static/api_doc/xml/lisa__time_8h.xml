@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="lisa__time_8h" kind="file" language="C++">
+    <compoundname>lisa_time.h</compoundname>
+    <includes local="no">stddef.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includedby refid="lisa__evs__websocket_8h" local="yes">components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h</includedby>
+    <includedby refid="evs__event_8c" local="yes">components/lisa_evs/lisa_evs/utils/evs_event.c</includedby>
+    <includedby refid="lisa__evs__uuid_8c" local="yes">components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c</includedby>
+    <includedby refid="memorypool_8c" local="yes">components/lisa_evs/lisa_evs/utils/memorypool.c</includedby>
+    <includedby refid="lisa__websocket_8c" local="yes">components/lisa_porting/net/lisa_websocket.c</includedby>
+    <includedby refid="lisa__time_8c" local="no">components/lisa_porting/os/lisa_time.c</includedby>
+    <includedby refid="lisa__timer_8c" local="yes">components/lisa_porting/os/lisa_timer.c</includedby>
+    <incdepgraph>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/os/inc/lisa_time.h</label>
+        <link refid="lisa__time_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stddef.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="12">
+        <label>components/lisa_porting/net/lisa_websocket.c</label>
+        <link refid="lisa__websocket_8c"/>
+      </node>
+      <node id="2">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_websocket.h</label>
+        <link refid="lisa__evs__websocket_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>components/lisa_porting/os/lisa_timer.c</label>
+        <link refid="lisa__timer_8c"/>
+      </node>
+      <node id="3">
+        <label>components/lisa_evs/lisa_evs/lisa_evs.c</label>
+        <link refid="lisa__evs_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/os/inc/lisa_time.h</label>
+        <link refid="lisa__time_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>components/lisa_evs/lisa_evs/utils/memorypool.c</label>
+        <link refid="memorypool_8c"/>
+      </node>
+      <node id="13">
+        <label>components/lisa_porting/os/lisa_time.c</label>
+        <link refid="lisa__time_8c"/>
+      </node>
+      <node id="4">
+        <label>components/lisa_evs/lisa_evs/lisa_evs_sync.c</label>
+        <link refid="lisa__evs__sync_8c"/>
+      </node>
+      <node id="9">
+        <label>components/lisa_evs/lisa_evs/utils/evs_event.c</label>
+        <link refid="evs__event_8c"/>
+      </node>
+      <node id="6">
+        <label>components/lisa_evs/lisa_evs/sockets/lisa_evs_ws.c</label>
+        <link refid="lisa__evs__ws_8c"/>
+      </node>
+      <node id="10">
+        <label>components/lisa_evs/lisa_evs/utils/lisa_evs_uuid.c</label>
+        <link refid="lisa__evs__uuid_8c"/>
+      </node>
+      <node id="8">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.c</label>
+        <link refid="lisa__evs__app_8c"/>
+      </node>
+      <node id="5">
+        <label>components/lisa_evs/lisa_evs/rec/lisa_evs_rec.c</label>
+        <link refid="lisa__evs__rec_8c"/>
+      </node>
+      <node id="7">
+        <label>components/lisa_evs/lisa_evs_app/lisa_evs_app.h</label>
+        <link refid="lisa__evs__app_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="lisa__time_8h_1ad6ccfed0843b3962b76c6fb34561431f" prot="public" static="no">
+        <name>LISA_WAIT_FOREVER</name>
+        <initializer>0xffffffffU /* Wait forever timeout value */</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_time.h" line="6" column="11" bodyfile="components/lisa_porting/os/inc/lisa_time.h" bodystart="6" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="lisa__time_8h_1a8e5909182da577d3dc53147d603ce4c0" prot="public" static="no">
+        <name>LISA_NO_WAIT</name>
+        <initializer>0           /* wait 0 second timeout value */</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_time.h" line="7" column="9" bodyfile="components/lisa_porting/os/inc/lisa_time.h" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="lisa__time_8h_1a24543ba7a6dfaf33313ce3a755d8b177" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t lisa_os_get_ticks</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_os_get_ticks</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>get ticks </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>uint32_t 秒 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_time.h" line="13" column="10" bodyfile="components/lisa_porting/os/lisa_time.c" bodystart="18" bodyend="21" declfile="components/lisa_porting/os/inc/lisa_time.h" declline="13" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__time_8h_1a1fe2180c8e8434bb03b6ed8097d63101" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t lisa_os_get_time</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_os_get_time</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>gettime </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>uint32_t 秒</para>
+</simplesect>
+gettime</para>
+<para><simplesect kind="return"><para>uint32_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_time.h" line="19" column="10" bodyfile="components/lisa_porting/os/lisa_time.c" bodystart="28" bodyend="31" declfile="components/lisa_porting/os/inc/lisa_time.h" declline="19" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__time_8h_1a22a28e606d1e6abbfe65ab6d262db8dd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t lisa_rand32</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_rand32</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>rand </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>uint32_t</para>
+</simplesect>
+rand</para>
+<para><simplesect kind="return"><para>uint32_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_time.h" line="25" column="10" bodyfile="components/lisa_porting/os/lisa_time.c" bodystart="38" bodyend="42" declfile="components/lisa_porting/os/inc/lisa_time.h" declline="25" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__time_8h_1a759ab82c42bafd19f3f677512183f0a4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t lisa_os_get_time_ssl</definition>
+        <argsstring>(void *arg)</argsstring>
+        <name>lisa_os_get_time_ssl</name>
+        <param>
+          <type>void *</type>
+          <declname>arg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_time.h" line="27" column="10" bodyfile="components/lisa_porting/os/lisa_time.c" bodystart="44" bodyend="47" declfile="components/lisa_porting/os/inc/lisa_time.h" declline="27" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="lisa__time_8h_1a916091d791d1f87202ee80a9775f9c80" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint64_t</type>
+        <definition>uint64_t lisa_os_get_tick_ms</definition>
+        <argsstring>()</argsstring>
+        <name>lisa_os_get_tick_ms</name>
+        <briefdescription>
+<para>获取系统ticks数 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>uint64_t </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/os/inc/lisa_time.h" line="29" column="10" bodyfile="components/lisa_porting/os/lisa_time.c" bodystart="13" bodyend="16" declfile="components/lisa_porting/os/inc/lisa_time.h" declline="29" declcolumn="10"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__LISA_OS_TIME__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__LISA_OS_TIME__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stddef.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6" refid="lisa__time_8h_1ad6ccfed0843b3962b76c6fb34561431f" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_WAIT_FOREVER<sp/>0xffffffffU<sp/></highlight><highlight class="comment">/*<sp/>Wait<sp/>forever<sp/>timeout<sp/>value<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="lisa__time_8h_1a8e5909182da577d3dc53147d603ce4c0" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_NO_WAIT<sp/><sp/><sp/><sp/><sp/><sp/>0<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>wait<sp/>0<sp/>second<sp/>timeout<sp/>value<sp/>*/</highlight><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal">uint64_t<sp/><ref refid="lisa__time_8h_1a24543ba7a6dfaf33313ce3a755d8b177" kindref="member">lisa_os_get_ticks</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal">uint32_t<sp/><ref refid="lisa__time_8h_1a1fe2180c8e8434bb03b6ed8097d63101" kindref="member">lisa_os_get_time</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal">uint32_t<sp/><ref refid="lisa__time_8h_1a22a28e606d1e6abbfe65ab6d262db8dd" kindref="member">lisa_rand32</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal">uint64_t<sp/><ref refid="lisa__time_8h_1a759ab82c42bafd19f3f677512183f0a4" kindref="member">lisa_os_get_time_ssl</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*arg);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal">uint64_t<sp/><ref refid="lisa__time_8h_1a916091d791d1f87202ee80a9775f9c80" kindref="member">lisa_os_get_tick_ms</ref>();</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/>//__LISA_OS_TIME__</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_porting/os/inc/lisa_time.h"/>
+  </compounddef>
+</doxygen>

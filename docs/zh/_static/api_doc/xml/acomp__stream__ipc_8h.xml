@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="acomp__stream__ipc_8h" kind="file" language="C++">
+    <compoundname>acomp_stream_ipc.h</compoundname>
+    <includes refid="acomp__stream_8h" local="yes">comm/stream/acomp_stream.h</includes>
+    <includedby refid="acomp__wsp_8h" local="yes">components/acomp/wsp/acomp_wsp.h</includedby>
+    <includedby refid="acomp__stream__ipc_8c" local="yes">components/acomp/comm/stream/acomp_stream_ipc.c</includedby>
+    <includedby refid="acomp__wsp_8c" local="yes">components/acomp/wsp/acomp_wsp.c</includedby>
+    <incdepgraph>
+      <node id="7">
+        <label>utils/list.h</label>
+        <link refid="list_8h"/>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>stdbool.h</label>
+      </node>
+      <node id="6">
+        <label>virtio_ring.h</label>
+        <link refid="virtio__ring_8h"/>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="5">
+        <label>../virtio/virtqueue.h</label>
+        <link refid="virtqueue_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>../ipc/acomp_ipc.h</label>
+      </node>
+      <node id="8">
+        <label>stddef.h</label>
+      </node>
+      <node id="2">
+        <label>comm/stream/acomp_stream.h</label>
+        <link refid="acomp__stream_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>components/acomp/comm/stream/acomp_stream_ipc.h</label>
+        <link refid="acomp__stream__ipc_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>components/acomp/acomp.c</label>
+        <link refid="acomp_8c"/>
+      </node>
+      <node id="5">
+        <label>components/acomp/wsp/acomp_wsp.c</label>
+        <link refid="acomp__wsp_8c"/>
+      </node>
+      <node id="2">
+        <label>components/acomp/wsp/acomp_wsp.h</label>
+        <link refid="acomp__wsp_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>components/acomp/acomp_sample.c</label>
+        <link refid="acomp__sample_8c"/>
+      </node>
+      <node id="6">
+        <label>components/acomp/comm/stream/acomp_stream_ipc.c</label>
+        <link refid="acomp__stream__ipc_8c"/>
+      </node>
+      <node id="1">
+        <label>components/acomp/comm/stream/acomp_stream_ipc.h</label>
+        <link refid="acomp__stream__ipc_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structacomp__stream__chn__create__desc__t" prot="public">acomp_stream_chn_create_desc_t</innerclass>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="acomp__stream__ipc_8h_1a6b544fa3bf3a8ae6610bdcf3bd6ebf8c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref> *</type>
+        <definition>acomp_stream_channel_t* acomp_stream_ipc_channel_create</definition>
+        <argsstring>(acomp_stream_t *stream, uint32_t chn, uint32_t dev_index, acomp_stream_chn_create_desc_t *desc)</argsstring>
+        <name>acomp_stream_ipc_channel_create</name>
+        <param>
+          <type><ref refid="acomp__stream_8h_1a0576c134c7078423acb53b70eb1baea8" kindref="member">acomp_stream_t</ref> *</type>
+          <declname>stream</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>chn</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>dev_index</declname>
+        </param>
+        <param>
+          <type><ref refid="structacomp__stream__chn__create__desc__t" kindref="compound">acomp_stream_chn_create_desc_t</ref> *</type>
+          <declname>desc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/acomp/comm/stream/acomp_stream_ipc.h" line="22" column="24" bodyfile="components/acomp/comm/stream/acomp_stream_ipc.c" bodystart="10" bodyend="79" declfile="components/acomp/comm/stream/acomp_stream_ipc.h" declline="22" declcolumn="24"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="acomp__stream_8h" kindref="compound">comm/stream/acomp_stream.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="stringliteral">&quot;C&quot;</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="structacomp__stream__chn__create__desc__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="structacomp__stream__chn__create__desc__t_1a0312d50a99d8f7c659e6afb8b90aa64c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="structacomp__stream__chn__create__desc__t_1a0312d50a99d8f7c659e6afb8b90aa64c" kindref="member">cname</ref>;</highlight></codeline>
+<codeline lineno="13" refid="structacomp__stream__chn__create__desc__t_1a5bb80904f95c502e1ef1c55ba77966f3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="acomp__stream_8h_1ac393578ff5a858aa104abcb19d008638" kindref="member">acomp_stream_direction_e</ref><sp/><ref refid="structacomp__stream__chn__create__desc__t_1a5bb80904f95c502e1ef1c55ba77966f3" kindref="member">direction</ref>;</highlight></codeline>
+<codeline lineno="14" refid="structacomp__stream__chn__create__desc__t_1aa1f31e3eb10c5bf858c9e885efe9d36b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structacomp__stream__chn__create__desc__t_1aa1f31e3eb10c5bf858c9e885efe9d36b" kindref="member">index</ref>;</highlight></codeline>
+<codeline lineno="15" refid="structacomp__stream__chn__create__desc__t_1aaebf8432a0200b2a00a78c9890ad1d74" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structacomp__stream__chn__create__desc__t_1aaebf8432a0200b2a00a78c9890ad1d74" kindref="member">buffer_size</ref>;</highlight></codeline>
+<codeline lineno="16" refid="structacomp__stream__chn__create__desc__t_1a9a98d871c14c3343f7f960cd13dd2950" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structacomp__stream__chn__create__desc__t_1a9a98d871c14c3343f7f960cd13dd2950" kindref="member">num_descs</ref>;</highlight></codeline>
+<codeline lineno="17" refid="structacomp__stream__chn__create__desc__t_1a9440c9f863c937b15ece8e3f82e21613" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structacomp__stream__chn__create__desc__t_1a9440c9f863c937b15ece8e3f82e21613" kindref="member">kick_policy</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Kick<sp/>policy:<sp/>0:manual/<sp/>&gt;0:<sp/>buffer<sp/>count<sp/>to<sp/>kick<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal">}<ref refid="structacomp__stream__chn__create__desc__t" kindref="compound">acomp_stream_chn_create_desc_t</ref>;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><ref refid="structacomp__stream__channel__t" kindref="compound">acomp_stream_channel_t</ref>*<sp/><ref refid="acomp__stream__ipc_8h_1a6b544fa3bf3a8ae6610bdcf3bd6ebf8c" kindref="member">acomp_stream_ipc_channel_create</ref>(<ref refid="structacomp__stream" kindref="compound">acomp_stream_t</ref>*<sp/>stream,uint32_t<sp/>chn,uint32_t<sp/>dev_index,<ref refid="structacomp__stream__chn__create__desc__t" kindref="compound">acomp_stream_chn_create_desc_t</ref><sp/>*desc);</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>__cplusplus</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/acomp/comm/stream/acomp_stream_ipc.h"/>
+  </compounddef>
+</doxygen>

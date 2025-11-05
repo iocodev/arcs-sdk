@@ -1,0 +1,873 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="fs_2lisa__kv_8c" kind="file" language="C++">
+    <compoundname>lisa_kv.c</compoundname>
+    <includes refid="lisa__kv_8h" local="yes">lisa_kv.h</includes>
+    <includes refid="base64_8h" local="yes">base64.h</includes>
+    <includes refid="lisa__log_8h" local="yes">lisa_log.h</includes>
+    <includes refid="lisa__mem_8h" local="yes">lisa_mem.h</includes>
+    <includes refid="lisa__typedef_8h" local="yes">lisa_typedef.h</includes>
+    <includes refid="lisa__mutex_8h" local="yes">lisa_mutex.h</includes>
+    <includes local="yes">sysheap.h</includes>
+    <includes local="yes">lsfs.h</includes>
+    <includes local="yes">cJSON.h</includes>
+    <includes local="yes">stdint.h</includes>
+    <includes local="yes">stdio.h</includes>
+    <includes local="yes">string.h</includes>
+    <includes local="yes">stdlib.h</includes>
+    <includes refid="lisa__kv__utils_8h" local="yes">lisa_kv_utils.h</includes>
+    <incdepgraph>
+      <node id="3">
+        <label>stdbool.h</label>
+      </node>
+      <node id="15">
+        <label>lisa_err.h</label>
+        <link refid="lisa__err_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>assert.h</label>
+      </node>
+      <node id="4">
+        <label>stdint.h</label>
+      </node>
+      <node id="21">
+        <label>stdlib.h</label>
+      </node>
+      <node id="16">
+        <label>sysheap.h</label>
+      </node>
+      <node id="11">
+        <label>stddef.h</label>
+      </node>
+      <node id="8">
+        <label>syslog.h</label>
+      </node>
+      <node id="18">
+        <label>cJSON.h</label>
+      </node>
+      <node id="20">
+        <label>string.h</label>
+      </node>
+      <node id="17">
+        <label>lsfs.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_porting/kv/fs/lisa_kv.c</label>
+        <link refid="fs_2lisa__kv_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>lisa_mutex.h</label>
+        <link refid="lisa__mutex_8h"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>lisa_kv_utils.h</label>
+        <link refid="lisa__kv__utils_8h"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>lisa_typedef.h</label>
+        <link refid="lisa__typedef_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>log_print.h</label>
+      </node>
+      <node id="2">
+        <label>lisa_kv.h</label>
+        <link refid="lisa__kv_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>base64.h</label>
+        <link refid="base64_8h"/>
+      </node>
+      <node id="19">
+        <label>stdio.h</label>
+      </node>
+      <node id="14">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="10">
+        <label>lisa_mem.h</label>
+        <link refid="lisa__mem_8h"/>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structlisa__kv__obj" prot="public">lisa_kv_obj</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="fs_2lisa__kv_8c_1ae8c761aebbd5b4c8b7dea170902dc3f7" prot="public" static="no">
+        <name>LISA_KV_FILE_NAME</name>
+        <initializer>&quot;/NAND:/lisa_kv.ini&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="27" column="9" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="fs_2lisa__kv_8c_1ad8b77779e7c7e5fd007826682b9b61bf" prot="public" static="yes" mutable="no">
+        <type>struct <ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref></type>
+        <definition>struct lisa_kv_obj lisa_kv_obj</definition>
+        <argsstring></argsstring>
+        <name>lisa_kv_obj</name>
+        <initializer>= {0}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="1" column="0" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1aeb2423b83fcbe05095cc3f6a81f580fd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>char *</type>
+        <definition>static char* lisa_kv_get_all</definition>
+        <argsstring>(struct lisa_kv_obj *obj)</argsstring>
+        <name>lisa_kv_get_all</name>
+        <param>
+          <type>struct <ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref> *</type>
+          <declname>obj</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="32" column="13" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="32" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1a948d85a5411320e8342c8824ea01c6e9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int lisa_kv_save</definition>
+        <argsstring>(struct lisa_kv_obj *obj)</argsstring>
+        <name>lisa_kv_save</name>
+        <param>
+          <type>struct <ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref> *</type>
+          <declname>obj</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="71" column="12" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="71" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1ab508f034e9e800af056bedbc11edc784" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int lisa_kv_load</definition>
+        <argsstring>(struct lisa_kv_obj *obj)</argsstring>
+        <name>lisa_kv_load</name>
+        <param>
+          <type>struct <ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref> *</type>
+          <declname>obj</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="101" column="12" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="101" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1a67c8f4d73e60e968d01737b7244c76e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_kv_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="116" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="116" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1a09f43c52e4bcbb6ffbd37e9a9be33b31" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_set</definition>
+        <argsstring>(const char *key, const char *value)</argsstring>
+        <name>lisa_kv_set</name>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="126" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="126" bodyend="139"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1ab76cf959dd006351eeb149364641e3ff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_get</definition>
+        <argsstring>(const char *key, char **value)</argsstring>
+        <name>lisa_kv_get</name>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>char **</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="141" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="141" bodyend="156"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1aa6dcb6c0ffceba3741d1ceb7d9459739" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_del</definition>
+        <argsstring>(const char *key)</argsstring>
+        <name>lisa_kv_del</name>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="158" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="158" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1a5c163642323471824bfd53e2e6405e62" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_kv_free</definition>
+        <argsstring>(void *value)</argsstring>
+        <name>lisa_kv_free</name>
+        <param>
+          <type>void *</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="170" column="6" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="170" bodyend="175"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1ad405fbceca810485558101c1598380b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_deinit</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_kv_deinit</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="177" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="177" bodyend="180"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1acdd06ee63042b9a6993b2a5bef49318a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_kv_dump</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_kv_dump</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="182" column="6" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="182" bodyend="191"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1aa92bf1c2f1e2482d09f80fd09f1fd689" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_get_int</definition>
+        <argsstring>(const char *key, int *value)</argsstring>
+        <name>lisa_kv_get_int</name>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>int *</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="193" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="193" bodyend="202"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1a2cb64a578a5f3ba888bf00b05a390747" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_get_bool</definition>
+        <argsstring>(const char *key, bool *value)</argsstring>
+        <name>lisa_kv_get_bool</name>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>bool *</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="204" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="204" bodyend="213"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1abef5096d09931ce401a344499cadfd17" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_get_string</definition>
+        <argsstring>(const char *key, char **value)</argsstring>
+        <name>lisa_kv_get_string</name>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>char **</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="215" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="215" bodyend="218"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1a6f0b990e648c468e72a2dfc579b5281a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_set_string</definition>
+        <argsstring>(const char *key, const char *value)</argsstring>
+        <name>lisa_kv_set_string</name>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="220" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="220" bodyend="223"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1a31ec9e0e57032720983f8dd8a480f5e2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_set_int</definition>
+        <argsstring>(const char *key, int value)</argsstring>
+        <name>lisa_kv_set_int</name>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="225" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="225" bodyend="230"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1adde78a9fecf7d71cb95d6d3ecb79d173" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_set_bool</definition>
+        <argsstring>(const char *key, bool value)</argsstring>
+        <name>lisa_kv_set_bool</name>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="232" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="232" bodyend="235"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1a18d7669d5d9966413a35a0ee3753c861" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_clear</definition>
+        <argsstring>(void)</argsstring>
+        <name>lisa_kv_clear</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="237" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="237" bodyend="248"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1a4ef661aac9146511cc840f3e291074e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_set_blob</definition>
+        <argsstring>(const char *key, uint8_t *data, int len)</argsstring>
+        <name>lisa_kv_set_blob</name>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="250" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="250" bodyend="262"/>
+      </memberdef>
+      <memberdef kind="function" id="fs_2lisa__kv_8c_1a34c00b8e0afc8d9674ebcb88cacf3bbc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int lisa_kv_get_blob</definition>
+        <argsstring>(const char *key, uint8_t **data, int *len)</argsstring>
+        <name>lisa_kv_get_blob</name>
+        <param>
+          <type>const char *</type>
+          <declname>key</declname>
+        </param>
+        <param>
+          <type>uint8_t **</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>int *</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_porting/kv/fs/lisa_kv.c" line="264" column="5" bodyfile="components/lisa_porting/kv/fs/lisa_kv.c" bodystart="264" bodyend="287"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__kv_8h" kindref="compound">lisa_kv.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="base64_8h" kindref="compound">base64.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__log_8h" kindref="compound">lisa_log.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__mem_8h" kindref="compound">lisa_mem.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__typedef_8h" kindref="compound">lisa_typedef.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__mutex_8h" kindref="compound">lisa_mutex.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;sysheap.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;lsfs.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;cJSON.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;stdint.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;stdio.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;string.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;stdlib.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__kv__utils_8h" kindref="compound">lisa_kv_utils.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21" refid="structlisa__kv__obj" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref><sp/>{</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">lsfs_file_t<sp/><ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>;</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/>cJSON<sp/>*<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref>;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlisa__mutex__t" kindref="compound">lisa_mutex_t</ref><sp/>*<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref>;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LISA_KV_FILE_NAME<sp/>&quot;/NAND:/lisa_kv.ini&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref><sp/><ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref><sp/>=<sp/>{0};</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="fs_2lisa__kv_8c_1aeb2423b83fcbe05095cc3f6a81f580fd" kindref="member">lisa_kv_get_all</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref><sp/>*obj)</highlight></codeline>
+<codeline lineno="33"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*datas<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>r<sp/>=<sp/>lsfs_open(&amp;<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>,<sp/><ref refid="fs_2lisa__kv_8c_1ae8c761aebbd5b4c8b7dea170902dc3f7" kindref="member">LISA_KV_FILE_NAME</ref>,<sp/>LSFS_O_READ);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r<sp/>&lt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_init<sp/>fail,<sp/>error:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>r);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/>r<sp/>=<sp/>lsfs_seek(&amp;obj-&gt;<ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>,<sp/>0,<sp/>LSFS_SEEK_END);</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r)<sp/>{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_get_all,<sp/>seek<sp/>fail,<sp/>error:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>r);</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/>lsfs_tell(&amp;obj-&gt;<ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>lsfs_seek(&amp;obj-&gt;<ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>,<sp/>0,<sp/>SEEK_SET);</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a92abf411d2087c8985085d430336626c" kindref="member">LOGI</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_get_all,<sp/>size:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>datas<sp/>=<sp/>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*)<ref refid="lisa__kv__utils_8h_1a000dd19b89804cc14c28de302a00a248" kindref="member">LISA_KV_MALLOC</ref>(<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>+<sp/>1);</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!datas)<sp/>{</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_get_all,<sp/>tell<sp/>fail,<sp/>LISA_KV_MALLOC<sp/>fail,<sp/>size:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memset(datas,<sp/>0,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>+<sp/>1);</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r<sp/>=<sp/>lsfs_read(&amp;obj-&gt;<ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>,<sp/>datas,<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r<sp/>&lt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_get_all,<sp/>read<sp/>fail,<sp/>error:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>r);</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" kindref="member">LISA_KV_FREE</ref>(datas);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>lsfs_close(&amp;obj-&gt;<ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>datas;</highlight></codeline>
+<codeline lineno="69"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1a510db6bc7b6c98e82a369faffd999e99" kindref="member">lisa_kv_save</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref><sp/>*obj)</highlight></codeline>
+<codeline lineno="72"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>r<sp/>=<sp/>lsfs_open(&amp;obj-&gt;<ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>,<sp/><ref refid="fs_2lisa__kv_8c_1ae8c761aebbd5b4c8b7dea170902dc3f7" kindref="member">LISA_KV_FILE_NAME</ref>,<sp/>LSFS_O_WRITE<sp/>|<sp/>LSFS_O_CREATE<sp/>|<sp/>LSFS_O_TRUNC);</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r<sp/>&lt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_save<sp/>fail,<sp/>lsfs_open<sp/>fail,<sp/>error:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>r);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*all<sp/>=<sp/>cJSON_PrintUnformatted(obj-&gt;<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref>);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!all)<sp/>{</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_save<sp/>fail,<sp/>cJSON_Print<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/>lsfs_truncate(&amp;obj-&gt;<ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>,<sp/>0);</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>lsfs_seek(&amp;obj-&gt;<ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>,<sp/>0,<sp/>SEEK_SET);</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>r<sp/>=<sp/>lsfs_write(&amp;obj-&gt;<ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>,<sp/>all,<sp/>strlen(all));</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r<sp/>&lt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_save<sp/>fail,<sp/>lsfs_write<sp/>fail,<sp/>error:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>r);</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" kindref="member">LISA_KV_FREE</ref>(all);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>lsfs_close(&amp;obj-&gt;<ref refid="structlisa__kv__obj_1abdf6ab2e0aa0904b9130954cdae90132" kindref="member">fp</ref>);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" kindref="member">LISA_KV_FREE</ref>(all);</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="fs_2lisa__kv_8c_1ab508f034e9e800af056bedbc11edc784" kindref="member">lisa_kv_load</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref><sp/>*obj)</highlight></codeline>
+<codeline lineno="102"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>obj-&gt;<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref><sp/>=<sp/>cJSON_Parse(<ref refid="fs_2lisa__kv_8c_1aeb2423b83fcbe05095cc3f6a81f580fd" kindref="member">lisa_kv_get_all</ref>(obj));</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(obj-&gt;<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_load<sp/>fail,<sp/>cJSON_Parse<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>obj-&gt;<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref><sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>CONFIG_LISA_KV_POWEROFF_SAVE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="ef_2lisa__kv_8c_1a510db6bc7b6c98e82a369faffd999e99" kindref="member">lisa_kv_save</ref>(obj);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="114"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1a67c8f4d73e60e968d01737b7244c76e0" kindref="member">lisa_kv_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="117"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref><sp/>=<sp/><ref refid="lisa__mutex_8h_1a7c16aa23d4f73b1eb8e29c7d8e1eda1a" kindref="member">lisa_mutex_create</ref>();</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/>assert(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref><sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="fs_2lisa__kv_8c_1ab508f034e9e800af056bedbc11edc784" kindref="member">lisa_kv_load</ref>(&amp;<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>);</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="fs_2lisa__kv_8c_1a09f43c52e4bcbb6ffbd37e9a9be33b31" kindref="member">lisa_kv_set</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*key,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*value)</highlight></codeline>
+<codeline lineno="127"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a9660ecf634f79a78e250d239e65e042f" kindref="member">lisa_mutex_lock</ref>(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref>,<sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>);</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>cJSON_DeleteItemFromObject(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref>,<sp/>key);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/>cJSON_AddStringToObject(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref>,<sp/>key,<sp/>value);</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>CONFIG_LISA_KV_POWEROFF_SAVE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="ef_2lisa__kv_8c_1a510db6bc7b6c98e82a369faffd999e99" kindref="member">lisa_kv_save</ref>(&amp;<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>);</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref>);</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="fs_2lisa__kv_8c_1ab76cf959dd006351eeb149364641e3ff" kindref="member">lisa_kv_get</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*key,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>**value)</highlight></codeline>
+<codeline lineno="142"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>*value<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>cJSON<sp/>*item<sp/>=<sp/>cJSON_GetObjectItem(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref>,<sp/>key);</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!item)<sp/>{</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/>*value<sp/>=<sp/><ref refid="lisa__kv__utils_8h_1a000dd19b89804cc14c28de302a00a248" kindref="member">LISA_KV_MALLOC</ref>(strlen(item-&gt;valuestring)<sp/>+<sp/>1);</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!*value)<sp/>{</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_get<sp/>fail,<sp/>LISA_KV_MALLOC<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/>memcpy(*value,<sp/>item-&gt;valuestring,<sp/>strlen(item-&gt;valuestring)<sp/>+<sp/>1);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1aa6dcb6c0ffceba3741d1ceb7d9459739" kindref="member">lisa_kv_del</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*key)</highlight></codeline>
+<codeline lineno="159"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a9660ecf634f79a78e250d239e65e042f" kindref="member">lisa_mutex_lock</ref>(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref>,<sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>);</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/>cJSON_DeleteItemFromObject(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref>,<sp/>key);</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>CONFIG_LISA_KV_POWEROFF_SAVE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="ef_2lisa__kv_8c_1a510db6bc7b6c98e82a369faffd999e99" kindref="member">lisa_kv_save</ref>(&amp;<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref>);</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1a5c163642323471824bfd53e2e6405e62" kindref="member">lisa_kv_free</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*value)</highlight></codeline>
+<codeline lineno="171"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(value)<sp/>{</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" kindref="member">LISA_KV_FREE</ref>(value);</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="175"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="fs_2lisa__kv_8c_1ad405fbceca810485558101c1598380b5" kindref="member">lisa_kv_deinit</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="178"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="180"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"></highlight></codeline>
+<codeline lineno="182"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1acdd06ee63042b9a6993b2a5bef49318a" kindref="member">lisa_kv_dump</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="183"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*all<sp/>=<sp/>cJSON_PrintUnformatted(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref>);</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!all)<sp/>{</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_save<sp/>fail,<sp/>cJSON_Print<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a92abf411d2087c8985085d430336626c" kindref="member">LOGI</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_save,<sp/>all:<sp/>%s&quot;</highlight><highlight class="normal">,<sp/>all);</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" kindref="member">LISA_KV_FREE</ref>(all);</highlight></codeline>
+<codeline lineno="191"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1aa92bf1c2f1e2482d09f80fd09f1fd689" kindref="member">lisa_kv_get_int</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*key,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>*value)</highlight></codeline>
+<codeline lineno="194"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*str_value<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="fs_2lisa__kv_8c_1ab76cf959dd006351eeb149364641e3ff" kindref="member">lisa_kv_get</ref>(key,<sp/>&amp;str_value)<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*value<sp/>=<sp/>atoi(str_value);</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" kindref="member">LISA_KV_FREE</ref>(str_value);</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="202"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"></highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1a2cb64a578a5f3ba888bf00b05a390747" kindref="member">lisa_kv_get_bool</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*key,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>*value)</highlight></codeline>
+<codeline lineno="205"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*str_value<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="fs_2lisa__kv_8c_1ab76cf959dd006351eeb149364641e3ff" kindref="member">lisa_kv_get</ref>(key,<sp/>&amp;str_value)<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>*value<sp/>=<sp/>!!atoi(str_value);</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" kindref="member">LISA_KV_FREE</ref>(str_value);</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="213"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1abef5096d09931ce401a344499cadfd17" kindref="member">lisa_kv_get_string</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*key,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>**value)</highlight></codeline>
+<codeline lineno="216"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="fs_2lisa__kv_8c_1ab76cf959dd006351eeb149364641e3ff" kindref="member">lisa_kv_get</ref>(key,<sp/>value);</highlight></codeline>
+<codeline lineno="218"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"></highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1a6f0b990e648c468e72a2dfc579b5281a" kindref="member">lisa_kv_set_string</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*key,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*value)</highlight></codeline>
+<codeline lineno="221"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="fs_2lisa__kv_8c_1a09f43c52e4bcbb6ffbd37e9a9be33b31" kindref="member">lisa_kv_set</ref>(key,<sp/>value);</highlight></codeline>
+<codeline lineno="223"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"></highlight></codeline>
+<codeline lineno="225"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1a31ec9e0e57032720983f8dd8a480f5e2" kindref="member">lisa_kv_set_int</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*key,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>value)</highlight></codeline>
+<codeline lineno="226"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>str_value[32];</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/>snprintf(str_value,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(str_value),<sp/></highlight><highlight class="stringliteral">&quot;%d&quot;</highlight><highlight class="normal">,<sp/>value);</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="fs_2lisa__kv_8c_1a09f43c52e4bcbb6ffbd37e9a9be33b31" kindref="member">lisa_kv_set</ref>(key,<sp/>str_value);</highlight></codeline>
+<codeline lineno="230"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"></highlight></codeline>
+<codeline lineno="232"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1adde78a9fecf7d71cb95d6d3ecb79d173" kindref="member">lisa_kv_set_bool</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*key,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>value)</highlight></codeline>
+<codeline lineno="233"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1a31ec9e0e57032720983f8dd8a480f5e2" kindref="member">lisa_kv_set_int</ref>(key,<sp/>value);</highlight></codeline>
+<codeline lineno="235"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"></highlight></codeline>
+<codeline lineno="237"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1a18d7669d5d9966413a35a0ee3753c861" kindref="member">lisa_kv_clear</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="238"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a9660ecf634f79a78e250d239e65e042f" kindref="member">lisa_mutex_lock</ref>(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref>,<sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>);</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/>cJSON_Delete(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref>);</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1a2633c1e47d2b5c74923024dea54925f4" kindref="member">root</ref><sp/>=<sp/>cJSON_CreateObject();</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight><highlight class="preprocessor">#ifndef<sp/>CONFIG_LISA_KV_POWEROFF_SAVE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="ef_2lisa__kv_8c_1a510db6bc7b6c98e82a369faffd999e99" kindref="member">lisa_kv_save</ref>(&amp;<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>);</highlight></codeline>
+<codeline lineno="244"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="245"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref>);</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"></highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="248"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"></highlight></codeline>
+<codeline lineno="250"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1a4ef661aac9146511cc840f3e291074e6" kindref="member">lisa_kv_set_blob</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*key,<sp/>uint8_t<sp/>*data,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>len)</highlight></codeline>
+<codeline lineno="251"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*str<sp/>=<sp/><ref refid="base64_8c_1af8cc8d02764805aad7e115b49c1505a0" kindref="member">lisa_kv_base64_encode</ref>(data,<sp/>len);</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(str<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"></highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r<sp/>=<sp/><ref refid="fs_2lisa__kv_8c_1a09f43c52e4bcbb6ffbd37e9a9be33b31" kindref="member">lisa_kv_set</ref>(key,<sp/>str);</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"></highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" kindref="member">LISA_KV_FREE</ref>(str);</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"></highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="262"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"></highlight></codeline>
+<codeline lineno="264"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="ef_2lisa__kv_8c_1a34c00b8e0afc8d9674ebcb88cacf3bbc" kindref="member">lisa_kv_get_blob</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*key,<sp/>uint8_t<sp/>**data,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>*len)</highlight></codeline>
+<codeline lineno="265"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*str<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/>*data<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"></highlight></codeline>
+<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r<sp/>=<sp/><ref refid="fs_2lisa__kv_8c_1ab76cf959dd006351eeb149364641e3ff" kindref="member">lisa_kv_get</ref>(key,<sp/>&amp;str);</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r<sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"></highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>decLen<sp/>=<sp/>strlen(str)<sp/>/<sp/>4.0<sp/>*<sp/>3<sp/>+<sp/>8;</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>*_data<sp/>=<sp/><ref refid="lisa__kv__utils_8h_1a000dd19b89804cc14c28de302a00a248" kindref="member">LISA_KV_MALLOC</ref>(decLen);</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(_data<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_get_blob<sp/>LISA_KV_MALLOC<sp/>fail&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" kindref="member">LISA_KV_FREE</ref>(str);</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"></highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/>r<sp/>=<sp/><ref refid="base64_8c_1a090324a6374b6edce67796898c51e5ac" kindref="member">lisa_kv_base64_decode</ref>(str,<sp/>strlen(str),<sp/>_data,<sp/>len);</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__kv__utils_8h_1a92e7c16a5ca8fe033a1657397ee3e302" kindref="member">LISA_KV_FREE</ref>(str);</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/>*data<sp/>=<sp/>_data;</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"></highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="287"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"></highlight></codeline>
+<codeline lineno="289"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>CONFIG_LISA_KV_POWEROFF_SAVE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="290"><highlight class="normal"></highlight></codeline>
+<codeline lineno="295"><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>lisa_kv_poweroff_save(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="296"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_poweroff_save:<sp/>KV<sp/>not<sp/>initialized&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="303"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a9660ecf634f79a78e250d239e65e042f" kindref="member">lisa_mutex_lock</ref>(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref>,<sp/><ref refid="lisa__typedef_8h_1abdecf0fe5e40fb8c35689a2ce36a91bd" kindref="member">LISA_OS_WAIT_FOREVER</ref>);</highlight></codeline>
+<codeline lineno="305"><highlight class="normal"><sp/><sp/><sp/><sp/>r<sp/>=<sp/><ref refid="ef_2lisa__kv_8c_1a510db6bc7b6c98e82a369faffd999e99" kindref="member">lisa_kv_save</ref>(&amp;<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>);</highlight></codeline>
+<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__mutex_8h_1a737b0e2ac5e8c1f7c95317c6918c6e94" kindref="member">lisa_mutex_unlock</ref>(<ref refid="structlisa__kv__obj" kindref="compound">lisa_kv_obj</ref>.<ref refid="structlisa__kv__obj_1ab65cc9a51eca2a1b3a8b1af3ca538f77" kindref="member">mutex</ref>);</highlight></codeline>
+<codeline lineno="307"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a92abf411d2087c8985085d430336626c" kindref="member">LOGI</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_poweroff_save:<sp/>KV<sp/>data<sp/>saved<sp/>successfully&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1aad0ba517f6ba41ca750a26340b91ec85" kindref="member">LOGE</ref>(</highlight><highlight class="stringliteral">&quot;lisa_kv_poweroff_save:<sp/>Failed<sp/>to<sp/>save<sp/>KV<sp/>data,<sp/>error:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>r);</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="315"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="317"><highlight class="normal"></highlight></codeline>
+<codeline lineno="318"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_porting/kv/fs/lisa_kv.c"/>
+  </compounddef>
+</doxygen>

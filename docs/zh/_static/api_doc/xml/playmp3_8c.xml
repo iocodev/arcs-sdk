@@ -1,0 +1,802 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="playmp3_8c" kind="file" language="C++">
+    <compoundname>playmp3.c</compoundname>
+    <includes local="no">string.h</includes>
+    <includes local="yes">FreeRTOS.h</includes>
+    <includes local="yes">portable.h</includes>
+    <includes local="yes">task.h</includes>
+    <includes refid="queue_8h" local="yes">queue.h</includes>
+    <includes local="yes">event_groups.h</includes>
+    <includes local="yes">esp_heap_caps_init.h</includes>
+    <includes refid="lisa__ring__buffer_8h" local="yes">utils/lisa_ring_buffer.h</includes>
+    <includes refid="lisa__mem_8h" local="yes">lisa_mem.h</includes>
+    <includes refid="lisa__log_8h" local="yes">lisa_log.h</includes>
+    <includes refid="lite__dac_8h" local="yes">lite_dac.h</includes>
+    <includes local="yes">mad.h</includes>
+    <includes local="yes">cache.h</includes>
+    <includes local="yes">low_play.h</includes>
+    <includes refid="playmp3_8h" local="yes">playmp3.h</includes>
+    <incdepgraph>
+      <node id="21">
+        <label>stdbool.h</label>
+      </node>
+      <node id="24">
+        <label>low_play.h</label>
+      </node>
+      <node id="19">
+        <label>assert.h</label>
+      </node>
+      <node id="8">
+        <label>esp_heap_caps_init.h</label>
+      </node>
+      <node id="23">
+        <label>cache.h</label>
+      </node>
+      <node id="15">
+        <label>stdint.h</label>
+      </node>
+      <node id="11">
+        <label>stdlib.h</label>
+      </node>
+      <node id="7">
+        <label>event_groups.h</label>
+      </node>
+      <node id="14">
+        <label>stddef.h</label>
+      </node>
+      <node id="18">
+        <label>syslog.h</label>
+      </node>
+      <node id="6">
+        <label>queue.h</label>
+        <link refid="queue_8h"/>
+      </node>
+      <node id="4">
+        <label>portable.h</label>
+      </node>
+      <node id="2">
+        <label>string.h</label>
+      </node>
+      <node id="16">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>utils/lisa_ring_buffer.h</label>
+        <link refid="lisa__ring__buffer_8h"/>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>mad.h</label>
+      </node>
+      <node id="1">
+        <label>components/lisa_evs/lisa_evs_app/playmp3.c</label>
+        <link refid="playmp3_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>playmp3.h</label>
+        <link refid="playmp3_8h"/>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>log_print.h</label>
+      </node>
+      <node id="12">
+        <label>stdio.h</label>
+      </node>
+      <node id="3">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="13">
+        <label>lisa_mem.h</label>
+        <link refid="lisa__mem_8h"/>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>task.h</label>
+      </node>
+      <node id="20">
+        <label>lite_dac.h</label>
+        <link refid="lite__dac_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>inttypes.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structplay__que__t" prot="public">play_que_t</innerclass>
+    <innerclass refid="structbuffer" prot="public">buffer</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="playmp3_8c_1ad4ea0b770862cbeb19028008323c261c" prot="public" static="no">
+        <name>MP3_RATE</name>
+        <initializer>(16000)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="18" column="9" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="playmp3_8c_1a9723fa5d127ac50e424e5ceb078d7ed2" prot="public" static="no">
+        <name>PLAY_QUE_CNT</name>
+        <initializer>(20)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="19" column="9" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="playmp3_8c_1ae0d30b0ecaf14d8ca68c3682b06c48f0" prot="public" static="no">
+        <name>PLAY_SAMPLE_BYTE</name>
+        <initializer>(2)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="20" column="9" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="playmp3_8c_1a6bc91720171e7326605318bda3f283df" prot="public" static="no">
+        <name>PLAY_EVT_PLAY_START</name>
+        <initializer>(1&lt;&lt;0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="22" column="9" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="playmp3_8c_1a63a91451e8d0829bdd810e5b989bc411" prot="public" static="no">
+        <name>PLAY_EVT_DECODE_COMPLETE</name>
+        <initializer>(1&lt;&lt;2)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="23" column="9" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="playmp3_8c_1a2f083f0c0d2fb52cc3f8debfb805d73f" prot="public" static="no">
+        <name>PLAY_EVT_PLAY_COMPLETE</name>
+        <initializer>(1&lt;&lt;1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="24" column="9" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="playmp3_8c_1afc3d101f633a076cc1ca84b85b6224b2" prot="public" static="no">
+        <name>TAG</name>
+        <initializer>&quot;PALY_MP3&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="26" column="9" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="playmp3_8c_1adcb74c70fea405e3e425d05080f63a4e" prot="public" static="no">
+        <name>PLAY_QUE_BUF_SIZE</name>
+        <initializer>(1152)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="28" column="9" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="playmp3_8c_1a92634cc576dc6e71500abd342cf367b2" prot="public" static="no">
+        <name>PLAY_EVT_START</name>
+        <initializer>(1 &lt;&lt; 0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="35" column="9" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="playmp3_8c_1ae6f9d68d5786791e347927d878b499b9" prot="public" static="yes" mutable="no">
+        <type>EventGroupHandle_t</type>
+        <definition>EventGroupHandle_t play_evt_hdl</definition>
+        <argsstring></argsstring>
+        <name>play_evt_hdl</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="34" column="27" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="playmp3_8c_1a9c2898d665c7ab71232161b59b39c788" prot="public" static="yes" mutable="no">
+        <type><ref refid="structlisa__mp3__cbs__t" kindref="compound">lisa_mp3_cbs_t</ref></type>
+        <definition>lisa_mp3_cbs_t mp3_cbs</definition>
+        <argsstring></argsstring>
+        <name>mp3_cbs</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="37" column="23" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="playmp3_8c_1a156d227909f64e0ca87cf94a6ed253cb" prot="public" static="no" mutable="no">
+        <type>low_play_t *</type>
+        <definition>low_play_t* play</definition>
+        <argsstring></argsstring>
+        <name>play</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="47" column="16" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="playmp3_8c_1a56ed84df35de10bdb65e72b184309497" prot="public" static="no" mutable="no">
+        <type>uint8_t *</type>
+        <definition>uint8_t* buffer</definition>
+        <argsstring></argsstring>
+        <name>buffer</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="48" column="13" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="playmp3_8c_1aa07154fd42edd46c3ac07888f1f106cb" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref> *</type>
+        <definition>struct lisa_ring_buffer* decode_rbuf</definition>
+        <argsstring></argsstring>
+        <name>decode_rbuf</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="49" column="27" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="playmp3_8c_1af9bb21fe9a86a6009d0b6fbd58f89f65" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool is_play_stop</definition>
+        <argsstring></argsstring>
+        <name>is_play_stop</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="50" column="10" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" prot="public" static="yes" mutable="no">
+        <type>struct @50</type>
+        <definition>struct @50 player</definition>
+        <argsstring></argsstring>
+        <name>player</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="51" column="7"/>
+      </memberdef>
+      <memberdef kind="variable" id="playmp3_8c_1aa341139cb39fb1597772937b7d1710a2" prot="public" static="yes" mutable="no">
+        <type>short</type>
+        <definition>short mp3buf[(1152)]</definition>
+        <argsstring>[(1152)]</argsstring>
+        <name>mp3buf</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="99" column="14" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="playmp3_8c_1af36158780d8caa6c3eeb54ce21e8d12d" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>enum mad_flow</type>
+        <definition>static enum mad_flow input</definition>
+        <argsstring>(void *data, struct mad_stream *stream)</argsstring>
+        <name>input</name>
+        <param>
+          <type>void *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>struct mad_stream *</type>
+          <declname>stream</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="37" column="23" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="53" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="playmp3_8c_1a4b4c68b8f02c7203cf55e09059fb8b24" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>signed int</type>
+        <definition>static signed int scale</definition>
+        <argsstring>(mad_fixed_t sample)</argsstring>
+        <name>scale</name>
+        <param>
+          <type>mad_fixed_t</type>
+          <declname>sample</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="84" column="26" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="84" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="function" id="playmp3_8c_1ac3c330636663a22ed78be1f9c66b35dc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>enum mad_flow</type>
+        <definition>static enum mad_flow output</definition>
+        <argsstring>(void *data, struct mad_header const *header, struct mad_pcm *pcm)</argsstring>
+        <name>output</name>
+        <param>
+          <type>void *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>struct mad_header const *</type>
+          <declname>header</declname>
+        </param>
+        <param>
+          <type>struct mad_pcm *</type>
+          <declname>pcm</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="99" column="14" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="100" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="playmp3_8c_1afa6f5ceb26bb019d69ab7b0c873d83dc" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>enum mad_flow</type>
+        <definition>static enum mad_flow error</definition>
+        <argsstring>(void *data, struct mad_stream *stream, struct mad_frame *frame)</argsstring>
+        <name>error</name>
+        <param>
+          <type>void *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>struct mad_stream *</type>
+          <declname>stream</declname>
+        </param>
+        <param>
+          <type>struct mad_frame *</type>
+          <declname>frame</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="99" column="14" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="125" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="playmp3_8c_1afcfcde238687bbe183fc330ccd370129" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int decode</definition>
+        <argsstring>(void)</argsstring>
+        <name>decode</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="138" column="12" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="138" bodyend="162"/>
+      </memberdef>
+      <memberdef kind="function" id="playmp3_8c_1ac55b95ffef22099bd14040a348e996c4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void lisa_mp3_send</definition>
+        <argsstring>(const void *data, uint32_t len)</argsstring>
+        <name>lisa_mp3_send</name>
+        <param>
+          <type>const void *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="164" column="6" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="164" bodyend="175"/>
+      </memberdef>
+      <memberdef kind="function" id="playmp3_8c_1a929f40f96dd461c5c62f8a3dff7e5ac9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void mp3_decode_task</definition>
+        <argsstring>(void *param)</argsstring>
+        <name>mp3_decode_task</name>
+        <param>
+          <type>void *</type>
+          <declname>param</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="177" column="13" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="177" bodyend="197"/>
+      </memberdef>
+      <memberdef kind="function" id="playmp3_8c_1a045beb17f08bcf9db1f783d54ab7a6f5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void mp3_play_init</definition>
+        <argsstring>(lisa_mp3_cbs_t *cbs)</argsstring>
+        <name>mp3_play_init</name>
+        <param>
+          <type><ref refid="structlisa__mp3__cbs__t" kindref="compound">lisa_mp3_cbs_t</ref> *</type>
+          <declname>cbs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="199" column="6" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="199" bodyend="219"/>
+      </memberdef>
+      <memberdef kind="function" id="playmp3_8c_1a37a9968e56d77fb70978ab82c8295ab7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void mp3_play_start</definition>
+        <argsstring>(void)</argsstring>
+        <name>mp3_play_start</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="221" column="6" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="221" bodyend="225"/>
+      </memberdef>
+      <memberdef kind="function" id="playmp3_8c_1ab9eccc839e80458b7b01d3317c4ad643" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void mp3_play_stop</definition>
+        <argsstring>(void)</argsstring>
+        <name>mp3_play_stop</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lisa_evs/lisa_evs_app/playmp3.c" line="227" column="6" bodyfile="components/lisa_evs/lisa_evs_app/playmp3.c" bodystart="227" bodyend="230"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;FreeRTOS.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;portable.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;task.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="queue_8h" kindref="compound">queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;event_groups.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;esp_heap_caps_init.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__ring__buffer_8h" kindref="compound">utils/lisa_ring_buffer.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__mem_8h" kindref="compound">lisa_mem.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lisa__log_8h" kindref="compound">lisa_log.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lite__dac_8h" kindref="compound">lite_dac.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;mad.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;cache.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;low_play.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="playmp3_8h" kindref="compound">playmp3.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MP3_RATE<sp/>(16000)<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PLAY_QUE_CNT<sp/><sp/>(20)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PLAY_SAMPLE_BYTE<sp/>(2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PLAY_EVT_PLAY_START<sp/>(1&lt;&lt;0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PLAY_EVT_DECODE_COMPLETE<sp/>(1&lt;&lt;2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PLAY_EVT_PLAY_COMPLETE<sp/>(1&lt;&lt;1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TAG<sp/>&quot;PALY_MP3&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PLAY_QUE_BUF_SIZE<sp/>(1152)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29" refid="structplay__que__t" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*data;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>sampe_cnt;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">}<ref refid="structplay__que__t" kindref="compound">play_que_t</ref>;</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>EventGroupHandle_t<sp/><ref refid="playmp3_8c_1ae6f9d68d5786791e347927d878b499b9" kindref="member">play_evt_hdl</ref>;</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>PLAY_EVT_START<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(1<sp/>&lt;&lt;<sp/>0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/><ref refid="structlisa__mp3__cbs__t" kindref="compound">lisa_mp3_cbs_t</ref><sp/><ref refid="playmp3_8c_1a9c2898d665c7ab71232161b59b39c788" kindref="member">mp3_cbs</ref>;</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="structbuffer" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structbuffer" kindref="compound">buffer</ref><sp/>{</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/><ref refid="structbuffer_1acd359b8f7dd0171a8bcb0e96a6f19371" kindref="member">data</ref>[1024];<sp/><sp/></highlight><highlight class="comment">//<sp/>Buffer<sp/>for<sp/>file<sp/>reading</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">long</highlight><highlight class="normal"><sp/><ref refid="structbuffer_1ac7ba3f94074d5396875f714916bf1cd1" kindref="member">length</ref>;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="structbuffer_1a718aeff619eaded06fb362565bf3e272" kindref="member">is_file_end</ref>;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/>low_play_t<sp/>*<ref refid="playmp3_8c_1a156d227909f64e0ca87cf94a6ed253cb" kindref="member">play</ref>;</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>*<ref refid="playmp3_8c_1a56ed84df35de10bdb65e72b184309497" kindref="member">buffer</ref>;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlisa__ring__buffer" kindref="compound">lisa_ring_buffer</ref><sp/>*<ref refid="playmp3_8c_1aa07154fd42edd46c3ac07888f1f106cb" kindref="member">decode_rbuf</ref>;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="playmp3_8c_1af9bb21fe9a86a6009d0b6fbd58f89f65" kindref="member">is_play_stop</ref>;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal">}<ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>;</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>mad_flow<sp/><ref refid="playmp3_8c_1af36158780d8caa6c3eeb54ce21e8d12d" kindref="member">input</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*data,</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/>mad_stream<sp/>*stream)</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structbuffer" kindref="compound">buffer</ref><sp/>*<ref refid="structbuffer" kindref="compound">buffer</ref><sp/>=<sp/><ref refid="structbuffer_1acd359b8f7dd0171a8bcb0e96a6f19371" kindref="member">data</ref>;</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>bytes_read;</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1a718aeff619eaded06fb362565bf3e272" kindref="member">is_file_end</ref>)</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAD_FLOW_STOP;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(stream-&gt;next_frame)<sp/>{</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>remaining<sp/>=<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1ac7ba3f94074d5396875f714916bf1cd1" kindref="member">length</ref><sp/>-<sp/>(stream-&gt;next_frame<sp/>-<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1acd359b8f7dd0171a8bcb0e96a6f19371" kindref="member">data</ref>);</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memmove(<ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1acd359b8f7dd0171a8bcb0e96a6f19371" kindref="member">data</ref>,<sp/>stream-&gt;next_frame,<sp/>remaining);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1ac7ba3f94074d5396875f714916bf1cd1" kindref="member">length</ref><sp/>=<sp/>remaining;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1ac7ba3f94074d5396875f714916bf1cd1" kindref="member">length</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/>bytes_read<sp/>=<sp/><ref refid="lisa__ring__buffer_8h_1a6ba88b61a3214d00bff8fdfa61fdbc3f" kindref="member">lisa_ring_buffer_get</ref>(<ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>.decode_rbuf,<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1acd359b8f7dd0171a8bcb0e96a6f19371" kindref="member">data</ref><sp/>+<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1ac7ba3f94074d5396875f714916bf1cd1" kindref="member">length</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1acd359b8f7dd0171a8bcb0e96a6f19371" kindref="member">data</ref>)<sp/>-<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1ac7ba3f94074d5396875f714916bf1cd1" kindref="member">length</ref>);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((bytes_read<sp/>&lt;=<sp/>0)<sp/>&amp;&amp;<sp/><ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>.is_play_stop)<sp/>{</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1a718aeff619eaded06fb362565bf3e272" kindref="member">is_file_end</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1ac7ba3f94074d5396875f714916bf1cd1" kindref="member">length</ref><sp/>==<sp/>0)</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAD_FLOW_STOP;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1ac7ba3f94074d5396875f714916bf1cd1" kindref="member">length</ref><sp/>+=<sp/>bytes_read;</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>mad_stream_buffer(stream,<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1acd359b8f7dd0171a8bcb0e96a6f19371" kindref="member">data</ref>,<sp/><ref refid="structbuffer" kindref="compound">buffer</ref>-&gt;<ref refid="structbuffer_1ac7ba3f94074d5396875f714916bf1cd1" kindref="member">length</ref>);</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAD_FLOW_CONTINUE;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">signed</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="playmp3_8c_1a4b4c68b8f02c7203cf55e09059fb8b24" kindref="member">scale</ref>(mad_fixed_t<sp/>sample)</highlight></codeline>
+<codeline lineno="85"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>round<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>sample<sp/>+=<sp/>(1L<sp/>&lt;&lt;<sp/>(MAD_F_FRACBITS<sp/>-<sp/>16));</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>clip<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(sample<sp/>&gt;=<sp/>MAD_F_ONE)</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sample<sp/>=<sp/>MAD_F_ONE<sp/>-<sp/>1;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(sample<sp/>&lt;<sp/>-MAD_F_ONE)</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sample<sp/>=<sp/>-MAD_F_ONE;</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>quantize<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>sample<sp/>&gt;&gt;<sp/>(MAD_F_FRACBITS<sp/>+<sp/>1<sp/>-<sp/>16);</highlight></codeline>
+<codeline lineno="97"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">short</highlight><highlight class="normal"><sp/><ref refid="playmp3_8c_1aa341139cb39fb1597772937b7d1710a2" kindref="member">mp3buf</ref>[<ref refid="playmp3_8c_1adcb74c70fea405e3e425d05080f63a4e" kindref="member">PLAY_QUE_BUF_SIZE</ref>];</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>mad_flow<sp/><ref refid="playmp3_8c_1ac3c330636663a22ed78be1f9c66b35dc" kindref="member">output</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer_1acd359b8f7dd0171a8bcb0e96a6f19371" kindref="member">data</ref>,</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/>mad_header<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*header,</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/>mad_pcm<sp/>*pcm)</highlight></codeline>
+<codeline lineno="103"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>nchannels,<sp/>nsamples;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>mad_fixed_t<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*left_ch,<sp/>*right_ch;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>pcm-&gt;samplerate<sp/>contains<sp/>the<sp/>sampling<sp/>frequency<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/>nchannels<sp/>=<sp/>pcm-&gt;channels;</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/>nsamples<sp/><sp/>=<sp/>pcm-&gt;length;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/>left_ch<sp/><sp/><sp/>=<sp/>pcm-&gt;samples[0];</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/>right_ch<sp/><sp/>=<sp/>pcm-&gt;samples[1];</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>CLOGD(&quot;%d-%d&quot;,<sp/>nsamples,<sp/>id);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>vTaskDelay(pdMS_TO_TICKS(30));</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(nsamples--)<sp/>{</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>output<sp/>sample(s)<sp/>in<sp/>16-bit<sp/>signed<sp/>little-endian<sp/>PCM<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1aa341139cb39fb1597772937b7d1710a2" kindref="member">mp3buf</ref>[</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">++]<sp/>=<sp/><ref refid="playmp3_8c_1a4b4c68b8f02c7203cf55e09059fb8b24" kindref="member">scale</ref>(*left_ch++);</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>low_play_pcm_write(low_play_get_handle(),<sp/><ref refid="playmp3_8c_1aa341139cb39fb1597772937b7d1710a2" kindref="member">mp3buf</ref>,<sp/>pcm-&gt;length);</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAD_FLOW_CONTINUE;</highlight></codeline>
+<codeline lineno="123"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>mad_flow<sp/><ref refid="playmp3_8c_1afa6f5ceb26bb019d69ab7b0c873d83dc" kindref="member">error</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structbuffer_1acd359b8f7dd0171a8bcb0e96a6f19371" kindref="member">data</ref>,</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/>mad_stream<sp/>*stream,</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/>mad_frame<sp/>*frame)</highlight></codeline>
+<codeline lineno="128"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8c_1ac513f19c263aad44a00d9e2e5c817fa0" kindref="member">LOGD</ref>(</highlight><highlight class="stringliteral">&quot;decoding<sp/>error<sp/>0x%04x<sp/>(%s)<sp/>at<sp/>byte<sp/>offset<sp/>\n&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>stream-&gt;error,<sp/>mad_stream_errorstr(stream));</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>return<sp/>MAD_FLOW_BREAK<sp/>here<sp/>to<sp/>stop<sp/>decoding<sp/>(and<sp/>propagate<sp/>an<sp/>error)<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAD_FLOW_CONTINUE;</highlight></codeline>
+<codeline lineno="136"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="playmp3_8c_1afcfcde238687bbe183fc330ccd370129" kindref="member">decode</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="139"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structbuffer" kindref="compound">buffer</ref><sp/><ref refid="structbuffer" kindref="compound">buffer</ref>;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">mad_decoder<sp/>decoder;</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref>;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structbuffer" kindref="compound">buffer</ref>.<ref refid="structbuffer_1ac7ba3f94074d5396875f714916bf1cd1" kindref="member">length</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structbuffer" kindref="compound">buffer</ref>.<ref refid="structbuffer_1a718aeff619eaded06fb362565bf3e272" kindref="member">is_file_end</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" kindref="member">LISA_LOGI</ref>(<ref refid="playmp3_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;init<sp/>decode&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>configure<sp/>decoder<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>mad_decoder_init(&amp;decoder,<sp/>&amp;<ref refid="structbuffer" kindref="compound">buffer</ref>,</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1af36158780d8caa6c3eeb54ce21e8d12d" kindref="member">input</ref>,<sp/>0<sp/></highlight><highlight class="comment">/*<sp/>header<sp/>*/</highlight><highlight class="normal">,<sp/>0<sp/></highlight><highlight class="comment">/*<sp/>filter<sp/>*/</highlight><highlight class="normal">,<sp/><ref refid="playmp3_8c_1ac3c330636663a22ed78be1f9c66b35dc" kindref="member">output</ref>,</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1afa6f5ceb26bb019d69ab7b0c873d83dc" kindref="member">error</ref>,<sp/>0<sp/></highlight><highlight class="comment">/*<sp/>message<sp/>*/</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>start<sp/>decoding<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" kindref="member">LISA_LOGI</ref>(<ref refid="playmp3_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;start<sp/>decode&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref><sp/>=<sp/>mad_decoder_run(&amp;decoder,<sp/>MAD_DECODER_MODE_SYNC);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>cleanup<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/>mad_decoder_finish(&amp;decoder);</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1afacab6dd88f8c9c735d5087cfa6c164c" kindref="member">LISA_LOGI</ref>(<ref refid="playmp3_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;finish<sp/>decode&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="lis__ocr_8c_1a179b70ad0fead86555368dc8edf9469e" kindref="member">result</ref>;</highlight></codeline>
+<codeline lineno="162"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="playmp3_8c_1ac55b95ffef22099bd14040a348e996c4" kindref="member">lisa_mp3_send</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*data,<sp/>uint32_t<sp/>len)</highlight></codeline>
+<codeline lineno="165"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>remain<sp/>=<sp/>len;</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">do</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/><ref refid="lisa__ring__buffer_8h_1a8189ab967d186be9042c6461ac809c6d" kindref="member">lisa_ring_buffer_put</ref>(<ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>.decode_rbuf,<sp/>(uint8_t<sp/>*)data,<sp/>remain);</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vTaskDelay(10<sp/>/<sp/>portTICK_PERIOD_MS);</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>remain<sp/>-=<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>;</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal">(remain);</highlight></codeline>
+<codeline lineno="175"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="playmp3_8c_1a929f40f96dd461c5c62f8a3dff7e5ac9" kindref="member">mp3_decode_task</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*param)</highlight></codeline>
+<codeline lineno="178"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(1)<sp/>{</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EventBits_t<sp/>evt_bits<sp/>=<sp/>xEventGroupWaitBits(<ref refid="playmp3_8c_1ae6f9d68d5786791e347927d878b499b9" kindref="member">play_evt_hdl</ref>,<sp/></highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1a92634cc576dc6e71500abd342cf367b2" kindref="member">PLAY_EVT_START</ref>,</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pdFALSE,<sp/>pdFALSE,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"></highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(evt_bits<sp/>&amp;<sp/><ref refid="playmp3_8c_1a92634cc576dc6e71500abd342cf367b2" kindref="member">PLAY_EVT_START</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>vTaskDelay(100<sp/>/<sp/>portTICK_PERIOD_MS);</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1a9c2898d665c7ab71232161b59b39c788" kindref="member">mp3_cbs</ref>.<ref refid="structlisa__mp3__cbs__t_1a1c8051077153d947d8437633cb7ffbd3" kindref="member">lisa_play_start</ref>();</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1afcfcde238687bbe183fc330ccd370129" kindref="member">decode</ref>();</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1a9c2898d665c7ab71232161b59b39c788" kindref="member">mp3_cbs</ref>.<ref refid="structlisa__mp3__cbs__t_1a8a520539db83f2b9f062c03830552f44" kindref="member">lisa_play_stop</ref>();</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>xEventGroupClearBits(<ref refid="playmp3_8c_1ae6f9d68d5786791e347927d878b499b9" kindref="member">play_evt_hdl</ref>,<sp/><ref refid="playmp3_8c_1a92634cc576dc6e71500abd342cf367b2" kindref="member">PLAY_EVT_START</ref>);</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"></highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/>vTaskDelete(<ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="197"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"></highlight></codeline>
+<codeline lineno="199"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="playmp3_8c_1a045beb17f08bcf9db1f783d54ab7a6f5" kindref="member">mp3_play_init</ref>(<ref refid="structlisa__mp3__cbs__t" kindref="compound">lisa_mp3_cbs_t</ref><sp/>*cbs)</highlight></codeline>
+<codeline lineno="200"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(cbs<sp/>!=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(&amp;<ref refid="playmp3_8c_1a9c2898d665c7ab71232161b59b39c788" kindref="member">mp3_cbs</ref>,<sp/>cbs,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="structlisa__mp3__cbs__t" kindref="compound">lisa_mp3_cbs_t</ref>));</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/>memset(&amp;<ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>,<sp/>0,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>));</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>.buffer<sp/>=<sp/><ref refid="lisa__mem_8h_1a4f580131f3955e5f86e848a5ba1b123c" kindref="member">lisa_mem_alloc</ref>(16<sp/>*<sp/>1024);</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>.buffer<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="playmp3_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;player.buffer<sp/>is<sp/>NULL&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>.decode_rbuf<sp/>=<sp/><ref refid="lisa__ring__buffer_8h_1ad74895cd79e8b43319eb5bc56293d07d" kindref="member">lisa_ring_buffer_init</ref>(<ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>.buffer,<sp/>16<sp/>*<sp/>1024);</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>.decode_rbuf<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="lisa__log_8h_1a6f3dd3d778baac48be27f1db1d944799" kindref="member">LISA_LOGE</ref>(<ref refid="playmp3_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref>,<sp/></highlight><highlight class="stringliteral">&quot;player.decode_rbuf<sp/>is<sp/>NULL&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"></highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1ae6f9d68d5786791e347927d878b499b9" kindref="member">play_evt_hdl</ref><sp/>=<sp/>xEventGroupCreate();</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/>xTaskCreate(<ref refid="playmp3_8c_1a929f40f96dd461c5c62f8a3dff7e5ac9" kindref="member">mp3_decode_task</ref>,<sp/></highlight><highlight class="stringliteral">&quot;mp3play&quot;</highlight><highlight class="normal">,<sp/>4<sp/>*<sp/>1024,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>6,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="219"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="playmp3_8c_1a37a9968e56d77fb70978ab82c8295ab7" kindref="member">mp3_play_start</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="222"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>.is_play_stop<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/>xEventGroupSetBits(<ref refid="playmp3_8c_1ae6f9d68d5786791e347927d878b499b9" kindref="member">play_evt_hdl</ref>,<sp/><ref refid="playmp3_8c_1a92634cc576dc6e71500abd342cf367b2" kindref="member">PLAY_EVT_START</ref>);</highlight></codeline>
+<codeline lineno="225"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"></highlight></codeline>
+<codeline lineno="227"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="playmp3_8c_1ab9eccc839e80458b7b01d3317c4ad643" kindref="member">mp3_play_stop</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="228"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="playmp3_8c_1ae8ec4f3e4bf09996bf5f14865cf247ff" kindref="member">player</ref>.is_play_stop<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="230"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/lisa_evs/lisa_evs_app/playmp3.c"/>
+  </compounddef>
+</doxygen>

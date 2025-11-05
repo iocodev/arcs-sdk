@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="adb__services_8h" kind="file" language="C++">
+    <compoundname>adb_services.h</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes refid="adb_8h" local="yes">adb.h</includes>
+    <includedby refid="adb_8c" local="yes">components/tinyusb-appclass/adb/adb.c</includedby>
+    <includedby refid="adb__services_8c" local="yes">components/tinyusb-appclass/adb/adb_services.c</includedby>
+    <includedby refid="adb__shell_8c" local="yes">components/tinyusb-appclass/adb/adb_shell.c</includedby>
+    <includedby refid="adb__sync_8c" local="yes">components/tinyusb-appclass/adb/adb_sync.c</includedby>
+    <incdepgraph>
+      <node id="3">
+        <label>adb.h</label>
+        <link refid="adb_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="1">
+        <label>components/tinyusb-appclass/adb/adb_services.h</label>
+        <link refid="adb__services_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>components/tinyusb-appclass/adb/adb.c</label>
+        <link refid="adb_8c"/>
+      </node>
+      <node id="5">
+        <label>components/tinyusb-appclass/adb/adb_sync.c</label>
+        <link refid="adb__sync_8c"/>
+      </node>
+      <node id="3">
+        <label>components/tinyusb-appclass/adb/adb_services.c</label>
+        <link refid="adb__services_8c"/>
+      </node>
+      <node id="1">
+        <label>components/tinyusb-appclass/adb/adb_services.h</label>
+        <link refid="adb__services_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>components/tinyusb-appclass/adb/adb_shell.c</label>
+        <link refid="adb__shell_8c"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structadb__service" prot="public">adb_service</innerclass>
+    <innerclass refid="structadb__service__handle" prot="public">adb_service_handle</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="adb__services_8h_1a2aeab37840e6e3430f88c072ba01939a" prot="public" static="no">
+        <name>ADB_SERVICE_MAX_NUM</name>
+        <initializer>10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.h" line="7" column="9" bodyfile="components/tinyusb-appclass/adb/adb_services.h" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="adb__services_8h_1a0e3d5560e4b0839cd5224300d7335f7d" prot="public" static="no">
+        <name>ADB_SERVICE_HANDLE_MAX_NUM</name>
+        <initializer>3</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.h" line="8" column="9" bodyfile="components/tinyusb-appclass/adb/adb_services.h" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="adb__services_8h_1ada8a581018876a153cd52bef1c2dbb6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t adb_service_open</definition>
+        <argsstring>(const uint8_t *name, const uint8_t *args, uint32_t remote_id)</argsstring>
+        <name>adb_service_open</name>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>args</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>remote_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.h" line="27" column="10" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="63" bodyend="98" declfile="components/tinyusb-appclass/adb/adb_services.h" declline="27" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__services_8h_1a474c0ac18ee093d40ec047e36f0a62e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int adb_service_write</definition>
+        <argsstring>(uint32_t local_id, uint32_t remote_id, adb_packet_t *)</argsstring>
+        <name>adb_service_write</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>local_id</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>remote_id</declname>
+        </param>
+        <param>
+          <type><ref refid="structadb__packet__t" kindref="compound">adb_packet_t</ref> *</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.h" line="28" column="5" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="100" bodyend="121" declfile="components/tinyusb-appclass/adb/adb_services.h" declline="28" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__services_8h_1afa95aadf91216426bec3cac12cd267c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_service_close</definition>
+        <argsstring>(uint32_t local_id, uint32_t remote_id)</argsstring>
+        <name>adb_service_close</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>local_id</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>remote_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.h" line="29" column="6" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="130" bodyend="149" declfile="components/tinyusb-appclass/adb/adb_services.h" declline="29" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__services_8h_1ab05c3a62eeb45ef99559317c61987e6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_service_write_remote</definition>
+        <argsstring>(struct adb_service *s, uint8_t *data, int len)</argsstring>
+        <name>adb_service_write_remote</name>
+        <param>
+          <type>struct <ref refid="structadb__service" kindref="compound">adb_service</ref> *</type>
+          <declname>s</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.h" line="30" column="6" bodyfile="components/tinyusb-appclass/adb/adb_services.c" bodystart="123" bodyend="128" declfile="components/tinyusb-appclass/adb/adb_services.h" declline="30" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__services_8h_1a25b91f60137e9f450dc4eae8792413e0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int adb_service_hd_register</definition>
+        <argsstring>(const struct adb_service_handle const *handle)</argsstring>
+        <name>adb_service_hd_register</name>
+        <param>
+          <type>const struct <ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref> const *</type>
+          <declname>handle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_services.h" line="31" column="5" declfile="components/tinyusb-appclass/adb/adb_services.h" declline="31" declcolumn="5"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__ADB_SERVICE_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__ADB_SERVICE_H__</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="adb_8h" kindref="compound">adb.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7" refid="adb__services_8h_1a2aeab37840e6e3430f88c072ba01939a" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_SERVICE_MAX_NUM<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>10</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8" refid="adb__services_8h_1a0e3d5560e4b0839cd5224300d7335f7d" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ADB_SERVICE_HANDLE_MAX_NUM<sp/>3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref>;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="structadb__service" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service" kindref="compound">adb_service</ref><sp/>{</highlight></codeline>
+<codeline lineno="13" refid="structadb__service_1a63dd370362f326c727b7c59bc2a541f5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structadb__service_1a63dd370362f326c727b7c59bc2a541f5" kindref="member">used</ref>;</highlight></codeline>
+<codeline lineno="14" refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>;</highlight></codeline>
+<codeline lineno="15" refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>;</highlight></codeline>
+<codeline lineno="16" refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref><sp/>*<ref refid="structadb__service_1a4e1f44cbfee29c5350fb699ccf4a0c7a" kindref="member">hd</ref>;</highlight></codeline>
+<codeline lineno="17" refid="structadb__service_1ab661c364152a8ac7142973c89f11ebb3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*<ref refid="structadb__service_1ab661c364152a8ac7142973c89f11ebb3" kindref="member">data</ref>;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="structadb__service__handle" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref><sp/>{</highlight></codeline>
+<codeline lineno="21" refid="structadb__service__handle_1a4507ade936c3e070b49d1ec623b9537a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>*<ref refid="structadb__service__handle_1a4507ade936c3e070b49d1ec623b9537a" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="22" refid="structadb__service__handle_1a61738c5babc01b955a2701841e5183b7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structadb__service__handle_1a61738c5babc01b955a2701841e5183b7" kindref="member">open</ref>)(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service" kindref="compound">adb_service</ref><sp/>*,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*);</highlight></codeline>
+<codeline lineno="23" refid="structadb__service__handle_1a3288f2e0f69301c1de23cf4504dd88b6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structadb__service__handle_1a3288f2e0f69301c1de23cf4504dd88b6" kindref="member">close</ref>)(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service" kindref="compound">adb_service</ref><sp/>*);</highlight></codeline>
+<codeline lineno="24" refid="structadb__service__handle_1abb4cf1a650401ab8bc45d8db22a80cd1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int<sp/>(*<ref refid="structadb__service__handle_1abb4cf1a650401ab8bc45d8db22a80cd1" kindref="member">write</ref>)(</highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__service" kindref="compound">adb_service</ref><sp/>*,<sp/><ref refid="structadb__packet__t" kindref="compound">adb_packet_t</ref><sp/>*);</highlight></codeline>
+<codeline lineno="25"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal">uint32_t<sp/><ref refid="adb__services_8h_1ada8a581018876a153cd52bef1c2dbb6b" kindref="member">adb_service_open</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*name,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*args,<sp/>uint32_t<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__services_8h_1a474c0ac18ee093d40ec047e36f0a62e6" kindref="member">adb_service_write</ref>(uint32_t<sp/><ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/>uint32_t<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>,<sp/><ref refid="structadb__packet__t" kindref="compound">adb_packet_t</ref><sp/>*);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__services_8h_1afa95aadf91216426bec3cac12cd267c9" kindref="member">adb_service_close</ref>(uint32_t<sp/><ref refid="structadb__service_1ad60f64171ea94a324206096e8404ca2e" kindref="member">local_id</ref>,<sp/>uint32_t<sp/><ref refid="structadb__service_1a61d20867a68cae0dfff1be94f493e2d3" kindref="member">remote_id</ref>);</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__services_8h_1ab05c3a62eeb45ef99559317c61987e6b" kindref="member">adb_service_write_remote</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__service" kindref="compound">adb_service</ref><sp/>*s,<sp/>uint8_t<sp/>*<ref refid="structadb__service_1ab661c364152a8ac7142973c89f11ebb3" kindref="member">data</ref>,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>len);</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__services_8h_1a25b91f60137e9f450dc4eae8792413e0" kindref="member">adb_service_hd_register</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__service__handle" kindref="compound">adb_service_handle</ref><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>*<ref refid="lis__ocr_8c_1aa8bec03983fc2371ab6afa98ae6ddd45" kindref="member">handle</ref>);</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="components/tinyusb-appclass/adb/adb_services.h"/>
+  </compounddef>
+</doxygen>

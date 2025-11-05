@@ -1,0 +1,965 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="bf20a6_8c" kind="file" language="C++">
+    <compoundname>bf20a6.c</compoundname>
+    <includes local="no">stdint.h</includes>
+    <includes local="no">stdlib.h</includes>
+    <includes local="no">string.h</includes>
+    <includes local="no">stdio.h</includes>
+    <includes refid="sensor_8h" local="yes">sensor.h</includes>
+    <includes refid="bf20a6_8h" local="yes">bf20a6.h</includes>
+    <includes refid="bf20a6__regs_8h" local="yes">bf20a6_regs.h</includes>
+    <includes refid="bf20a6__settings_8h" local="yes">bf20a6_settings.h</includes>
+    <incdepgraph>
+      <node id="7">
+        <label>stdbool.h</label>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="3">
+        <label>stdlib.h</label>
+      </node>
+      <node id="1">
+        <label>components/camera/sensors/src/bf20a6.c</label>
+        <link refid="bf20a6_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+      </node>
+      <node id="11">
+        <label>bf20a6_regs.h</label>
+        <link refid="bf20a6__regs_8h"/>
+      </node>
+      <node id="10">
+        <label>bf20a6.h</label>
+        <link refid="bf20a6_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>bf20a6_settings.h</label>
+        <link refid="bf20a6__settings_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>string.h</label>
+      </node>
+      <node id="9">
+        <label>log_print.h</label>
+      </node>
+      <node id="8">
+        <label>systick.h</label>
+      </node>
+      <node id="5">
+        <label>stdio.h</label>
+      </node>
+      <node id="6">
+        <label>sensor.h</label>
+        <link refid="sensor_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" prot="public" static="no">
+        <name>TAG</name>
+        <initializer>&quot;bf20a6: &quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="26" column="9" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="bf20a6_8c_1aaea0d276757869cfc914cc6a28923447" prot="public" static="no">
+        <name>H8</name>
+        <param><defname>v</defname></param>
+        <initializer>((v)&gt;&gt;8)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="28" column="9" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="bf20a6_8c_1a8747fb937150b5eba5b88a0ded314a2a" prot="public" static="no">
+        <name>L8</name>
+        <param><defname>v</defname></param>
+        <initializer>((v)&amp;0xff)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="29" column="9" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="bf20a6_8c_1aea39fdbacd2862596fc2c4a579f20cb0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int read_reg</definition>
+        <argsstring>(uint8_t slv_addr, const uint16_t reg)</argsstring>
+        <name>read_reg</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>slv_addr</declname>
+        </param>
+        <param>
+          <type>const uint16_t</type>
+          <declname>reg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="33" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="33" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int write_reg</definition>
+        <argsstring>(uint8_t slv_addr, const uint16_t reg, uint8_t value)</argsstring>
+        <name>write_reg</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>slv_addr</declname>
+        </param>
+        <param>
+          <type>const uint16_t</type>
+          <declname>reg</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="45" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="45" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1aac7cfbd0ad3d408b7ed7d9b18ab9cbfa" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int set_reg_bits</definition>
+        <argsstring>(sensor_t *sensor, uint8_t reg, uint8_t offset, uint8_t length, uint8_t value)</argsstring>
+        <name>set_reg_bits</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>reg</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>offset</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>length</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="99" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="99" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1ad2713212eea8a36e97ffa3782920c527" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int write_regs</definition>
+        <argsstring>(uint8_t slv_addr, const uint16_t(*regs)[2])</argsstring>
+        <name>write_regs</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>slv_addr</declname>
+        </param>
+        <param>
+          <type>const uint16_t(*)</type>
+          <declname>regs</declname>
+          <array>[2]</array>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="113" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="113" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1a34bc517b3324f3d817faf544b8d0a3de" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int reset</definition>
+        <argsstring>(sensor_t *sensor)</argsstring>
+        <name>reset</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="127" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="127" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1a928722ee91f9c0fce4fccee7471901fa" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int set_pixformat</definition>
+        <argsstring>(sensor_t *sensor, pixformat_t pixformat)</argsstring>
+        <name>set_pixformat</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type><ref refid="sensor_8h_1a3390f04bc7e74f40fe645c69177ce34c" kindref="member">pixformat_t</ref></type>
+          <declname>pixformat</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="149" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="149" bodyend="176"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1a61e45cc076bd15e5d97cfd710a2ba1fd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int set_framesize</definition>
+        <argsstring>(sensor_t *sensor, framesize_t framesize)</argsstring>
+        <name>set_framesize</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69e" kindref="member">framesize_t</ref></type>
+          <declname>framesize</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="178" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="178" bodyend="220"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1a85b56d03a914b3ac5cc35c8d9984f330" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int set_hmirror</definition>
+        <argsstring>(sensor_t *sensor, int enable)</argsstring>
+        <name>set_hmirror</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="222" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="222" bodyend="232"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1aeafe3494a073a6c8a98933c8421f197c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int set_vflip</definition>
+        <argsstring>(sensor_t *sensor, int enable)</argsstring>
+        <name>set_vflip</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="234" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="234" bodyend="244"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1abd761479d72ace144cf0164f83fe3807" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int set_colorbar</definition>
+        <argsstring>(sensor_t *sensor, int value)</argsstring>
+        <name>set_colorbar</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="246" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="246" bodyend="255"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1aad742a39f44562ae53aff5709b49ba57" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int set_sharpness</definition>
+        <argsstring>(sensor_t *sensor, int level)</argsstring>
+        <name>set_sharpness</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>level</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="257" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="257" bodyend="266"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1a82a1fb4ad2ce94435608c7d9f2f9cdb3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int get_reg</definition>
+        <argsstring>(sensor_t *sensor, int reg, int mask)</argsstring>
+        <name>get_reg</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>reg</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>mask</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="268" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="268" bodyend="280"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1a0b886594a755fd8660146258108fb514" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int set_reg</definition>
+        <argsstring>(sensor_t *sensor, int reg, int mask, int value)</argsstring>
+        <name>set_reg</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>reg</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>mask</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="282" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="282" bodyend="301"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1ab621d084f6934b3848e2fecdee6f4900" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int init_status</definition>
+        <argsstring>(sensor_t *sensor)</argsstring>
+        <name>init_status</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="303" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="303" bodyend="332"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int set_dummy</definition>
+        <argsstring>(sensor_t *sensor, int val)</argsstring>
+        <name>set_dummy</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>val</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="334" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="334" bodyend="338"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1a2b1545e8681c4340fbec11aad7bf1e26" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int set_gainceiling_dummy</definition>
+        <argsstring>(sensor_t *sensor, gainceiling_t val)</argsstring>
+        <name>set_gainceiling_dummy</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type><ref refid="sensor_8h_1a9da4a126b14503ef5474dee7630fb9ca" kindref="member">gainceiling_t</ref></type>
+          <declname>val</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="339" column="12" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="339" bodyend="343"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1af3ba9899eee44e6eacfa57b722776b95" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int bf20a6_detect</definition>
+        <argsstring>(int slv_addr, sensor_id_t *id)</argsstring>
+        <name>bf20a6_detect</name>
+        <param>
+          <type>int</type>
+          <declname>slv_addr</declname>
+        </param>
+        <param>
+          <type><ref refid="structsensor__id__t" kindref="compound">sensor_id_t</ref> *</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Detect sensor pid. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>slv_addr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>SCCB address </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Detection result </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>0: Can&apos;t detect this sensor Nonzero: This sensor has been detected </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="345" column="5" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="345" bodyend="359"/>
+      </memberdef>
+      <memberdef kind="function" id="bf20a6_8c_1aaf20e8e427324e8da01f8ebe8d0707df" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int bf20a6_init</definition>
+        <argsstring>(sensor_t *sensor)</argsstring>
+        <name>bf20a6_init</name>
+        <param>
+          <type><ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref> *</type>
+          <declname>sensor</declname>
+        </param>
+        <briefdescription>
+<para>initialize sensor function pointers </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sensor</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>pointer of sensor </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Always 0 </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/camera/sensors/src/bf20a6.c" line="361" column="5" bodyfile="components/camera/sensors/src/bf20a6.c" bodystart="361" bodyend="405"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">//<sp/>Copyright<sp/>2015-2021<sp/>Espressif<sp/>Systems<sp/>(Shanghai)<sp/>PTE<sp/>LTD</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Licensed<sp/>under<sp/>the<sp/>Apache<sp/>License,<sp/>Version<sp/>2.0<sp/>(the<sp/>&quot;License&quot;);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="comment">//<sp/>you<sp/>may<sp/>not<sp/>use<sp/>this<sp/>file<sp/>except<sp/>in<sp/>compliance<sp/>with<sp/>the<sp/>License.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="comment">//<sp/>You<sp/>may<sp/>obtain<sp/>a<sp/>copy<sp/>of<sp/>the<sp/>License<sp/>at</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/><sp/><sp/><sp/>http://www.apache.org/licenses/LICENSE-2.0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="comment">//</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Unless<sp/>required<sp/>by<sp/>applicable<sp/>law<sp/>or<sp/>agreed<sp/>to<sp/>in<sp/>writing,<sp/>software</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="comment">//<sp/>distributed<sp/>under<sp/>the<sp/>License<sp/>is<sp/>distributed<sp/>on<sp/>an<sp/>&quot;AS<sp/>IS&quot;<sp/>BASIS,</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">//<sp/>WITHOUT<sp/>WARRANTIES<sp/>OR<sp/>CONDITIONS<sp/>OF<sp/>ANY<sp/>KIND,<sp/>either<sp/>express<sp/>or<sp/>implied.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">//<sp/>See<sp/>the<sp/>License<sp/>for<sp/>the<sp/>specific<sp/>language<sp/>governing<sp/>permissions<sp/>and</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="comment">//<sp/>limitations<sp/>under<sp/>the<sp/>License.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdlib.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdio.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="sensor_8h" kindref="compound">sensor.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="bf20a6_8h" kindref="compound">bf20a6.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="bf20a6__regs_8h" kindref="compound">bf20a6_regs.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="bf20a6__settings_8h" kindref="compound">bf20a6_settings.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>TAG<sp/><sp/>&quot;bf20a6:<sp/>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>H8(v)<sp/>((v)&gt;&gt;8)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>L8(v)<sp/>((v)&amp;0xff)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="comment">//#define<sp/>REG_DEBUG_ON</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1aea39fdbacd2862596fc2c4a579f20cb0" kindref="member">read_reg</ref>(uint8_t<sp/>slv_addr,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>reg)</highlight></codeline>
+<codeline lineno="34"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/><ref refid="sensor_8h_1ac2a60b9c5984be856e6a0200a3353159" kindref="member">CAMERA_READ_REG8</ref>(slv_addr,<sp/>reg);</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>CAMERA_LOGI(TAG&quot;READ<sp/>Register<sp/>0x%02x<sp/>VALUE:<sp/>0x%02x&quot;,<sp/>reg,<sp/>ret);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>REG_DEBUG_ON</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>&lt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa0c27efec8f7b2b49f949d1543f36db" kindref="member">CAMERA_LOGE</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;READ<sp/>REG<sp/>0x%04x<sp/>FAILED:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>reg,<sp/>ret);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" kindref="member">write_reg</ref>(uint8_t<sp/>slv_addr,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>reg,<sp/>uint8_t<sp/>value)</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(slv_addr,<sp/>reg,<sp/>value);</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>REG_DEBUG_ON</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>&lt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa0c27efec8f7b2b49f949d1543f36db" kindref="member">CAMERA_LOGE</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;WRITE<sp/>REG<sp/>0x%04x<sp/>FAILED:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>reg,<sp/>ret);</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>DEBUG_PRINT_REG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="gc0308_8c_1a90647ecc15bf657bc5f8722fbc83c304" kindref="member">check_reg_mask</ref>(uint8_t<sp/>slv_addr,<sp/>uint16_t<sp/>reg,<sp/>uint8_t<sp/>mask)</highlight></codeline>
+<codeline lineno="58"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="bf20a6_8c_1aea39fdbacd2862596fc2c4a579f20cb0" kindref="member">read_reg</ref>(slv_addr,<sp/>reg)<sp/>&amp;<sp/>mask)<sp/>==<sp/>mask;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="gc0308_8c_1a6018692e06ff0e717ad027246518df14" kindref="member">print_regs</ref>(uint8_t<sp/>slv_addr)</highlight></codeline>
+<codeline lineno="63"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a4298a39981265f30c62ce2967b03eddb" kindref="member">CAMERA_DELAY_MS</ref>(100);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a892c20f214c14ebdc236a149bd573a1b" kindref="member">CAMERA_LOGI</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;REG<sp/>list<sp/>look<sp/>======================&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0xf0;<sp/>i<sp/>&lt;=<sp/>0xfe;<sp/>i++)<sp/>{</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a892c20f214c14ebdc236a149bd573a1b" kindref="member">CAMERA_LOGI</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;reg[0x%02x]<sp/>=<sp/>0x%02x&quot;</highlight><highlight class="normal">,<sp/>i,<sp/><ref refid="bf20a6_8c_1aea39fdbacd2862596fc2c4a579f20cb0" kindref="member">read_reg</ref>(slv_addr,<sp/>i));</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a892c20f214c14ebdc236a149bd573a1b" kindref="member">CAMERA_LOGI</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;\npage<sp/>0<sp/>===&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" kindref="member">write_reg</ref>(slv_addr,<sp/>0xfe,<sp/>0x00);<sp/></highlight><highlight class="comment">//<sp/>page<sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0x03;<sp/>i<sp/>&lt;=<sp/>0x24;<sp/>i++)<sp/>{</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a892c20f214c14ebdc236a149bd573a1b" kindref="member">CAMERA_LOGI</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;p0<sp/>reg[0x%02x]<sp/>=<sp/>0x%02x&quot;</highlight><highlight class="normal">,<sp/>i,<sp/><ref refid="bf20a6_8c_1aea39fdbacd2862596fc2c4a579f20cb0" kindref="member">read_reg</ref>(slv_addr,<sp/>i));</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0x40;<sp/>i<sp/>&lt;=<sp/>0x95;<sp/>i++)<sp/>{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a892c20f214c14ebdc236a149bd573a1b" kindref="member">CAMERA_LOGI</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;p0<sp/>reg[0x%02x]<sp/>=<sp/>0x%02x&quot;</highlight><highlight class="normal">,<sp/>i,<sp/><ref refid="bf20a6_8c_1aea39fdbacd2862596fc2c4a579f20cb0" kindref="member">read_reg</ref>(slv_addr,<sp/>i));</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a892c20f214c14ebdc236a149bd573a1b" kindref="member">CAMERA_LOGI</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;\npage<sp/>3<sp/>===&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" kindref="member">write_reg</ref>(slv_addr,<sp/>0xfe,<sp/>0x03);<sp/></highlight><highlight class="comment">//<sp/>page<sp/>3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keywordtype">size_t</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0x01;<sp/>i<sp/>&lt;=<sp/>0x43;<sp/>i++)<sp/>{</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a892c20f214c14ebdc236a149bd573a1b" kindref="member">CAMERA_LOGI</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;p3<sp/>reg[0x%02x]<sp/>=<sp/>0x%02x&quot;</highlight><highlight class="normal">,<sp/>i,<sp/><ref refid="bf20a6_8c_1aea39fdbacd2862596fc2c4a579f20cb0" kindref="member">read_reg</ref>(slv_addr,<sp/>i));</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="82"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>read_regs(uint8_t<sp/>slv_addr,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t(*regs)[2])</highlight></codeline>
+<codeline lineno="85"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0,<sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(regs[i][0]<sp/>!=<sp/><ref refid="bf20a6__settings_8h_1aa14890212f557984fe4a63f9a87fa8f1" kindref="member">REGLIST_TAIL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(regs[i][0]<sp/>==<sp/><ref refid="bf20a6__settings_8h_1aa6b18bc4804083b25168141378727530" kindref="member">REG_DLY</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a4298a39981265f30c62ce2967b03eddb" kindref="member">CAMERA_DELAY_MS</ref>(regs[i][1]);</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="bf20a6_8c_1aea39fdbacd2862596fc2c4a579f20cb0" kindref="member">read_reg</ref>(slv_addr,<sp/>regs[i][0]);</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>i++;</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1aac7cfbd0ad3d408b7ed7d9b18ab9cbfa" kindref="member">set_reg_bits</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor,<sp/>uint8_t<sp/>reg,<sp/>uint8_t<sp/>offset,<sp/>uint8_t<sp/>length,<sp/>uint8_t<sp/>value)</highlight></codeline>
+<codeline lineno="100"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="sensor_8h_1ac2a60b9c5984be856e6a0200a3353159" kindref="member">CAMERA_READ_REG8</ref>(sensor-&gt;slv_addr,<sp/>reg);</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>&lt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>mask<sp/>=<sp/>((1<sp/>&lt;&lt;<sp/>length)<sp/>-<sp/>1)<sp/>&lt;&lt;<sp/>offset;</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/>value<sp/>=<sp/>(ret<sp/>&amp;<sp/>~mask)<sp/>|<sp/>((value<sp/>&lt;&lt;<sp/>offset)<sp/>&amp;<sp/>mask);</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>reg<sp/>&amp;<sp/>0xFF,<sp/>value);</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="111"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1ad2713212eea8a36e97ffa3782920c527" kindref="member">write_regs</ref>(uint8_t<sp/>slv_addr,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t(*regs)[2])</highlight></codeline>
+<codeline lineno="114"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>i<sp/>=<sp/>0,<sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(!ret<sp/>&amp;&amp;<sp/>regs[i][0]<sp/>!=<sp/><ref refid="bf20a6__settings_8h_1aa14890212f557984fe4a63f9a87fa8f1" kindref="member">REGLIST_TAIL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(regs[i][0]<sp/>==<sp/><ref refid="bf20a6__settings_8h_1aa6b18bc4804083b25168141378727530" kindref="member">REG_DLY</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a4298a39981265f30c62ce2967b03eddb" kindref="member">CAMERA_DELAY_MS</ref>(regs[i][1]);</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" kindref="member">write_reg</ref>(slv_addr,<sp/>regs[i][0],<sp/>regs[i][1]);</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>i++;</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="125"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1a34bc517b3324f3d817faf544b8d0a3de" kindref="member">reset</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor)</highlight></codeline>
+<codeline lineno="128"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Software<sp/>Reset:<sp/>clear<sp/>all<sp/>registers<sp/>and<sp/>reset<sp/>them<sp/>to<sp/>their<sp/>default<sp/>values</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" kindref="member">write_reg</ref>(sensor-&gt;slv_addr,<sp/><ref refid="bf20a6__regs_8h_1ad3f5ac271b03a77d3530eaba118edca2" kindref="member">RESET_RELATED</ref>,<sp/>0x01);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret)<sp/>{</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa0c27efec8f7b2b49f949d1543f36db" kindref="member">CAMERA_LOGE</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;Software<sp/>Reset<sp/>FAILED!&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a4298a39981265f30c62ce2967b03eddb" kindref="member">CAMERA_DELAY_MS</ref>(100);</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="bf20a6_8c_1ad2713212eea8a36e97ffa3782920c527" kindref="member">write_regs</ref>(sensor-&gt;slv_addr,<sp/><ref refid="bf20a6__settings_8h_1a0796495c4923eaecccd815ca66b1b86f" kindref="member">bf20a6_default_init_regs</ref>);</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa2e9fdee6e440fe352992c2ca02b12f" kindref="member">CAMERA_LOGD</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;Camera<sp/>defaults<sp/>loaded&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a4298a39981265f30c62ce2967b03eddb" kindref="member">CAMERA_DELAY_MS</ref>(100);</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>int<sp/>test_value<sp/>=<sp/>read_regs(sensor-&gt;slv_addr,<sp/>bf20a6_default_init_regs);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="147"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1a928722ee91f9c0fce4fccee7471901fa" kindref="member">set_pixformat</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor,<sp/><ref refid="sensor_8h_1a3390f04bc7e74f40fe645c69177ce34c" kindref="member">pixformat_t</ref><sp/>pixformat)</highlight></codeline>
+<codeline lineno="150"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(pixformat)<sp/>{</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="sensor_8h_1a3390f04bc7e74f40fe645c69177ce34ca9703bc29fc12ea39261c105a3f086068" kindref="member">PIXFORMAT_YUV422</ref>:</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="bf20a6_8c_1aac7cfbd0ad3d408b7ed7d9b18ab9cbfa" kindref="member">set_reg_bits</ref>(sensor,<sp/>0x12,<sp/>0,<sp/>1,<sp/>0);</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="sensor_8h_1a3390f04bc7e74f40fe645c69177ce34ca076bacf4e3fbb73955325e408d1a2663" kindref="member">PIXFORMAT_RAW</ref>:</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="bf20a6_8c_1aac7cfbd0ad3d408b7ed7d9b18ab9cbfa" kindref="member">set_reg_bits</ref>(sensor,<sp/>0x12,<sp/>0,<sp/>1,<sp/>0x1);</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/><ref refid="sensor_8h_1a3390f04bc7e74f40fe645c69177ce34ca396ea276c2a98f36ffda14b2292eb358" kindref="member">PIXFORMAT_GRAYSCALE</ref>:</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" kindref="member">write_reg</ref>(sensor-&gt;slv_addr,<sp/>0x12,<sp/>0x23);</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" kindref="member">write_reg</ref>(sensor-&gt;slv_addr,<sp/>0x3a,<sp/>0x00);</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" kindref="member">write_reg</ref>(sensor-&gt;slv_addr,<sp/>0xe1,<sp/>0x92);</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" kindref="member">write_reg</ref>(sensor-&gt;slv_addr,<sp/>0xe3,<sp/>0x02);</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a6a1a0f526f1f1d23e80aca4b4c910fb4" kindref="member">CAMERA_LOGW</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;set_pix<sp/>unsupport<sp/>format&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/>-1;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sensor-&gt;pixformat<sp/>=<sp/>pixformat;</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa2e9fdee6e440fe352992c2ca02b12f" kindref="member">CAMERA_LOGD</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;Set<sp/>pixformat<sp/>to:<sp/>%u&quot;</highlight><highlight class="normal">,<sp/>pixformat);</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="176"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1a61e45cc076bd15e5d97cfd710a2ba1fd" kindref="member">set_framesize</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor,<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69e" kindref="member">framesize_t</ref><sp/>framesize)</highlight></codeline>
+<codeline lineno="179"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(framesize<sp/>&gt;<sp/><ref refid="sensor_8h_1a79bc85e5282a183d6c06edc6eb77a69ea62059755b7f287c446e1c03cd779ee45" kindref="member">FRAMESIZE_VGA</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>w<sp/>=<sp/><ref refid="sensor_8c_1ae38ed1d0348fda8da5eb1531c099336a" kindref="member">resolution</ref>[framesize].<ref refid="structresolution__info__t_1a9acbf04587b942b384750ea8837b54c9" kindref="member">width</ref>;</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/>h<sp/>=<sp/><ref refid="sensor_8c_1ae38ed1d0348fda8da5eb1531c099336a" kindref="member">resolution</ref>[framesize].<ref refid="structresolution__info__t_1a100359017722ec432b530b98f8a634a8" kindref="member">height</ref>;</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.framesize<sp/>=<sp/>framesize;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Write<sp/>MSBs</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x17,<sp/>0);</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x18,<sp/>w<sp/>&gt;&gt;<sp/>2);</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x19,<sp/>0);</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x1a,<sp/>h<sp/>&gt;&gt;<sp/>2);</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"></highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Write<sp/>LSBs</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x1b,<sp/>0);</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"></highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((w<sp/>&lt;=<sp/>320)<sp/>&amp;&amp;<sp/>(h<sp/>&lt;=<sp/>240))<sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x17,<sp/>(80<sp/>-<sp/>w<sp/>/<sp/>4));</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x18,<sp/>(80<sp/>+<sp/>w<sp/>/<sp/>4));</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"></highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x19,<sp/>(60<sp/>-<sp/>h<sp/>/<sp/>4));</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x1a,<sp/>(60<sp/>+<sp/>h<sp/>/<sp/>4));</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((w<sp/>&lt;=<sp/>640)<sp/>&amp;&amp;<sp/>(h<sp/>&lt;=<sp/>480))<sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x17,<sp/>(80<sp/>-<sp/>w<sp/>/<sp/>8));</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x18,<sp/>(80<sp/>+<sp/>w<sp/>/<sp/>8));</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x19,<sp/>(60<sp/>-<sp/>h<sp/>/<sp/>8));</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"></highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x1a,<sp/>(60<sp/>+<sp/>h<sp/>/<sp/>8));</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"></highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Delay</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a4298a39981265f30c62ce2967b03eddb" kindref="member">CAMERA_DELAY_MS</ref>(30);</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"></highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="220"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="221"><highlight class="normal"></highlight></codeline>
+<codeline lineno="222"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1a85b56d03a914b3ac5cc35c8d9984f330" kindref="member">set_hmirror</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>enable)</highlight></codeline>
+<codeline lineno="223"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.hmirror<sp/>=<sp/>enable;</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//ret<sp/>=<sp/>write_reg(sensor-&gt;slv_addr,<sp/>0xfe,<sp/>0x00);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="bf20a6_8c_1aac7cfbd0ad3d408b7ed7d9b18ab9cbfa" kindref="member">set_reg_bits</ref>(sensor,<sp/>0x4a,<sp/>3,<sp/>0x01,<sp/>enable);</highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa2e9fdee6e440fe352992c2ca02b12f" kindref="member">CAMERA_LOGD</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;Set<sp/>h-mirror<sp/>to:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>enable);</highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="232"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="233"><highlight class="normal"></highlight></codeline>
+<codeline lineno="234"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1aeafe3494a073a6c8a98933c8421f197c" kindref="member">set_vflip</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>enable)</highlight></codeline>
+<codeline lineno="235"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="237"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.vflip<sp/>=<sp/>enable;</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//ret<sp/>=<sp/>write_reg(sensor-&gt;slv_addr,<sp/>0xfe,<sp/>0x00);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>|=<sp/><ref refid="bf20a6_8c_1aac7cfbd0ad3d408b7ed7d9b18ab9cbfa" kindref="member">set_reg_bits</ref>(sensor,<sp/>0x4a,<sp/>2,<sp/>0x01,<sp/>enable);</highlight></codeline>
+<codeline lineno="240"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa2e9fdee6e440fe352992c2ca02b12f" kindref="member">CAMERA_LOGD</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;Set<sp/>v-flip<sp/>to:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>enable);</highlight></codeline>
+<codeline lineno="242"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="244"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="245"><highlight class="normal"></highlight></codeline>
+<codeline lineno="246"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1abd761479d72ace144cf0164f83fe3807" kindref="member">set_colorbar</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>value)</highlight></codeline>
+<codeline lineno="247"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" kindref="member">write_reg</ref>(sensor-&gt;slv_addr,<sp/>0xb6,<sp/>value);</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sensor-&gt;status.colorbar<sp/>=<sp/>value;</highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa2e9fdee6e440fe352992c2ca02b12f" kindref="member">CAMERA_LOGD</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;Set<sp/>colorbar<sp/>to:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>value);</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="255"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"></highlight></codeline>
+<codeline lineno="257"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1aad742a39f44562ae53aff5709b49ba57" kindref="member">set_sharpness</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>level)</highlight></codeline>
+<codeline lineno="258"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="sensor_8h_1ae1ce46bb017a129e2515466e87f8d12c" kindref="member">CAMERA_WRITE_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x70,<sp/>level);</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa2e9fdee6e440fe352992c2ca02b12f" kindref="member">CAMERA_LOGD</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;Set<sp/>sharpness<sp/>to:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/>level);</highlight></codeline>
+<codeline lineno="263"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sensor-&gt;status.sharpness<sp/>=<sp/>level;</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="265"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="266"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"></highlight></codeline>
+<codeline lineno="268"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1a82a1fb4ad2ce94435608c7d9f2f9cdb3" kindref="member">get_reg</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>reg,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>mask)</highlight></codeline>
+<codeline lineno="269"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(mask<sp/>&gt;<sp/>0xFF)<sp/>{</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa0c27efec8f7b2b49f949d1543f36db" kindref="member">CAMERA_LOGE</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;mask<sp/>should<sp/>not<sp/>more<sp/>than<sp/>0xff&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="bf20a6_8c_1aea39fdbacd2862596fc2c4a579f20cb0" kindref="member">read_reg</ref>(sensor-&gt;slv_addr,<sp/>reg);</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>&gt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>&amp;=<sp/>mask;</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="280"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"></highlight></codeline>
+<codeline lineno="282"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1a0b886594a755fd8660146258108fb514" kindref="member">set_reg</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>reg,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>mask,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>value)</highlight></codeline>
+<codeline lineno="283"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="284"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(mask<sp/>&gt;<sp/>0xFF)<sp/>{</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa0c27efec8f7b2b49f949d1543f36db" kindref="member">CAMERA_LOGE</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;mask<sp/>should<sp/>not<sp/>more<sp/>than<sp/>0xff&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="bf20a6_8c_1aea39fdbacd2862596fc2c4a579f20cb0" kindref="member">read_reg</ref>(sensor-&gt;slv_addr,<sp/>reg);</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ret<sp/>&lt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/>value<sp/>=<sp/>(ret<sp/>&amp;<sp/>~mask)<sp/>|<sp/>(value<sp/>&amp;<sp/>mask);</highlight></codeline>
+<codeline lineno="294"><highlight class="normal"></highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(mask<sp/>&gt;<sp/>0xFF)<sp/>{</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"></highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="bf20a6_8c_1a4008a59cf616031712a93d3bfaa2e800" kindref="member">write_reg</ref>(sensor-&gt;slv_addr,<sp/>reg,<sp/>value);</highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="301"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"></highlight></codeline>
+<codeline lineno="303"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1ab621d084f6934b3848e2fecdee6f4900" kindref="member">init_status</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor)</highlight></codeline>
+<codeline lineno="304"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="305"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>write_reg(sensor-&gt;slv_addr,<sp/>0xfe,<sp/>0x00);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.brightness<sp/>=<sp/><ref refid="sensor_8h_1ac2a60b9c5984be856e6a0200a3353159" kindref="member">CAMERA_READ_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x6f);</highlight></codeline>
+<codeline lineno="307"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.contrast<sp/>=<sp/><ref refid="sensor_8h_1ac2a60b9c5984be856e6a0200a3353159" kindref="member">CAMERA_READ_REG8</ref>(sensor-&gt;slv_addr,<sp/>0xd6);</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.saturation<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.sharpness<sp/>=<sp/><ref refid="sensor_8h_1ac2a60b9c5984be856e6a0200a3353159" kindref="member">CAMERA_READ_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x70);</highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.denoise<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.ae_level<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.gainceiling<sp/>=<sp/><ref refid="sensor_8h_1ac2a60b9c5984be856e6a0200a3353159" kindref="member">CAMERA_READ_REG8</ref>(sensor-&gt;slv_addr,<sp/>0x13);</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.awb<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.dcw<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.agc<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.aec<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="317"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.hmirror<sp/>=<sp/>0;</highlight><highlight class="comment">//<sp/>check_reg_mask(sensor-&gt;slv_addr,<sp/>P0_CISCTL_MODE1,<sp/>0x01);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="318"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.vflip<sp/>=<sp/>0;</highlight><highlight class="comment">//<sp/>check_reg_mask(sensor-&gt;slv_addr,<sp/>P0_CISCTL_MODE1,<sp/>0x02);</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="319"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.colorbar<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.bpc<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="321"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.wpc<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="322"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.raw_gma<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.lenc<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="324"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.quality<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="325"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.special_effect<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.wb_mode<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="327"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.awb_gain<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.agc_gain<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="329"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.aec_value<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;status.aec2<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="331"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="332"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"></highlight></codeline>
+<codeline lineno="334"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>val)</highlight></codeline>
+<codeline lineno="335"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="336"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a6a1a0f526f1f1d23e80aca4b4c910fb4" kindref="member">CAMERA_LOGW</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;dummy<sp/>Unsupported&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="337"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="338"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="339"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1a2b1545e8681c4340fbec11aad7bf1e26" kindref="member">set_gainceiling_dummy</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor,<sp/><ref refid="sensor_8h_1a9da4a126b14503ef5474dee7630fb9ca" kindref="member">gainceiling_t</ref><sp/>val)</highlight></codeline>
+<codeline lineno="340"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="341"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a6a1a0f526f1f1d23e80aca4b4c910fb4" kindref="member">CAMERA_LOGW</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;gainceiling<sp/>Unsupported&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="342"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="343"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"></highlight></codeline>
+<codeline lineno="345"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1af3ba9899eee44e6eacfa57b722776b95" kindref="member">bf20a6_detect</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>slv_addr,<sp/><ref refid="structsensor__id__t" kindref="compound">sensor_id_t</ref><sp/>*</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="346"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="sensor_8h_1ada7ef233b04b601869cf56d898862264aac68f62116865d0a85426f384eacebcf" kindref="member">BF20A6_SCCB_ADDR</ref><sp/>==<sp/>slv_addr)<sp/>{</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>MIDL<sp/>=<sp/><ref refid="sensor_8h_1ac2a60b9c5984be856e6a0200a3353159" kindref="member">CAMERA_READ_REG8</ref>(slv_addr,<sp/><ref refid="bf20a6__regs_8h_1a22e9aebf69a5a8b2b12fcdee1241f2ea" kindref="member">SENSOR_ID_LOW</ref>);</highlight></codeline>
+<codeline lineno="349"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>MIDH<sp/>=<sp/><ref refid="sensor_8h_1ac2a60b9c5984be856e6a0200a3353159" kindref="member">CAMERA_READ_REG8</ref>(slv_addr,<sp/><ref refid="bf20a6__regs_8h_1ac24a9eab3f98547e5d20f048b0883b5c" kindref="member">SENSOR_ID_HIGH</ref>);</highlight></codeline>
+<codeline lineno="350"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint16_t<sp/>PID<sp/>=<sp/>MIDH<sp/>&lt;&lt;<sp/>8<sp/>|<sp/>MIDL;</highlight></codeline>
+<codeline lineno="351"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="sensor_8h_1a5efc159d443ad029c34bd415b1f6707da26900c86f87f7bf0c8e0e98ee4a4c4df" kindref="member">BF20A6_PID</ref><sp/>==<sp/>PID)<sp/>{</highlight></codeline>
+<codeline lineno="352"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">id</highlight><highlight class="normal">-&gt;PID<sp/>=<sp/>PID;</highlight></codeline>
+<codeline lineno="353"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>PID;</highlight></codeline>
+<codeline lineno="354"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="355"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1a892c20f214c14ebdc236a149bd573a1b" kindref="member">CAMERA_LOGI</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;Mismatch<sp/>PID=0x%x&quot;</highlight><highlight class="normal">,<sp/>PID);</highlight></codeline>
+<codeline lineno="356"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="357"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="358"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="359"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="360"><highlight class="normal"></highlight></codeline>
+<codeline lineno="361"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="bf20a6_8c_1aaf20e8e427324e8da01f8ebe8d0707df" kindref="member">bf20a6_init</ref>(<ref refid="sensor_8h_1ab5082d5fc7b6bf8016e5bdc03da5dbcb" kindref="member">sensor_t</ref><sp/>*sensor)</highlight></codeline>
+<codeline lineno="362"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="363"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;init_status<sp/>=<sp/><ref refid="bf20a6_8c_1ab621d084f6934b3848e2fecdee6f4900" kindref="member">init_status</ref>;</highlight></codeline>
+<codeline lineno="364"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;reset<sp/>=<sp/><ref refid="bf20a6_8c_1a34bc517b3324f3d817faf544b8d0a3de" kindref="member">reset</ref>;</highlight></codeline>
+<codeline lineno="365"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_pixformat<sp/>=<sp/><ref refid="bf20a6_8c_1a928722ee91f9c0fce4fccee7471901fa" kindref="member">set_pixformat</ref>;</highlight></codeline>
+<codeline lineno="366"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_framesize<sp/>=<sp/><ref refid="bf20a6_8c_1a61e45cc076bd15e5d97cfd710a2ba1fd" kindref="member">set_framesize</ref>;</highlight></codeline>
+<codeline lineno="367"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_contrast<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="368"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_brightness<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_saturation<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="370"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_sharpness<sp/>=<sp/><ref refid="bf20a6_8c_1aad742a39f44562ae53aff5709b49ba57" kindref="member">set_sharpness</ref>;</highlight></codeline>
+<codeline lineno="371"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_denoise<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="372"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_gainceiling<sp/>=<sp/><ref refid="bf20a6_8c_1a2b1545e8681c4340fbec11aad7bf1e26" kindref="member">set_gainceiling_dummy</ref>;</highlight></codeline>
+<codeline lineno="373"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_quality<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="374"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_colorbar<sp/>=<sp/><ref refid="bf20a6_8c_1abd761479d72ace144cf0164f83fe3807" kindref="member">set_colorbar</ref>;</highlight></codeline>
+<codeline lineno="375"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_whitebal<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="376"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_gain_ctrl<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="377"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_exposure_ctrl<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="378"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_hmirror<sp/>=<sp/><ref refid="bf20a6_8c_1a85b56d03a914b3ac5cc35c8d9984f330" kindref="member">set_hmirror</ref>;<sp/></highlight><highlight class="comment">//<sp/>set_hmirror;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="379"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_vflip<sp/>=<sp/><ref refid="bf20a6_8c_1aeafe3494a073a6c8a98933c8421f197c" kindref="member">set_vflip</ref>;<sp/></highlight><highlight class="comment">//<sp/>set_vflip;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="380"><highlight class="normal"></highlight></codeline>
+<codeline lineno="381"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_aec2<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="382"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_awb_gain<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="383"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_agc_gain<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="384"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_aec_value<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="385"><highlight class="normal"></highlight></codeline>
+<codeline lineno="386"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_special_effect<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="387"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_wb_mode<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="388"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_ae_level<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="389"><highlight class="normal"></highlight></codeline>
+<codeline lineno="390"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_dcw<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="391"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_bpc<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="392"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_wpc<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="393"><highlight class="normal"></highlight></codeline>
+<codeline lineno="394"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_raw_gma<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="395"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_lenc<sp/>=<sp/><ref refid="bf20a6_8c_1adaadefd7505c43064b0aa3ff76344c3e" kindref="member">set_dummy</ref>;</highlight></codeline>
+<codeline lineno="396"><highlight class="normal"></highlight></codeline>
+<codeline lineno="397"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;get_reg<sp/>=<sp/><ref refid="bf20a6_8c_1a82a1fb4ad2ce94435608c7d9f2f9cdb3" kindref="member">get_reg</ref>;</highlight></codeline>
+<codeline lineno="398"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_reg<sp/>=<sp/><ref refid="bf20a6_8c_1a0b886594a755fd8660146258108fb514" kindref="member">set_reg</ref>;</highlight></codeline>
+<codeline lineno="399"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_res_raw<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="400"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_pll<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="401"><highlight class="normal"><sp/><sp/><sp/><sp/>sensor-&gt;set_xclk<sp/>=<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="402"><highlight class="normal"></highlight></codeline>
+<codeline lineno="403"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="sensor_8h_1afa2e9fdee6e440fe352992c2ca02b12f" kindref="member">CAMERA_LOGD</ref>(<ref refid="bf20a6_8c_1afc3d101f633a076cc1ca84b85b6224b2" kindref="member">TAG</ref></highlight><highlight class="stringliteral">&quot;BF20A6<sp/>Attached&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="404"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="405"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/camera/sensors/src/bf20a6.c"/>
+  </compounddef>
+</doxygen>

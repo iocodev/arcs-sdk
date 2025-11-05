@@ -1,0 +1,28 @@
+var ov7670_8c =
+[
+    [ "regval_list", "structregval__list.html", "structregval__list" ],
+    [ "TAG", "ov7670_8c.html#afc3d101f633a076cc1ca84b85b6224b2", null ],
+    [ "init_status", "ov7670_8c.html#ab621d084f6934b3848e2fecdee6f4900", null ],
+    [ "ov7670_detect", "ov7670_8c.html#a97e875307ad8e3c24e4af66b3bb58bd9", null ],
+    [ "ov7670_frame_control", "ov7670_8c.html#a2341a4eb1a92833f75fd651870be73f6", null ],
+    [ "ov7670_init", "ov7670_8c.html#a7fa3f0839cd4b63b09643e5b4afe1b99", null ],
+    [ "ov7670_write_array", "ov7670_8c.html#a0f41eef4aab389589d636a09ac28a2c7", null ],
+    [ "reset", "ov7670_8c.html#a34bc517b3324f3d817faf544b8d0a3de", null ],
+    [ "set_colorbar", "ov7670_8c.html#a60d22025491df239477d9e60b52c1224", null ],
+    [ "set_dummy", "ov7670_8c.html#adaadefd7505c43064b0aa3ff76344c3e", null ],
+    [ "set_exposure_ctrl", "ov7670_8c.html#a68b26e62986bfaca5f5cc8486faab008", null ],
+    [ "set_framesize", "ov7670_8c.html#a61e45cc076bd15e5d97cfd710a2ba1fd", null ],
+    [ "set_gain_ctrl", "ov7670_8c.html#ac2bba0975104be1f330b41aab2b303a2", null ],
+    [ "set_gainceiling_dummy", "ov7670_8c.html#a2b1545e8681c4340fbec11aad7bf1e26", null ],
+    [ "set_hmirror", "ov7670_8c.html#a85b56d03a914b3ac5cc35c8d9984f330", null ],
+    [ "set_pixformat", "ov7670_8c.html#a928722ee91f9c0fce4fccee7471901fa", null ],
+    [ "set_vflip", "ov7670_8c.html#aeafe3494a073a6c8a98933c8421f197c", null ],
+    [ "set_whitebal", "ov7670_8c.html#a65ec7548ea17487e72bd9200e2b382eb", null ],
+    [ "ov7670_clkrc", "ov7670_8c.html#aad784ca3aa4b2c135992bddba8605d1e", null ],
+    [ "ov7670_default_regs", "ov7670_8c.html#a8f18242607511341e3ea3b01b272c6dd", null ],
+    [ "ov7670_fmt_rgb565", "ov7670_8c.html#a8dcf28eba5a0a2cebeb428149a094cc3", null ],
+    [ "ov7670_fmt_yuv422", "ov7670_8c.html#a1414bf8fb3d7d27b3216330386115cf0", null ],
+    [ "ov7670_qqvga", "ov7670_8c.html#aa20ae1100375bc3b35ff4eab1c488f15", null ],
+    [ "ov7670_qvga", "ov7670_8c.html#ab0bdc6f844cbd1cd7976db2cbced809a", null ],
+    [ "ov7670_vga", "ov7670_8c.html#a4e7a91fb95af6b01ba8d82851af081a6", null ]
+];

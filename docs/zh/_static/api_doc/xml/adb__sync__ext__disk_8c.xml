@@ -1,0 +1,434 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="adb__sync__ext__disk_8c" kind="file" language="C++">
+    <compoundname>adb_sync_ext_disk.c</compoundname>
+    <includes local="yes">disk/disk_access.h</includes>
+    <includes refid="adb__utils_8h" local="yes">adb_utils.h</includes>
+    <includes refid="adb__sync__ext__disk_8h" local="yes">adb_sync_ext_disk.h</includes>
+    <includes local="yes">stdint.h</includes>
+    <includes local="yes">string.h</includes>
+    <includes local="yes">stdlib.h</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>components/tinyusb-appclass/adb/adb_sync_ext_disk.c</label>
+        <link refid="adb__sync__ext__disk_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>adb_sync_ext_disk.h</label>
+        <link refid="adb__sync__ext__disk_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>stdint.h</label>
+      </node>
+      <node id="8">
+        <label>stdlib.h</label>
+      </node>
+      <node id="4">
+        <label>sysheap.h</label>
+      </node>
+      <node id="2">
+        <label>disk/disk_access.h</label>
+      </node>
+      <node id="7">
+        <label>string.h</label>
+      </node>
+      <node id="3">
+        <label>adb_utils.h</label>
+        <link refid="adb__utils_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="adb__sync__ext__disk_8c_1a244e210bd9ef3debc9c5552d401b6e16" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>struct <ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref> *</type>
+        <definition>struct adb_sync_ext_disk_ctx* adb_sync_ext_disk_ctx_init</definition>
+        <argsstring>(const char *name, uint32_t start_addr)</argsstring>
+        <name>adb_sync_ext_disk_ctx_init</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>start_addr</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" line="9" column="28" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="9" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8c_1a2fab8de87ffa1b3cf56f7828a7d3ba33" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int adb_sync_ext_disk_flush</definition>
+        <argsstring>(struct adb_sync_ext_disk_ctx *ctx)</argsstring>
+        <name>adb_sync_ext_disk_flush</name>
+        <param>
+          <type>struct <ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref> *</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" line="53" column="12" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="53" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8c_1aa9b2a2240f9875d7578ebe95eb0ca35f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void adb_sync_ext_disk_ctx_free</definition>
+        <argsstring>(struct adb_sync_ext_disk_ctx *ctx)</argsstring>
+        <name>adb_sync_ext_disk_ctx_free</name>
+        <param>
+          <type>struct <ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref> *</type>
+          <declname>ctx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" line="74" column="6" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="74" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8c_1a23cbdec0dd175a5eb24f7298e2313fa7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int adb_sync_ext_disk_write_align_start_sector</definition>
+        <argsstring>(struct adb_sync_ext_disk_ctx *ctx, const uint8_t *data, uint32_t len)</argsstring>
+        <name>adb_sync_ext_disk_write_align_start_sector</name>
+        <param>
+          <type>struct <ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref> *</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" line="83" column="12" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="83" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8c_1a884b892246761a26f609cccb3ce192de" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int adb_sync_ext_disk_write</definition>
+        <argsstring>(struct adb_sync_ext_disk_ctx *ctx, const uint8_t *data, uint32_t len)</argsstring>
+        <name>adb_sync_ext_disk_write</name>
+        <param>
+          <type>struct <ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref> *</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" line="106" column="5" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="106" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8c_1ac5e0bf1c7ea94177c35270aecac8ad66" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int adb_sync_ext_disk_read</definition>
+        <argsstring>(struct adb_sync_ext_disk_ctx *ctx, uint8_t *data, uint32_t len)</argsstring>
+        <name>adb_sync_ext_disk_read</name>
+        <param>
+          <type>struct <ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref> *</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" line="135" column="5" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="135" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8c_1a9b3183ce56058b136ef877428f88e676" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool adb_sync_is_ext_disk_access</definition>
+        <argsstring>(const char *path)</argsstring>
+        <name>adb_sync_is_ext_disk_access</name>
+        <param>
+          <type>const char *</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" line="154" column="6" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="154" bodyend="157"/>
+      </memberdef>
+      <memberdef kind="function" id="adb__sync__ext__disk_8c_1a5756b04d179989b38c5cacaf56c437bc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int adb_sync_ext_disk_get_info_by_path</definition>
+        <argsstring>(char *path, char **name, uint32_t *addr, uint32_t *size)</argsstring>
+        <name>adb_sync_ext_disk_get_info_by_path</name>
+        <param>
+          <type>char *</type>
+          <declname>path</declname>
+        </param>
+        <param>
+          <type>char **</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>addr</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" line="159" column="5" bodyfile="components/tinyusb-appclass/adb/adb_sync_ext_disk.c" bodystart="159" bodyend="192"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;disk/disk_access.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="adb__utils_8h" kindref="compound">adb_utils.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="adb__sync__ext__disk_8h" kindref="compound">adb_sync_ext_disk.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;stdint.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;string.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;stdlib.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>*<ref refid="adb__sync__ext__disk_8c_1a244e210bd9ef3debc9c5552d401b6e16" kindref="member">adb_sync_ext_disk_ctx_init</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>,<sp/>uint32_t<sp/>start_addr)</highlight></codeline>
+<codeline lineno="10"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>*ctx<sp/>=<sp/><ref refid="adb__utils_8h_1ae1346691ffe5e42506a5b2950de1bd6e" kindref="member">ADB_MALLOC</ref>(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref>));</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ctx<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;adb<sp/>sync<sp/>ext<sp/>disk<sp/>context<sp/>malloc<sp/>error&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref><sp/>=<sp/><ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/>r<sp/>=<sp/>disk_access_ioctl(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>,<sp/>DISK_IOCTL_GET_SECTOR_SIZE,<sp/>&amp;ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r)<sp/>{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;get<sp/>disk<sp/>sector<sp/>size<sp/>error,<sp/>disk<sp/>name:%s\n&quot;</highlight><highlight class="normal">,<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1ab71eca18f5a09213d63341d57f2b1ec8" kindref="member">ADB_FREE</ref>(ctx);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(start_addr<sp/>%<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref><sp/>!=<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;start_addr<sp/>is<sp/>not<sp/>align<sp/>with<sp/>sec_size,<sp/>start_addr:0x%x,<sp/>sec_size:%d\n&quot;</highlight><highlight class="normal">,<sp/>start_addr,<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>);</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1ab71eca18f5a09213d63341d57f2b1ec8" kindref="member">ADB_FREE</ref>(ctx);</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1aad46bc6124c10d3fb4e0669d18bd4e9c" kindref="member">buf</ref><sp/>=<sp/><ref refid="adb__utils_8h_1ae1346691ffe5e42506a5b2950de1bd6e" kindref="member">ADB_MALLOC</ref>(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>);</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1aad46bc6124c10d3fb4e0669d18bd4e9c" kindref="member">buf</ref><sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1a70bfe66aa983c154c42f20117aa6c609" kindref="member">ADB_LOGE</ref>(</highlight><highlight class="stringliteral">&quot;adb<sp/>sync<sp/>ext<sp/>disk<sp/>buffer<sp/>malloc<sp/>error&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1ab71eca18f5a09213d63341d57f2b1ec8" kindref="member">ADB_FREE</ref>(ctx);</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>;</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a9937737f78e1b02b5fcbc2a53cc6d9be" kindref="member">curr_sec</ref><sp/>=<sp/>start_addr<sp/>/<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1aa3ac3c57f37a0bf8a779fb9616736200" kindref="member">ADB_LOGI</ref>(</highlight><highlight class="stringliteral">&quot;adb<sp/>sync<sp/>ext<sp/>disk<sp/>init,<sp/>name:%s,<sp/>sec_size:%d,<sp/>start_sec:%d\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>,<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>,<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a9937737f78e1b02b5fcbc2a53cc6d9be" kindref="member">curr_sec</ref>);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ctx;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8c_1a2fab8de87ffa1b3cf56f7828a7d3ba33" kindref="member">adb_sync_ext_disk_flush</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>*ctx)</highlight></codeline>
+<codeline lineno="54"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/>r<sp/>=<sp/>disk_access_write(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>,<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1aad46bc6124c10d3fb4e0669d18bd4e9c" kindref="member">buf</ref>,<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a9937737f78e1b02b5fcbc2a53cc6d9be" kindref="member">curr_sec</ref>,<sp/>1);</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r)<sp/>{</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref><sp/>==<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a9937737f78e1b02b5fcbc2a53cc6d9be" kindref="member">curr_sec</ref><sp/>+=<sp/>1;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8c_1aa9b2a2240f9875d7578ebe95eb0ca35f" kindref="member">adb_sync_ext_disk_ctx_free</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>*ctx)</highlight></codeline>
+<codeline lineno="75"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ctx)<sp/>{</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__sync__ext__disk_8c_1a2fab8de87ffa1b3cf56f7828a7d3ba33" kindref="member">adb_sync_ext_disk_flush</ref>(ctx);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1ab71eca18f5a09213d63341d57f2b1ec8" kindref="member">ADB_FREE</ref>(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1aad46bc6124c10d3fb4e0669d18bd4e9c" kindref="member">buf</ref>);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__utils_8h_1ab71eca18f5a09213d63341d57f2b1ec8" kindref="member">ADB_FREE</ref>(ctx);</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="81"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8c_1a23cbdec0dd175a5eb24f7298e2313fa7" kindref="member">adb_sync_ext_disk_write_align_start_sector</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>*ctx,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*data,<sp/>uint32_t<sp/>len)</highlight></codeline>
+<codeline lineno="84"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>n;</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/>n<sp/>=<sp/>len<sp/>/<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(n)<sp/>{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>r<sp/>=<sp/>disk_access_write(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>,<sp/>data,<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a9937737f78e1b02b5fcbc2a53cc6d9be" kindref="member">curr_sec</ref>,<sp/>n);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r)<sp/>{</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a9937737f78e1b02b5fcbc2a53cc6d9be" kindref="member">curr_sec</ref><sp/>+=<sp/>n;</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>data<sp/>+=<sp/>n<sp/>*<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/>n<sp/>=<sp/>len<sp/>%<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>;</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(n)<sp/>{</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1aad46bc6124c10d3fb4e0669d18bd4e9c" kindref="member">buf</ref>,<sp/>data,<sp/>n);</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref><sp/>=<sp/>n;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8c_1a884b892246761a26f609cccb3ce192de" kindref="member">adb_sync_ext_disk_write</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>*ctx,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*data,<sp/>uint32_t<sp/>len)</highlight></codeline>
+<codeline lineno="107"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>n;</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ctx<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>||<sp/>data<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>||<sp/>len<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__sync__ext__disk_8c_1a23cbdec0dd175a5eb24f7298e2313fa7" kindref="member">adb_sync_ext_disk_write_align_start_sector</ref>(ctx,<sp/>data,<sp/>len);</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref><sp/>==<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__sync__ext__disk_8c_1a2fab8de87ffa1b3cf56f7828a7d3ba33" kindref="member">adb_sync_ext_disk_flush</ref>(ctx);</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>cpy_len<sp/>=<sp/>len<sp/>&lt;=<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref><sp/>-<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref><sp/>?<sp/>len<sp/>:<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref><sp/>-<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref>;</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1aad46bc6124c10d3fb4e0669d18bd4e9c" kindref="member">buf</ref><sp/>+<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref>,<sp/>data,<sp/>cpy_len);</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref><sp/>+=<sp/>cpy_len;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a8c896a0010e46d970c5c57e00db02598" kindref="member">buf_idx</ref><sp/>==<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__sync__ext__disk_8c_1a2fab8de87ffa1b3cf56f7828a7d3ba33" kindref="member">adb_sync_ext_disk_flush</ref>(ctx);</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="adb__sync__ext__disk_8c_1a23cbdec0dd175a5eb24f7298e2313fa7" kindref="member">adb_sync_ext_disk_write_align_start_sector</ref>(ctx,<sp/>data<sp/>+<sp/>cpy_len,<sp/>len<sp/>-<sp/>cpy_len);</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="133"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8c_1ac5e0bf1c7ea94177c35270aecac8ad66" kindref="member">adb_sync_ext_disk_read</ref>(</highlight><highlight class="keyword">struct</highlight><highlight class="normal"><sp/><ref refid="structadb__sync__ext__disk__ctx" kindref="compound">adb_sync_ext_disk_ctx</ref><sp/>*ctx,<sp/>uint8_t<sp/>*data,<sp/>uint32_t<sp/>len)</highlight></codeline>
+<codeline lineno="136"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>cnt;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(ctx<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>||<sp/>data<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref><sp/>||<sp/>len<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>cnt<sp/>=<sp/>(len<sp/>/<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>)<sp/>+<sp/>((len<sp/>%<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a1af26b8cfddbd9af348f383661f74e73" kindref="member">sec_size</ref>)<sp/>?<sp/>1<sp/>:<sp/>0);</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>r<sp/>=<sp/>disk_access_read(ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>,<sp/>data,<sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a9937737f78e1b02b5fcbc2a53cc6d9be" kindref="member">curr_sec</ref>,<sp/>cnt);</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(r)<sp/>{</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>r;</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>ctx-&gt;<ref refid="structadb__sync__ext__disk__ctx_1a9937737f78e1b02b5fcbc2a53cc6d9be" kindref="member">curr_sec</ref><sp/>+=<sp/>cnt;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"></highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>len;</highlight></codeline>
+<codeline lineno="152"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8c_1a9b3183ce56058b136ef877428f88e676" kindref="member">adb_sync_is_ext_disk_access</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*path)</highlight></codeline>
+<codeline lineno="155"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>strncmp(path,<sp/><ref refid="adb__sync__ext__disk_8h_1a7b26b9c2d55d932336ecb854ad42e7a7" kindref="member">ADB_SYNC_EXT_MOUNT_POINT</ref>,<sp/>strlen(<ref refid="adb__sync__ext__disk_8h_1a7b26b9c2d55d932336ecb854ad42e7a7" kindref="member">ADB_SYNC_EXT_MOUNT_POINT</ref>))<sp/>==<sp/>0;</highlight></codeline>
+<codeline lineno="157"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="adb__sync__ext__disk_8c_1a5756b04d179989b38c5cacaf56c437bc" kindref="member">adb_sync_ext_disk_get_info_by_path</ref>(</highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*path,<sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>**<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref>,<sp/>uint32_t<sp/>*<ref refid="img__stream_8h_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref>,<sp/>uint32_t<sp/>*<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="160"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>/RAW/name/addr/size<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*p<sp/>=<sp/>strstr(path,<sp/><ref refid="adb__sync__ext__disk_8h_1a7b26b9c2d55d932336ecb854ad42e7a7" kindref="member">ADB_SYNC_EXT_MOUNT_POINT</ref>);</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*token;</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*saveptr;</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(p<sp/>!=<sp/>path)<sp/>{</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/>p<sp/>+=<sp/>strlen(<ref refid="adb__sync__ext__disk_8h_1a7b26b9c2d55d932336ecb854ad42e7a7" kindref="member">ADB_SYNC_EXT_MOUNT_POINT</ref>);</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/>*<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/>*<ref refid="img__stream_8h_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"></highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>token<sp/>=<sp/>strtok_r(p,<sp/></highlight><highlight class="stringliteral">&quot;/&quot;</highlight><highlight class="normal">,<sp/>&amp;saveptr);</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(token<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/>*<ref refid="structadb__sync__ext__disk__ctx_1ad49b662ea764b709fa922466bba078e2" kindref="member">name</ref><sp/>=<sp/>token;</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"></highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/>token<sp/>=<sp/>strtok_r(<ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/></highlight><highlight class="stringliteral">&quot;/&quot;</highlight><highlight class="normal">,<sp/>&amp;saveptr);</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(token<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/>*<ref refid="img__stream_8h_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref><sp/>=<sp/>strtol(token,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>16);</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>token<sp/>=<sp/>strtok_r(<ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/></highlight><highlight class="stringliteral">&quot;/&quot;</highlight><highlight class="normal">,<sp/>&amp;saveptr);</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(token<sp/>==<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>-1;</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/>*<ref refid="client_2disk__mem_8h_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>=<sp/>strtol(token,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/>16);</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"></highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="192"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/tinyusb-appclass/adb/adb_sync_ext_disk.c"/>
+  </compounddef>
+</doxygen>

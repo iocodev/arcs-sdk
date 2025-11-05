@@ -1,0 +1,35 @@
+var display__common_8h =
+[
+    [ "disp_init_cmd", "structdisp__init__cmd.html", "structdisp__init__cmd" ],
+    [ "disp_mem_area_input", "structdisp__mem__area__input.html", "structdisp__mem__area__input" ],
+    [ "disp_mem_area_output", "structdisp__mem__area__output.html", "structdisp__mem__area__output" ],
+    [ "display_obj", "structdisplay__obj.html", "structdisplay__obj" ],
+    [ "delay_ms", "display__common_8h.html#ae36aca5baf9b6b7d74992aef00686d67", null ],
+    [ "DISP_INIT_ITEM", "display__common_8h.html#ae231fcf57291c73ba516854931f3e688", null ],
+    [ "DISPLAY_COMM_CMD_CASET", "display__common_8h.html#aa93c06f77853cf90e477a24b793499c6", null ],
+    [ "DISPLAY_COMM_CMD_DISP_OFF", "display__common_8h.html#ac0c88a99cf937a1f9a9e8b37e127bb47", null ],
+    [ "DISPLAY_COMM_CMD_DISP_ON", "display__common_8h.html#ad9ba348da85fefcc8d75e8da11bff78e", null ],
+    [ "DISPLAY_COMM_CMD_GAMSET", "display__common_8h.html#a3e1b50cbdb332cbbfd055733d62f9fbf", null ],
+    [ "DISPLAY_COMM_CMD_INTER_REG_ENABLE1", "display__common_8h.html#a3b0464efcba8648a62a826ed322f2105", null ],
+    [ "DISPLAY_COMM_CMD_INTER_REG_ENABLE2", "display__common_8h.html#ae1de30c81b5e3550906ec8cbdafc9c1d", null ],
+    [ "DISPLAY_COMM_CMD_INV_OFF", "display__common_8h.html#a1a02eb2d97ac8db6f4430e2fc440896d", null ],
+    [ "DISPLAY_COMM_CMD_INV_ON", "display__common_8h.html#a3e9f978f3b6b21b67c3a3a4365798645", null ],
+    [ "DISPLAY_COMM_CMD_RAMWR", "display__common_8h.html#a11bec60dba05b0592334e6b94d855b8a", null ],
+    [ "DISPLAY_COMM_CMD_RASET", "display__common_8h.html#ac09ef601bd581765114809429d3c60b2", null ],
+    [ "DISPLAY_COMM_CMD_SLEEP_IN", "display__common_8h.html#a9476ecd91ec324fdf9ce5f17b671d8c8", null ],
+    [ "DISPLAY_COMM_CMD_SLEEP_OUT", "display__common_8h.html#a1b2914c691915bd49a1d6bd1d46d9579", null ],
+    [ "DISPLAY_COMM_OPCODE_WRITE_IMG", "display__common_8h.html#ad890115274334a744a53326caf819976", null ],
+    [ "DISPLAY_COMN_OPCODE_WRITE_CMD", "display__common_8h.html#a8b7bba7c3a16414242e33cdfbf71f117", null ],
+    [ "disp_comm_trans_prepare", "display__common_8h.html#a79a6069aad54350af297647f715561cd", null ],
+    [ "disp_mem_coord", "display__common_8h.html#a153c605a8b112db4c1313142133a180d", null ],
+    [ "display_common_te_event_cb", "display__common_8h.html#ace514c887b900284f564d78b99502cad", null ],
+    [ "epd_refresh_mode_e", "display__common_8h.html#a22c279ee46e2184e159790b21faeb1cb", [
+      [ "EPD_REFRESH_MODE_GC", "display__common_8h.html#a22c279ee46e2184e159790b21faeb1cba78bca4b6ab973321c62466117d347f68", null ],
+      [ "EPD_REFRESH_MODE_DU", "display__common_8h.html#a22c279ee46e2184e159790b21faeb1cbaeaf451be4d821ea9e12d6e2eee30e1dc", null ],
+      [ "EPD_REFRESH_MODE_PART", "display__common_8h.html#a22c279ee46e2184e159790b21faeb1cba5376f640b0ad6f9041c9d670389c8127", null ]
+    ] ],
+    [ "disp_comm_rst_clr", "display__common_8h.html#a88b6fdaa9e766939c125a2148c4b3415", null ],
+    [ "disp_comm_rst_init", "display__common_8h.html#abe0adecfbff17f959904470549440f69", null ],
+    [ "disp_comm_rst_set", "display__common_8h.html#a1bec7def142f2e68158e1783bf7924b6", null ],
+    [ "disp_comm_set_mem_area", "display__common_8h.html#aea4b42f87b4779caa0b4201d543a3a79", null ]
+];

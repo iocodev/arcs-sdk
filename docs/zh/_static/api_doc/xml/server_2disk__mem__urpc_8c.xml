@@ -1,0 +1,678 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="server_2disk__mem__urpc_8c" kind="file" language="C++">
+    <compoundname>disk_mem_urpc.c</compoundname>
+    <includes local="yes">stdint.h</includes>
+    <includes local="yes">disk/disk_access.h</includes>
+    <includes refid="ic__message_8h" local="yes">ic_message.h</includes>
+    <includes refid="platform_8h" local="yes">platform.h</includes>
+    <includes local="yes">FreeRTOS.h</includes>
+    <includes local="yes">task.h</includes>
+    <includes refid="queue_8h" local="yes">queue.h</includes>
+    <includes local="yes">lib_sdc.h</includes>
+    <includes local="yes">drv_sdc.h</includes>
+    <includes refid="server_2disk__mem_8h" local="yes">disk_mem.h</includes>
+    <includes local="yes">log_print.h</includes>
+    <incdepgraph>
+      <node id="6">
+        <label>cache.h</label>
+      </node>
+      <node id="4">
+        <label>ic_message.h</label>
+        <link refid="ic__message_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>platform.h</label>
+        <link refid="platform_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+      <node id="3">
+        <label>disk/disk_access.h</label>
+      </node>
+      <node id="1">
+        <label>components/ipclsf/diskmem/server/disk_mem_urpc.c</label>
+        <link refid="server_2disk__mem__urpc_8c"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>lib_sdc.h</label>
+      </node>
+      <node id="9">
+        <label>queue.h</label>
+        <link refid="queue_8h"/>
+      </node>
+      <node id="11">
+        <label>drv_sdc.h</label>
+      </node>
+      <node id="12">
+        <label>disk_mem.h</label>
+        <link refid="server_2disk__mem_8h"/>
+      </node>
+      <node id="13">
+        <label>log_print.h</label>
+      </node>
+      <node id="7">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="8">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structdisk__mem__msg" prot="public">disk_mem_msg</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="server_2disk__mem__urpc_8c_1aa6c83082d9a52559a7ff74750a3c0ca5" prot="public" static="no">
+        <name>DISK_MEM_MSG_OPCODE_REQUEST</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="22" column="9" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="server_2disk__mem__urpc_8c_1a0f7faad7d8e410a5927268f21bd94a8c" prot="public" static="no">
+        <name>DISK_MEM_MSG_OPCODE_RESPONSE</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="23" column="9" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="server_2disk__mem__urpc_8c_1a597a0fbaf73d1559c8dde18f545d63e8" prot="public" static="no">
+        <name>DISK_MEM_PSRAM_2_URPC_VALUE</name>
+        <param><defname>addr</defname></param>
+        <initializer>((<ref refid="lite__dac__proxy_8c_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref>)- CONFIG_DISK_MEM_PSRAM_BASE)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="25" column="9" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="server_2disk__mem__urpc_8c_1a99da216d7dfb513951ebeff2d8c0724c" prot="public" static="no">
+        <name>DISK_MEM_URPC_2_PSRAM_VALUE</name>
+        <param><defname>addr</defname></param>
+        <initializer>((<ref refid="lite__dac__proxy_8c_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref>) + CONFIG_DISK_MEM_PSRAM_BASE)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="26" column="9" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="server_2disk__mem__urpc_8c_1a4d2d19066bf026c177788c0880f9b0fd" prot="public" static="no">
+        <name>DISK_MEM2SEC</name>
+        <param><defname>addr</defname></param>
+        <param><defname>sec_size</defname></param>
+        <initializer>((<ref refid="lite__dac__proxy_8c_1ab439e3a90339e2e8ca8f82d4557a34e5" kindref="member">addr</ref>) / (sec_size))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="27" column="9" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="server_2disk__mem__urpc_8c_1a0085915a047bbb10ca28e58aa317dc56" prot="public" static="no">
+        <name>DISK_MEM_MSGQ_COUNT</name>
+        <initializer>10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="28" column="9" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="server_2disk__mem__urpc_8c_1a9662510d7d6dd21ec860619f34293f62" prot="public" static="no">
+        <name>DISK_MEM_SERVER_THREAD_STACK_SIZE</name>
+        <initializer>CONFIG_DISK_MEM_THREAD_STACK_SIZE</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="175" column="9" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="175" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="server_2disk__mem__urpc_8c_1a150b11555121fc71bfd5d1c95c720e6f" prot="public" static="no">
+        <name>DISK_MEM_THREAD_PRIORITY</name>
+        <initializer>CONFIG_DISK_MEM_THREAD_PRIORITY</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="176" column="9" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="176" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="server_2disk__mem__urpc_8c_1a0944a4353780132eeab7b06e3e42291d" prot="public" static="no" strong="no">
+        <type></type>
+        <name>@31</name>
+        <enumvalue id="server_2disk__mem__urpc_8c_1a0944a4353780132eeab7b06e3e42291da44fdb18467b391a8058524850274714f" prot="public">
+          <name>DISK_MEM_RES_ERR_CODE_NONE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="server_2disk__mem__urpc_8c_1a0944a4353780132eeab7b06e3e42291da97e36457c67d5c42e9f62d08ea281917" prot="public">
+          <name>DISK_MEM_RES_ERR_CODE_FAILED</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="29" column="6" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="29" bodyend="32"/>
+      </memberdef>
+      <memberdef kind="enum" id="server_2disk__mem__urpc_8c_1a4790f45dcc812c1b00184a2edccdddf5" prot="public" static="no" strong="no">
+        <type></type>
+        <name>@32</name>
+        <enumvalue id="server_2disk__mem__urpc_8c_1a4790f45dcc812c1b00184a2edccdddf5aef4dbb31af0137a6f58157021cf1ff06" prot="public">
+          <name>DISK_MEM_REQ_NORMAL</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="server_2disk__mem__urpc_8c_1a4790f45dcc812c1b00184a2edccdddf5a9283974e3d764697ef8bc3f4a019c60a" prot="public">
+          <name>DISK_MEM_REQ_IMMEDIATELY</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="34" column="6" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="34" bodyend="37"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="server_2disk__mem__urpc_8c_1a134d4641e1d3ed43c172499ca7766ff3" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t opcode</definition>
+        <argsstring></argsstring>
+        <name>opcode</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="2" column="10" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="2" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="server_2disk__mem__urpc_8c_1a1c3154187194e87d73a27104cff85651" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t ext</definition>
+        <argsstring></argsstring>
+        <name>ext</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="3" column="10" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="3" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="server_2disk__mem__urpc_8c_1aabc241605ba04f3ba600760d8d7a31e3" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t nand_addr</definition>
+        <argsstring></argsstring>
+        <name>nand_addr</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="4" column="10" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="4" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="server_2disk__mem__urpc_8c_1ace6e76a08169ab4b51b724b55de6847d" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t buf</definition>
+        <argsstring></argsstring>
+        <name>buf</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="5" column="10" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="5" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="server_2disk__mem__urpc_8c_1ab2c6b258f02add8fdf4cfc7c371dd772" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t size</definition>
+        <argsstring></argsstring>
+        <name>size</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="6" column="10" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="6" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="server_2disk__mem__urpc_8c_1a466802b1a06ec21c4cc23f05a1bb05c3" prot="public" static="no" mutable="no">
+        <type></type>
+        <definition>disk_mem_context_t</definition>
+        <argsstring></argsstring>
+        <name>disk_mem_context_t</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="52" column="2" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" prot="public" static="no" mutable="no">
+        <type><ref refid="server_2disk__mem__urpc_8c_1a466802b1a06ec21c4cc23f05a1bb05c3" kindref="member">disk_mem_context_t</ref></type>
+        <definition>disk_mem_context_t disk_mem_ctx</definition>
+        <argsstring></argsstring>
+        <name>disk_mem_ctx</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="54" column="20" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="server_2disk__mem__urpc_8c_1aaf91da3f46a5af49268af07bff501ef5" prot="public" static="yes" mutable="no">
+        <type>QueueHandle_t</type>
+        <definition>QueueHandle_t disk_mem_msgq</definition>
+        <argsstring></argsstring>
+        <name>disk_mem_msgq</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="55" column="22" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="server_2disk__mem__urpc_8c_1af6ab694bc37a3c70d06ee4e370e64353" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>static int disk_mem_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>disk_mem_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="57" column="12" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="57" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="server_2disk__mem__urpc_8c_1a8138859726d67bfba78bfc7914389b98" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void disk_mem_urpc_evt_handler</definition>
+        <argsstring>(uint8_t *frame)</argsstring>
+        <name>disk_mem_urpc_evt_handler</name>
+        <param>
+          <type>uint8_t *</type>
+          <declname>frame</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="79" column="13" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="79" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="server_2disk__mem__urpc_8c_1a7cd7d988ae90c5d3a68514cabbba9f07" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>static int32_t disk_mem_ic_message_handler</definition>
+        <argsstring>(ic_message_handle_info_t *handle_info, ic_message_msg_info_t *msg_info)</argsstring>
+        <name>disk_mem_ic_message_handler</name>
+        <param>
+          <type><ref refid="ic__message_8h_1a16aa9fb4a8c6967725869df11a2d99ae" kindref="member">ic_message_handle_info_t</ref> *</type>
+          <declname>handle_info</declname>
+        </param>
+        <param>
+          <type><ref refid="ic__message_8h_1a7ec39502bdf199274a9f7db01ea6f081" kindref="member">ic_message_msg_info_t</ref> *</type>
+          <declname>msg_info</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="100" column="16" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="100" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="server_2disk__mem__urpc_8c_1a5f86e2a8757056d802c204e18ace587a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int disk_memcpy</definition>
+        <argsstring>(void *dst, void *src, uint32_t size)</argsstring>
+        <name>disk_memcpy</name>
+        <param>
+          <type>void *</type>
+          <declname>dst</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>src</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="110" column="19" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="110" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="server_2disk__mem__urpc_8c_1ad1d7e1d5fb72970a8c630c0b72a036ee" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void disk_mem_urpc_notify_done</definition>
+        <argsstring>(disk_mem_msg_t *msg)</argsstring>
+        <name>disk_mem_urpc_notify_done</name>
+        <param>
+          <type>disk_mem_msg_t *</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="126" column="13" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="126" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="function" id="server_2disk__mem__urpc_8c_1ac941634bd5dc6fdd9698699203219c53" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void disk_mem_server_thread_handler</definition>
+        <argsstring>(void *p1)</argsstring>
+        <name>disk_mem_server_thread_handler</name>
+        <param>
+          <type>void *</type>
+          <declname>p1</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="134" column="13" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="134" bodyend="173"/>
+      </memberdef>
+      <memberdef kind="function" id="server_2disk__mem__urpc_8c_1a8c49c4302aa73f250c582219cb203e79" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void disk_mem_urpc_init</definition>
+        <argsstring>(void)</argsstring>
+        <name>disk_mem_urpc_init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c" line="177" column="6" bodyfile="components/ipclsf/diskmem/server/disk_mem_urpc.c" bodystart="177" bodyend="194"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&quot;stdint.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;disk/disk_access.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ic__message_8h" kindref="compound">ic_message.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="platform_8h" kindref="compound">platform.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;FreeRTOS.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;task.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="queue_8h" kindref="compound">queue.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;lib_sdc.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;drv_sdc.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="server_2disk__mem_8h" kindref="compound">disk_mem.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;log_print.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>CONFIG_DISK_MEMORY_DEBUG_CRC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;../crc32/crc32.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_MSG_OPCODE_REQUEST<sp/><sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_MSG_OPCODE_RESPONSE<sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_PSRAM_2_URPC_VALUE(addr)<sp/>((addr)-<sp/>CONFIG_DISK_MEM_PSRAM_BASE)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_URPC_2_PSRAM_VALUE(addr)<sp/>((addr)<sp/>+<sp/>CONFIG_DISK_MEM_PSRAM_BASE)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM2SEC(addr,<sp/>sec_size)<sp/>((addr)<sp/>/<sp/>(sec_size))</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_MSGQ_COUNT<sp/>10</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a0944a4353780132eeab7b06e3e42291da44fdb18467b391a8058524850274714f" kindref="member">DISK_MEM_RES_ERR_CODE_NONE</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a0944a4353780132eeab7b06e3e42291da97e36457c67d5c42e9f62d08ea281917" kindref="member">DISK_MEM_RES_ERR_CODE_FAILED</ref><sp/>=<sp/>1,</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a4790f45dcc812c1b00184a2edccdddf5aef4dbb31af0137a6f58157021cf1ff06" kindref="member">DISK_MEM_REQ_NORMAL</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a4790f45dcc812c1b00184a2edccdddf5a9283974e3d764697ef8bc3f4a019c60a" kindref="member">DISK_MEM_REQ_IMMEDIATELY</ref><sp/>=<sp/>1,</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structdisk__mem__msg" kindref="compound">disk_mem_msg</ref><sp/>{</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structdisk__mem__msg_1a1773942f01ec8be4301ba48dc2d6c047" kindref="member">opcode</ref><sp/>:<sp/>1;<sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>0:<sp/>request,<sp/>1:responese<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structdisk__mem__msg_1a78898d22fba055490763f2fffb7185b5" kindref="member">ext</ref><sp/>:<sp/>1;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>err<sp/>code<sp/>for<sp/>responese,<sp/>flag<sp/>for<sp/>request<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structdisk__mem__msg_1ae34184dcc3bcdb1d021ca9c32be14c6b" kindref="member">nand_addr</ref><sp/>:<sp/>30;<sp/></highlight><highlight class="comment">/*<sp/>max<sp/>support<sp/>1024M<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structdisk__mem__msg_1aeed31b849149708ba4e50669dbddde64" kindref="member">buf</ref><sp/>:<sp/>24;<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>max<sp/>support<sp/>16M<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structdisk__mem__msg_1a3705da6e3b0d7ded05a4e42135a7e238" kindref="member">size</ref><sp/>:<sp/>24;<sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>max<sp/>support<sp/>16M<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal">}<sp/>__attribute__((packed))<sp/>disk_mem_msg_t;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">disk_mem_context<sp/>{</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*disk_drv;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>sec_cnt;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>sec_size;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal">}<sp/><ref refid="server_2disk__mem__urpc_8c_1a466802b1a06ec21c4cc23f05a1bb05c3" kindref="member">disk_mem_context_t</ref>;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><ref refid="server_2disk__mem__urpc_8c_1a466802b1a06ec21c4cc23f05a1bb05c3" kindref="member">disk_mem_context_t</ref><sp/><ref refid="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" kindref="member">disk_mem_ctx</ref>;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>QueueHandle_t<sp/><ref refid="server_2disk__mem__urpc_8c_1aaf91da3f46a5af49268af07bff501ef5" kindref="member">disk_mem_msgq</ref>;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem__urpc_8c_1a30cba88dd6e9420425c7d9fc4c935d1b" kindref="member">disk_mem_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="58"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>blk_len,<sp/>blk_num,<sp/>erase_size;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" kindref="member">disk_mem_ctx</ref>.disk_drv<sp/>=<sp/>CONFIG_DISK_SDMMC_VOLUME_NAME;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>=<sp/>lib_sdc_get_card_info(CONFIG_DISK_MEM_SD_INDEX,<sp/>&amp;blk_len,<sp/>&amp;blk_num,<sp/>&amp;erase_size);</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal">(<ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>!=<sp/>0){</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;disk<sp/>init<sp/>failed,<sp/>err:%d&quot;</highlight><highlight class="normal">,<sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" kindref="member">disk_mem_ctx</ref>.sec_cnt<sp/>=<sp/>blk_num;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" kindref="member">disk_mem_ctx</ref>.sec_size<sp/>=<sp/>blk_len;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGI(</highlight><highlight class="stringliteral">&quot;disk<sp/>init<sp/>succeeded,<sp/>sector<sp/>count:%d,<sp/>sector<sp/>size:%d&quot;</highlight><highlight class="normal">,<sp/><ref refid="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" kindref="member">disk_mem_ctx</ref>.sec_cnt,</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" kindref="member">disk_mem_ctx</ref>.sec_size);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="server_2disk__mem__urpc_8c_1a8138859726d67bfba78bfc7914389b98" kindref="member">disk_mem_urpc_evt_handler</ref>(uint8_t<sp/>*frame)</highlight></codeline>
+<codeline lineno="80"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>disk_mem_msg_t<sp/>*<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref><sp/>=<sp/>(disk_mem_msg_t<sp/>*)frame;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGD(</highlight><highlight class="stringliteral">&quot;disk<sp/>mem<sp/>request<sp/>received,<sp/>nand:0x%x,<sp/>buf:0x%x,<sp/>size:%d&quot;</highlight><highlight class="normal">,<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;nand_addr,</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a99da216d7dfb513951ebeff2d8c0724c" kindref="member">DISK_MEM_URPC_2_PSRAM_VALUE</ref>(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;buf),<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;size);</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;ext<sp/>==<sp/><ref refid="server_2disk__mem__urpc_8c_1a4790f45dcc812c1b00184a2edccdddf5a9283974e3d764697ef8bc3f4a019c60a" kindref="member">DISK_MEM_REQ_IMMEDIATELY</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;Unsupported<sp/>DISK_MEM_REQ_IMMEDIATELY<sp/>request&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;buf<sp/>==<sp/>0x00<sp/>&amp;&amp;<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>-&gt;nand_addr<sp/>==<sp/>0x00)<sp/>{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;Invailed<sp/>request<sp/>address&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>=<sp/>xQueueSend(<ref refid="server_2disk__mem__urpc_8c_1aaf91da3f46a5af49268af07bff501ef5" kindref="member">disk_mem_msgq</ref>,<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>!=<sp/>pdTRUE)<sp/>{</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;disk<sp/>mem<sp/>msgq<sp/>put<sp/>failed,<sp/>err:%d&quot;</highlight><highlight class="normal">,<sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>);</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="98"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="server_2disk__mem__urpc_8c_1a7cd7d988ae90c5d3a68514cabbba9f07" kindref="member">disk_mem_ic_message_handler</ref>(<ref refid="structic__message__handle__info" kindref="compound">ic_message_handle_info_t</ref><sp/>*handle_info,<sp/><ref refid="structic__message__msg__info" kindref="compound">ic_message_msg_info_t</ref>*<sp/>msg_info)</highlight></codeline>
+<codeline lineno="101"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(void)handle_info;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"></highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a8138859726d67bfba78bfc7914389b98" kindref="member">disk_mem_urpc_evt_handler</ref>((uint8_t<sp/>*)(msg_info-&gt;<ref refid="structic__message__msg__info_1a63881599c5eb064909bb39afe96fd417" kindref="member">msg</ref>));</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="server_2disk__mem__urpc_8c_1a5f86e2a8757056d802c204e18ace587a" kindref="member">disk_memcpy</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*dst,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*src,<sp/>uint32_t<sp/><ref refid="client_2disk__mem__urpc_8c_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref>)</highlight></codeline>
+<codeline lineno="111"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t*<sp/>data<sp/>=<sp/>dst;</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>len;</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>len<sp/>=<sp/>(<ref refid="client_2disk__mem__urpc_8c_1ab2c6b258f02add8fdf4cfc7c371dd772" kindref="member">size</ref><sp/>+<sp/><ref refid="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" kindref="member">disk_mem_ctx</ref>.sec_size<sp/>-<sp/>1)<sp/>/<sp/><ref refid="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" kindref="member">disk_mem_ctx</ref>.sec_size<sp/>*<sp/><ref refid="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" kindref="member">disk_mem_ctx</ref>.sec_size;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>=<sp/>gm_sdc_api_sdcard_sector_read(</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CONFIG_DISK_MEM_SD_INDEX,<sp/></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a4d2d19066bf026c177788c0880f9b0fd" kindref="member">DISK_MEM2SEC</ref>((uint32_t)src,<ref refid="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" kindref="member">disk_mem_ctx</ref>.sec_size),<sp/></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a4d2d19066bf026c177788c0880f9b0fd" kindref="member">DISK_MEM2SEC</ref>((uint32_t)len,<ref refid="server_2disk__mem__urpc_8c_1a6900d6dcb5fa48b9e812e77f690708a3" kindref="member">disk_mem_ctx</ref>.sec_size),<sp/></highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>dst);</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="server_2disk__mem__urpc_8c_1ad1d7e1d5fb72970a8c630c0b72a036ee" kindref="member">disk_mem_urpc_notify_done</ref>(disk_mem_msg_t<sp/>*<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>)</highlight></codeline>
+<codeline lineno="127"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>=<sp/><ref refid="ic__message_8c_1aae9f72db7feecc3b8266e9df9c1cff0b" kindref="member">ic_message_msg_send_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a7f5a09f1fac1eb1823ab11f78888fedf" kindref="member">IC_MESSAGE_ID_DISK_MEM</ref>,<sp/><ref refid="ic__message_8h_1af6172be2d030194033d0ab8336334902aebc17e62e89535e046c11adbaee15ea3" kindref="member">IC_MESSAGE_MSG_TYPE_CMD</ref>,<sp/>(uint8_t<sp/>*)<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(disk_mem_msg_t));</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>!=<sp/><ref refid="ic__message_8h_1a96a58e29e8dbf2b5bdeb775cba46556ea10539726a5e6bbd68d08efa01cd43207" kindref="member">IC_MESSAGE_ERR_NONE</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGE(</highlight><highlight class="stringliteral">&quot;disk<sp/>mem<sp/>send<sp/>notify<sp/>failed:<sp/>%d&quot;</highlight><highlight class="normal">,<sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>);</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="132"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="server_2disk__mem__urpc_8c_1ac941634bd5dc6fdd9698699203219c53" kindref="member">disk_mem_server_thread_handler</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*p1)</highlight></codeline>
+<codeline lineno="135"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>disk_mem_msg_t<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>;</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>TickType_t<sp/>ticks;</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(1)<sp/>{</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>=<sp/>xQueueReceive(<ref refid="server_2disk__mem__urpc_8c_1aaf91da3f46a5af49268af07bff501ef5" kindref="member">disk_mem_msgq</ref>,<sp/>&amp;<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>,<sp/>portMAX_DELAY);</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((<ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>!=<sp/>pdTRUE)||(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.buf<sp/>==<sp/>0))<sp/>{</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ticks<sp/>=<sp/>xTaskGetTickCount();</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>=<sp/><ref refid="server_2disk__mem__urpc_8c_1a5f86e2a8757056d802c204e18ace587a" kindref="member">disk_memcpy</ref>((</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)<ref refid="server_2disk__mem__urpc_8c_1a99da216d7dfb513951ebeff2d8c0724c" kindref="member">DISK_MEM_URPC_2_PSRAM_VALUE</ref>(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.buf),</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)((uint32_t)<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.nand_addr),<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.size);</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ticks<sp/>=<sp/>xTaskGetTickCount()<sp/>-<sp/>ticks;</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.opcode<sp/>=<sp/><ref refid="server_2disk__mem__urpc_8c_1a0f7faad7d8e410a5927268f21bd94a8c" kindref="member">DISK_MEM_MSG_OPCODE_RESPONSE</ref>;</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.ext<sp/>=<sp/>!!<ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="platform_8h_1a7469268102c86cf590f32d7e74ba4111" kindref="member">DISK_MEM_CACHE_CLEAN</ref>((</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*)<ref refid="server_2disk__mem__urpc_8c_1a99da216d7dfb513951ebeff2d8c0724c" kindref="member">DISK_MEM_URPC_2_PSRAM_VALUE</ref>(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.buf),<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.size);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>CONFIG_DISK_MEMORY_DEBUG_CRC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>crc32<sp/>=<sp/>crc32_calc(<ref refid="server_2disk__mem__urpc_8c_1a99da216d7dfb513951ebeff2d8c0724c" kindref="member">DISK_MEM_URPC_2_PSRAM_VALUE</ref>(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.buf),<sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.size,<sp/>0);</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="159"><highlight class="normal"></highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGD(</highlight><highlight class="stringliteral">&quot;disk<sp/>memcpy<sp/>done,<sp/>err:%d,<sp/>nand:0x%x,<sp/>buf:0x%x,<sp/>size:%d,<sp/>time:%lld<sp/>ms\n&quot;</highlight><highlight class="normal">,<sp/></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>,</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.nand_addr,<sp/></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a99da216d7dfb513951ebeff2d8c0724c" kindref="member">DISK_MEM_URPC_2_PSRAM_VALUE</ref>(<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.buf),<sp/></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>.size,<sp/></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(ticks<sp/>*<sp/>(1000<sp/>/<sp/>configTICK_RATE_HZ)));</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>CONFIG_DISK_MEMORY_DEBUG_CRC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGI(</highlight><highlight class="stringliteral">&quot;crc32:0x%x&quot;</highlight><highlight class="normal">,<sp/>crc32);</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1ad1d7e1d5fb72970a8c630c0b72a036ee" kindref="member">disk_mem_urpc_notify_done</ref>(&amp;<ref refid="client_2disk__mem__urpc_8c_1a251291bdd63168bfdeaa6192aa31c2b3" kindref="member">msg</ref>);</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="173"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_SERVER_THREAD_STACK_SIZE<sp/>CONFIG_DISK_MEM_THREAD_STACK_SIZE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DISK_MEM_THREAD_PRIORITY<sp/>CONFIG_DISK_MEM_THREAD_PRIORITY</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="server_2disk__mem__urpc_8c_1a8c49c4302aa73f250c582219cb203e79" kindref="member">disk_mem_urpc_init</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="178"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref>;</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1aaf91da3f46a5af49268af07bff501ef5" kindref="member">disk_mem_msgq</ref><sp/>=<sp/>xQueueCreate(<ref refid="server_2disk__mem__urpc_8c_1a0085915a047bbb10ca28e58aa317dc56" kindref="member">DISK_MEM_MSGQ_COUNT</ref>,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(disk_mem_msg_t));</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem__urpc_8c_1a30cba88dd6e9420425c7d9fc4c935d1b" kindref="member">disk_mem_init</ref>();</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="ic__message_8c_1ad29e06c5cc50ab69aa1910d8396179be" kindref="member">ic_message_register_by_id</ref>(<ref refid="ic__message_8h_1a4caf8d8f829279fba122163d961608a4a7f5a09f1fac1eb1823ab11f78888fedf" kindref="member">IC_MESSAGE_ID_DISK_MEM</ref>,<sp/><ref refid="server_2disk__mem__urpc_8c_1a7cd7d988ae90c5d3a68514cabbba9f07" kindref="member">disk_mem_ic_message_handler</ref>,<sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="client_2disk__mem_8h_1a2dd2df43c7a23b9fb91e6e462c592477" kindref="member">err</ref><sp/>=<sp/>xTaskCreate(</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1ac941634bd5dc6fdd9698699203219c53" kindref="member">disk_mem_server_thread_handler</ref>,<sp/></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;disk_mem_server_thread&quot;</highlight><highlight class="normal">,<sp/></highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a9662510d7d6dd21ec860619f34293f62" kindref="member">DISK_MEM_SERVER_THREAD_STACK_SIZE</ref>,<sp/></highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>,<sp/></highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="server_2disk__mem__urpc_8c_1a150b11555121fc71bfd5d1c95c720e6f" kindref="member">DISK_MEM_THREAD_PRIORITY</ref>,<sp/></highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="ic__message_8c_1a070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>);</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CLOGI(</highlight><highlight class="stringliteral">&quot;disk<sp/>mem<sp/>inited&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="194"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="components/ipclsf/diskmem/server/disk_mem_urpc.c"/>
+  </compounddef>
+</doxygen>

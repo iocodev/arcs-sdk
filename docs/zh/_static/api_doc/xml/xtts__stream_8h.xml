@@ -1,0 +1,574 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.17">
+  <compounddef id="xtts__stream_8h" kind="file" language="C++">
+    <compoundname>xtts_stream.h</compoundname>
+    <includes local="no">stddef.h</includes>
+    <includes local="no">stdint.h</includes>
+    <includes refid="ic__message_8h" local="yes">ic_message.h</includes>
+    <includes refid="lis__algo_8h" local="yes">lis_algo.h</includes>
+    <includedby refid="xtts__service_8h" local="yes">components/lis_algo/algo/xttsservice/xtts_service.h</includedby>
+    <includedby refid="xtts__app_8c" local="yes">components/lis_algo/algo/xttsservice/xtts_app.c</includedby>
+    <includedby refid="xtts__server_8h" local="yes">components/lis_algo/algo/xttsservice/xtts_server.h</includedby>
+    <includedby refid="xtts__server_8c" local="yes">components/lis_algo/algo/xttsservice/xtts_server.c</includedby>
+    <includedby refid="xtts__service_8c" local="yes">components/lis_algo/algo/xttsservice/xtts_service.c</includedby>
+    <includedby refid="xtts__stream_8c" local="yes">components/lis_algo/algo/xttsservice/xtts_stream.c</includedby>
+    <incdepgraph>
+      <node id="11">
+        <label>assert.h</label>
+      </node>
+      <node id="4">
+        <label>ic_message.h</label>
+        <link refid="ic__message_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>stdint.h</label>
+      </node>
+      <node id="5">
+        <label>lis_algo.h</label>
+        <link refid="lis__algo_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stddef.h</label>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/algo/xttsservice/xtts_stream.h</label>
+        <link refid="xtts__stream_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>syslog.h</label>
+      </node>
+      <node id="9">
+        <label>lisa_log.h</label>
+        <link refid="lisa__log_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>log_print.h</label>
+      </node>
+      <node id="6">
+        <label>FreeRTOS.h</label>
+      </node>
+      <node id="7">
+        <label>task.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="7">
+        <label>components/lis_algo/algo/xttsservice/xtts_stream.c</label>
+        <link refid="xtts__stream_8c"/>
+      </node>
+      <node id="1">
+        <label>components/lis_algo/algo/xttsservice/xtts_stream.h</label>
+        <link refid="xtts__stream_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>components/lis_algo/algo/xttsservice/xtts_service.c</label>
+        <link refid="xtts__service_8c"/>
+      </node>
+      <node id="2">
+        <label>components/lis_algo/algo/xttsservice/xtts_service.h</label>
+        <link refid="xtts__service_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>components/lis_algo/algo/xttsservice/xtts_app.c</label>
+        <link refid="xtts__app_8c"/>
+      </node>
+      <node id="6">
+        <label>components/lis_algo/algo/xttsservice/xtts_server.c</label>
+        <link refid="xtts__server_8c"/>
+      </node>
+      <node id="5">
+        <label>components/lis_algo/algo/xttsservice/xtts_server.h</label>
+        <link refid="xtts__server_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="xtts__stream_8h_1a50590f660aa659479eece91b94977527" prot="public" static="no">
+        <name>DEF_TASK_STACK</name>
+        <initializer>1024</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="10" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.h" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xtts__stream_8h_1ae75a823f1cce66ef24127265ab45f634" prot="public" static="no">
+        <name>XTTSSTREAM_OK</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+<para>成功 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="13" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.h" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xtts__stream_8h_1a8a95183b7202670de9e6ce8e0c0504e1" prot="public" static="no">
+        <name>XTTSSTREAM_ERROR</name>
+        <initializer>(-1)</initializer>
+        <briefdescription>
+<para>一般错误 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="14" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.h" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xtts__stream_8h_1ac1b9abe5db6b2e64deb73010a8cc84eb" prot="public" static="no">
+        <name>XTTSSTREAM_EVENT_CONSUMER_OPEN</name>
+        <initializer>(1UL &lt;&lt; 0)</initializer>
+        <briefdescription>
+<para>consumer端打开 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="18" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.h" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="xtts__stream_8h_1a1d8d7da43a3e9794f57c2a8cb0889796" prot="public" static="no">
+        <name>XTTSSTREAM_EVENT_CONSUMER_CLOSE</name>
+        <initializer>(1UL &lt;&lt; 0)</initializer>
+        <briefdescription>
+<para>consumer端关闭 </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="19" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.h" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="enum">
+      <memberdef kind="enum" id="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53" prot="public" static="no" strong="no">
+        <type></type>
+        <name>@35</name>
+        <enumvalue id="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53af45a1a788fa71e44b30068c2f6bc6b7f" prot="public">
+          <name>XTTSSTREAM_FRAMETYPE_ERROR</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a29ce485a93f0a1b6251ba4c40c338c6f" prot="public">
+          <name>XTTSSTREAM_FRAMETYPE_BEGIN_OF_STREAM</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a6ff0e3f0edda91355b462e82d52aa122" prot="public">
+          <name>XTTSSTREAM_FRAMETYPE_NORMAL</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a25e01e943b237de5a52062fe37c0828c" prot="public">
+          <name>XTTSSTREAM_FRAMETYPE_END_OF_STREAM</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="22" column="6" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.h" bodystart="22" bodyend="27"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" prot="public" static="no">
+        <type>struct _tag_XttsStream</type>
+        <definition>typedef struct _tag_XttsStream XttsStream</definition>
+        <argsstring></argsstring>
+        <name>XttsStream</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="31" column="12"/>
+      </memberdef>
+      <memberdef kind="typedef" id="xtts__stream_8h_1adf26a6492906228c163c99746ae21e7f" prot="public" static="no">
+        <type>uint32_t(*</type>
+        <definition>typedef uint32_t(* XttsStream_SignalEvent_t) (uint32_t event, uint32_t param, uint32_t user_data)</definition>
+        <argsstring>)(uint32_t event, uint32_t param, uint32_t user_data)</argsstring>
+        <name>XttsStream_SignalEvent_t</name>
+        <briefdescription>
+<para>用户提供的事件回调 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">event</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>事件 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">param</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>事件参数 </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">user_data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>用户自定义参数 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="56" column="9" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.h" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="func">
+      <memberdef kind="function" id="xtts__stream_8h_1aeb8cbbd747523ae1dc55881edcc2914c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+        <definition>XttsStream* XttsStream_ctor</definition>
+        <argsstring>(void *self_mem)</argsstring>
+        <name>XttsStream_ctor</name>
+        <param>
+          <type>void *</type>
+          <declname>self_mem</declname>
+        </param>
+        <briefdescription>
+<para>初始化, 传入已分配的内存 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="40" column="20" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="62" bodyend="71" declfile="components/lis_algo/algo/xttsservice/xtts_stream.h" declline="40" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8h_1a97159a7508598a5a26affab1e3ead220" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_dtor</definition>
+        <argsstring>(XttsStream *self)</argsstring>
+        <name>XttsStream_dtor</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+          <declname>self</declname>
+        </param>
+        <briefdescription>
+<para>销毁 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="48" column="16" declfile="components/lis_algo/algo/xttsservice/xtts_stream.h" declline="48" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8h_1a8cb778acaeeaf1dd1772330f49a9f813" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_register</definition>
+        <argsstring>(XttsStream_SignalEvent_t cb_event, uint32_t user_data)</argsstring>
+        <name>XttsStream_register</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1adf26a6492906228c163c99746ae21e7f" kindref="member">XttsStream_SignalEvent_t</ref></type>
+          <declname>cb_event</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>user_data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="58" column="16" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="73" bodyend="82" declfile="components/lis_algo/algo/xttsservice/xtts_stream.h" declline="58" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8h_1a8315081def7ace42833a84a2869b138a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_open</definition>
+        <argsstring>(XttsStream *self)</argsstring>
+        <name>XttsStream_open</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+          <declname>self</declname>
+        </param>
+        <briefdescription>
+<para>打开流 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="66" column="16" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="84" bodyend="99" declfile="components/lis_algo/algo/xttsservice/xtts_stream.h" declline="66" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8h_1a14c4f4af6ba3c191dc2b09b778c1c5c8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_close</definition>
+        <argsstring>(XttsStream *self)</argsstring>
+        <name>XttsStream_close</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+          <declname>self</declname>
+        </param>
+        <briefdescription>
+<para>关闭流 </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><itemizedlist>
+<listitem><para><bold>0</bold>: function succeeded</para>
+</listitem><listitem><para><bold>-1</bold>: function failed </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="74" column="16" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="101" bodyend="116" declfile="components/lis_algo/algo/xttsservice/xtts_stream.h" declline="74" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8h_1af7b6f7c403bfa01bf665c82403ffcbd1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_Consumer_acquireFrame</definition>
+        <argsstring>(XttsStream *self, void **out_frame, int *out_frameType)</argsstring>
+        <name>XttsStream_Consumer_acquireFrame</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+          <declname>self</declname>
+        </param>
+        <param>
+          <type>void **</type>
+          <declname>out_frame</declname>
+        </param>
+        <param>
+          <type>int *</type>
+          <declname>out_frameType</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="78" column="16" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="164" bodyend="237" declfile="components/lis_algo/algo/xttsservice/xtts_stream.h" declline="78" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8h_1aab88b2eb1cda5b0f9be48153b39cfeb1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_Consumer_releaseFrame</definition>
+        <argsstring>(XttsStream *self, void *frame)</argsstring>
+        <name>XttsStream_Consumer_releaseFrame</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+          <declname>self</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>frame</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="81" column="16" bodyfile="components/lis_algo/algo/xttsservice/xtts_stream.c" bodystart="239" bodyend="251" declfile="components/lis_algo/algo/xttsservice/xtts_stream.h" declline="81" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8h_1ad878d32dcc2af5b9483f9c83b89822e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_Producer_acquireFrame</definition>
+        <argsstring>(XttsStream *self, void **out_frame, int frameType)</argsstring>
+        <name>XttsStream_Producer_acquireFrame</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+          <declname>self</declname>
+        </param>
+        <param>
+          <type>void **</type>
+          <declname>out_frame</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>frameType</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="83" column="16" declfile="components/lis_algo/algo/xttsservice/xtts_stream.h" declline="83" declcolumn="16"/>
+      </memberdef>
+      <memberdef kind="function" id="xtts__stream_8h_1a25c38c7b9c2bf0fea22fa54ebd3dc2ab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>int32_t</type>
+        <definition>int32_t XttsStream_Producer_releaseFrame</definition>
+        <argsstring>(XttsStream *self, void *frame, int frameType)</argsstring>
+        <name>XttsStream_Producer_releaseFrame</name>
+        <param>
+          <type><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref> *</type>
+          <declname>self</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>frame</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>frameType</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="components/lis_algo/algo/xttsservice/xtts_stream.h" line="85" column="16" declfile="components/lis_algo/algo/xttsservice/xtts_stream.h" declline="85" declcolumn="16"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#ifndef<sp/>__XTTSSTREAM_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>__XTTSSTREAM_H</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stddef.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="comment">//<sp/>#include<sp/>&lt;stdbool.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="ic__message_8h" kindref="compound">ic_message.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="lis__algo_8h" kindref="compound">lis_algo.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight></codeline>
+<codeline lineno="10" refid="xtts__stream_8h_1a50590f660aa659479eece91b94977527" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DEF_TASK_STACK<sp/>1024</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">/******<sp/>XttsStream<sp/>specific<sp/>error<sp/>codes<sp/>*****/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13" refid="xtts__stream_8h_1ae75a823f1cce66ef24127265ab45f634" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>XTTSSTREAM_OK<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(0)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="14" refid="xtts__stream_8h_1a8a95183b7202670de9e6ce8e0c0504e1" refkind="member"><highlight class="preprocessor">#define<sp/>XTTSSTREAM_ERROR<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(-1)<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="15"><highlight class="preprocessor">//<sp/>TODO:<sp/>任何连接异常都应该引起错误</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="comment">/******<sp/>XttsStream<sp/>Event<sp/>*****/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18" refid="xtts__stream_8h_1ac1b9abe5db6b2e64deb73010a8cc84eb" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>XTTSSTREAM_EVENT_CONSUMER_OPEN<sp/><sp/><sp/><sp/><sp/><sp/><sp/>(1UL<sp/>&lt;&lt;<sp/>0)<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="19" refid="xtts__stream_8h_1a1d8d7da43a3e9794f57c2a8cb0889796" refkind="member"><highlight class="preprocessor">#define<sp/>XTTSSTREAM_EVENT_CONSUMER_CLOSE<sp/><sp/><sp/><sp/><sp/><sp/><sp/>(1UL<sp/>&lt;&lt;<sp/>0)<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="20"><highlight class="preprocessor"></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="comment">/******<sp/>XttsStream<sp/>Frame<sp/>Type<sp/>*****/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="23" refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53af45a1a788fa71e44b30068c2f6bc6b7f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53af45a1a788fa71e44b30068c2f6bc6b7f" kindref="member">XTTSSTREAM_FRAMETYPE_ERROR</ref><sp/>=<sp/>0,</highlight></codeline>
+<codeline lineno="24" refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a29ce485a93f0a1b6251ba4c40c338c6f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a29ce485a93f0a1b6251ba4c40c338c6f" kindref="member">XTTSSTREAM_FRAMETYPE_BEGIN_OF_STREAM</ref>,</highlight></codeline>
+<codeline lineno="25" refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a6ff0e3f0edda91355b462e82d52aa122" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a6ff0e3f0edda91355b462e82d52aa122" kindref="member">XTTSSTREAM_FRAMETYPE_NORMAL</ref>,</highlight></codeline>
+<codeline lineno="26" refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a25e01e943b237de5a52062fe37c0828c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="xtts__stream_8h_1ab48899087cc647f0f791ed0c459adc53a25e01e943b237de5a52062fe37c0828c" kindref="member">XTTSSTREAM_FRAMETYPE_END_OF_STREAM</ref>,</highlight></codeline>
+<codeline lineno="27"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">_tag_XttsStream<sp/>{</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>dummy;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal">}<sp/><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref>;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="comment">//------------------------------------------------</highlight></codeline>
+<codeline lineno="40"><highlight class="comment"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/><ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*<sp/><ref refid="xtts__stream_8h_1aeb8cbbd747523ae1dc55881edcc2914c" kindref="member">XttsStream_ctor</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*self_mem);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__stream_8h_1a97159a7508598a5a26affab1e3ead220" kindref="member">XttsStream_dtor</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*</highlight><highlight class="keyword">self</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="56" refid="xtts__stream_8h_1adf26a6492906228c163c99746ae21e7f" refkind="member"><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>uint32_t<sp/>(*<ref refid="xtts__stream_8h_1adf26a6492906228c163c99746ae21e7f" kindref="member">XttsStream_SignalEvent_t</ref>)<sp/>(uint32_t<sp/>event,<sp/>uint32_t<sp/>param,<sp/>uint32_t<sp/>user_data);</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__stream_8h_1a8cb778acaeeaf1dd1772330f49a9f813" kindref="member">XttsStream_register</ref>(<ref refid="xtts__stream_8h_1adf26a6492906228c163c99746ae21e7f" kindref="member">XttsStream_SignalEvent_t</ref><sp/>cb_event,<sp/>uint32_t<sp/>user_data);</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__stream_8h_1a8315081def7ace42833a84a2869b138a" kindref="member">XttsStream_open</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*</highlight><highlight class="keyword">self</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__stream_8h_1a14c4f4af6ba3c191dc2b09b778c1c5c8" kindref="member">XttsStream_close</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*</highlight><highlight class="keyword">self</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight><highlight class="comment">//<sp/>阻塞式接口,<sp/>非copy,<sp/>用完归还<sp/>空frame.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="comment">//<sp/>TODO:<sp/>接口待改进.<sp/>结尾帧时,<sp/>不是有效数据帧,<sp/>无视其中数据.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__stream_8h_1af7b6f7c403bfa01bf665c82403ffcbd1" kindref="member">XttsStream_Consumer_acquireFrame</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*</highlight><highlight class="keyword">self</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>**out_frame,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>*out_frameType);</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="comment">//<sp/>阻塞式接口,<sp/>用完归还<sp/>frame.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__stream_8h_1aab88b2eb1cda5b0f9be48153b39cfeb1" kindref="member">XttsStream_Consumer_releaseFrame</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*</highlight><highlight class="keyword">self</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*frame);</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__stream_8h_1ad878d32dcc2af5b9483f9c83b89822e4" kindref="member">XttsStream_Producer_acquireFrame</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*</highlight><highlight class="keyword">self</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>**out_frame,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameType);</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/>int32_t<sp/><ref refid="xtts__stream_8h_1a25c38c7b9c2bf0fea22fa54ebd3dc2ab" kindref="member">XttsStream_Producer_releaseFrame</ref>(<ref refid="xtts__stream_8h_1a213a06f20129b0890dbb1b86517acd3c" kindref="member">XttsStream</ref><sp/>*</highlight><highlight class="keyword">self</highlight><highlight class="normal">,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*frame,<sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>frameType);</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>__XTTSSTREAM_H<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
+    </programlisting>
+    <location file="components/lis_algo/algo/xttsservice/xtts_stream.h"/>
+  </compounddef>
+</doxygen>
