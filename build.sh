@@ -38,6 +38,12 @@ find_arcs_base() {
     local current_dir=$(cd "$(dirname "$0")" && pwd)
     local dir_name="$ARCS_BASE_DIR_NAME"
 
+    
+    echo "trying to find $dir_name in $current_dir directories..."
+    ls -l "$current_dir"
+
+    echo "trying to find $dir_name in $current_dir directories..."
+
     while [ "$current_dir" != "/" ]; do
         if [ -d "$current_dir/$dir_name" ]; then
             echo "Found ARCS_BASE: $current_dir/$dir_name"
