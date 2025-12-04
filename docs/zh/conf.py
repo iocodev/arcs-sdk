@@ -67,10 +67,34 @@ source_suffix = {
 external_content_contents = [
     (SDK_BASE, "docs/*.rst"),
     (SDK_BASE / "docs/zh", "[!_]*"),
-    (SDK_BASE, "components/**/*_zh.rst"),
-    (SDK_BASE, "components/**/README.md"),
-    (SDK_BASE, "samples/**/*_zh.rst",),
-    (SDK_BASE, "samples/**/README.md"),
+    (SDK_BASE, "drivers/**/*_zh.rst"),
+    (SDK_BASE, "drivers/**/README.md"),
+    (SDK_BASE, "boards/index_zh.rst"),
+    (SDK_BASE, "boards/**/README.md"),
+    (SDK_BASE, "components/index_zh.rst"),
+    (SDK_BASE, "components/lisa_shell/README.md"),
+    (SDK_BASE, "components/sys_heap/README.md"),
+    (SDK_BASE, "components/lisa_log/README.md"),
+    (SDK_BASE, "samples/index_zh.rst"),
+    (SDK_BASE, "samples/drivers/*_zh.rst",),
+    (SDK_BASE, "samples/modules/**/index_zh.rst"),
+    (SDK_BASE, "samples/modules/fs/**/README.md"),
+    (SDK_BASE, "samples/modules/logger/**/README.md"),
+    (SDK_BASE, "samples/modules/lisa_shell/**/README.md"),
+    (SDK_BASE, "samples/modules/sys_heap/**/README.md"),
+    (SDK_BASE, "samples/modules/lvgl/**/README.md"),
+    (SDK_BASE, "samples/drivers/devices/**/*_zh.rst",),
+    (SDK_BASE, "samples/drivers/devices/**/README.md"),
+    (SDK_BASE, "modules/fs/README.md"),
+    (SDK_BASE, "modules/lisa_shell/README.md"),
+    (SDK_BASE, "components/lisa_websocket/README.md"),
+    (SDK_BASE, "components/lisa_evt_pub/README.md"),
+    (SDK_BASE, "components/lisa_sntp/README.md"),
+    (SDK_BASE, "components/lisa_http/README.md"),
+]
+
+external_content_exclude = [
+    "drivers/porting_docs/**",
 ]
 
 
@@ -93,7 +117,12 @@ html_show_sphinx = False
 suppress_warnings = ['toc.excluded',
                     'toc.not_readable',
                     'toc.secnum','toc.circular','epub.duplicated_toc_entry','autosectionlabel.*',
-                    'app.add_source_parser']
+                    'app.add_source_parser',
+                    'myst.header',
+                    'ref.doc',
+                    'ref.ref',
+                    'myst.domains',
+                    'myst.xref_missing']
 
 myst_heading_anchors = 2
 

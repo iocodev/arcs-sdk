@@ -2,7 +2,6 @@ listenai_library_named(app)
 listenai_library_sources(
     middleware/user_wifi.c
     middleware/user_fs.c
-    middleware/sdmmc_init.c
     main.c
     get_tests.cpp
     tls_certificate.c
@@ -22,4 +21,4 @@ listenai_include_directories(
 )
 
 
-add_subdirectory(low_port)
+# add_subdirectory(low_port)

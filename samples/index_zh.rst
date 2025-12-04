@@ -5,8 +5,8 @@
 
 .. toctree::
     :maxdepth: 1
-    :numbered:
 
+    drivers/devices/index_zh
+    modules/index_zh
 
-    drivers/index_zh
 

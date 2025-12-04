@@ -18,7 +18,7 @@ void ls_read_efuse_temp_para(void);
 
 int32_t ls_get_cur_temp(void);
 
-void ls_temp_por_update(void);
+int32_t ls_temp_por_update(void);
 void ls_temp_default_por(void);
 
 int8_t ls_efuse_read_word(uint8_t addr, uint32_t *val);

@@ -4,9 +4,6 @@
 #include "net_ip.h"
 #include "net_al.h"
 #include "cli_main.h"
-#include "ipc_master.h"
-#include "ipc_master_utils.h"
-#include "shell_def.h"
 
 #include "sysheap.h"
 #include "lisa_log.h"
@@ -61,10 +58,15 @@ static int _handle_wifi_got_ip(void *arg)
 
 static int _app_wifi_event_cb(void *arg, event_module_t event_module, int event_id, void *event_data)
 {
+    event_ap_sta_add_param_t *sta_add_param;
+    event_ap_sta_del_param_t *sta_del_param;
+    event_connect_fail_param_t *conn_fail_evt;
+    event_disconnect_param_t *disc_evt;
+
     LISA_LOGI(TAG, "_app_wifi_event_cb event_id:%d",event_id);
     switch (event_id) {
     case EVENT_WIFI_INIT_DONE: {
-        LISA_LOGD(TAG, "wifi init done");
+        LISA_LOGI(TAG, "EVENT_WIFI_INIT_DONE");
         s_wifi_statck_init_done = true;
         // next can connect wifi
         if (s_pre_init_done_cb) {
@@ -73,45 +75,53 @@ static int _app_wifi_event_cb(void *arg, event_module_t event_module, int event_
         }
     } break;
     case EVENT_WIFI_CONNECTED: {
-        LISA_LOGD(TAG, "wifi connected");
-        net_if_t *net_if = net_if_get(WIFI_VIF_STA_IDX);
-        if (!net_if->static_ip) {
-            // start dhcp
-            net_if_up(net_if);
+        LISA_LOGI(TAG, "EVENT_WIFI_CONNECTED");
+        net_if_t *net_if;
+        net_if = net_if_get(WIFI_VIF_STA_IDX);
+        net_if_up(net_if);
+        if (!net_if->static_ip)
             ls_dhcpc_start(WIFI_VIF_STA_IDX);
-        }
+        break;
     } break;
     case EVENT_WIFI_GOT_IP: {
-        LISA_LOGD(TAG, "Got IP");
+        LISA_LOGI(TAG, "EVENT_WIFI_GOT_IP");
         evs_handler_post_runnable(_handle_wifi_got_ip, NULL);
     } break;
     case EVENT_WIFI_STA_DHCP_FAIL: {
-        LISA_LOGE(TAG, "wifi dhcp fail");
+        LISA_LOGI(TAG, "EVENT_WIFI_STA_DHCP_FAIL");
         ls_dhcpc_stop(WIFI_VIF_STA_IDX);
     } break;
     case EVENT_WIFI_DISCONNECT: {
-        LISA_LOGD(TAG, "wifi disconnected");
+        disc_evt = (event_disconnect_param_t *)event_data;
+        LISA_LOGI(TAG, "EVENT_WIFI_DISCONNECT");
+        ls_dhcpc_stop(WIFI_VIF_STA_IDX);
+        net_if_down(net_if_get(WIFI_VIF_STA_IDX));
     } break;
     case EVENT_WIFI_STA_CONNECT_FAIL: {
-        LISA_LOGE(TAG, "wifi connect fail");
+        conn_fail_evt = (event_connect_fail_param_t *)event_data;
+        LISA_LOGI(TAG, "EVENT_WIFI_STA_CONNECT_FAIL, reason: %d", conn_fail_evt->reason_code);
     } break;
     case EVENT_WIFI_AP_STARTED: {
-        LISA_LOGD(TAG, "wifi ap started");
+        LISA_LOGI(TAG, "EVENT_WIFI_AP_STARTED");
+        net_if_up(net_if_get(WIFI_VIF_AP_IDX));
         // start DHCPS
         ls_dhcps_start(WIFI_VIF_AP_IDX);
     } break;
     case EVENT_WIFI_AP_STA_ADD: {
-        LISA_LOGD(TAG, "wifi ap sta add");
+        sta_add_param = (event_ap_sta_add_param_t *)event_data;
+        LISA_LOGI(TAG, "EVENT_WIFI_AP_STA_ADD, sta_idx: %d", sta_add_param->sta_idx);
     } break;
     case EVENT_WIFI_AP_STA_DEL: {
-        LISA_LOGD(TAG, "wifi ap sta delete");
+        sta_del_param = (event_ap_sta_del_param_t *)event_data;
+        LISA_LOGI(TAG, "EVENT_WIFI_AP_STA_DEL, sta_idx: %d", sta_del_param->sta_idx);
     } break;
     case EVENT_WIFI_AP_STOPPED: {
-        LISA_LOGD(TAG, "wifi ap stoped");
+        LISA_LOGI(TAG, "EVENT_WIFI_AP_STOPPED");
         ls_dhcps_stop();
+        net_if_down(net_if_get(WIFI_VIF_AP_IDX));
     } break;
     default: {
-        LISA_LOGW(TAG, "[%s %d]unknow wifi event %d", __FUNCTION__,__LINE__,event_id);
+        LISA_LOGI(TAG, "rx event <%d %d>", event_module, event_id);
     } break;
     }
 
@@ -123,22 +133,15 @@ void ls_wifi_pre_init(ls_wifi_stack_init_done_cb pre_init_done)
     s_pre_init_done_cb = pre_init_done;
     int ret = 0;
 
-    struct ipc_master_cb_tag ipc_cb = {.wifi_tx_data_cfm = wlif_tx_cfm,
-                                       .wifi_rx_data_ind = wlif_rx_buf_forward,
-                                       .indication_handler = ipc_indication_handler};
+    ls_rf_cali_proc();
 
-    ipc_master_init(&ipc_cb);
-    // ipc wifi init
-    ipc_wifi_init();
+    ls_crypto_init();
 
-    // register event
     ls_event_init();
 
-    // register wifi event
     ls_event_register_cb(EVENT_WIFI, EVENT_ID_ALL, _app_wifi_event_cb, NULL);
 
-    // init shell
-    // shell_init(cli_shell_process);
+    wifi_init();
 
     // init wifi manager
 #if CONFIG_WIFI_MANAGER

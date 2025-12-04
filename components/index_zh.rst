@@ -5,9 +5,13 @@
 
 .. toctree::
     :maxdepth: 1
-    :numbered:
 
 
-    display/README.md
-    touch/README.md
-
+    ../modules/fs/README.md
+    lisa_shell/README.md
+    sys_heap/README.md
+    lisa_websocket/README.md
+    lisa_evt_pub/README.md
+    lisa_log/README.md
+    lisa_sntp/README.md
+    lisa_http/README.md

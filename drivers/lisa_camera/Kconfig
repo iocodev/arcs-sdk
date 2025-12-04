@@ -1,0 +1,16 @@
+# LISA Camera Driver Configuration
+#
+# Copyright (c) 2025, LISTENAI
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig LISA_CAMERA
+	bool "Enable LISA Camera Driver"
+	default n
+	depends on LISA_DEVICE
+	help
+	  Enable LISA Camera device driver based on lisa_device framework.
+	  Provides unified interface for various camera sensors with DVP/SPI interface.
+
+if LISA_CAMERA
+
+endif # LISA_CAMERA

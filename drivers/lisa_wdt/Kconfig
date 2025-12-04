@@ -1,0 +1,30 @@
+# LISA WDT Driver Configuration
+#
+# Copyright (c) 2025, LISTENAI
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig LISA_WDT
+	bool "Enable LISA WDT Driver"
+	default n
+	depends on LISA_DEVICE
+	help
+	  Enable LISA Watchdog Timer device driver based on lisa_device framework.
+	  Provides unified interface for various watchdog timer controllers.
+
+if LISA_WDT
+
+config LISA_WDT_AP
+	bool "Enable LISA WDT AP Core"
+	default n
+	help
+	  Enable LISA Watchdog Timer for AP (Application Processor) core.
+	  AP core WDT can be used independently to monitor and reset the AP core.
+
+config LISA_WDT_CP
+	bool "Enable LISA WDT CP Core"
+	default n
+	help
+	  Enable LISA Watchdog Timer for CP (Communication Processor) core.
+	  CP core WDT can be used independently to monitor and reset the CP core.
+
+endif # LISA_WDT

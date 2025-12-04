@@ -4,9 +4,6 @@
 #include "net_ip.h"
 #include "net_al.h"
 #include "cli_main.h"
-#include "ipc_master.h"
-#include "ipc_master_utils.h"
-#include "shell_def.h"
 
 #include "sysheap.h"
 #include "lisa_log.h"
@@ -124,24 +121,15 @@ static int _app_wifi_event_cb(void *arg, event_module_t event_module, int event_
 void ls_wifi_pre_init(ls_wifi_stack_init_done_cb pre_init_done)
 {
     s_pre_init_done_cb = pre_init_done;
-    int ret = 0;
+    ls_rf_cali_proc();
 
-    struct ipc_master_cb_tag ipc_cb = {.wifi_tx_data_cfm = wlif_tx_cfm,
-                                       .wifi_rx_data_ind = wlif_rx_buf_forward,
-                                       .indication_handler = ipc_indication_handler};
+    ls_crypto_init();
 
-    ipc_master_init(&ipc_cb);
-    // ipc wifi init
-    ipc_wifi_init();
-
-    // register event
     ls_event_init();
 
-    // register wifi event
     ls_event_register_cb(EVENT_WIFI, EVENT_ID_ALL, _app_wifi_event_cb, NULL);
 
-    // init shell
-    // shell_init(cli_shell_process);
+    wifi_init();
 
     // init wifi manager
 #if CONFIG_WIFI_MANAGER

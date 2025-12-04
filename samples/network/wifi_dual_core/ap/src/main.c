@@ -20,8 +20,9 @@
 #include <stdio.h>
 #include <string.h>
 
-static struct wifi_ops ops = {
-    .get_mac = NULL,
+static int8_t custom_get_wifi_mac(uint8_t mac_addr[6]);
+struct wifi_ops ops = {
+    .get_mac = custom_get_wifi_mac,
     .temp_update = ls_temp_por_update,
 };
 
@@ -32,6 +33,19 @@ clock_t _times_r(struct _reent *reent, struct tms *buf) {
     (void)buf;
     return (clock_t)-1; // Standard return value for unimplemented function
 }
+
+
+static int8_t custom_get_wifi_mac(uint8_t mac_addr[6])
+{
+    int8_t ret = 0;
+
+    if (!mac_addr)
+        return -1;
+    ret = ls_get_mac_customized(mac_addr);
+    CLOGI("custom_get_wifi_mac: %d, %02X:%02X:%02X:%02X:%02X:%02X", ret, mac_addr[0], mac_addr[1], mac_addr[2], mac_addr[3], mac_addr[4], mac_addr[5]);
+    return ret;
+}
+
 
 static void user_wifi_pre_init(void) {
     struct ipc_slave_cb_tag ipc_cb = {

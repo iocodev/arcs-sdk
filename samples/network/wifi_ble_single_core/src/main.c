@@ -45,7 +45,7 @@ int arcs_nvs_init(void)
 
 int main(int argc, char **argv)
 {
-    // atcmd_init();
+    atcmd_init();
 
 #if CONFIG_ARCS_HAL_MODULE_SHELL
     shell_init(cli_shell_process);

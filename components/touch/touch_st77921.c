@@ -5,6 +5,7 @@
 #include "IOMuxManager.h"
 #include "Driver_GPIO.h"
 #include "Driver_I2C.h"
+#include "arcs_ap.h"
 
 static void *gI2CDev = NULL;
 static void *gGpioADev = NULL;
@@ -136,6 +137,7 @@ int st77921_touch_init(const touch_hw_config_t *config)
                  (1UL << touch_int_pin));
     GPIO_SetDir(gGpioBDev, (1UL << touch_int_pin), CSK_GPIO_DIR_INPUT);
     GPIO_SetCallback(gGpioBDev, (1UL << touch_int_pin), GPIO_EventCallback, NULL);
+    enable_IRQ(IRQ_GPIOB_VECTOR);
 
     int ret = st77921_touch_read_info();
     if (ret) {

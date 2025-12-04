@@ -6,8 +6,8 @@
 
 #include "user_wifi.h"
 #include "ipc_master.h"
-#include "ipc_master_utils.h"
 #include "ls_event.h"
+#include "mac_manager_ops.h"
 #include "wlif.h"
 #include "cli_main.h"
 #include "net_ip.h"
@@ -23,6 +23,8 @@
 #include "sdmmc_init.h"
 #include "lisa_kv.h"
 #include "user_lisa_tag_def.h"
+#include <assert.h>
+#include <stdbool.h>
 
 char *lisa_ssid = NULL;
 char  nv_ssid[32+1] = {0};
@@ -34,6 +36,8 @@ uint32_t global_ip = 0;
 bool g_wifi_connected = false;
 
 static bool m_wifi_pre_initialized = false;
+
+static mac_manager_t *m_mac_manager = NULL;
 
 /*---------------------------------------------
  * 任务函数：WiFiConfigTask
@@ -226,14 +230,43 @@ int wifi_event_cb(void *arg, event_module_t event_module,
     return LS_OK;
 }
 
+/* This func was called by peer core early */
+int8_t ls_get_mac_customized(uint8_t mac_addr[6])
+{
+    CLOGI("[user_wifi]ls_get_mac_customized called by peer core\n");
+
+    int ret = mac_manager_get(m_mac_manager, mac_addr, 6);
+    if (ret != 0) {
+        CLOGI("[user_wifi]mac_manager_get failed\n");
+        assert(0);
+    }
+    CLOGI("set mac: %02X:%02X:%02X:%02X:%02X:%02X\n", mac_addr[0], mac_addr[1], mac_addr[2], mac_addr[3], mac_addr[4], mac_addr[5]);
+    
+    return ret;
+}
+
+static void user_mac_manager_init(void)
+{
+    mac_manager_config_t config = {
+        .random_mac_if_mac_invalid = false,
+    };
+
+    m_mac_manager = mac_manager_init(mac_manager_ops_get()->mem_ops, mac_manager_ops_get()->content_ops, &config);
+    if (m_mac_manager == NULL) {
+        CLOGI("[user_wifi]mac_manager_init failed\n");
+        assert(0);
+    }
+}
+
 void user_wifi_pre_init(void) {
 
     struct ipc_master_cb_tag ipc_cb = {
-            .wifi_tx_data_cfm = wlif_tx_cfm,
-            .wifi_rx_data_ind = wlif_rx_buf_forward,
-            .indication_handler = ipc_indication_handler
+            .wifi_tx_data_cfm   = wlif_tx_cfm,
+            .wifi_rx_data       = wlif_rx_buf_forward,
+            .indication_handler = ipc_master_indication_handler
     };
 
+    user_mac_manager_init();
     ic_lock_init();
     ipc_master_init(&ipc_cb);
     m_wifi_pre_initialized = true;
@@ -242,10 +275,7 @@ void user_wifi_pre_init(void) {
 void user_wifi_start(void) {
 
     ASSERT_ERR(m_wifi_pre_initialized);
-    //48-38-b6-45-b5-18
-    uint8_t mac_addr[6] = {0x48, 0x38, 0xb6, 0x45, 0xb5, 0x18};
-    ipc_wifi_mac_pre_set(mac_addr);
-    ipc_wifi_init();
+    ipc_master_wifi_init();
 
     // register event
     ls_event_init();
@@ -263,7 +293,7 @@ void customer_wifi_start(void) {
 
     ASSERT_ERR(m_wifi_pre_initialized);
 
-    ipc_wifi_init();
+    ipc_master_wifi_init();
 }
 
 

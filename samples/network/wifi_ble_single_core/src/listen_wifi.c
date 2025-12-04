@@ -119,10 +119,6 @@ static int _app_wifi_event_cb(void *arg, event_module_t event_module, int event_
 extern void ls_crypto_init(void);
 extern uint8_t _sshram[], _eshram[];
 
-struct wifi_ops ops = {
-    .get_mac = ls_get_wifi_mac,
-    .temp_update = ls_temp_por_update,
-};
 
 
 void ls_wifi_init(void)
@@ -136,7 +132,7 @@ void ls_wifi_init(void)
 
     ls_event_register_cb(EVENT_WIFI, EVENT_ID_ALL, _app_wifi_event_cb, NULL);
 
-    wifi_ops_register(&ops);
+    
     wifi_init();
     
     vrtc_init();

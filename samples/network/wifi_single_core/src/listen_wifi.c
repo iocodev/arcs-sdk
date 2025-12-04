@@ -10,16 +10,40 @@
 #include "lisa_mem.h"
 #include "listen_wifi.h"
 #include "ls_event.h"
+#include "ls_misc.h"
 #include "ls_wifi_type.h"
 #include "wifi_api.h"
 #include "vrtc.h"
 #include "rf_cali.h"
+#include "mac_manager.h"
+#include "mac_manager_ops.h"
 
 #if CONFIG_ARCS_HAL_MODULE_SHELL
 #include "shell_def.h"
 #endif
 
 #define TAG "app-wifi"
+
+static mac_manager_t *m_mac_manager;
+
+
+static int8_t custom_get_wifi_mac(uint8_t mac_addr[6]);
+struct wifi_ops ops = {
+    .get_mac = custom_get_wifi_mac,
+    .temp_update = ls_temp_por_update,
+};
+
+static int8_t custom_get_wifi_mac(uint8_t mac_addr[6])
+{
+    int8_t ret = 0;
+
+    if (!mac_addr)
+        return -1;
+
+    ret = mac_manager_get(m_mac_manager, mac_addr, 6);
+    CLOGI("custom_get_wifi_mac: %d, %02X:%02X:%02X:%02X:%02X:%02X", ret, mac_addr[0], mac_addr[1], mac_addr[2], mac_addr[3], mac_addr[4], mac_addr[5]);
+    return ret;
+}
 
 static int _handle_wifi_got_ip(void *arg)
 {
@@ -118,6 +142,19 @@ static int _app_wifi_event_cb(void *arg, event_module_t event_module, int event_
 extern void ls_crypto_init(void);
 extern uint8_t _sshram[], _eshram[];
 
+static void user_mac_manager_init(void)
+{
+    mac_manager_config_t config = {
+        .random_mac_if_mac_invalid = false,
+    };
+
+    m_mac_manager = mac_manager_init(mac_manager_ops_get()->mem_ops, mac_manager_ops_get()->content_ops, &config);
+    if (m_mac_manager == NULL) {
+        CLOGI("[user_wifi]mac_manager_init failed\n");
+        assert(0);
+    }
+}
+
 void ls_wifi_init(void)
 {
     memset(_sshram, 0, (_eshram - _sshram));
@@ -134,6 +171,10 @@ void ls_wifi_init(void)
     ls_event_init();
 
     ls_event_register_cb(EVENT_WIFI, EVENT_ID_ALL, _app_wifi_event_cb, NULL);
+
+    user_mac_manager_init();
+
+    wifi_ops_register(&ops);
 
     wifi_init();
 

@@ -273,8 +273,13 @@ int main(void)
     memcpy(__text2_start__, _etext, (_etext2 - _etext));
     memcpy(__text3_start__, _etext2, (_etext3 - _etext2));
 #endif
+#if CONFIG_PM
+    /*Since UART0 is used in the AP’s ROM boot,
+    *the CP can only use UART0 as well to avoid conflicts.*/
+    logInit(SHELL_UART1, SHELL_UART0_BAUDRATE);
+#else
     logInit(SHELL_UART0, SHELL_UART0_BAUDRATE);
-
+#endif
 #ifdef CFG_ATCMD
     atcmd_init();
 #endif
@@ -300,7 +305,9 @@ int main(void)
 #ifdef SYS_PSM
     vrtc_init();
 #endif
-
+#if CONFIG_PM
+    pm_init();
+#endif
     rtos_start_scheduler();
     return 0;
 }

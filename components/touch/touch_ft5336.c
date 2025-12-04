@@ -86,6 +86,7 @@ static int ft5336_touch_init(const touch_hw_config_t *config)
                  (1UL << touch_int_pin));
     GPIO_SetDir(gGpioBDev, (1UL << touch_int_pin), CSK_GPIO_DIR_INPUT);
     GPIO_SetCallback(gGpioBDev, (1UL << touch_int_pin), ft5336_gpio_int_cb, NULL);
+    enable_IRQ(IRQ_GPIOB_VECTOR);
 
     initialized = true;
     return 0;

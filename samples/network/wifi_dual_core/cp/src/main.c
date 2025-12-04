@@ -34,7 +34,6 @@ int main(int argc, char **argv)
 
     http_test_init();
 
-    sdmmc_hard_init();
     user_fs_init();
     lisa_kv_init();
 

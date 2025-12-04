@@ -19,7 +19,6 @@
 #include "ls_bit_defs.h"
 
 #include "ipc_master.h"
-#include "ipc_master_utils.h"
 #include "ls_event.h"
 #include "wlif.h"
 #include "net_al.h"
@@ -266,11 +265,6 @@ int32_t low_wifi_hw_init(void){
 
     uint8_t mac[6] = {0};
 
-    if(low_wifi_get_mac_addr(mac) == 0) {
-        ipc_wifi_mac_pre_set(mac);
-    } else {
-        CLOGI("[low wifi]wifi_mac_set failed\n");
-    }
     s_wifi_event_group = xEventGroupCreate();
     // register event
     customer_wifi_event_start(wifi_event_cb_t);
@@ -308,55 +302,10 @@ int32_t low_wifi_off()
     return 0;
 }
 
-int32_t low_wifi_factory_set_mac_addr(char *mac_str)
-{
-    // 48:38:B6:45:B5:0D
-    int len = strlen(mac_str);
-    if((len != 12) && (len != 17)) {
-        CLOGI("sn length error, sn:%s, len:%d\n", mac_str, len);
-        return -1;
-    }
-    CLOGI("factory mac set:%s\n", mac_str);
-    lisa_kv_set_string(LISA_KV_DEV_WIFI_MAC, mac_str);
-    return 0;
-}
-
 int32_t low_wifi_get_mac_addr(uint8_t mac[])
 {
-    char *mac_str = NULL;
-    lisa_kv_get_string(LISA_KV_DEV_WIFI_MAC, &mac_str);
-    if(mac_str == NULL) {
-        CLOGI("lisa kv get mac is NULL\n");
-        return -1;
-    }
-
-    int32_t rev, i, m[6];
-    if(strlen(mac_str) == 17) {
-        rev = sscanf(mac_str, "%02x:%02x:%02x:%02x:%02x:%02x",
-                &m[0], &m[1], &m[2], &m[3], &m[4], &m[5]);
-    } else if(strlen(mac_str) == 12) {
-        rev = sscanf(mac_str, "%02x%02x%02x%02x%02x%02x",
-                &m[0], &m[1], &m[2], &m[3], &m[4], &m[5]);
-    } else {
-        CLOGI("mac_str length error, mac_str:%s, len:%d\n", mac_str, strlen(mac_str));
-        if (mac_str) lisa_kv_free(mac_str);
-        return -1;
-    }
-
-    if(rev == 6)
-    {
-        for(i = 0; i < 6; i++)
-        {
-            mac[i] = m[i];
-        }
-        CLOGI("get mac:%02x:%02x:%02x:%02x:%02x:%02x\n", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
-        if (mac_str) lisa_kv_free(mac_str);
-        return 0;
-    } else {
-        CLOGI("get mac error, mac_str:%s, len:%d\n", mac_str, strlen(mac_str));
-    }
-
-    if (mac_str) lisa_kv_free(mac_str);
+    
+    
     return -1;
 }
 

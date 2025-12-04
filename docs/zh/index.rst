@@ -12,6 +12,8 @@ ARCS SDK 文档
    :caption: 章节
 
    get_started
+   boards/index_zh
+   drivers/index_zh
    components/index_zh
    samples/index_zh
    api_doc

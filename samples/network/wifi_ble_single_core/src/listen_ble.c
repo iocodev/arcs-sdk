@@ -4,13 +4,13 @@
 #include "ble_drv.h"
 #include "bt_stack_if.h"
 
-const struct ble_eif_api uart_api =
-{
-    uart_read,
-    uart_write,
-    uart_flow_on,
-    uart_flow_off,
-};
+// const struct ble_eif_api uart_api =
+// {
+//     uart_read,
+//     uart_write,
+//     uart_flow_on,
+//     uart_flow_off,
+// };
 
 const struct lsip_eif_api* lsip_eif_get(uint8_t idx)
 {
@@ -19,7 +19,7 @@ const struct lsip_eif_api* lsip_eif_get(uint8_t idx)
     {
         case 0:
         {
-            ret = (const struct lsip_eif_api*)&uart_api;
+            ret = NULL;
         }
         break;
         #if PLF_UART2

@@ -100,6 +100,7 @@ static int cst328_touch_init(const touch_hw_config_t *config)
                  (1UL << touch_int_pin));
     GPIO_SetDir(gGpioADev, (1UL << touch_int_pin), CSK_GPIO_DIR_INPUT);
     GPIO_SetCallback(gGpioADev, (1UL << touch_int_pin), cst328_gpio_int_cb, NULL);
+    enable_IRQ(IRQ_GPIOA_VECTOR);
 
     initialized = true;
     return 0;
