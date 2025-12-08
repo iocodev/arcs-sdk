@@ -11,6 +11,7 @@ build_docs:
     - pwd && ls
     - cd docs
     - pip install --user -r requirements.txt -i https://nexus.listenai.com/repository/pypi-public --trusted-host nexus.listenai.com
+    - apt-get install doxygen -y
     - make zh    # 或 make
     - ls output/ -l
   artifacts:
