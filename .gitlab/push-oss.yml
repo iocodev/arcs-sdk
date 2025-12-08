@@ -2,8 +2,7 @@ push_oss:
   stage: push
   image: harbor.listenai.com/listenai/library/alpine:latest   # 或 python:3.10-slim，随便轻量镜像都行
   tags:
-    - generic
-    - zgsz-03
+    - gitlab-runner-4
   dependencies:
     - build_docs   # 明确声明依赖 build_docs job 的 artifacts
   rules:
