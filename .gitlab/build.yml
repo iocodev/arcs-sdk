@@ -1,5 +1,5 @@
 build_docs:
-  image: harbor.listenai.com/listenai/library/python:3.10-slim
+  image: harbor.listenai.com/public/arcs-sdk:python-3.10-slim
   stage: build
   tags:
     - generic
@@ -7,10 +7,8 @@ build_docs:
   rules:
     - if: '$CI_COMMIT_TAG'
   script:
-    - echo  "deb [trusted=yes] https://nexus.listenai.com/repository/apt-public bullseye main" > /etc/apt/sources.list
-    - cat /etc/apt/sources.list
-    - apt-get update && apt-get install -y make build-essential
     - echo "Building docs..."
+    - pwd && ls
     - cd docs
     - pip install --user -r requirements.txt -i https://nexus.listenai.com/repository/pypi-public --trusted-host nexus.listenai.com
     - make zh    # 或 make
