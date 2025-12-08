@@ -14,13 +14,13 @@ push_oss:
     - unzip ossutil64.zip
     - chmod +x ossutil64
     # 配置 OSS
-    - ./ossutil64 config -e $OSS_ENDPOINT -i $OSS_ACCESS_KEY_ID -k $OSS_ACCESS_KEY_SECRET -L CH
+    - sudo ./ossutil64 config -e $OSS_ENDPOINT -i $OSS_ACCESS_KEY_ID -k $OSS_ACCESS_KEY_SECRET -L CH
   script:
     - echo "Uploading docs to OSS..."
     - cat ~/.ossutilconfig
     - export OSS_BUCKET=iflyos-external
     # 上传整个中文文档目录到 OSS
-    - ./ossutil64 cp -r docs/output/zh/ oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/zh/ --update
+    - sudo ./ossutil64 cp -r docs/output/zh/ oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/zh/ --update
     # 如果有英文文档，再上传
-    - ./ossutil64 cp -r docs/output/en/ oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/en/ --update
+    - sudo ./ossutil64 cp -r docs/output/en/ oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/en/ --update
     - echo "Uploading docs to OSS Ok..."
