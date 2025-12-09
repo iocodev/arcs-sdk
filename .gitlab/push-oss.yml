@@ -12,7 +12,6 @@ push_oss:
     # 配置 OSS
     - ls -l && sudo /opt/ossutil64 config -e $OSS_ENDPOINT -i $OSS_ACCESS_KEY_ID -k $OSS_ACCESS_KEY_SECRET -L CH
   script:
-    - 
     - echo "Uploading docs to OSS..."
     - cat ~/.ossutilconfig
     - export OSS_BUCKET=iflyos-external
