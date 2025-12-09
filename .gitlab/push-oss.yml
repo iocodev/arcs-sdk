@@ -15,13 +15,13 @@ push_oss:
     - echo "Uploading docs to OSS..."
     - cat ~/.ossutilconfig
     - export OSS_BUCKET=iflyos-external
-    - sudo /opt/ossutil64 rm oss://$OSS_BUCKET/arcs-sdk/latest/*
     - sudo /opt/ossutil64 ls oss://$OSS_BUCKET/arcs-sdk/
+    - sudo /opt/ossutil64 rm oss://$OSS_BUCKET/arcs-sdk/latest/*
     - sudo /opt/ossutil64 cp -r docs/output/zh/ oss://$OSS_BUCKET/arcs-sdk/latest/zh/ --update
-    - sudo /opt/ossutil64 ls oss://$OSS_BUCKET/arcs-sdk/latest/zh/
+    - sudo /opt/ossutil64 ls oss://$OSS_BUCKET/arcs-sdk/latest/
     # 上传整个中文文档目录到 OSS
     - sudo /opt/ossutil64 cp -r docs/output/zh/ oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/zh/ --update
-    - sudo /opt/ossutil64 ls oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/zh/
+    - sudo /opt/ossutil64 ls oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/
     # 如果有英文文档，再上传
     # - sudo /opt/ossutil64 cp -r docs/output/en/ oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/en/ --update
     - echo "Uploading docs to OSS Ok..."
