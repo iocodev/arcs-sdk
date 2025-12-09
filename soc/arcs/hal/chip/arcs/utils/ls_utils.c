@@ -60,10 +60,14 @@ __WEAK int ls_read_temp_voltage(int count, float *vout)
     volatile int32_t delay_count = 10000;
     int ret = 0;
 
+#if (CONFIG_PM == 0)
     if (!init)
+#endif
     {
         HAL_GPADC_Initialize(GPADC());
+#if (CONFIG_PM == 0)
         init = 1;
+#endif
     }
     HAL_GPADC_Control(GPADC(), (CSK_GPADC_CHANNEL_SEL_TEMP | CSK_GPADC_CHANNEL_SEL_VBAT) | \
                                 CSK_GPADC_DMA_ENABLE(0));
@@ -154,7 +158,7 @@ int8_t ls_get_mac_from_nvs(uint8_t mac_addr[6])
  *    - 0: succeed
  *    - others: other errors.
  */
-int8_t ls_get_mac_customized(uint8_t mac_addr[6])
+__attribute__((weak)) int8_t ls_get_mac_customized(uint8_t mac_addr[6])
 {
      /// TODO
 }

@@ -568,6 +568,25 @@ void *net_tx_alloc_mac_buf(net_buf_tx_t *buf, uint16_t rsv_head_len);
 bool net_is_tx_buf_copy(void);
 
 char* net_get_monitor_name(void);
+
+/**
+ * @brief DHCP 状态回调函数类型
+ * @param vif_idx 网络接口索引
+ * @param success true 表示 DHCP 成功，false 表示失败
+ * @param ip_addr IP 地址（成功时有效）
+ * @param netmask 子网掩码（成功时有效）
+ * @param gateway 网关地址（成功时有效）
+ * @param arg 用户自定义参数
+ */
+typedef void (*net_dhcp_status_cb_t)(int vif_idx, bool success, uint32_t ip_addr, uint32_t netmask, uint32_t gateway, void *arg);
+
+/**
+ * @brief 注册 DHCP 状态回调函数
+ * @param cb 回调函数指针
+ * @param arg 用户自定义参数
+ */
+void net_dhcp_register_status_callback(net_dhcp_status_cb_t cb, void *arg);
+
 #endif // NET_AL_H_
 /**
  * @}

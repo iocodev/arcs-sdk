@@ -1,6 +1,11 @@
 include(ExternalProject)
 add_dependencies(${LISTENAI_EXECUTABLE_NAME} boot)
 
+# 允许外部指定生成 app.bin 的 target，默认为 mkhdr
+if(NOT DEFINED LISTENAI_BOOT_APP_BIN_TARGET)
+    set(LISTENAI_BOOT_APP_BIN_TARGET "mkhdr")
+endif()
+
 set(boot_bin_path ${CMAKE_BINARY_DIR}/boot/boot.bin)
 set(app_bin_path ${CMAKE_BINARY_DIR}/${LISTENAI_EXECUTABLE_NAME}.bin)
 set(MERGED_BINARY_PATH ${CMAKE_BINARY_DIR}/${LISTENAI_EXECUTABLE_NAME}_with_boot.bin)
@@ -71,6 +76,6 @@ add_custom_target(
     COMMAND ${CMAKE_COMMAND} -E rename ${LISTENAI_EXECUTABLE_NAME}.bin ${LISTENAI_EXECUTABLE_NAME}.bin.without.boot
     COMMAND ${CMAKE_COMMAND} -E rename ${MERGED_BINARY_PATH} ${LISTENAI_EXECUTABLE_NAME}.bin
 
-    DEPENDS boot ${PROJECT_NAME}
+    DEPENDS boot ${LISTENAI_BOOT_APP_BIN_TARGET}
     WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
 )
