@@ -15,7 +15,7 @@ push_oss:
     - echo "Uploading docs to OSS..."
     - cat ~/.ossutilconfig
     - export OSS_BUCKET=iflyos-external
-    - sudo /opt/ossutil64 ls oss://iflyos-external/
+    - sudo /opt/ossutil64 ls oss://iflyos-external/arcs-sdk/
     # 上传整个中文文档目录到 OSS
     - sudo /opt/ossutil64 cp -r docs/output/zh/ oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/zh/ --update
     # 如果有英文文档，再上传
