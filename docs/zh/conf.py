@@ -18,6 +18,7 @@ import sphinx_rtd_theme
 
 SDK_BASE = Path(__file__).resolve().parents[2]
 HTML_STATIC_DIR = Path(__file__).resolve().parents[0] / "_static"
+HTML_ASSETS_DIR = Path(__file__).resolve().parents[1] / "assets"
 DOXY_OUT = Path(__file__).resolve().parents[0] / "_static" / "api_doc"
 
 sys.path.insert(0, str(SDK_BASE / "docs" / "_ext"))
@@ -109,6 +110,13 @@ external_content_exclude = [
     "drivers/lisa_device/**",
 ]
 
+# Keep template files from being deleted by external_content
+# Note: CSS/JS files are in docs/assets/ which is outside the source dir
+external_content_keep = [
+    "_templates/*",
+    "_templates/**/*",
+]
+
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
@@ -120,11 +128,33 @@ html_theme_options = {
 }
 html_show_sphinx = False
 html_logo = r'../assets/logo.svg'
-html_static_path = [str(HTML_STATIC_DIR)]
+html_static_path = [str(HTML_STATIC_DIR), str(HTML_ASSETS_DIR)]
 html_last_updated_fmt = "%b %d, %Y"
 html_domain_indices = False
 html_split_index = True
 html_show_sphinx = False
+
+# Version switcher configuration
+html_context = {
+    # 当前版本
+    'current_version': 'latest',
+    # 版本列表
+    'versions': [
+        ('latest', 'https://docs2.listenai.com/arcs-sdk/latest/zh/html/index.html'),
+        ('v0.1.0', ' https://docs2.listenai.com/arcs-sdk/v0.1.0/zh/index '),
+    ],
+    # 显示版本警告横幅(可选)
+    'display_github': False,
+}
+
+# Add custom CSS and JS files
+html_css_files = [
+    'version-switcher.css',
+]
+
+html_js_files = [
+    'version-switcher.js',
+]
 
 suppress_warnings = ['toc.excluded',
                     'toc.not_readable',
@@ -152,4 +182,38 @@ myst_enable_extensions = [
     "substitution",
     "tasklist",
 ]
+
+def setup(app):
+    """Sphinx setup hook to add custom HTML for version switcher"""
+    def add_version_switcher(app, pagename, templatename, context, doctree):
+        """Add version switcher HTML to every page"""
+        versions = context.get('versions', [])
+        current_version = context.get('current_version', '')
+
+        if versions:
+            version_html = '''
+<div class="rst-versions" data-toggle="rst-versions" role="note">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> 文档版本 </span>
+    v: {current}
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>版本</dt>
+'''.format(current=current_version)
+
+            for version_name, version_url in versions:
+                if version_name == current_version:
+                    version_html += f'      <dd><strong>{version_name}</strong></dd>\n'
+                else:
+                    version_html += f'      <dd><a href="{version_url}">{version_name}</a></dd>\n'
+
+            version_html += '''    </dl>
+  </div>
+</div>
+'''
+            context['version_switcher_html'] = version_html
+
+    app.connect('html-page-context', add_version_switcher)
 
