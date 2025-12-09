@@ -473,16 +473,15 @@ void net_iperf_tcp_close(struct net_iperf_stream *stream, bool close_tcp)
 #else
     net_iperf_print_stats(stream, &report->start_time, &report->end_time, &report->stats);
 #endif
-
     //Delete tcp info
     info->pcb = NULL;
     rtos_free(info);
     stream->arg = NULL;
-
   end:
-    if (!stream->iperf_settings.flags.is_server || !stream->active)
+    if (!stream->iperf_settings.flags.is_server && stream->active)
     {
         // Wakeup IPERF task
+        IPERF_DBG_LOG("%s %d\n", __func__, __LINE__);
         rtos_semaphore_signal(stream->iperf_task_semaphore, false);
     }
 }
@@ -694,7 +693,7 @@ static err_t net_iperf_tcp_recv_cb(void * arg, struct tcp_pcb *newpcb,
 
     if (err != ERR_OK || !stream->active)
     {
-        IPERF_DBG_LOG("%s %d\n", __func__, __LINE__);
+        IPERF_DBG_LOG("%s %d %d\n", __func__, __LINE__, stream->active);
         net_iperf_tcp_close(stream, true);
         ret = ERR_OK;
         goto end;

@@ -1,12 +1,15 @@
 .. _samples:
 
-例程
+示例
 ====
 
 .. toctree::
     :maxdepth: 1
-    :numbered:
 
+    drivers/devices/index_zh
+    modules/index_zh
+    network/index_zh
+    bluetooth/index_zh
+    algorithms/index_zh
 
-    drivers/index_zh
 

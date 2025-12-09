@@ -123,8 +123,8 @@ static float GPADC_read_temp_voltage(int count)
 
 void ls_read_efuse_temp_para(void)
 {
-    int32_t vptat_val = 0;
-    int32_t tcal_val = 0;
+    uint32_t vptat_val = 0;
+    uint32_t tcal_val = 0;
     int8_t ret = 0;
 
     ret = ls_efuse_read_word(14, &tcal_val);
@@ -157,7 +157,7 @@ int32_t ls_get_cur_temp(void)
     return (int32_t)die_temp;
 }
 
-void ls_temp_por_update(void)
+int32_t ls_temp_por_update(void)
 {
     int32_t temp = 0;
     static int32_t last_temp = -273;
@@ -166,7 +166,7 @@ void ls_temp_por_update(void)
     if (ls_efuse_read_word(11, &ref))
     {
         CLOGE("read efuse 11 fail \r\n");
-        return;
+        return last_temp;
     }
 
     // TODO: Generate EFUSE fields from excel
@@ -183,6 +183,8 @@ void ls_temp_por_update(void)
         rf_por_temp_config(temp, ref);
         last_temp = temp;
     }
+
+    return temp;
 }
 
 void ls_temp_default_por(void)

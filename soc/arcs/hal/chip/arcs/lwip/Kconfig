@@ -8,6 +8,12 @@ config LWIP
     help
         Lightweight TCP/IP stack (LwIP)
 
+config LWIP_VERSION
+    string "LwIP Version" if LWIP
+    default "2.2.0"
+    help
+        LwIP version. You have to select one even if you don't enable LWIP. Because WiFi need it.
+
 if LWIP
 
 choice LWIP_NET_IMPL
