@@ -8,15 +8,16 @@ push_oss:
   rules:
     - if: '$CI_COMMIT_TAG'  # 只有 tag 才触发
   before_script:
-    - pwd && ls -ls && ls -l docs/output/ && ls -l /opt/ossutil64/ && chmod +x /opt/ossutil64
+    - pwd && ls -ls && ls -l docs/output/ && ls -l /opt/ossutil64 && chmod +x /opt/ossutil64
     # 配置 OSS
     - ls -l && sudo /opt/ossutil64 config -e $OSS_ENDPOINT -i $OSS_ACCESS_KEY_ID -k $OSS_ACCESS_KEY_SECRET -L CH
   script:
     - echo "Uploading docs to OSS..."
     - cat ~/.ossutilconfig
     - export OSS_BUCKET=iflyos-external
+    - sudo /opt/ossutil64 ls oss://iflyos-external/
     # 上传整个中文文档目录到 OSS
     - sudo /opt/ossutil64 cp -r docs/output/zh/ oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/zh/ --update
     # 如果有英文文档，再上传
-    - sudo /opt/ossutil64 cp -r docs/output/en/ oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/en/ --update
+    # - sudo /opt/ossutil64 cp -r docs/output/en/ oss://$OSS_BUCKET/arcs-sdk/$CI_COMMIT_TAG/en/ --update
     - echo "Uploading docs to OSS Ok..."
