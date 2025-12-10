@@ -142,6 +142,7 @@ html_context = {
     'versions': [
         ('latest', 'https://docs2.listenai.com/arcs-sdk/latest/zh/html/index.html'),
         ('v0.1.0', 'https://docs2.listenai.com/arcs-sdk/v0.1.0/zh/html/index.html'),
+        ('v1.1.0', 'https://docs2.listenai.com/arcs-sdk/v1.1.0/zh/html/index.html'),
     ],
     # 显示版本警告横幅(可选)
     'display_github': False,
@@ -195,13 +196,13 @@ def setup(app):
 <div class="rst-versions" data-toggle="rst-versions" role="note">
   <span class="rst-current-version" data-toggle="rst-current-version">
     <span class="fa fa-book"> 文档版本 </span>
-    v: {current}
+    <span class="current-version-label">v: {}</span>
     <span class="fa fa-caret-down"></span>
   </span>
   <div class="rst-other-versions">
     <dl>
       <dt>版本</dt>
-'''.format(current=current_version)
+'''.format(current_version)
 
             for version_name, version_url in versions:
                 if version_name == current_version:
