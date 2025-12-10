@@ -40,6 +40,5 @@ arcs-sdk/
 
 | 资源类型 | 链接 |
 |---------|------|
-| **在线文档** | [arcs-sdk-documentation.readthedocs.io](https://arcs-sdk-documentation.readthedocs.io/zh-cn/latest/) |
-| **代码仓库** | [cloud.listenai.com/arcs_sdk](https://cloud.listenai.com/CSKG836746/arcs-sdk/public/arcs_sdk) |
-| **引脚配置工具** | [tool.listenai.com/ls-pinmux-tool](https://tool.listenai.com/ls-pinmux-tool/) |
+| **在线文档** | https://docs2.listenai.com/arcs-sdk/latest/zh/html/index.html |
+| **引脚配置工具** | https://tool.listenai.com/ls-pinmux-tool |
