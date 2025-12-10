@@ -142,6 +142,7 @@ html_context = {
     'versions': [
         ('latest', 'https://docs2.listenai.com/arcs-sdk/latest/zh/html/index.html'),
         ('v0.1.0', 'https://docs2.listenai.com/arcs-sdk/v0.1.0/zh/html/index.html'),
+        ('v1.1.0', 'https://docs2.listenai.com/arcs-sdk/v1.1.0/zh/html/index.html'),
     ],
     # 显示版本警告横幅(可选)
     'display_github': False,
