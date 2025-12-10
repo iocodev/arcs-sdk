@@ -1,6 +1,9 @@
-// Copyright (c) 2025, LISTENAI
-//
-// SPDX-License-Identifier: Apache-2.0
+/**
+ * Copyright (c) 2025, LISTENAI
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 
 #include "wifi_manager/wifi_manager.h"
 #include "wifi_manager/wifi_manager_wifi_ops.h"
@@ -579,11 +582,23 @@ int wifi_mgr_remove_scan_done_cb(wifi_mgr_scan_done_cb_t scandone_cb)
     return ret;
 }
 
-int wifi_mgr_storage_search_ap(wifi_mgr_sta_config_t **matched_list,
+int wifi_mgr_storage_search_ap(wifi_mgr_sta_config_t *matched_list, int max_count,
                                wifi_mgr_storage_search_mode_t search_modes, void* target)
 {
     WIFI_MGR_CHECK(s_wifi_mgr_obj != NULL, -EIO);
-    return wifi_storage_search_ap(&s_wifi_mgr_obj->storage_ctx, matched_list, search_modes, target);
+    
+    wifi_mgr_sta_config_t *temp_list = NULL;
+    int ret = wifi_storage_search_ap(&s_wifi_mgr_obj->storage_ctx, &temp_list, search_modes, target);
+
+    if (ret > 0 && temp_list != NULL) {
+        if (matched_list != NULL && max_count > 0) {
+            int copy_count = (ret < max_count) ? ret : max_count;
+            memcpy(matched_list, temp_list, copy_count * sizeof(wifi_mgr_sta_config_t));
+        }
+        WIFI_MGR_FREE(temp_list);
+    }
+
+    return ret;
 }
 
 int wifi_mgr_storage_save_ap(wifi_mgr_sta_config_t *ap_info)

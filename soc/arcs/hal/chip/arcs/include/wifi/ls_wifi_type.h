@@ -551,17 +551,6 @@ typedef struct wifi_ap_info
     uint8_t channel;          /**< Channel number. */
 } wifi_ap_info_t;
 
-/// Power Save mode setting
-typedef enum
-{
-    /// Power-save off
-    WIFI_PS_MODE_OFF,
-    /// Power-save on - Normal mode
-    WIFI_PS_MODE_ON,
-    /// Power-save on - Dynamic mode
-    WIFI_PS_MODE_ON_DYN,
-} ps_mode_type_e;
-
 /**
  * @brief Wi-Fi 80211 frame TX control.
  */
@@ -711,9 +700,37 @@ struct wifi_mac_hdr
 
 
 typedef const struct wifi_ops {
+    uint8_t dpd_track_temp_disable;
+    uint8_t dpd_track_connect_en;
     int8_t (* get_mac)(uint8_t *mac_addr);
-    void (* temp_update)(void);
+    int32_t (* temp_update)(void);
 
 } _wifi_ops, *pwifi_ops;
+
+#define WIFI_PS_LOCK_BIT_APP           0x00000001
+#define WIFI_PS_LOCK_BIT_FHOST_CNTRL   0x00000002
+#define WIFI_PS_LOCK_BIT_FHOST_RX      0x00000004
+#define WIFI_PS_LOCK_BIT_LWIP          0x00000008
+
+typedef enum {
+    WIFI_PS_MODE_OFF,        /**< WiFi power save disabled */
+    WIFI_PS_MODE_DTIM,       /**< Wake on every DTIM beacon interval */
+    WIFI_PS_MODE_LISTEN,   /**< Wake on each configured listen interval */
+    WIFI_PS_MODE_MAX
+} wifi_ps_mode_e;
+
+#define WIFI_PS_DEFAULT_TYPE           WIFI_PS_MODE_DTIM
+
+typedef struct wifi_ps_state
+{
+    bool state;
+    bool enable;
+    bool event_pending;
+    uint32_t lock_state;
+    uint32_t prevent;
+    uint32_t vif_prevent;
+    uint32_t tx_cnt;
+    uint32_t timer_prevent;
+} wifi_ps_state_t;
 
 #endif

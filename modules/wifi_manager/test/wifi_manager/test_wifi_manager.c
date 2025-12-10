@@ -589,6 +589,80 @@ void test_wifi_manager_multiple_disconnect_events_should_trigger_once(void)
     wifi_mgr_sta_remove_connection_cb(test_disconnect_callback);
 }
 
+static int custom_wifi_storage_search_ap_success(wifi_storage_ctx_t *ctx, wifi_mgr_sta_config_t **matched_list, 
+                                               wifi_mgr_storage_search_mode_t search_modes, void *target)
+{
+    (void)ctx;
+    (void)search_modes;
+    (void)target;
+
+    int count = 3;
+    *matched_list = mock_mem_ops_get()->malloc(count * sizeof(wifi_mgr_sta_config_t));
+    
+    for (int i = 0; i < count; i++) {
+        sprintf((*matched_list)[i].ssid, "test_ap_%d", i);
+    }
+    
+    return count;
+}
+
+void test_wifi_manager_storage_search_ap_query_count_should_work(void)
+{
+    int ret = 0;
+    
+    wifi_storage_search_ap_fake.custom_fake = custom_wifi_storage_search_ap_success;
+    
+    ret = wifi_mgr_storage_search_ap(NULL, 0, SEARCH_ALL, NULL);
+    
+    TEST_ASSERT_EQUAL(3, ret);
+    // Should call free internally
+    TEST_ASSERT_TRUE(mock_free_fake.call_count > 0);
+}
+
+void test_wifi_manager_storage_search_ap_with_buffer_should_copy_data(void)
+{
+    int ret = 0;
+    wifi_mgr_sta_config_t list[3];
+    
+    wifi_storage_search_ap_fake.custom_fake = custom_wifi_storage_search_ap_success;
+    
+    ret = wifi_mgr_storage_search_ap(list, 3, SEARCH_ALL, NULL);
+    
+    TEST_ASSERT_EQUAL(3, ret);
+    TEST_ASSERT_EQUAL_STRING("test_ap_0", list[0].ssid);
+    TEST_ASSERT_EQUAL_STRING("test_ap_1", list[1].ssid);
+    TEST_ASSERT_EQUAL_STRING("test_ap_2", list[2].ssid);
+    // Should call free internally
+    TEST_ASSERT_TRUE(mock_free_fake.call_count > 0);
+}
+
+void test_wifi_manager_storage_search_ap_with_small_buffer_should_truncate(void)
+{
+    int ret = 0;
+    wifi_mgr_sta_config_t list[2]; // Only space for 2, but 3 returned
+    
+    wifi_storage_search_ap_fake.custom_fake = custom_wifi_storage_search_ap_success;
+    
+    ret = wifi_mgr_storage_search_ap(list, 2, SEARCH_ALL, NULL);
+    
+    TEST_ASSERT_EQUAL(3, ret); // Returns actual found count
+    TEST_ASSERT_EQUAL_STRING("test_ap_0", list[0].ssid);
+    TEST_ASSERT_EQUAL_STRING("test_ap_1", list[1].ssid);
+    // Should call free internally
+    TEST_ASSERT_TRUE(mock_free_fake.call_count > 0);
+}
+
+void test_wifi_manager_storage_search_ap_internal_fail(void)
+{
+    int ret = 0;
+    
+    wifi_storage_search_ap_fake.return_val = -ENOMEM;
+    
+    ret = wifi_mgr_storage_search_ap(NULL, 0, SEARCH_ALL, NULL);
+    
+    TEST_ASSERT_EQUAL(-ENOMEM, ret);
+}
+
 int main(void)
 {
     
@@ -629,6 +703,12 @@ int main(void)
     RUN_TEST(test_wifi_manager_disconnect_callback_when_not_connected_should_not_trigger);
     RUN_TEST(test_wifi_manager_connection_failed_should_not_trigger_callback);
     RUN_TEST(test_wifi_manager_multiple_disconnect_events_should_trigger_once);
+
+    // storage search test cases
+    RUN_TEST(test_wifi_manager_storage_search_ap_query_count_should_work);
+    RUN_TEST(test_wifi_manager_storage_search_ap_with_buffer_should_copy_data);
+    RUN_TEST(test_wifi_manager_storage_search_ap_with_small_buffer_should_truncate);
+    RUN_TEST(test_wifi_manager_storage_search_ap_internal_fail);
 
     return UNITY_END();
 }

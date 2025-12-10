@@ -18,6 +18,7 @@ import sphinx_rtd_theme
 
 SDK_BASE = Path(__file__).resolve().parents[2]
 HTML_STATIC_DIR = Path(__file__).resolve().parents[0] / "_static"
+HTML_ASSETS_DIR = Path(__file__).resolve().parents[1] / "assets"
 DOXY_OUT = Path(__file__).resolve().parents[0] / "_static" / "api_doc"
 
 sys.path.insert(0, str(SDK_BASE / "docs" / "_ext"))
@@ -66,11 +67,54 @@ source_suffix = {
 
 external_content_contents = [
     (SDK_BASE, "docs/*.rst"),
+    (SDK_BASE, "CHANGELOG.md"),
     (SDK_BASE / "docs/zh", "[!_]*"),
+    (SDK_BASE, "drivers/**/*_zh.rst"),
+    (SDK_BASE, "drivers/**/README.md"),
+    (SDK_BASE, "boards/index_zh.rst"),
+    (SDK_BASE, "boards/**/*.md"),
     (SDK_BASE, "components/**/*_zh.rst"),
-    (SDK_BASE, "components/**/README.md"),
-    (SDK_BASE, "samples/**/*_zh.rst",),
-    (SDK_BASE, "samples/**/README.md"),
+    (SDK_BASE, "components/lisa_shell/README.md"),
+    (SDK_BASE, "components/sys_heap/README.md"),
+    (SDK_BASE, "components/lisa_log/README.md"),
+    (SDK_BASE, "components/acomp/wakeup/README.md"),
+    (SDK_BASE, "samples/index_zh.rst"),
+    (SDK_BASE, "samples/drivers/*_zh.rst",),
+    (SDK_BASE, "samples/modules/**/index_zh.rst"),
+    (SDK_BASE, "samples/modules/fs/**/README.md"),
+    (SDK_BASE, "samples/modules/logger/**/README.md"),
+    (SDK_BASE, "samples/modules/lisa_shell/**/README.md"),
+    (SDK_BASE, "samples/modules/sys_heap/**/README.md"),
+    (SDK_BASE, "samples/modules/lvgl/**/README.md"),
+    (SDK_BASE, "samples/drivers/devices/**/*_zh.rst",),
+    (SDK_BASE, "samples/drivers/devices/**/README.md"),
+    (SDK_BASE, "samples/network/index_zh.rst"),
+    (SDK_BASE, "samples/network/**/index_zh.rst"),
+    (SDK_BASE, "samples/network/**/README.md"),
+    (SDK_BASE, "samples/algorithms/**/index_zh.rst"),
+    (SDK_BASE, "samples/algorithms/**/README.md"),
+    (SDK_BASE, "modules/fs/README.md"),
+    (SDK_BASE, "modules/lisa_shell/README.md"),
+    (SDK_BASE, "components/lisa_websocket/README.md"),
+    (SDK_BASE, "components/lisa_evt_pub/README.md"),
+    (SDK_BASE, "components/lisa_sntp/README.md"),
+    (SDK_BASE, "components/lisa_http/README.md"),
+    (SDK_BASE, "components/lisa_wifi/README.md"),
+    (SDK_BASE, "components/lisa_bluetooth/README.rst"),
+    (SDK_BASE, "samples/bluetooth/index_zh.rst"),
+    (SDK_BASE, "samples/bluetooth/**/README.rst"),
+]
+
+external_content_exclude = [
+    "drivers/porting_docs/**",
+    "drivers/lisa_device/**",
+]
+
+# Keep template files from being deleted by external_content
+# Note: CSS/JS files are in docs/assets/ which is outside the source dir
+external_content_keep = [
+    "_templates/*",
+    "_templates/**/*",
 ]
 
 
@@ -84,16 +128,43 @@ html_theme_options = {
 }
 html_show_sphinx = False
 html_logo = r'../assets/logo.svg'
-html_static_path = [str(HTML_STATIC_DIR)]
+html_static_path = [str(HTML_STATIC_DIR), str(HTML_ASSETS_DIR)]
 html_last_updated_fmt = "%b %d, %Y"
 html_domain_indices = False
 html_split_index = True
 html_show_sphinx = False
 
+# Version switcher configuration
+html_context = {
+    # 当前版本
+    'current_version': 'latest',
+    # 版本列表
+    'versions': [
+        ('latest', 'https://docs2.listenai.com/arcs-sdk/latest/zh/html/index.html'),
+        ('v0.1.0', 'https://docs2.listenai.com/arcs-sdk/v0.1.0/zh/html/index.html'),
+    ],
+    # 显示版本警告横幅(可选)
+    'display_github': False,
+}
+
+# Add custom CSS and JS files
+html_css_files = [
+    'version-switcher.css',
+]
+
+html_js_files = [
+    'version-switcher.js',
+]
+
 suppress_warnings = ['toc.excluded',
                     'toc.not_readable',
                     'toc.secnum','toc.circular','epub.duplicated_toc_entry','autosectionlabel.*',
-                    'app.add_source_parser']
+                    'app.add_source_parser',
+                    'myst.header',
+                    'ref.doc',
+                    'ref.ref',
+                    'myst.domains',
+                    'myst.xref_missing']
 
 myst_heading_anchors = 2
 
@@ -111,4 +182,39 @@ myst_enable_extensions = [
     "substitution",
     "tasklist",
 ]
+
+def setup(app):
+    """Sphinx setup hook to add custom HTML for version switcher"""
+    def add_version_switcher(app, pagename, templatename, context, doctree):
+        """Add version switcher HTML to every page"""
+        versions = context.get('versions', [])
+        current_version = context.get('current_version', '')
+
+        if versions:
+            version_html = '''
+<div class="rst-versions" data-toggle="rst-versions" role="note">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> 文档版本 </span>
+    <span class="current-version-label">v: {}</span>
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl>
+      <dt>版本</dt>
+'''.format(current_version)
+
+            for version_name, version_url in versions:
+                if version_name == current_version:
+                    # 当前版本也生成可点击链接，但添加特殊标记
+                    version_html += f'      <dd><a href="{version_url}" class="current-version">{version_name}</a></dd>\n'
+                else:
+                    version_html += f'      <dd><a href="{version_url}">{version_name}</a></dd>\n'
+
+            version_html += '''    </dl>
+  </div>
+</div>
+'''
+            context['version_switcher_html'] = version_html
+
+    app.connect('html-page-context', add_version_switcher)
 

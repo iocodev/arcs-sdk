@@ -1,7 +1,11 @@
 stages:
   - check
   - test
+  - build
+  - push
 
 include:
   - local: .gitlab/check.yml
   - local: .gitlab/test.yml
+  - local: .gitlab/build.yml
+  - local: .gitlab/push-oss.yml

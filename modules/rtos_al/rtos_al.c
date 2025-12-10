@@ -23,13 +23,10 @@
 #include "dbg_assert.h"
 #include "arcs_ap.h"
 #include "timers.h"
-//TODO：AP/CP两个工程依赖的heap头文件不一致
-#if (CONFIG_HARTID == 1)
+//AP/CP两个工程依赖的heap头文件不一致
 #include "sysheap.h"
 #include "esp_heap_caps.h"
-#else
-#include "xutils.h"
-#endif
+
 
 #include "assert.h"
 
@@ -174,7 +171,7 @@ void rtos_aligned_free(void *ptr)
 
 void rtos_heap_info(int *total_size, int *free_size, int *min_free_size)
 {
-#if (CONFIG_HARTID == 1)
+
     multi_heap_info_t heap_info;
 
     heap_caps_get_info(&heap_info, MALLOC_CAP_DEFAULT | MALLOC_CAP_SPIRAM);
@@ -182,11 +179,7 @@ void rtos_heap_info(int *total_size, int *free_size, int *min_free_size)
     *total_size = heap_info.total_free_bytes + heap_info.total_allocated_bytes;
     *free_size = heap_info.total_free_bytes;
     *min_free_size = heap_info.minimum_free_bytes;
-#else
-    *total_size = configTOTAL_HEAP_SIZE;
-    *free_size = xPortGetFreeHeapSize();
-    *min_free_size = xPortGetMinimumEverFreeHeapSize();
-#endif // (CONFIG_HARTID == 1)
+
 }
 
 int rtos_task_create(rtos_task_fct func,
