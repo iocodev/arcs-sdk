@@ -285,7 +285,7 @@ int rtos_task_wait_notification(int timeout)
     return ulTaskNotifyTake(pdTRUE, rtos_timeout_2_tickcount(timeout));
 }
 
-void rtos_task_notify(rtos_task_handle task, bool isr)
+_PM_RAM_TEXT void rtos_task_notify(rtos_task_handle task, bool isr)
 {
     if (isr)
     {
@@ -678,7 +678,7 @@ int32_t rtos_get_sys_time(enum time_origin_t origin, uint32_t *sec, uint32_t *us
     return 0;
 }
 
-uint64_t rtos_get_sys_us(void)
+_PM_RAM_TEXT uint64_t rtos_get_sys_us(void)
 {
     return SysTimer_GetLoadValue();
 }
@@ -702,14 +702,19 @@ int32_t rtos_event_clear(rtos_event evt, rtos_event_bit bit)
     return 0;
 }
 
-int32_t rtos_event_set(rtos_event evt, rtos_event_bit bit, bool isr)
+_PM_RAM_TEXT int32_t rtos_event_set(rtos_event evt, rtos_event_bit bit, bool isr)
 {
     rtos_base_type xHigherPriorityTaskWoken = pdFALSE;
 
     if (isr)
+    {
         xEventGroupSetBitsFromISR(evt, bit, &xHigherPriorityTaskWoken);
+        portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+    }
     else
+    {
         xEventGroupSetBits(evt, bit);
+    }
 
     return 0;
 }

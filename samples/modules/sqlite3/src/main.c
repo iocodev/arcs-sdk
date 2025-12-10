@@ -1,10 +1,10 @@
+#include "FreeRTOS.h"
+#include "task.h"
 #include <string.h>
 #include "lsfs.h"
 #include "sqlite3.h"
 #include "disk/disk_access.h"
-#include "arcs_ap.h"
-#include "FreeRTOS.h"
-#include "task.h"
+#include "lisa_sdmmc.h"
 #include "log_print.h"
 
 #define FLASHDISK_DEVICE "SD:"
@@ -184,7 +184,7 @@ int main(int argc, char **argv)
     logInit(0, 115200); 
     CLOG("SQLITE sample");
 
-    sdmmc_hard_init();
+    lisa_sdmmc_probe(lisa_device_get("sdmmc0"));
     disk_init(NULL);
     lsfs_init();
 

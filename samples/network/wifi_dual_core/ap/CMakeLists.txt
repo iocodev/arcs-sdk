@@ -4,7 +4,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 find_package(listenai-cmake REQUIRED HINTS $ENV{ARCS_BASE})
 
-project(scanpen)
+project(ap)
 
 listenai_include_directories(
     ./

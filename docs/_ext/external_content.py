@@ -109,12 +109,21 @@ def sync_contents(app: Sphinx) -> None:
         if not f.is_dir()
     )
 
+    # Get exclude patterns from config
+    exclude_patterns = getattr(app.config, 'external_content_exclude', [])
+
     for content in app.config.external_content_contents:
         prefix_src, glob = content
         for src in prefix_src.glob(glob):
+            # Check if src matches any exclude pattern
+            src_relative = src.relative_to(prefix_src)
+            if any(src_relative.match(pattern) for pattern in exclude_patterns):
+                continue
+
             if src.is_dir():
                 to_copy.extend(
-                    [(f, prefix_src) for f in src.glob("**/*") if not f.is_dir()]
+                    [(f, prefix_src) for f in src.glob("**/*")
+                     if not f.is_dir() and not any(f.relative_to(prefix_src).match(pattern) for pattern in exclude_patterns)]
                 )
             else:
                 to_copy.append((src, prefix_src))
@@ -166,6 +175,7 @@ def setup(app: Sphinx) -> Dict[str, Any]:
     app.add_config_value("external_content_contents", [], "env")
     app.add_config_value("external_content_directives", DEFAULT_DIRECTIVES, "env")
     app.add_config_value("external_content_keep", [], "")
+    app.add_config_value("external_content_exclude", [], "env")
 
     app.connect("builder-inited", sync_contents)
 
