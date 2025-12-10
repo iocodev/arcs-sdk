@@ -19,5 +19,16 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Update displayed version when a version link is clicked
+    document.addEventListener('click', function(e) {
+        if (e.target.tagName === 'A' && e.target.closest('.rst-other-versions')) {
+            const versionName = e.target.textContent;
+            const versionLabel = document.querySelector('.current-version-label');
+            if (versionLabel) {
+                versionLabel.textContent = 'v: ' + versionName;
+            }
+        }
+    }); 
+    
     console.log('Version switcher initialized');
 });
