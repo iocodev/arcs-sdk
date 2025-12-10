@@ -11,7 +11,7 @@ LIBS	=
 exclude_dirs=
 
 #files want to build: eg. CSRCS=a.c  CPPSRCS=b.cpp  SSRCS=c.S
-LWIPDIR := lwip-2.2.0
+LWIPDIR := $(LWIP_VER)
 PORT := rtos
 CSRCS_CORE := $(LWIPDIR)/src/core/init.c \
               $(LWIPDIR)/src/core/def.c\

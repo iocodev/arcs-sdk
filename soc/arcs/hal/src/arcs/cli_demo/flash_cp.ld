@@ -64,6 +64,7 @@ SECTIONS
   /* shared RAM, put calibration and trace memeory at the beginning */
   SHARED (NOLOAD):
   {
+      *(WIFI_CALI)
 #if CALI_BUF
       _scali = .;
       . += _lcali;
@@ -75,7 +76,7 @@ SECTIONS
       _trace_end = .;
 #endif
       _sshram = . ;
-      *(WIFI_CALI)
+
       *(SHAREDRAMIPC)
       *(SHAREDRAM)
       _eshram = . ;

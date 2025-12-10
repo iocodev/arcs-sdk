@@ -1,0 +1,26 @@
+# LISA Bluetooth Configuration
+#
+# Copyright (c) 2025, LISTENAI
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig LISA_BLUETOOTH
+    bool "Enable Lisa Bluetooth"
+    default n
+    help
+        Enable Lisa Bluetooth component.
+
+if LISA_BLUETOOTH
+
+config LISA_BLUETOOTH_TASK_STACK_SIZE
+    int "Bluetooth task stack size(x4 bytes)"
+    default 2048
+    help
+        Bluetooth task stack size in words.
+
+config LISA_BLUETOOTH_TASK_PRIORITY
+    int "Bluetooth task priority"
+    default 9
+    help
+        Bluetooth task priority.
+
+endif
