@@ -205,7 +205,8 @@ def setup(app):
 
             for version_name, version_url in versions:
                 if version_name == current_version:
-                    version_html += f'      <dd><strong>{version_name}</strong></dd>\n'
+                    # 当前版本也生成可点击链接，但添加特殊标记
+                    version_html += f'      <dd><a href="{version_url}" class="current-version">{version_name}</a></dd>\n'
                 else:
                     version_html += f'      <dd><a href="{version_url}">{version_name}</a></dd>\n'
 
