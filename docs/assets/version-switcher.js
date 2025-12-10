@@ -25,10 +25,32 @@ document.addEventListener('DOMContentLoaded', function() {
             const versionName = e.target.textContent;
             const versionLabel = document.querySelector('.current-version-label');
             if (versionLabel) {
-                versionLabel.textContent = 'v: ' + versionName;
+                versionLabel.textContent = versionName;
             }
         }
     }); 
+
+    // Detect current version from URL and update label on page load
+    function updateVersionFromURL() {
+        const versionLabel = document.querySelector('.current-version-label');
+        if (!versionLabel) return;
+
+        const pathParts = window.location.pathname.split('/');
+        let version = 'latest'; // default version
+
+        // Look for version pattern in URL path
+        for (const part of pathParts) {
+            if (part.startsWith('v') || part === 'latest') {
+                version = part;
+                break;
+            }
+        }
+
+        versionLabel.textContent = version;
+    }
+
+    // Update version label on page load
+    updateVersionFromURL();
     
     console.log('Version switcher initialized');
 });
