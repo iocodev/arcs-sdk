@@ -5,6 +5,7 @@ build_docs:
     - gitlab-runner-4
   rules:
     - if: '$CI_COMMIT_TAG'
+    - if: '$CI_COMMIT_BRANCH == "master"'
   script:
     - echo "Building docs..."
     - pwd && ls
