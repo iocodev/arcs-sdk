@@ -195,13 +195,13 @@ def setup(app):
 <div class="rst-versions" data-toggle="rst-versions" role="note">
   <span class="rst-current-version" data-toggle="rst-current-version">
     <span class="fa fa-book"> 文档版本 </span>
-    v: {current}
+    v: {}
     <span class="fa fa-caret-down"></span>
   </span>
   <div class="rst-other-versions">
     <dl>
       <dt>版本</dt>
-'''.format(current=current_version)
+'''.format(current_version)
 
             for version_name, version_url in versions:
                 if version_name == current_version:
