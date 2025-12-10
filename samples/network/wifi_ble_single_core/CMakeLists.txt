@@ -11,6 +11,8 @@ listenai_include_directories(
 )
 
 add_subdirectory(src)
+add_subdirectory(lib)
+add_subdirectory(if)
+add_subdirectory(task)
 
 listenai_add_executable(${PROJECT_NAME})
-listenai_link_libraries(mbedtls)

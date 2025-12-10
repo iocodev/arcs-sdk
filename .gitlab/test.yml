@@ -41,8 +41,6 @@ test:
     - *prepare_tools
     - *prepare_guardian
     - ./tools/scripts/clean_git_repos.py -y
-    - git reset --hard
-    - git clean -f -d
     - git submodule update --init --recursive
     - git status
     - guardian -C .gitlab/guardian_config/ -M ${DEVICE_MAP} ${GUARDIAN_TEST_PATH}

@@ -158,7 +158,7 @@ int wifi_event_cb(void *arg, event_module_t event_module,
 
 
 #if CFG_NVS
-#define NVDS_FLASH_ADDRESS   (CMN_FLASH_REGION + 0x140000) //offset 1280KB
+#define NVDS_FLASH_ADDRESS   (CMN_FLASH_REGION + 0x180000) //offset 1280KB
 #define NVDS_FLASH_SIZE      (0x8000) //32KB
 struct nvs_fs arcs_nvs_fs;
 FLASH_DEV arcs_flash_dev  = {
@@ -175,7 +175,11 @@ int arcs_nvs_init(void)
 {
     struct flash_pages_info info;
 
+#ifdef CFG_FLASH_IF
+    flash_if_init(&arcs_flash_dev, 0, 0);
+#else
     flash_init(&arcs_flash_dev, 0, 0);
+#endif
 
     //flash_write_protection_set(&arcs_flash_dev, false);
     //flash_erase(&arcs_flash_dev, NVDS_FLASH_ADDRESS, NVDS_FLASH_SIZE);
@@ -214,7 +218,6 @@ int main(void)
     arcs_nvs_init();
 #endif
 #if IC_BOARD == 1
-    ls_rf_probe();
     ls_rf_cali_proc();
 #endif
 
