@@ -46,6 +46,8 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
 
+        versionLabel.textContent = version;
+
         // 更新版本列表中各项的显示方式（strong 或 a 标签）
         updateVersionList(version);
     }
