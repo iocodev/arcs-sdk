@@ -100,28 +100,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 // 如果没找到链接，则从当前点击的链接或其他地方构造
                 if (!targetHref) {
-                    // 尝试从其他版本链接构造URL
-                    const anyLink = document.querySelector('.rst-other-versions a');
-                    if (anyLink) {
-                        const baseUrl = new URL(anyLink.href);
-                        const pathParts = baseUrl.pathname.split('/');
-                        let versionIndex = -1;
-                        
-                        // 找到版本号在路径中的位置
-                        for (let i = 0; i < pathParts.length; i++) {
-                            if (pathParts[i] === 'latest' || pathParts[i].startsWith('v')) {
-                                versionIndex = i;
-                                break;
-                            }
-                        }
-                        
-                        // 替换版本号
-                        if (versionIndex !== -1) {
-                            pathParts[versionIndex] = versionName;
-                            baseUrl.pathname = pathParts.join('/');
-                            targetHref = baseUrl.toString();
-                        }
-                    }
+                    targetHref = `https://docs2.listenai.com/arcs-sdk/${versionName}/zh/html/index.html`
                 }
                 
                 if (targetHref) {
