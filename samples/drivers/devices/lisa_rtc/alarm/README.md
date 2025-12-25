@@ -16,10 +16,10 @@
 4. 注册事件回调函数
 5. 等待闹钟触发
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

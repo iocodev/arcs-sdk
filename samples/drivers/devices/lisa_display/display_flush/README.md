@@ -43,10 +43,10 @@
 6. 关闭 blanking，开始显示
 7. 循环切换颜色并调整背光亮度
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

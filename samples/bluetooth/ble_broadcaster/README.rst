@@ -23,12 +23,10 @@ BLE 广播示例
 2. 初始化 LISA Bluetooth 组件。
 3. 系统自动开始广播。
 
-编译运行
+
+编译
 --------
-
-.. code-block:: bash
-
-   ./build.sh -C -S samples/bluetooth/ble_broadcaster -DBOARD=arcs_evb
+.. include:: /sample_build.rst
 
 预期输出
 --------

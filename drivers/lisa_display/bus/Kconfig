@@ -2,12 +2,6 @@
 menu "Display Bus Configuration"
 
 if LISA_DISPLAY_DEVICE
-choice LISA_DISPLAY_BUS
-    prompt "Display Bus"
-    default LISA_DISPLAY_BUS_SPI_4WIRE
-    help
-        Select the display bus type.
-
     config LISA_DISPLAY_BUS_SPI_4WIRE
         bool "Enable 4-Wire SPI Bus Support"
         select LISA_SPI_DEVICE
@@ -38,10 +32,15 @@ endif # LISA_DISPLAY_BUS_SPI_4WIRE
             Enable 3-wire SPI bus interface support for display devices.
 
     config LISA_DISPLAY_BUS_RGB
+        select LISA_RGB_DEVICE
         bool "Enable RGB Parallel Bus Support"
         help
             Enable RGB parallel bus interface support for display devices.
 
-endchoice
-endif
+    config LISA_DISPLAY_CMD_BUS_SW_SPI
+        bool "Enable Software SPI Command Bus Support"
+        help
+            Enable software SPI command bus interface support for display devices.
+
+endif # LISA_DISPLAY_DEVICE
 endmenu

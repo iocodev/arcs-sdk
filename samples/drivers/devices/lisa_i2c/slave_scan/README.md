@@ -20,10 +20,10 @@
 4. 根据是否收到 ACK 判断设备是否存在
 5. 打印检测到的设备地址
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

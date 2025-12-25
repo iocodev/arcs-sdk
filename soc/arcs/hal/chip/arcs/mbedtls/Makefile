@@ -31,7 +31,7 @@ ifeq ($(strip $(MBEDTLS_MAJOR_VER)), 3)
 CSRCS_CORE += $(MBEDTLSDIR)/library/bignum_core.c
 endif
 
-CSRCS_CORE += port/mbedtls_compat.c
+CSRCS_CORE += port/mbedtls_crypto.c
 
 $(info mbedtls major ver $(MBEDTLS_MAJOR_VER))
 
@@ -41,6 +41,7 @@ CSRCS  := $(CSRCS_CORE)
 
 #includings and flags
 CFLAGS := -I$(MBEDTLSDIR)/include \
+          -I$(MBEDTLSDIR) \
           -I$(TOPDIR)/include/rtos \
           -I$(TOPDIR)/chip/$(CHIP)/rtos/rtos_al \
           -I$(TOPDIR)/include/CMSIS \

@@ -168,6 +168,7 @@ static void lisa_camera_frame_done_callback(const lisa_camera_fb_t *fb_in, void 
 
     /* 设置时间戳 */
     fb->timestamp = lisa_os_get_tick_ms();
+    fb->format = priv->pixel_format;
 
     /* 将已填充的帧放入 filled 队列 */
     if (lisa_queue_push(priv->queue_filled, (void *)&fb, sizeof(fb), LISA_NO_WAIT) != LISA_OK) {

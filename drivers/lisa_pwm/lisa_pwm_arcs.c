@@ -78,6 +78,12 @@ static const uint32_t clk_div_reg_table[] = {
     CSK_GPT_PWM_CLKDIV_128,
 };
 
+/**
+ * @brief 将分频移位值转换为HAL寄存器值
+ *
+ * @param shift 分频移位值 (0-7, 对应 ÷1/2/4/8/16/32/64/128)
+ * @return uint32_t HAL寄存器分频值
+ */
 static inline uint32_t clk_div_reg_value(uint8_t shift)
 {
     if (shift >= ARRAY_SIZE(clk_div_reg_table)) {
@@ -86,6 +92,15 @@ static inline uint32_t clk_div_reg_value(uint8_t shift)
     return clk_div_reg_table[shift];
 }
 
+/**
+ * @brief 检查指定频率是否可以用指定分频支持
+ *
+ * @param frequency_hz 目标频率 (Hz)
+ * @param shift 时钟分频移位值 (0-7)
+ * @param pclk 外设时钟频率 (Hz)
+ * @return true 频率在有效范围内
+ * @return false 频率超出范围或无效
+ */
 static bool check_freq_with_shift(uint32_t frequency_hz, uint8_t shift, uint32_t pclk)
 {
     uint32_t effective_clk = pclk >> shift;
@@ -98,9 +113,20 @@ static bool check_freq_with_shift(uint32_t frequency_hz, uint8_t shift, uint32_t
         return false;
     }
 
+    /* 16位计数器最大值为 0xFFFF */
     return (period_counts <= 0xFFFF);
 }
 
+/**
+ * @brief 选择支持目标频率的时钟分频器
+ *
+ * @param frequency_hz 目标频率 (Hz)
+ * @param current_shift 当前使用的分频移位值
+ * @param prefer_current 是否优先使用当前分频（如果支持）
+ * @param out_shift 输出参数，返回选中的分频移位值
+ * @return true 找到合适的分频器
+ * @return false 没有找到支持该频率的分频器
+ */
 static bool select_clk_divider(uint32_t frequency_hz, uint8_t current_shift, bool prefer_current, uint8_t *out_shift)
 {
     if (frequency_hz == 0) {
@@ -116,7 +142,7 @@ static bool select_clk_divider(uint32_t frequency_hz, uint8_t current_shift, boo
         return false;
     }
 
-    /* 已配置的通道，优先检查当前分频是否支持 */
+    /* 如果优先使用当前分频，先检查当前分频是否支持目标频率 */
     if (prefer_current && current_shift < ARRAY_SIZE(clk_div_reg_table)) {
         if (check_freq_with_shift(frequency_hz, current_shift, pclk)) {
             if (out_shift) {
@@ -126,7 +152,7 @@ static bool select_clk_divider(uint32_t frequency_hz, uint8_t current_shift, boo
         }
     }
 
-    /* 当前分频不支持，选择第一个满足条件的分频 */
+    /* 当前分频不支持，遍历所有分频选项，选择第一个满足条件的分频 */
     for (uint8_t shift = 0; shift < ARRAY_SIZE(clk_div_reg_table); shift++) {
         if (check_freq_with_shift(frequency_hz, shift, pclk)) {
             if (out_shift) {
@@ -181,6 +207,11 @@ static uint32_t polarity_to_hal_polarity(lisa_pwm_polarity_t polarity)
 
 /**
  * @brief 配置PWM通道属性
+ *
+ * @param dev PWM设备指针
+ * @param channel 通道号 (0-7)
+ * @param config 配置参数（如极性）
+ * @return int LISA_DEVICE_OK 成功，其他值表示错误
  */
 static int arcs_pwm_configure(lisa_device_t *dev, uint32_t channel, const lisa_pwm_config_t *config)
 {
@@ -224,6 +255,11 @@ static int arcs_pwm_configure(lisa_device_t *dev, uint32_t channel, const lisa_p
 
 /**
  * @brief 获取PWM通道配置
+ *
+ * @param dev PWM设备指针
+ * @param channel 通道号 (0-7)
+ * @param config 输出参数，返回当前配置
+ * @return int LISA_DEVICE_OK 成功，其他值表示错误
  */
 static int arcs_pwm_get_config(lisa_device_t *dev, uint32_t channel, lisa_pwm_config_t *config)
 {
@@ -246,6 +282,15 @@ static int arcs_pwm_get_config(lisa_device_t *dev, uint32_t channel, lisa_pwm_co
 
 /**
  * @brief 设置PWM频率和占空比
+ *
+ * 此函数支持完整的 0-100% 占空比范围，并自动处理跨时钟分频的频率切换。
+ * 当需要切换时钟分频时，会自动禁用通道、重新配置、然后重新启用。
+ *
+ * @param dev PWM设备指针
+ * @param channel 通道号 (0-7)
+ * @param frequency_hz 频率 (Hz)
+ * @param duty_cycle_percent 占空比百分比 (0-100)
+ * @return int LISA_DEVICE_OK 成功，其他值表示错误
  */
 static int arcs_pwm_set(lisa_device_t *dev, uint32_t channel, uint32_t frequency_hz, uint8_t duty_cycle_percent)
 {
@@ -270,24 +315,66 @@ static int arcs_pwm_set(lisa_device_t *dev, uint32_t channel, uint32_t frequency
     uint8_t current_shift = priv->channels[channel].clk_div_shift;
     bool is_configured = priv->channels[channel].configured;
     uint8_t target_shift = 0;
+    bool need_reconfigure = false;
+    bool was_enabled = false;
 
-    /* 选择时钟分频：已配置的通道优先使用当前分频 */
-    if (!select_clk_divider(frequency_hz, current_shift, is_configured, &target_shift)) {
-        DEVICE_UNLOCK(priv);
-        LISA_LOGE(LOG_TAG, "Unsupported frequency %u Hz", frequency_hz);
-        return LISA_DEVICE_ERR_INVALID;
+    /* 检查是否需要重新配置分频 */
+    if (is_configured) {
+        /* 通道已配置，检查当前分频是否支持新频率 */
+        uint8_t preferred_shift = current_shift;
+        if (!select_clk_divider(frequency_hz, current_shift, true, &preferred_shift)) {
+            /* 当前分频不支持，需要选择新的分频 */
+            if (!select_clk_divider(frequency_hz, current_shift, false, &target_shift)) {
+                DEVICE_UNLOCK(priv);
+                LISA_LOGE(LOG_TAG, "Unsupported frequency %u Hz", frequency_hz);
+                return LISA_DEVICE_ERR_INVALID;
+            }
+            need_reconfigure = (target_shift != current_shift);
+        } else {
+            /* 当前分频支持，使用当前分频 */
+            target_shift = preferred_shift;
+        }
+    } else {
+        /* 通道未配置，选择合适的分频 */
+        if (!select_clk_divider(frequency_hz, 0, false, &target_shift)) {
+            DEVICE_UNLOCK(priv);
+            LISA_LOGE(LOG_TAG, "Unsupported frequency %u Hz", frequency_hz);
+            return LISA_DEVICE_ERR_INVALID;
+        }
+        need_reconfigure = true; /* 首次配置需要设置分频 */
     }
 
-    /* 检查时钟分频兼容性 */
-    if (is_configured && target_shift != current_shift) {
-        DEVICE_UNLOCK(priv);
-        LISA_LOGE(LOG_TAG, "Frequency %u Hz requires shift %u, current shift %u",
-                  frequency_hz, target_shift, current_shift);
-        return LISA_DEVICE_ERR_INVALID;
-    }
-
-    /* 初始配置 */
-    if (!is_configured) {
+    /* 如果需要重新配置分频，先进行配置 */
+    if (need_reconfigure) {
+        was_enabled = priv->channels[channel].enabled;
+        
+        /* 如果通道已启用，先禁用 */
+        if (was_enabled) {
+            if (HAL_GPT_DisablePWM(priv->hal_handler, hal_channel) != 0) {
+                DEVICE_UNLOCK(priv);
+                LISA_LOGE(LOG_TAG, "Failed to disable PWM for reconfiguration");
+                return LISA_DEVICE_ERR_IO;
+            }
+            priv->channels[channel].enabled = false;
+        }
+        
+        /* 如果通道已配置，需要重新初始化PWM控制器以重置通道状态 */
+        if (is_configured) {
+            if (HAL_GPT_PWMInitialize(priv->hal_handler, NULL) != 0) {
+                DEVICE_UNLOCK(priv);
+                LISA_LOGE(LOG_TAG, "Failed to reinitialize PWM");
+                return LISA_DEVICE_ERR_IO;
+            }
+            
+            /* 重新使能PWM电源 */
+            if (HAL_GPT_PWMPowerControl(priv->hal_handler, CSK_POWER_FULL) != 0) {
+                DEVICE_UNLOCK(priv);
+                LISA_LOGE(LOG_TAG, "Failed to power on PWM");
+                return LISA_DEVICE_ERR_IO;
+            }
+        }
+        
+        /* 配置分频 */
         uint32_t control = CSK_GPT_PWM_MODE |
                            CSK_GPT_PWM_CLKSRC_PCLK |
                            CSK_GPT_PWM_OUTMODE_EDGE_ALIGNED |
@@ -297,7 +384,7 @@ static int arcs_pwm_set(lisa_device_t *dev, uint32_t channel, uint32_t frequency
 
         if (HAL_GPT_PWMControl(priv->hal_handler, control, hal_channel) != 0) {
             DEVICE_UNLOCK(priv);
-            LISA_LOGE(LOG_TAG, "Failed to configure PWM");
+            LISA_LOGE(LOG_TAG, "Failed to configure PWM divider");
             return LISA_DEVICE_ERR_IO;
         }
 
@@ -305,16 +392,42 @@ static int arcs_pwm_set(lisa_device_t *dev, uint32_t channel, uint32_t frequency
         priv->channels[channel].clk_div_shift = target_shift;
     }
 
-    /* 设置频率和占空比 */
-    if (HAL_GPT_SetPWMFreqDuty(priv->hal_handler, hal_channel, frequency_hz, duty_cycle_percent) != 0) {
+    /* 使用 HAL_GPT_SetPWMFreqDuty_NoShadow 支持完整的 0-100% 占空比范围
+     * 注意：该函数要求通道状态为 USED_BY_PWM
+     * 对于 duty=0 或 100，该函数会停止计数器并直接控制输出电平
+     */
+    int ret = HAL_GPT_SetPWMFreqDuty_NoShadow(priv->hal_handler, hal_channel, frequency_hz, duty_cycle_percent);
+    
+    /* 调用 ShadowLoad 使配置生效 */
+    if (ret == 0) {
+        GPT_CHANNEL_SYNC_TYPE sync_channel = (GPT_CHANNEL_SYNC_TYPE)(1 << hal_channel);
+        ret = HAL_GPT_ShadowLoad(priv->hal_handler, sync_channel);
+        if (ret != 0) {
+            LISA_LOGE(LOG_TAG, "Failed to shadow load PWM config");
+        }
+    }
+    
+    /* 如果设置失败，记录错误并返回 */
+    if (ret != 0) {
         DEVICE_UNLOCK(priv);
-        LISA_LOGE(LOG_TAG, "Failed to set PWM frequency/duty");
+        LISA_LOGE(LOG_TAG, "Failed to set PWM frequency/duty: frequency %u Hz, duty %u%%", 
+                  frequency_hz, duty_cycle_percent);
         return LISA_DEVICE_ERR_IO;
     }
 
     /* 保存配置 */
     priv->channels[channel].frequency_hz = frequency_hz;
     priv->channels[channel].duty_cycle_percent = duty_cycle_percent;
+    
+    /* 如果之前通道是启用的，在设置完占空比后重新启用 */
+    if (need_reconfigure && was_enabled) {
+        if (HAL_GPT_EnablePWM(priv->hal_handler, hal_channel) != 0) {
+            DEVICE_UNLOCK(priv);
+            LISA_LOGE(LOG_TAG, "Failed to re-enable PWM after reconfiguration");
+            return LISA_DEVICE_ERR_IO;
+        }
+        priv->channels[channel].enabled = true;
+    }
 
     DEVICE_UNLOCK(priv);
 
@@ -323,6 +436,12 @@ static int arcs_pwm_set(lisa_device_t *dev, uint32_t channel, uint32_t frequency
 
 /**
  * @brief 启用PWM通道
+ *
+ * 启用前通道必须已通过 arcs_pwm_set 配置过。
+ *
+ * @param dev PWM设备指针
+ * @param channel 通道号 (0-7)
+ * @return int LISA_DEVICE_OK 成功，其他值表示错误
  */
 static int arcs_pwm_enable(lisa_device_t *dev, uint32_t channel)
 {
@@ -362,6 +481,12 @@ static int arcs_pwm_enable(lisa_device_t *dev, uint32_t channel)
 
 /**
  * @brief 禁用PWM通道
+ *
+ * 禁用后通道配置信息（分频、极性等）仍然保留，可以重新启用。
+ *
+ * @param dev PWM设备指针
+ * @param channel 通道号 (0-7)
+ * @return int LISA_DEVICE_OK 成功，其他值表示错误
  */
 static int arcs_pwm_disable(lisa_device_t *dev, uint32_t channel)
 {
@@ -403,6 +528,18 @@ static const lisa_pwm_api_t arcs_pwm_api = {
 
 /* ===== 设备初始化函数 ===== */
 
+/**
+ * @brief PWM0 设备初始化函数
+ *
+ * 初始化 PWM0 控制器，包括：
+ * - 获取 HAL 句柄
+ * - 创建互斥锁
+ * - 初始化 HAL PWM
+ * - 使能 PWM 电源
+ * - 配置引脚复用
+ *
+ * @return int LISA_DEVICE_OK 成功，其他值表示错误
+ */
 static int arcs_pwm0_init(void)
 {
     /* 清空私有数据 */

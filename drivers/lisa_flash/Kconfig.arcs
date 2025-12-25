@@ -37,14 +37,14 @@ config LISA_FLASH_ARCS_WRITE_BLOCK_SIZE
 
 config LISA_FLASH_ARCS_DATA_WIDTH
     int "Flash data width (1, 2, or 4)"
-    default 1
+    default 4
     range 1 4
     help
         Data width for Flash: 1 (standard SPI), 2 (dual SPI), or 4 (quad SPI).
 
 config LISA_FLASH_ARCS_SCLK_DIV
     int "Flash SPI clock divider"
-    default 2
+    default 0xff
     help
         SPI clock divider for Flash.
 

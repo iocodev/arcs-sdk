@@ -275,7 +275,9 @@ int arcs_audio_play_config(lisa_audio_play_priv_t *priv, const lisa_audio_play_c
     /* 注意: 即使不启用Echo,也必须设置echo通道,否则会导致杂音 */
     DAC_DMA_CHS dmach = {
         .dma_ch_out_left = GPDMA_DAC0_CHN,
+#ifdef CONFIG_LISA_AUDIO_PLAY_ECHO_ENABLE
         .dma_ch_echo_left = GPDMA_ECHO_CHN,
+#endif
     };
 
     DAC_Uninitialize(priv->hdrv);

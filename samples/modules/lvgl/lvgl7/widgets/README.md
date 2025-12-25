@@ -37,10 +37,10 @@
 5. 启动 LVGL widgets 演示界面
 6. 在 UI 任务中循环调用 `lv_task_handler()` 处理界面刷新
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

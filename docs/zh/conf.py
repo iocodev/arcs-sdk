@@ -57,7 +57,11 @@ doxyrunner_outdir_var = "DOXYGEN_OUTPUT_DIR"
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = []
+exclude_patterns = [
+    # 示例章节文件（sample_build.rst, sample_flash.rst）仅用于 include，不作为独立页面
+    "sample_build.rst",
+    "sample_flash.rst",
+]
 html_extra_path = []
 
 source_suffix = {
@@ -69,45 +73,28 @@ external_content_contents = [
     (SDK_BASE, "docs/*.rst"),
     (SDK_BASE, "CHANGELOG.md"),
     (SDK_BASE / "docs/zh", "[!_]*"),
-    (SDK_BASE, "drivers/**/*_zh.rst"),
-    (SDK_BASE, "drivers/**/README.md"),
-    (SDK_BASE, "boards/index_zh.rst"),
+    (SDK_BASE, "drivers/**/*.rst"),
+    (SDK_BASE, "drivers/**/*.md"),
+    (SDK_BASE, "boards/*.rst"),
     (SDK_BASE, "boards/**/*.md"),
-    (SDK_BASE, "components/**/*_zh.rst"),
-    (SDK_BASE, "components/lisa_shell/README.md"),
-    (SDK_BASE, "components/sys_heap/README.md"),
-    (SDK_BASE, "components/lisa_log/README.md"),
-    (SDK_BASE, "components/acomp/wakeup/README.md"),
-    (SDK_BASE, "samples/index_zh.rst"),
-    (SDK_BASE, "samples/drivers/*_zh.rst",),
-    (SDK_BASE, "samples/modules/**/index_zh.rst"),
-    (SDK_BASE, "samples/modules/fs/**/README.md"),
-    (SDK_BASE, "samples/modules/logger/**/README.md"),
-    (SDK_BASE, "samples/modules/lisa_shell/**/README.md"),
-    (SDK_BASE, "samples/modules/sys_heap/**/README.md"),
-    (SDK_BASE, "samples/modules/lvgl/**/README.md"),
-    (SDK_BASE, "samples/drivers/devices/**/*_zh.rst",),
-    (SDK_BASE, "samples/drivers/devices/**/README.md"),
-    (SDK_BASE, "samples/network/index_zh.rst"),
-    (SDK_BASE, "samples/network/**/index_zh.rst"),
-    (SDK_BASE, "samples/network/**/README.md"),
-    (SDK_BASE, "samples/algorithms/**/index_zh.rst"),
-    (SDK_BASE, "samples/algorithms/**/README.md"),
+    (SDK_BASE, "components/**/*.rst"),
+    (SDK_BASE, "components/**/*.md"),
+    (SDK_BASE, "samples/**/*.rst"),
+    (SDK_BASE, "samples/**/*.md"),
+    ## modules目录下存在很多不规范的README.md，指定添加构建目录
     (SDK_BASE, "modules/fs/README.md"),
     (SDK_BASE, "modules/lisa_shell/README.md"),
-    (SDK_BASE, "components/lisa_websocket/README.md"),
-    (SDK_BASE, "components/lisa_evt_pub/README.md"),
-    (SDK_BASE, "components/lisa_sntp/README.md"),
-    (SDK_BASE, "components/lisa_http/README.md"),
-    (SDK_BASE, "components/lisa_wifi/README.md"),
-    (SDK_BASE, "components/lisa_bluetooth/README.rst"),
-    (SDK_BASE, "samples/bluetooth/index_zh.rst"),
-    (SDK_BASE, "samples/bluetooth/**/README.rst"),
+    (SDK_BASE, "modules/usb/device/uvc/README.md"),
 ]
 
 external_content_exclude = [
-    "drivers/porting_docs/**",
-    "drivers/lisa_device/**",
+    "drivers/porting_docs/**/*.md",
+    "drivers/lisa_device/**/*.md",
+    "drivers/Devices_Docs_Spec.md",
+    "samples/drivers/hal/**/README.md",
+    "samples/Samples_Spec.md",
+    "samples/drivers/devices/Devices_Samples_Spec.md",
+    "components/acomp/logger/**/README.md",
 ]
 
 # Keep template files from being deleted by external_content
@@ -142,6 +129,7 @@ html_context = {
     'versions': [
         ('latest', 'https://docs2.listenai.com/arcs-sdk/latest/zh/html/index.html'),
         ('v0.1.0', 'https://docs2.listenai.com/arcs-sdk/v0.1.0/zh/html/index.html'),
+        ('v0.1.1', 'https://docs2.listenai.com/arcs-sdk/v0.1.1/zh/html/index.html'),
     ],
     # 显示版本警告横幅(可选)
     'display_github': False,
@@ -158,6 +146,7 @@ html_js_files = [
 
 suppress_warnings = ['toc.excluded',
                     'toc.not_readable',
+                    'toc.not_included',  # 允许 sample_build.rst、sample_flash.rst 等被 include 的文件不在 toctree 中
                     'toc.secnum','toc.circular','epub.duplicated_toc_entry','autosectionlabel.*',
                     'app.add_source_parser',
                     'myst.header',

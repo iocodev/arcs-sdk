@@ -57,7 +57,7 @@
 
    下载对应平台的工具链并解压（如果已存在工具链，可跳过此步骤）：
 
-   - `Linux 工具链下载地址 <https://iflyos-external.oss-cn-shanghai.aliyuncs.com/chip_arcs/listenai-linux-amd64-tools.tar.gz>`_
+   - `Linux 工具链下载地址 <http://listenai-firmware-delivery.oss-cn-beijing.aliyuncs.com/ARCS/tools/toolchain/linux-amd64/nuclei_riscv_newlibc_prebuilt_linux64_2025.02.tar.bz2>`_
 
 2. **下载 ListenAI 开发工具包**
 

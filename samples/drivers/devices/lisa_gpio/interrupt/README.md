@@ -30,10 +30,10 @@
 5. 等待中断触发（主循环进入低功耗等待）
 6. 中断触发时执行回调函数，打印日志并禁用中断
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

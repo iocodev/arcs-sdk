@@ -45,12 +45,19 @@ int panel_write_cmd_data(lisa_display_panel_t *panel, int cmd, uint8_t cmd_bits,
         return LISA_DEVICE_ERR_NOT_READY;
     }
 
-    lisa_display_bus_api_t *bus_api = (lisa_display_bus_api_t *)panel->bus_dev->api;
     panle_prepare_cmd_buffer(&cmd, cmd_bits);
 
+    if (panel->cmd_bus_dev) {
+        lisa_display_cmd_bus_api_t *api = panel->cmd_bus_dev->api;
+        int ret = api->write_cmd(cmd, cmd_bits, data, len);
+        return ret;
+    }
+    
+    lisa_display_bus_api_t *bus_api = (lisa_display_bus_api_t *)panel->bus_dev->api;
     bus_api->transfer_control(panel->bus_dev, true);
     int ret = bus_api->trans_cmd_data(panel->bus_dev, cmd, cmd_bits, data, len);
     bus_api->transfer_control(panel->bus_dev, false);
+
     return ret;
 }
 
@@ -112,9 +119,19 @@ int panel_set_backlight_brightness(lisa_display_backlight_t *backlight, uint8_t 
                 lisa_pwm_disable(pwm->dev, pwm->channel);
                 return LISA_DEVICE_OK;
             }
-            else if (brightness >= 100) {
+
+            if (brightness >= 100) {
                 brightness = 99;
             }
+            lisa_pwm_config_t config = { .polarity = LISA_PWM_POLARITY_INVERTED };
+            if (backlight->blacklight_polarity == LISA_DISPLAY_BLACKLIGHT_POLARITY_HIGH) {
+                config.polarity = LISA_PWM_POLARITY_NORMAL;
+            }
+            else if (backlight->blacklight_polarity == LISA_DISPLAY_BLACKLIGHT_POLARITY_LOW) {
+                config.polarity = LISA_PWM_POLARITY_INVERTED;
+            }
+            lisa_pwm_configure(pwm->dev, pwm->channel, &config);
+
             lisa_pwm_set(pwm->dev, pwm->channel, pwm->freq, brightness);
             lisa_pwm_enable(pwm->dev, pwm->channel);
             return LISA_DEVICE_OK;

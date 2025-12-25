@@ -31,12 +31,10 @@ BLE 外设示例
 3. 注册自定义 GATT 服务。
 4. 系统自动开始广播（作为外设）。
 
-编译运行
+编译
 --------
 
-.. code-block:: bash
-
-   ./build.sh -C -S samples/bluetooth/ble_peripheral -DBOARD=arcs_evb
+.. include:: /sample_build.rst
 
 预期输出
 --------

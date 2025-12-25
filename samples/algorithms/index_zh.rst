@@ -9,5 +9,6 @@
     :maxdepth: 1
 
 
-    wakeup/README.md
+    wake_up/wakeup_single/README.md
+    wake_up/wakeup_double/README.md
 

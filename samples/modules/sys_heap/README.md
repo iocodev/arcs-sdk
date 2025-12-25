@@ -16,10 +16,10 @@
 4. 使用 `psram_realloc()` 重新分配内存
 5. 查看堆使用统计信息
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

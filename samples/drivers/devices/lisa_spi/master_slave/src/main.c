@@ -111,22 +111,14 @@ static int spi0_init(void)
         return -1;
     }
 
-    /* 配置 SPI0 参数 */
+    /* 配置 SPI0 参数 (使用DMA模式) */
     lisa_spi_config_t spi0_config = LISA_SPI_CONFIG_DEFAULT();
-    spi0_config.tx_transfer_mode = LISA_SPI_AUTO_TRANSFER;
-    spi0_config.rx_transfer_mode = LISA_SPI_AUTO_TRANSFER;
-    spi0_config.tx_dma_priority = 6;
-    spi0_config.rx_dma_priority = 6;
+    spi0_config.tx_transfer_mode = LISA_SPI_DMA_TRANSFER;
+    spi0_config.rx_transfer_mode = LISA_SPI_DMA_TRANSFER;
     spi0_config.tx_dma_channel = 0;
     spi0_config.rx_dma_channel = 1;
     if (lisa_spi_configure(spi0_dev, &spi0_config) != LISA_DEVICE_OK) {
         LISA_LOGE(LOG_TAG, "Failed to configure SPI0 device");
-        return -1;
-    }
-
-    // 配置 SPI0 DMA
-    if (lisa_spi_configure_dma(spi0_dev, &spi0_config) != LISA_DEVICE_OK) {
-        LISA_LOGE(LOG_TAG, "Failed to configure SPI0 DMA");
         return -1;
     }
 
@@ -158,23 +150,15 @@ static int spi1_init(void)
         return -1;
     }
 
-    /* 配置 SPI1 参数 */
+    /* 配置 SPI1 参数 (从机模式，使用DMA) */
     lisa_spi_config_t spi1_config = LISA_SPI_CONFIG_DEFAULT();
     spi1_config.master_mode = false; // 从机模式
-    spi1_config.tx_transfer_mode = LISA_SPI_AUTO_TRANSFER;
-    spi1_config.rx_transfer_mode = LISA_SPI_AUTO_TRANSFER;
-    spi1_config.tx_dma_priority = 6;
-    spi1_config.rx_dma_priority = 6;
+    spi1_config.tx_transfer_mode = LISA_SPI_DMA_TRANSFER;
+    spi1_config.rx_transfer_mode = LISA_SPI_DMA_TRANSFER;
     spi1_config.tx_dma_channel = 2;
     spi1_config.rx_dma_channel = 3;
     if (lisa_spi_configure(spi1_dev, &spi1_config) != LISA_DEVICE_OK) {
         LISA_LOGE(LOG_TAG, "Failed to configure SPI1 device");
-        return -1;
-    }
-
-    // 配置 SPI1 DMA
-    if (lisa_spi_configure_dma(spi1_dev, &spi1_config) != LISA_DEVICE_OK) {
-        LISA_LOGE(LOG_TAG, "Failed to configure SPI1 DMA");
         return -1;
     }
 

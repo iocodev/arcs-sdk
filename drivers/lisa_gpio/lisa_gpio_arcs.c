@@ -122,6 +122,12 @@ static int arcs_gpio_configure(lisa_device_t *dev, uint32_t pin, lisa_gpio_flags
         return LISA_DEVICE_ERR_RANGE;
     }
 
+    /* 检查不合法的标志组合 */
+    if ((flags & LISA_GPIO_PULL_UP) && (flags & LISA_GPIO_PULL_DOWN)) {
+        LISA_LOGE(LOG_TAG, "Invalid flags: PULL_UP and PULL_DOWN cannot be set simultaneously");
+        return LISA_DEVICE_ERR_INVALID;
+    }
+
     lisa_gpio_priv_t *priv = (lisa_gpio_priv_t *)dev->priv_data;
     uint32_t pin_mask = pin_to_mask(pin);
     uint32_t control = 0;
@@ -206,7 +212,12 @@ static int arcs_gpio_get_config(lisa_device_t *dev, uint32_t pin, lisa_gpio_flag
         break;
     }
 
-    /* 注意: 去抖动状态无法从硬件读取，不设置该标志 */
+    /* 读取去抖动配置 */
+    GPIO_RESOURCES *gpio_res = (GPIO_RESOURCES *)priv->hal_handler;
+    uint32_t pin_mask = pin_to_mask(pin);
+    if (gpio_res->reg->REG_DEBOUNCEEN.all & pin_mask) {
+        *flags |= LISA_GPIO_DEBOUNCE;
+    }
 
     return LISA_DEVICE_OK;
 }
@@ -261,6 +272,21 @@ static int arcs_gpio_write_pin(lisa_device_t *dev, uint32_t pin, uint32_t value)
 
     lisa_gpio_priv_t *priv = (lisa_gpio_priv_t *)dev->priv_data;
     uint32_t pin_mask = pin_to_mask(pin);
+
+    /* 检查引脚方向 */
+    _GPIO_ *status;
+    uint32_t size;
+
+    if (GPIO_Status(priv->hal_handler, &status, &size) != 0) {
+        return LISA_DEVICE_ERR_IO;
+    }
+
+    /* 引脚必须配置为输出模式才能写入 */
+    if (status[pin].dir != csk_gpio_dir_output) {
+        LISA_LOGE(LOG_TAG, "Pin %d is not configured as output", pin);
+        return LISA_DEVICE_ERR_INVALID;
+    }
+
     uint32_t hal_value = (value != 0) ? 1 : 0;
 
     if (GPIO_PinWrite(priv->hal_handler, pin_mask, hal_value) != 0) {

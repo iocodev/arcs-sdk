@@ -21,6 +21,9 @@
 #define LOG_TAG "lisa_adc_arcs"
 #include <lisa_log.h>
 
+/* ADC 触发读取次数 */
+#define LISA_ADC_TRIGGER_COUNT 3
+
 #define DEVICE_LOCK(priv)                                                                                              \
     do {                                                                                                               \
         if (priv->mutex) {                                                                                             \
@@ -226,6 +229,7 @@ static int arcs_adc_read(lisa_device_t *dev, uint32_t channel, uint16_t *value)
     HAL_GPADC_SetVrefSel(priv->hal_handler, cfg->vref_sel);
     HAL_GPADC_SetVinBuf_Enable(priv->hal_handler, cfg->vin_buf_enable);
     HAL_GPADC_Control(priv->hal_handler, hal_channel_sel | CSK_GPADC_DMA_ENABLE(0));
+    HAL_GPADC_SetTriggerNum(GPADC(), LISA_ADC_TRIGGER_COUNT);
 
     /* 启动ADC转换 */
     if (HAL_GPADC_Start(priv->hal_handler) != 0) {
@@ -241,8 +245,11 @@ static int arcs_adc_read(lisa_device_t *dev, uint32_t channel, uint16_t *value)
         return LISA_DEVICE_ERR_IO;
     }
 
-    /* 获取采样结果 */
-    uint16_t adc_value = HAL_GPADC_GetValue(priv->hal_handler, hal_channel_sel);
+    /* 连续读取 LISA_ADC_TRIGGER_COUNT 次，使用最后一次的值 */
+    uint16_t adc_value = 0;
+    for (int i = 0; i < LISA_ADC_TRIGGER_COUNT; i++) {
+        adc_value = HAL_GPADC_GetValue(priv->hal_handler, hal_channel_sel);
+    }
     *value = adc_value;
 
     DEVICE_UNLOCK(priv);

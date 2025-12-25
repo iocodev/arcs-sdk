@@ -80,7 +80,20 @@ static void i2c1_event_callback(uint32_t event, void *workspace)
 /* ===== 内部辅助函数 ===== */
 
 /**
+ * @brief 验证I2C速度是否在支持范围内
+ * @param speed 速度值（Hz）
+ * @return true 速度有效, false 速度无效
+ */
+static bool is_valid_speed(uint32_t speed)
+{
+    /* 支持的速度范围：100kHz 到 1MHz */
+    return (speed >= LISA_I2C_SPEED_STANDARD && speed <= LISA_I2C_SPEED_FAST_PLUS);
+}
+
+/**
  * @brief 将 LISA I2C 速度转换为 HAL 速度常量
+ * @param speed 速度值（Hz）
+ * @return HAL速度常量，如果速度无效返回0
  */
 static uint32_t speed_to_hal_speed(uint32_t speed)
 {
@@ -88,8 +101,11 @@ static uint32_t speed_to_hal_speed(uint32_t speed)
         return CSK_I2C_BUS_SPEED_STANDARD;
     } else if (speed <= 400000) {
         return CSK_I2C_BUS_SPEED_FAST;
-    } else {
+    } else if (speed <= 1000000) {
         return CSK_I2C_BUS_SPEED_FAST_PLUS;
+    } else {
+        /* 超出支持范围 */
+        return 0;
     }
 }
 
@@ -109,16 +125,13 @@ static int wait_for_transfer(lisa_i2c_priv_t *priv, uint32_t timeout_ms, bool is
         uint32_t events = priv->event_flags;
 
         /* 检查传输完成
-         * 注意：对于设备探测（0字节传输），必须严格检查 NACK
-         * 对于正常数据传输，与原始 components/touch 实现保持一致
+         * 对于设备探测（0字节传输），必须严格检查 NACK
+         * 对于正常数据传输，与原始实现保持一致
          */
         if (events & CSK_I2C_EVENT_TRANSFER_DONE) {
-            /* 对于设备探测（0字节传输），采用与原版相同的逻辑：
-             * 检查是否有 ADDRESS_ACK（正向逻辑），而不是检查 ADDRESS_NACK（反向逻辑）
-             * 这样更可靠，因为 HAL 层会互斥地设置 ACK 或 NACK
-             */
+            /* 对于设备探测（0字节传输），严格检查地址应答 */
             if (is_probe) {
-                /* 检查是否有地址应答（与原版 slave_scan 相同） */
+                /* 检查是否有地址应答 */
                 if (events & CSK_I2C_EVENT_ADDRESS_ACK) {
                     priv->event_flags = 0;
                     return LISA_DEVICE_OK;  /* 设备存在 */
@@ -128,15 +141,8 @@ static int wait_for_transfer(lisa_i2c_priv_t *priv, uint32_t timeout_ms, bool is
                 }
             }
             
-            /* 对于正常传输，如果同时有 NACK，记录警告但仍然返回成功 */
-            if (events & CSK_I2C_EVENT_ADDRESS_NACK) {
-                LISA_LOGD(LOG_TAG, "TRANSFER_DONE with ADDRESS_NACK (ignored for compatibility)");
-            }
-            
-            /* 清除所有事件标志 */
+            /* 对于正常传输，传输完成即认为成功（保持与修复前一致，以免影响 camera） */
             priv->event_flags = 0;
-            
-            /* 传输完成即认为成功 */
             return LISA_DEVICE_OK;
         }
 
@@ -172,20 +178,34 @@ static int arcs_i2c_configure(lisa_device_t *dev, const lisa_i2c_config_t *confi
         return LISA_DEVICE_ERR_INVALID;
     }
 
+    /* 验证速度范围 */
+    if (!is_valid_speed(config->speed)) {
+        LISA_LOGE(LOG_TAG, "Invalid I2C speed: %lu Hz (supported range: %u-%u Hz)", 
+                  config->speed, LISA_I2C_SPEED_STANDARD, LISA_I2C_SPEED_FAST_PLUS);
+        return LISA_DEVICE_ERR_INVALID;
+    }
+
     lisa_i2c_priv_t *priv = (lisa_i2c_priv_t *)dev->priv_data;
 
     DEVICE_LOCK(priv);
 
-    /* 保存配置 */
-    memcpy(&priv->config, config, sizeof(lisa_i2c_config_t));
-
     /* 设置总线速度 */
     uint32_t hal_speed = speed_to_hal_speed(config->speed);
+    if (hal_speed == 0) {
+        DEVICE_UNLOCK(priv);
+        LISA_LOGE(LOG_TAG, "Invalid I2C speed: %lu Hz (supported range: %u-%u Hz)", 
+                  config->speed, LISA_I2C_SPEED_STANDARD, LISA_I2C_SPEED_FAST_PLUS);
+        return LISA_DEVICE_ERR_INVALID;
+    }
+
     if (I2C_Control(priv->hal_handler, CSK_I2C_BUS_SPEED, hal_speed) != 0) {
         DEVICE_UNLOCK(priv);
         LISA_LOGE(LOG_TAG, "Failed to set bus speed");
         return LISA_DEVICE_ERR_IO;
     }
+
+    /* 保存配置（仅在成功设置后） */
+    memcpy(&priv->config, config, sizeof(lisa_i2c_config_t));
 
     /* 如果是从机模式，设置从机地址 */
     if (!config->master_mode) {
@@ -218,6 +238,16 @@ static int arcs_i2c_get_config(lisa_device_t *dev, lisa_i2c_config_t *config)
     DEVICE_LOCK(priv);
     memcpy(config, &priv->config, sizeof(lisa_i2c_config_t));
     DEVICE_UNLOCK(priv);
+
+    /* 验证配置的有效性
+     * 如果发现配置无效（可能是之前保存的无效值），返回错误
+     * 调用者应该重新调用 configure 来设置有效配置
+     */
+    if (!is_valid_speed(config->speed)) {
+        LISA_LOGE(LOG_TAG, "Current I2C speed is invalid: %lu Hz (supported range: %u-%u Hz). Please reconfigure with a valid speed.", 
+                  config->speed, LISA_I2C_SPEED_STANDARD, LISA_I2C_SPEED_FAST_PLUS);
+        return LISA_DEVICE_ERR_INVALID;
+    }
 
     return LISA_DEVICE_OK;
 }
@@ -346,7 +376,12 @@ static int arcs_i2c_write(lisa_device_t *dev, uint16_t addr, const uint8_t *buf,
     /* 执行写操作 */
     int32_t hal_ret = I2C_MasterTransmit(priv->hal_handler, addr, (uint8_t *)buf, len, false);
     if (hal_ret != 0) {
+        /* HAL 启动失败，尝试等待短时间检查是否有事件标志（如 NACK） */
+        int ret = wait_for_transfer(priv, 100, false); /* 100ms 短超时 */
         DEVICE_UNLOCK(priv);
+        if (ret == LISA_DEVICE_ERR_NACK) {
+            return LISA_DEVICE_ERR_NACK; /* 明确返回 NACK */
+        }
         LISA_LOGE(LOG_TAG, "HAL write failed: %d", hal_ret);
         return LISA_DEVICE_ERR_IO;
     }
@@ -384,7 +419,12 @@ static int arcs_i2c_read(lisa_device_t *dev, uint16_t addr, uint8_t *buf, uint32
     /* 执行读操作 */
     int32_t hal_ret = I2C_MasterReceive(priv->hal_handler, addr, buf, len, false);
     if (hal_ret != 0) {
+        /* HAL 启动失败，尝试等待短时间检查是否有事件标志（如 NACK） */
+        int ret = wait_for_transfer(priv, 100, false); /* 100ms 短超时 */
         DEVICE_UNLOCK(priv);
+        if (ret == LISA_DEVICE_ERR_NACK) {
+            return LISA_DEVICE_ERR_NACK; /* 明确返回 NACK */
+        }
         LISA_LOGE(LOG_TAG, "HAL read failed: %d", hal_ret);
         return LISA_DEVICE_ERR_IO;
     }

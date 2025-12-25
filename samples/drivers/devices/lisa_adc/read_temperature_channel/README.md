@@ -18,10 +18,10 @@
 4. 循环读取温度传感器通道的原始值
 5. 将原始值转换为电压值并计算温度
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

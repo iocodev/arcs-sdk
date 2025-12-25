@@ -18,10 +18,10 @@
 4. 查询看门狗状态
 5. 在主循环中每 300ms 定期喂狗，防止超时复位
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

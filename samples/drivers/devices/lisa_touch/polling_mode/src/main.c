@@ -152,7 +152,6 @@ int main(int argc, char **argv)
     printf("Press the touch screen to see coordinates\n\n");
 
     /* 循环读取触摸事件 */
-    bool last_pressed = false;  /* 上一次触摸状态 */
     uint32_t error_count = 0;   /* 错误计数器 */
     
     while (1) {
@@ -163,17 +162,27 @@ int main(int argc, char **argv)
             /* 重置错误计数 */
             error_count = 0;
             
-            if (event.type == LISA_TOUCH_EVENT_PRESS && event.point_count > 0) {
-                /* 按下事件：输出坐标 */
-                printf("[Polling] Touch: x=%4d, y=%4d, type=PRESS\n",
-                       event.points[0].x, event.points[0].y);
-                last_pressed = true;
-            } else if (event.type == LISA_TOUCH_EVENT_RELEASE) {
-                /* 释放事件：仅在上一次是按下状态时输出一次 */
-                if (last_pressed) {
+            /* 处理不同类型的触摸事件 */
+            switch (event.type) {
+                case LISA_TOUCH_EVENT_PRESS:
+                    /* 按下事件：输出坐标 */
+                    if (event.point_count > 0) {
+                        printf("[Polling] Touch: x=%4d, y=%4d, type=PRESS\n",
+                               event.points[0].x, event.points[0].y);
+                    }
+                    break;
+                    
+                case LISA_TOUCH_EVENT_RELEASE:
+                    /* 释放事件 */
                     printf("[Polling] Touch: type=RELEASE\n");
-                    last_pressed = false;
-                }
+                    break;
+                    
+                case LISA_TOUCH_EVENT_NONE:
+                    /* 无事件，不打印 */
+                    break;
+                    
+                default:
+                    break;
             }
         } else {
             /* 读取失败，记录错误 */

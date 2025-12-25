@@ -95,8 +95,7 @@ int main(int argc, char **argv)
         .weekday = LISA_RTC_ALARM_IGNORE_WEEKDAY,
         .hour = current.hour,
         .minute = current.minute,
-        .second = current.second,
-        .enabled = false
+        .second = current.second
     };
 
     alarm.second += ALARM_DELAY_SECONDS;

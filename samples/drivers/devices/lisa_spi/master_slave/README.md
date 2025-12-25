@@ -37,10 +37,10 @@
    - 如果成功，会收到传输完成的信号量
 ```
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

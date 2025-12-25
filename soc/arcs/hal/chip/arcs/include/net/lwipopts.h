@@ -66,8 +66,14 @@ uint16_t fhost_ip_chksum(const void *dataptr, int len);
 #define LWIP_FUNC_ATTR_                //__attribute__ ((section (".ramcode2")))
 #define LWIP_FUNC_ALIGN                __attribute__((aligned(32)))
 
-#else
+#elif defined(CONFIG_WIFI)
 #define LWIP_CHKSUM                   fhost_ip_chksum
+#define LWIP_FUNC_ATTR
+#define LWIP_FUNC_ATTR_
+#define LWIP_FUNC_ALIGN
+
+#else
+#define LWIP_CHKSUM                   net_ip_chksum
 
 #define LWIP_FUNC_ATTR
 #define LWIP_FUNC_ATTR_

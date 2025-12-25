@@ -16,7 +16,8 @@ extern "C" {
 
 typedef struct lisa_display_panel {
     /* --- 关联的总线设备 --- */
-    lisa_device_t *bus_dev;
+    lisa_device_t *bus_dev;      /**< 数据总线设备（用于像素传输）*/
+    lisa_device_t *cmd_bus_dev;  /**< 命令总线设备（可选，NULL 表示与数据总线共用）*/
 
     /* --- 硬件引脚 --- */
     lisa_device_t *rst_gpio;

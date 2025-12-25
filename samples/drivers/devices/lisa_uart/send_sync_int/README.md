@@ -25,10 +25,10 @@
 4. 底层通过中断发送，任务等待信号量
 5. 发送完成后自动返回
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

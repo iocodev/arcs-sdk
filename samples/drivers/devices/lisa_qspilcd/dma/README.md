@@ -37,10 +37,10 @@
 5. 调用 `lisa_qspilcd_transfer()` 启动 DMA 传输
 6. 调用 `lisa_qspilcd_wait_done()` 等待传输完成
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

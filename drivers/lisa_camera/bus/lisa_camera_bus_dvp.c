@@ -77,11 +77,15 @@ static void dvp_event_callback(lisa_dvp_event_t event, void *user_data)
         if (priv->get_free_fb_isr) {
             next_fb = priv->get_free_fb_isr(priv->user_data);
             if (next_fb) {
+                /* 有空闲缓冲区,使用新缓冲区替换 Ping */
                 priv->ping_fb = next_fb;
                 /* 重新加载 Ping 缓冲区 */
                 lisa_dvp_reload_pingpong(priv->dvp_dev, next_fb->buf);
             } else {
-                LOGW("No free fb for ping reload");
+                /* 没有空闲缓冲区,复用当前 Ping 缓冲区继续接收,丢弃本帧数据 */
+                LOGW("No free fb for ping reload, reuse current buffer and drop frame");
+                lisa_dvp_reload_pingpong(priv->dvp_dev, priv->ping_fb->buf);
+                completed_fb = NULL;  /* 不通知上层,丢弃本帧 */
             }
         }
     } else if (event & LISA_DVP_EVENT_PONG_DONE) {
@@ -92,11 +96,15 @@ static void dvp_event_callback(lisa_dvp_event_t event, void *user_data)
         if (priv->get_free_fb_isr) {
             next_fb = priv->get_free_fb_isr(priv->user_data);
             if (next_fb) {
+                /* 有空闲缓冲区,使用新缓冲区替换 Pong */
                 priv->pong_fb = next_fb;
                 /* 重新加载 Pong 缓冲区 */
                 lisa_dvp_reload_pingpong(priv->dvp_dev, next_fb->buf);
             } else {
-                LOGW("No free fb for pong reload");
+                /* 没有空闲缓冲区,复用当前 Pong 缓冲区继续接收,丢弃本帧数据 */
+                LOGW("No free fb for pong reload, reuse current buffer and drop frame");
+                lisa_dvp_reload_pingpong(priv->dvp_dev, priv->pong_fb->buf);
+                completed_fb = NULL;  /* 不通知上层,丢弃本帧 */
             }
         }
     }
@@ -108,15 +116,19 @@ static void dvp_event_callback(lisa_dvp_event_t event, void *user_data)
         if (priv->get_free_fb_isr) {
             next_fb = priv->get_free_fb_isr(priv->user_data);
             if (next_fb) {
+                /* 有空闲缓冲区,使用新缓冲区继续接收 */
                 priv->current_fb = next_fb;
                 lisa_dvp_reload(priv->dvp_dev, priv->current_fb->buf, priv->current_fb->len);
             } else {
-                LOGW("No free frame buffer available");
+                /* 没有空闲缓冲区,复用当前缓冲区继续接收,丢弃本帧数据 */
+                LOGW("No free frame buffer available, reuse current buffer and drop frame");
+                lisa_dvp_reload(priv->dvp_dev, priv->current_fb->buf, priv->current_fb->len);
+                completed_fb = NULL;  /* 不通知上层,丢弃本帧 */
             }
         }
     }
 
-    /* 通知上层帧已完成 */
+    /* 通知上层帧已完成 (仅当成功获取到新缓冲区时才交付数据) */
     if (completed_fb && priv->callback) {
         priv->callback(completed_fb, priv->user_data);
     }
@@ -152,7 +164,7 @@ static int lisa_camera_bus_dvp_init(lisa_device_t *dev, const lisa_camera_bus_co
         return -1;
     }
 
-    ret = lisa_dvp_enable_clockout(priv->dvp_dev, 24000000);
+    ret = lisa_dvp_enable_clockout(priv->dvp_dev, dvp_config->dvp_freq);
     if (ret != 0) {
         LOGE("lisa_dvp_enable_clockout failed %d", ret);
         return -1;
