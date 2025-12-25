@@ -111,7 +111,7 @@ int main(int argc, char **argv)
                                .spi_freq = 50 * 1000 * 1000,
 
                            }},
-        .backlight = {.type = LISA_DISPLAY_BACKLIGHT_TYPE_PWM,
+        .backlight = {.type = LISA_DISPLAY_BACKLIGHT_TYPE_PWM, .blacklight_polarity = LISA_DISPLAY_BLACKLIGHT_POLARITY_LOW,
                       .config.pwm = {.channel = 0, .dev = lisa_device_get("pwm0"), .freq = 2000}},
         .rst_gpio = gpioa_dev,
         .rst_pin = LCD_RST_PIN,

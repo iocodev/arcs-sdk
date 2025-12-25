@@ -14,10 +14,10 @@
 2. 设置当前时间为 2025-01-15 12:30:00
 3. 循环读取并显示当前时间
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

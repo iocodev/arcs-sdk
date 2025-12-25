@@ -25,10 +25,10 @@
 4. 循环调用 `lisa_uart_write_sync()` 同步发送
 5. 函数阻塞等待 DMA 传输完成后返回
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

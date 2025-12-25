@@ -29,10 +29,10 @@ PIO 模式下 CPU 直接参与数据搬移，传输完成后函数返回，无�
 4. 配置传输参数（数据线模式、位宽、PIO 模式）
 5. 调用 `lisa_qspilcd_transfer()` 同步传输
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

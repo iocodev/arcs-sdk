@@ -46,6 +46,9 @@ static caemra_bus_spi_priv_t camera_bus_spi_priv = {
 static void _spi_drv_event(uint32_t event, uint32_t usr_param)
 {
     caemra_bus_spi_priv_t *priv = (caemra_bus_spi_priv_t*)usr_param;
+    lisa_camera_fb_t *completed_fb = NULL;
+    lisa_camera_fb_t *next_fb = NULL;
+
     if (event != CSK_SPI_EVENT_TRANSFER_COMPLETE) {
         LOGW("spi event: %x", (unsigned int)event);
     }
@@ -57,20 +60,27 @@ static void _spi_drv_event(uint32_t event, uint32_t usr_param)
             return;
         }
 
-        /* 通知上层帧已完成 */
-        if (priv->callback && priv->current_fb) {
-            // priv->current_fb->len = SPI_GetDataCount(priv->spi_dev);
-            priv->callback(priv->current_fb, priv->user_data);
-        }
+        completed_fb = priv->current_fb;
 
         /* 通过回调获取下一个空闲帧缓冲区并继续接收 */
         if (priv->get_free_fb_isr) {
-            priv->current_fb = priv->get_free_fb_isr(priv->user_data);
-            if (priv->current_fb) {
+            next_fb = priv->get_free_fb_isr(priv->user_data);
+            if (next_fb) {
+                /* 有空闲缓冲区,使用新缓冲区继续接收 */
+                priv->current_fb = next_fb;
                 SPI_Receive(priv->spi_dev, priv->current_fb->buf, priv->current_fb->len);
             } else {
-                LOGW("No free frame buffer available");
+                /* 没有空闲缓冲区,复用当前缓冲区继续接收,丢弃本帧数据 */
+                LOGW("No free frame buffer available, reuse current buffer and drop frame");
+                SPI_Receive(priv->spi_dev, priv->current_fb->buf, priv->current_fb->len);
+                completed_fb = NULL;  /* 不通知上层,丢弃本帧 */
             }
+        }
+
+        /* 通知上层帧已完成 (仅当成功获取到新缓冲区时才交付数据) */
+        if (priv->callback && completed_fb) {
+            // completed_fb->len = SPI_GetDataCount(priv->spi_dev);
+            priv->callback(completed_fb, priv->user_data);
         }
     }
 }
@@ -85,6 +95,9 @@ _FAST_TEXT static void _spi_cs_set_cb(void *spi_dev, uint8_t level)
 _FAST_TEXT static void _gpio_drv_event(uint32_t pin, void *user_data)
 {
     caemra_bus_spi_priv_t *priv = (caemra_bus_spi_priv_t*)user_data;
+    lisa_camera_fb_t *completed_fb = NULL;
+    lisa_camera_fb_t *next_fb = NULL;
+
     if (priv->stop_flag) {
         lisa_gpio_disable_irq(priv->cs_gpio_dev, priv->cs_pin);
         lisa_semaphore_give(priv->stop_sem);
@@ -97,23 +110,33 @@ _FAST_TEXT static void _gpio_drv_event(uint32_t pin, void *user_data)
     }
     SPI_Control(priv->spi_dev, CSK_SPI_ABORT_TRANSFER, 0);
 
-    /* 通知上层帧已完成 */
-    if (priv->callback && priv->current_fb) {
-        priv->callback(priv->current_fb, priv->user_data);
-    }
+    completed_fb = priv->current_fb;
 
     /* 通过回调获取下一个空闲帧缓冲区 */
     if (priv->get_free_fb_isr) {
-        priv->current_fb = priv->get_free_fb_isr(priv->user_data);
-        if (!priv->current_fb) {
-            LOGE("No free frame buffer available");
-            return;
+        int ret;
+        next_fb = priv->get_free_fb_isr(priv->user_data);
+        if (next_fb) {
+            /* 有空闲缓冲区,使用新缓冲区继续接收 */
+            priv->current_fb = next_fb;
+            ret = SPI_Receive_NEnd(priv->spi_dev, priv->current_fb->buf, priv->current_fb->len);
+            if (ret != CSK_DRIVER_OK) {
+                LOGE("SPI_Receive_NEnd failed %d", ret);
+            }
+        } else {
+            /* 没有空闲缓冲区,复用当前缓冲区继续接收,丢弃本帧数据 */
+            LOGW("No free frame buffer available, reuse current buffer and drop frame");
+            ret = SPI_Receive_NEnd(priv->spi_dev, priv->current_fb->buf, priv->current_fb->len);
+            if (ret != CSK_DRIVER_OK) {
+                LOGE("SPI_Receive_NEnd failed %d", ret);
+            }
+            completed_fb = NULL;  /* 不通知上层,丢弃本帧 */
         }
+    }
 
-        int ret = SPI_Receive_NEnd(priv->spi_dev, priv->current_fb->buf, priv->current_fb->len);
-        if (ret != CSK_DRIVER_OK) {
-            LOGE("SPI_Receive_NEnd failed %d", ret);
-        }
+    /* 通知上层帧已完成 (仅当成功获取到新缓冲区时才交付数据) */
+    if (priv->callback && completed_fb) {
+        priv->callback(completed_fb, priv->user_data);
     }
 }
 

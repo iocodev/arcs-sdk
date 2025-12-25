@@ -17,10 +17,10 @@
 3. 循环切换引脚输出电平（高/低）
 4. 每次切换间隔 1 秒，实现 LED 闪烁效果
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

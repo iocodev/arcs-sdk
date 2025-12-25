@@ -53,10 +53,10 @@
 8. 将捕获到的图像帧数据通过 `uart1` 异步发送。
 9. 释放帧缓冲区，准备下一次捕获。
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

@@ -53,9 +53,8 @@ typedef enum {
  * @brief SPI 传输模式
  */
 typedef enum {
-    LISA_SPI_DMA_TRANSFER = 0,  /* 使用DMA进行传输 */
-    LISA_SPI_PIO_TRANSFER = 1,  /* 使用PIO进行传输 */
-    LISA_SPI_AUTO_TRANSFER = 2, /* 自动选择传输模式 */
+    LISA_SPI_DMA_TRANSFER = 0,       /* 使用DMA进行传输(需要用户预留DMA通道) */
+    LISA_SPI_INTERRUPT_TRANSFER = 1, /* 使用中断进行传输 */
 } lisa_spi_transfer_mode_t;
 
 /**
@@ -74,11 +73,9 @@ typedef struct {
     lisa_spi_transfer_flags_t flags;            /* 传输标志位 */
     bool master_mode;                           /* true: 主机模式, false: 从机模式 */
     lisa_spi_transfer_mode_t tx_transfer_mode;  /* 发送传输模式 */
-    uint32_t tx_dma_priority;                   /* DMA通道优先级 LISA_SPI_AUTO_TRANSFER模式时需要配置*/
-    uint32_t tx_dma_channel;                    /* 传输使用的DMA通道号 */
+    uint8_t tx_dma_channel;                     /* DMA TX通道 (0-3, 或 0xFF 自动分配) */
     lisa_spi_transfer_mode_t rx_transfer_mode;  /* 接收传输模式 */
-    uint32_t rx_dma_priority;                   /* DMA通道优先级 LISA_SPI_AUTO_TRANSFER模式时需要配置*/
-    uint32_t rx_dma_channel;                    /* 接收使用的DMA通道号 */
+    uint8_t rx_dma_channel;                     /* DMA RX通道 (0-3, 或 0xFF 自动分配) */
 } lisa_spi_config_t;
 
 /**
@@ -98,8 +95,6 @@ typedef struct {
 
 typedef struct {
     int (*configure)(lisa_device_t *dev, const lisa_spi_config_t *config);
-    int (*configure_dma)(lisa_device_t *dev, const lisa_spi_config_t *config);
-    int (*unreserve_dma_channels)(lisa_device_t *dev, const lisa_spi_config_t *config);
     int (*get_config)(lisa_device_t *dev, lisa_spi_config_t *config);
     int (*transfer)(lisa_device_t *dev, const lisa_spi_transfer_t *xfer);
     int (*write)(lisa_device_t *dev, const uint8_t *buf, uint32_t len);
@@ -143,16 +138,13 @@ static inline int lisa_spi_register_callback(lisa_device_t *dev, lisa_spi_transf
  *               - frequency: 时钟频率（Hz）
  *               - mode: SPI 工作模式（0-3）
  *               - bit_order: 位序（MSB/LSB first）
- *               - cs_polarity: 片选极性
  *               - data_bits: 数据位宽
  *               - flags: 片选控制标志位（硬件/软件CS）
  *               - master_mode: 主机/从机模式
- *               - tx_transfer_mode: 发送传输模式
- *              - tx_dma_priority: 发送DMA通道优先级（LISA_SPI_AUTO_TRANSFER模式时需要配置）
- *              - tx_dma_channel: 发送使用的DMA通道号
- *              - rx_transfer_mode: 接收传输模式
- *              - rx_dma_priority: 接收DMA通道优先级（LISA_SPI_AUTO_TRANSFER模式时需要配置）
- *              - rx_dma_channel: 接收使用的DMA通道号
+ *               - tx_transfer_mode: 发送传输模式（DMA/中断）
+ *               - tx_dma_channel: DMA TX通道号（0-3）
+ *               - rx_transfer_mode: 接收传输模式（DMA/中断）
+ *               - rx_dma_channel: DMA RX通道号（0-3）
  *
  * @return 0 成功
  * @return LISA_DEVICE_ERR_INVALID 参数无效
@@ -168,52 +160,6 @@ static inline int lisa_spi_configure(lisa_device_t *dev, const lisa_spi_config_t
     }
     lisa_spi_api_t *api = (lisa_spi_api_t *)dev->api;
     return api->configure ? api->configure(dev, config) : LISA_DEVICE_ERR_NOT_SUPPORT;
-}
-
-/**
- * @brief 配置SPI DMA参数
- *
- * 配置SPI总线的DMA参数, LISA_SPI_DMA_TRANSFER 和 LISA_SPI_AUTO_TRANSFER模式需要配置DMA通道号。
- *
- * @param dev SPI设备指针
- * @param config 配置参数结构体指针
- *
- * @return 0 成功
- * @return LISA_DEVICE_ERR_INVALID 参数无效
- * @return LISA_DEVICE_ERR_NOT_SUPPORT 不支持该操作
- * @return <0 其他错误
- *
- * @note 配置前请确保设备已初始化
- */
-static inline int lisa_spi_configure_dma(lisa_device_t *dev, const lisa_spi_config_t *config)
-{
-    if (!dev || !dev->api || !config) {
-        return LISA_DEVICE_ERR_INVALID;
-    }
-    lisa_spi_api_t *api = (lisa_spi_api_t *)dev->api;
-    return api->configure_dma ? api->configure_dma(dev, config) : LISA_DEVICE_ERR_NOT_SUPPORT;
-}
-
-/**
- * @brief 释放SPI使用的DMA通道
- *
- * 释放之前为SPI设备保留的DMA通道。
- *
- * @param dev SPI设备指针
- * @param config SPI配置参数结构体指针，包含要释放的DMA通道信息
- *
- * @return 0 成功
- * @return LISA_DEVICE_ERR_INVALID 参数无效
- * @return LISA_DEVICE_ERR_NOT_SUPPORT 不支持该操作
- * @return <0 其他错误
- */
-static inline int lisa_spi_unreserve_dma_channel(lisa_device_t *dev, const lisa_spi_config_t *config)
-{
-    if (!dev || !dev->api) {
-        return LISA_DEVICE_ERR_INVALID;
-    }
-    lisa_spi_api_t *api = (lisa_spi_api_t *)dev->api;
-    return api->unreserve_dma_channels ? api->unreserve_dma_channels(dev, config) : LISA_DEVICE_ERR_NOT_SUPPORT;
 }
 
 /**
@@ -318,7 +264,7 @@ static inline int lisa_spi_read(lisa_device_t *dev, uint8_t *buf, uint32_t len)
  * ======================================================================== */
 
 /**
- * @brief 默认SPI配置（模式0，8位，MSB先行，1MHz）
+ * @brief 默认SPI配置（模式0，8位，MSB先行，1MHz，中断模式）
  */
 #define LISA_SPI_CONFIG_DEFAULT()                                                                                          \
     {                                                                                                                      \
@@ -328,12 +274,12 @@ static inline int lisa_spi_read(lisa_device_t *dev, uint8_t *buf, uint32_t len)
         .data_bits = 8,                                                                                                    \
         .flags = LISA_SPI_FLAG_HARDWARE_CS,                                                                                \
         .master_mode = true,                                                                                               \
-        .tx_transfer_mode = LISA_SPI_PIO_TRANSFER,                                                                         \
-        .rx_transfer_mode = LISA_SPI_PIO_TRANSFER,                                                                                              \
+        .tx_transfer_mode = LISA_SPI_INTERRUPT_TRANSFER,                                                                   \
+        .rx_transfer_mode = LISA_SPI_INTERRUPT_TRANSFER,                                                                   \
     }
 
 /**
- * @brief 高速SPI配置（10MHz）
+ * @brief 高速SPI配置（10MHz，中断模式）
  */
 #define LISA_SPI_CONFIG_HIGH_SPEED()                                                                                       \
     {                                                                                                                      \
@@ -343,8 +289,8 @@ static inline int lisa_spi_read(lisa_device_t *dev, uint8_t *buf, uint32_t len)
         .data_bits = 8,                                                                                                    \
         .flags = LISA_SPI_FLAG_HARDWARE_CS,                                                                                \
         .master_mode = true,                                                                                               \
-        .tx_transfer_mode = LISA_SPI_PIO_TRANSFER,                                                                         \
-        .rx_transfer_mode = LISA_SPI_PIO_TRANSFER,                                                                                                 \
+        .tx_transfer_mode = LISA_SPI_INTERRUPT_TRANSFER,                                                                   \
+        .rx_transfer_mode = LISA_SPI_INTERRUPT_TRANSFER,                                                                   \
     }
 
 #ifdef __cplusplus

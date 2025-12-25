@@ -21,10 +21,10 @@ LSFS 是 ARCS SDK 提供的轻量级文件系统抽象层，支持多种文件�
 6. 遍历根目录，列出所有文件和目录
 7. 卸载文件系统
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

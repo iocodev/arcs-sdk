@@ -69,11 +69,27 @@ int lisa_touch_read_event(lisa_device_t *dev, lisa_touch_event_t *event);
 
 读取触摸事件（按下、释放、坐标等）。
 
+**事件类型说明**:
+- `LISA_TOUCH_EVENT_NONE`: 无事件
+- `LISA_TOUCH_EVENT_PRESS`: 按下事件（检测到触摸时返回，包含坐标信息）
+- `LISA_TOUCH_EVENT_RELEASE`: 释放事件（检测到释放时返回）
+
+**行为说明**:
+- 检测到触摸时返回 `PRESS` 事件，包含当前坐标
+- 检测到释放时返回 `RELEASE` 事件
+- 轮询模式下，每次读取时如果触摸状态为按下，都会返回 `PRESS` 事件（坐标可能更新）
+
 **返回值**:
 - `LISA_DEVICE_OK (0)`: 成功读取事件
 - `LISA_DEVICE_ERR_INVALID`: 参数无效
 - `LISA_DEVICE_ERR_NOT_READY`: 设备未启用或 I2C 未就绪
+- `LISA_DEVICE_ERR_NOT_SUPPORT`: 当前处于中断模式，不支持轮询读取
 - `LISA_DEVICE_ERR_IO`: 读取失败（无有效触摸数据）
+
+**重要提示**:
+- ⚠️ **中断模式下禁止调用此函数**：如果已通过 `lisa_touch_set_int_mode(INTERRUPT)` 设置为中断模式，再调用 `lisa_touch_read_event()` 将返回 `LISA_DEVICE_ERR_NOT_SUPPORT`
+- 这是为了避免轮询读取与中断任务产生资源竞争，导致状态混乱
+- 中断模式下请使用回调函数接收触摸事件
 
 ### 中断模式
 
@@ -161,11 +177,17 @@ while (1) {
     int ret = lisa_touch_read_event(touch, &event);
     
     if (ret == LISA_DEVICE_OK) {
-        if (event.type == LISA_TOUCH_EVENT_PRESS && event.point_count > 0) {
-            printf("Touch: x=%4d, y=%4d\n",
-                   event.points[0].x, event.points[0].y);
-        } else if (event.type == LISA_TOUCH_EVENT_RELEASE) {
-            printf("Touch: RELEASE\n");
+        switch (event.type) {
+            case LISA_TOUCH_EVENT_PRESS:
+                // 按下事件
+                if (event.point_count > 0) {
+                    printf("Touch: x=%4d, y=%4d, type=PRESS\n",
+                           event.points[0].x, event.points[0].y);
+                }
+                break;
+            case LISA_TOUCH_EVENT_RELEASE:
+                printf("Touch: RELEASE\n");
+                break;
         }
     }
     
@@ -182,11 +204,18 @@ void touch_event_callback(const lisa_touch_event_t *event, void *user_data)
     (void)user_data;
     
     // 此回调在驱动内部的任务上下文中调用，可以安全使用 printf
-    if (event->type == LISA_TOUCH_EVENT_PRESS && event->point_count > 0) {
-        printf("Touch: x=%4d, y=%4d, type=PRESS\n",
-               event->points[0].x, event->points[0].y);
-    } else if (event->type == LISA_TOUCH_EVENT_RELEASE) {
-        printf("Touch: type=RELEASE\n");
+    switch (event->type) {
+        case LISA_TOUCH_EVENT_PRESS:
+            // 按下事件
+            if (event->point_count > 0) {
+                printf("Touch: x=%4d, y=%4d, type=PRESS\n",
+                       event->points[0].x, event->points[0].y);
+            }
+            break;
+        case LISA_TOUCH_EVENT_RELEASE:
+            // 释放事件
+            printf("Touch: type=RELEASE\n");
+            break;
     }
 }
 
@@ -216,6 +245,27 @@ int main(void)
 - GPIO 中断回调只发送任务通知，不执行耗时操作
 - 用户回调在任务上下文中调用，可以安全使用 `printf`、`malloc` 等操作
 - 回调直接收到完整的触摸数据（包括坐标），无需再次读取
+- ⚠️ **中断模式下不能调用 `lisa_touch_read_event()`**，会返回 `LISA_DEVICE_ERR_NOT_SUPPORT` 错误
+
+### 模式切换
+
+轮询模式和中断模式可以动态切换，但同一时间只能使用一种模式：
+
+```c
+// 从轮询模式切换到中断模式
+lisa_touch_set_callback(touch, touch_event_callback, NULL);  // 先设置回调
+lisa_touch_set_int_mode(touch, LISA_TOUCH_INT_MODE_INTERRUPT);  // 切换到中断模式
+// 此后不能再调用 lisa_touch_read_event()
+
+// 从中断模式切换回轮询模式
+lisa_touch_set_int_mode(touch, LISA_TOUCH_INT_MODE_POLLING);  // 切换到轮询模式
+// 此后可以调用 lisa_touch_read_event()，回调不再触发
+```
+
+**重要提示**:
+- 中断模式下禁止调用 `lisa_touch_read_event()`，避免资源竞争
+- 轮询模式下回调函数不会被调用（即使已设置）
+- 切换模式前无需禁用设备，可以动态切换
 
 ## 硬件配置
 

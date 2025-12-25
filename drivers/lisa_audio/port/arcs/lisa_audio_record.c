@@ -393,10 +393,20 @@ int arcs_audio_record_control(lisa_audio_record_priv_t *priv, uint32_t cmd, void
 
     case LISA_AUDIO_IOCTL_RECORD_SET_GAIN:
         if (arg) {
+            lisa_audio_record_config_t *config = &priv->config;
             lisa_audio_gain_t *gain = (lisa_audio_gain_t *)arg;
             uint32_t gain_a = ADC_PDM_GAIN_A_VAL(gain->analog_gain);
             uint32_t gain_d = ADC_PDM_GAIN_D_VAL(gain->digital_gain);
-            uint32_t vol_flag = ADC_PDM_VOL_FLAG_A_LEFT | ADC_PDM_VOL_FLAG_D_LEFT;
+            uint32_t vol_flag = 0;
+
+            if (config->format.channels & LISA_AUDIO_CH_LEFT) {
+                vol_flag |= ADC_PDM_VOL_FLAG_A_LEFT | ADC_PDM_VOL_FLAG_D_LEFT;
+            }
+            if (config->format.channels & LISA_AUDIO_CH_RIGHT) {
+                gain_a |= ADC_PDM_GAIN_A_VAL(gain->analog_gain) << 16;
+                gain_d |= ADC_PDM_GAIN_D_VAL(gain->digital_gain) << 16;
+                vol_flag |= ADC_PDM_VOL_FLAG_A_RIGHT | ADC_PDM_VOL_FLAG_D_RIGHT;
+            }
 
             ret = ADC_PDM_SetVolume(priv->hdrv, gain_a, gain_d, vol_flag);
             LOGI("Record gain set: %d/%d dB", gain->analog_gain, gain->digital_gain);

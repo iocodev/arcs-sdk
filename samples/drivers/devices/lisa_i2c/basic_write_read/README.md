@@ -24,10 +24,10 @@
 4. 演示 `lisa_i2c_read()` API：从 I2C 设备读数据
 5. 演示 `lisa_i2c_transfer()` API：组合传输（写寄存器地址后读数据）
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

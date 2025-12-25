@@ -157,7 +157,7 @@ static int set_pixformat(sensor_t *sensor, pixformat_t pixformat)
 
         case PIXFORMAT_YUV422:
             write_reg(sensor->slv_addr, RESET_RELATED, 0x00);
-            ret = set_reg_bits(sensor->slv_addr, 0x44, 0, 0x1f, 0x03); // 0x00:CbYCrY 0x01:CrYCbY 0x02:YCbYCr 0x03:YCrYCb
+            ret = set_reg_bits(sensor->slv_addr, 0x44, 0, 0x1f, 0x02); // 0x00:CbYCrY 0x01:CrYCbY 0x02:YCbYCr 0x03:YCrYCb
             break;
 
         default:

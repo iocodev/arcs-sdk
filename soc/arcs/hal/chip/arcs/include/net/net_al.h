@@ -119,6 +119,7 @@ typedef struct net_if_call_fun_t
 struct net_tx_buf_head
 {
     void *next;
+    void *p_buf;
     uint8_t is_short;
     uint8_t is_master_core;
     uint16_t buf_len;
@@ -568,22 +569,23 @@ void *net_tx_alloc_mac_buf(net_buf_tx_t *buf, uint16_t rsv_head_len);
 bool net_is_tx_buf_copy(void);
 
 char* net_get_monitor_name(void);
+void net_arp_announce(void);
 
 /**
- * @brief DHCP 状态回调函数类型
- * @param vif_idx 网络接口索引
- * @param success true 表示 DHCP 成功，false 表示失败
- * @param ip_addr IP 地址（成功时有效）
- * @param netmask 子网掩码（成功时有效）
- * @param gateway 网关地址（成功时有效）
- * @param arg 用户自定义参数
+ * @brief DHCP status callback function type
+ * @param vif_idx Network Interface Index
+ * @param success: true indicates DHCP success, false indicates failure.
+ * @param ip_addr IP address (valid upon success)
+ * @param netmask Subnet mask (valid if successful)
+ * @param gateway Gateway address (valid upon success)
+ * @param arg User-defined parameter
  */
 typedef void (*net_dhcp_status_cb_t)(int vif_idx, bool success, uint32_t ip_addr, uint32_t netmask, uint32_t gateway, void *arg);
 
 /**
- * @brief 注册 DHCP 状态回调函数
- * @param cb 回调函数指针
- * @param arg 用户自定义参数
+ * @brief Register DHCP status callback function
+ * @param cb Callback function pointer
+ * @param arg User-defined parameter
  */
 void net_dhcp_register_status_callback(net_dhcp_status_cb_t cb, void *arg);
 

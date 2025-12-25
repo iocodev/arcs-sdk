@@ -268,20 +268,6 @@ static int arcs_rtc_set_alarm(lisa_device_t *dev, uint8_t alarm_id, const lisa_r
         return LISA_DEVICE_ERR_IO;
     }
 
-    /* 根据 enabled 字段设置闹钟启用状态，保持 set/get 对称性 */
-    if (CALENDAR_Control(priv->hal_handler, CSK_CALENDAR_CTRL_ALARM_EN, alarm->enabled ? 1 : 0) != 0) {
-        DEVICE_UNLOCK(priv);
-        LISA_LOGE(LOG_TAG, "Failed to %s alarm", alarm->enabled ? "enable" : "disable");
-        return LISA_DEVICE_ERR_IO;
-    }
-
-    /* 更新内部状态 */
-    if (alarm->enabled) {
-        priv->enabled_events |= LISA_RTC_EVENT_ALARM;
-    } else {
-        priv->enabled_events &= ~LISA_RTC_EVENT_ALARM;
-    }
-
     DEVICE_UNLOCK(priv);
 
     return LISA_DEVICE_OK;
@@ -321,7 +307,6 @@ static int arcs_rtc_get_alarm(lisa_device_t *dev, uint8_t alarm_id, lisa_rtc_ala
     alarm->hour = hal_alarm.hour;
     alarm->minute = hal_alarm.min;
     alarm->second = hal_alarm.sec;
-    alarm->enabled = (priv->enabled_events & LISA_RTC_EVENT_ALARM) != 0;
 
     return LISA_DEVICE_OK;
 }
@@ -419,7 +404,7 @@ static int arcs_rtc_get_capabilities(lisa_device_t *dev, lisa_rtc_capabilities_t
     caps->has_alarm = true;
     caps->alarm_count = 1;
     caps->min_year = 0;
-    caps->max_year = 127;  /* CALENDAR 支持年份 0-127 */
+    caps->max_year = 127;  /* CALENDAR 支持年份 0-127,起始年份2000年 */
 
     return LISA_DEVICE_OK;
 }

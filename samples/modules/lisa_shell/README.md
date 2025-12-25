@@ -37,10 +37,10 @@
 4. 通过串口工具连接并执行命令
 5. 观察各种命令的实现和效果
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

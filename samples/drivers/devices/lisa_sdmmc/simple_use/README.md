@@ -28,10 +28,10 @@ SDMMC 需要配置以下引脚（参考 `boards/arcs_evb` 配置）：
 5. 写入测试数据到指定扇区
 6. 读取扇区并验证数据正确性
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 关键代码

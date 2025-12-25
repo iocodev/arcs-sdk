@@ -49,4 +49,5 @@
     lisa_dvp/normal_mode/README.md
     lisa_dvp/pingpong_mode/README.md
     lisa_camera/README.md
+    lisa_rgb/rgb_bounce_buffer/README.md
 

@@ -66,6 +66,7 @@ typedef enum {
  */
 typedef struct {
     lisa_device_t *dvp_dev;                   /* DVP设备指针 */
+    uint32_t dvp_freq;                        /* DVP频率 */
     uint16_t pixel_offset;                    /* 像素偏移 */
     uint16_t line_offset;                     /* 行偏移 */
     uint8_t pclk_polarity;                    /* 像素时钟极性 (0: 下降沿, 1: 上升沿) */

@@ -31,10 +31,10 @@
 6. 停止喂狗，等待超时中断触发
 7. 超时后通过回调函数处理（打印信息，后续会触发复位）
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

@@ -1,0 +1,34 @@
+# Copyright (c) 2025, LISTENAI
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig APP_PLAYER
+    bool "Enable APP Player"
+    default n
+    select LISA_OS
+    select LOG
+    select LISA_AUDIO_DEVICE
+    select LISA_DEVICE
+    select SDK_MODULE_SPEEXDSP
+    select SDK_MODULE_MP3_DECODER
+    select SDK_MODULE_AAC_DECODER
+    select SDK_MODULE_MEMPOOL
+    select MODULE_ZE_TLS
+    select MODULE_HTTPCLIENT
+    select SDK_MODULE_COREHTTP
+    select LISA_HTTP
+    select LWIP
+    help
+      Enable the APP Player component.
+
+if APP_PLAYER
+
+config APP_PLAYER_PA_OFF_DELAY_MS
+    int "PA off delay time in milliseconds"
+    default 1000
+    range 0 10000
+    help
+      Delay time before turning off PA (Power Amplifier) after playback stops.
+      Set to 0 for immediate PA off, or set a delay to avoid pop noise.
+      Default is 1000ms (1 second).
+
+endif # APP_PLAYER

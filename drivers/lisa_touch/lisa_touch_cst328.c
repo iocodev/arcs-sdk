@@ -286,6 +286,13 @@ static int cst328_touch_read_event(lisa_device_t *dev, lisa_touch_event_t *event
     }
 
     lisa_touch_cst328_priv_t *priv = (lisa_touch_cst328_priv_t *)dev->priv_data;
+    
+    /* 中断模式下禁止轮询读取，避免与中断任务产生资源竞争 */
+    if (priv->interrupt_mode_active) {
+        LISA_LOGW(LOG_TAG, "Cannot read_event in interrupt mode, use callback instead");
+        return LISA_DEVICE_ERR_NOT_SUPPORT;
+    }
+    
     return cst328_touch_read_event_internal(priv, event);
 }
 

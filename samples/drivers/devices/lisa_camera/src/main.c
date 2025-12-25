@@ -247,6 +247,7 @@ int main(int argc, char **argv)
         .bus_type = LISA_CAMERA_BUS_DVP,
         .config.dvp = {
             .dvp_dev        = lisa_device_get("dvp0"),
+            .dvp_freq       = config.xclk_freq_hz,
             .data_align     = 1,
             .line_offset    = 0,
             .pixel_offset   = 0,

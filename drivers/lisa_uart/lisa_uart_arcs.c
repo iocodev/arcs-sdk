@@ -17,6 +17,7 @@
 #include <string.h>
 #include <lisa_semaphore.h>
 #include <lisa_mem.h>
+#include <lisa_time.h>
 #include "arcs_ap.h"
 #include "dma.h"
 #include "uart.h"
@@ -44,6 +45,11 @@
     } while (0)
 
 /* ===== UART 循环接收缓冲区运行时状态 ===== */
+
+/* buffers_len 数组标志位定义 */
+#define BUFFER_IDLE_FLAG  0x80000000  /* 最高位标记是否由空闲中断触发 */
+#define BUFFER_LEN_MASK   0x7FFFFFFF  /* 低31位为实际数据长度 */
+
 /**
  * @brief UART 循环接收缓冲区运行时状态
  */
@@ -53,19 +59,22 @@ typedef struct {
     uint32_t buffer_size;             /* 单个缓冲区大小 */
 
     /* DMA/INT 接收状态 */
-    volatile uint32_t active_idx;     /* 当前 DMA/INT 正在使用的缓冲区索引 */
+    volatile uint32_t active_idx;     /* 当前 DMA/INT 正在写入的缓冲区索引 */
 
     /* 应用层读取状态 */
-    volatile uint32_t ready_idx;      /* 已接收完成待读取的缓冲区索引 */
-    volatile uint32_t ready_len;      /* 已接收数据长度 */
-    volatile uint32_t read_offset;    /* 应用层已读取的偏移量 */
+    volatile uint32_t ready_idx;      /* 应用层正在读取的缓冲区索引 */
+    volatile uint32_t read_offset;    /* 应用层当前缓冲区已读取的偏移量 */
+
+    /* 每个缓冲区的元数据 */
+    volatile uint32_t *buffers_len;   /* 每个缓冲区的有效数据长度，0表示未接收或已读完
+                                          * 最高位(bit31)标记是否由空闲中断触发
+                                          * 低31位为实际数据长度 */
 
     /* 同步机制 */
     lisa_semaphore_t *data_sem;       /* 数据就绪信号量 */
 
     /* 状态标志 */
     volatile bool enabled;            /* 接收是否已启用 */
-    volatile bool idle_triggered;     /* 最近一次是否由空闲中断触发 */
     volatile bool overflow;           /* 溢出标志: true 表示缓冲区已满,驱动已停止接收 */
 } lisa_uart_rx_circular_buf_t;
 
@@ -150,10 +159,24 @@ static lisa_uart_rx_circular_buf_t *uart_rx_circular_buf_alloc(const lisa_uart_r
     circ->buffer_count = config->buffer_count;
     circ->buffer_size = aligned_size;
 
+    /* 分配 buffers_len 数组 */
+    circ->buffers_len = lisa_mem_alloc(sizeof(uint32_t) * config->buffer_count);
+    if (!circ->buffers_len) {
+        LISA_LOGE(LOG_TAG, "Failed to allocate buffers_len array");
+        for (uint32_t i = 0; i < config->buffer_count; i++) {
+            lisa_mem_free(circ->buffers[i]);
+        }
+        lisa_mem_free(circ->buffers);
+        lisa_mem_free(circ);
+        return NULL;
+    }
+    memset((void *)circ->buffers_len, 0, sizeof(uint32_t) * config->buffer_count);
+
     /* 创建数据就绪信号量 */
     circ->data_sem = lisa_semaphore_create(1);
     if (!circ->data_sem) {
         LISA_LOGE(LOG_TAG, "Failed to create data semaphore");
+        lisa_mem_free((void *)circ->buffers_len);
         for (uint32_t i = 0; i < config->buffer_count; i++) {
             lisa_mem_free(circ->buffers[i]);
         }
@@ -182,6 +205,10 @@ static void uart_rx_circular_buf_free(lisa_uart_rx_circular_buf_t *circ)
             }
         }
         lisa_mem_free(circ->buffers);
+    }
+
+    if (circ->buffers_len) {
+        lisa_mem_free((void *)circ->buffers_len);
     }
 
     if (circ->data_sem) {
@@ -301,14 +328,28 @@ static void uart_hal_event_callback(uint32_t event, void *workspace)
             /* 获取接收长度 */
             uint32_t rx_count = UART_GetRxCount(priv->hal_handler);
 
-            LISA_LOGD(LOG_TAG, "RECEIVE_COMPLETE: rx_count=%u, active_idx=%u, ready_len=%u",
-                      rx_count, circ->active_idx, circ->ready_len);
+            LISA_LOGD(LOG_TAG, "RECEIVE_COMPLETE: rx_count=%u, active_idx=%u, ready_idx=%u",
+                      rx_count, circ->active_idx, circ->ready_idx);
 
-            /* 检查是否有空闲缓冲区 (简单检测: ready_len > 0 说明上一次数据还未读取) */
-            if (circ->ready_len > 0) {
-                /* 缓冲区溢出: 停止接收 */
-                LISA_LOGW(LOG_TAG, "!!! OVERFLOW in RECEIVE_COMPLETE: ready_len=%u > 0, new rx_count=%u",
-                          circ->ready_len, rx_count);
+            /* Cache invalidate (DMA 模式) */
+#if CONFIG_DCACHE_ENABLE
+            if (priv->current_config.transfer_mode == LISA_UART_TRANSFER_MODE_DMA) {
+                dcache_invalidate_range((uint32_t)circ->buffers[circ->active_idx],
+                                        (uint32_t)circ->buffers[circ->active_idx] + rx_count);
+            }
+#endif
+
+            /* 记录当前 active_idx 缓冲区的接收长度 (不带空闲标志) */
+            circ->buffers_len[circ->active_idx] = rx_count;
+
+            /* 计算下一个要使用的缓冲区索引 */
+            uint32_t next_idx = (circ->active_idx + 1) % circ->buffer_count;
+
+            /* 检查溢出: 下一个缓冲区是否还有未读数据 */
+            if (circ->buffers_len[next_idx] != 0) {
+                /* 缓冲区溢出: 下一个缓冲区还有数据未读,应用层读取太慢 */
+                LISA_LOGW(LOG_TAG, "!!! OVERFLOW in RECEIVE_COMPLETE: next_idx=%u has %u bytes unread (active_idx=%u, rx_count=%u)",
+                          next_idx, circ->buffers_len[next_idx] & BUFFER_LEN_MASK, circ->active_idx, rx_count);
                 UART_Control(priv->hal_handler, CSK_UART_ABORT_RECEIVE, 1);
                 circ->overflow = true;
                 circ->enabled = false;
@@ -318,24 +359,9 @@ static void uart_hal_event_callback(uint32_t event, void *workspace)
                 goto user_callback;
             }
 
-            LISA_LOGD(LOG_TAG, "RECEIVE_COMPLETE: No overflow, updating ready state");
-
-            /* 更新 ready 状态 */
-            circ->ready_idx = circ->active_idx;
-            circ->ready_len = rx_count;
-            circ->read_offset = 0;
-            circ->idle_triggered = false;
-
-            /* Cache invalidate (DMA 模式) */
-#if CONFIG_DCACHE_ENABLE
-            if (priv->current_config.transfer_mode == LISA_UART_TRANSFER_MODE_DMA) {
-                dcache_invalidate_range((uint32_t)circ->buffers[circ->ready_idx],
-                                        (uint32_t)circ->buffers[circ->ready_idx] + rx_count);
-            }
-#endif
+            LISA_LOGD(LOG_TAG, "RECEIVE_COMPLETE: No overflow, switching to next buffer");
 
             /* 切换到下一个缓冲区 */
-            uint32_t next_idx = (circ->active_idx + 1) % circ->buffer_count;
             circ->active_idx = next_idx;
 
 #if CONFIG_DCACHE_ENABLE
@@ -348,7 +374,7 @@ static void uart_hal_event_callback(uint32_t event, void *workspace)
             /* 启动下一个缓冲区接收 */
             UART_Receive(priv->hal_handler, circ->buffers[next_idx], circ->buffer_size);
 
-            /* 通知应用层 */
+            /* 通知应用层有新数据 */
             lisa_semaphore_give(circ->data_sem);
         } else {
             /* 没有使用循环缓冲区，使用原有逻辑 */
@@ -373,35 +399,31 @@ static void uart_hal_event_callback(uint32_t event, void *workspace)
             UART_Control(priv->hal_handler, CSK_UART_ABORT_RECEIVE, 1);
 
             LISA_LOGD(LOG_TAG, "=== IDLE INT START ===");
-            LISA_LOGD(LOG_TAG, "rx_count=%u", rx_count);
-            LISA_LOGD(LOG_TAG, "active_idx=%u, ready_idx=%u", circ->active_idx, circ->ready_idx);
-            LISA_LOGD(LOG_TAG, "ready_len=%u, read_offset=%u", circ->ready_len, circ->read_offset);
-            LISA_LOGD(LOG_TAG, "enabled=%d, overflow=%d, idle_triggered=%d",
-                      circ->enabled, circ->overflow, circ->idle_triggered);
-
-            /* 打印当前活动缓冲区前8字节数据 */
-            // if (rx_count > 0) {
-            //     uint8_t *buf = circ->buffers[circ->active_idx];
-            //     uint32_t print_len = (rx_count < 8) ? rx_count : 8;
-            //     if (print_len >= 8) {
-            //         LISA_LOGI(LOG_TAG, "Data[0-7]: %02X %02X %02X %02X %02X %02X %02X %02X",
-            //                   buf[0], buf[1], buf[2], buf[3], buf[4], buf[5], buf[6], buf[7]);
-            //     } else {
-            //         LISA_LOGI(LOG_TAG, "Data (len=%u): ", print_len);
-            //         for (uint32_t i = 0; i < print_len; i++) {
-            //             LISA_LOGI(LOG_TAG, "%02X ", buf[i]);
-            //         }
-            //     }
-            // }
+            LISA_LOGD(LOG_TAG, "rx_count=%u, active_idx=%u, ready_idx=%u",
+                      rx_count, circ->active_idx, circ->ready_idx);
 
             if (rx_count > 0) {
                 LISA_LOGD(LOG_TAG, "rx_count > 0, checking overflow condition");
 
-                /* 检查是否有空闲缓冲区 */
-                if (circ->ready_len > 0) {
-                    /* 缓冲区溢出 */
-                    LISA_LOGW(LOG_TAG, "!!! OVERFLOW CONDITION: ready_len=%u still not read, new rx_count=%u",
-                              circ->ready_len, rx_count);
+                /* Cache invalidate (DMA 模式) */
+#if CONFIG_DCACHE_ENABLE
+                if (priv->current_config.transfer_mode == LISA_UART_TRANSFER_MODE_DMA) {
+                    dcache_invalidate_range((uint32_t)circ->buffers[circ->active_idx],
+                                            (uint32_t)circ->buffers[circ->active_idx] + rx_count);
+                }
+#endif
+
+                /* 记录当前 active_idx 缓冲区的接收长度，并设置空闲标志 */
+                circ->buffers_len[circ->active_idx] = rx_count | BUFFER_IDLE_FLAG;
+
+                /* 计算下一个要使用的缓冲区索引 */
+                uint32_t next_idx = (circ->active_idx + 1) % circ->buffer_count;
+
+                /* 检查溢出: 下一个缓冲区是否还有未读数据 */
+                if (circ->buffers_len[next_idx] != 0) {
+                    /* 缓冲区溢出: 下一个缓冲区还有数据未读,应用层读取太慢 */
+                    LISA_LOGW(LOG_TAG, "!!! OVERFLOW in RX_TIMEOUT: next_idx=%u has %u bytes unread (active_idx=%u, rx_count=%u)",
+                              next_idx, circ->buffers_len[next_idx] & BUFFER_LEN_MASK, circ->active_idx, rx_count);
                     circ->overflow = true;
                     circ->enabled = false;
                     priv->rx_busy = false;
@@ -410,24 +432,9 @@ static void uart_hal_event_callback(uint32_t event, void *workspace)
                     goto user_callback;
                 }
 
-                LISA_LOGD(LOG_TAG, "No overflow, proceeding to update ready state");
-
-                /* 更新 ready 状态 */
-                circ->ready_idx = circ->active_idx;
-                circ->ready_len = rx_count;
-                circ->read_offset = 0;
-                circ->idle_triggered = true;  /* 标记为空闲中断触发 */
-
-                /* Cache invalidate (DMA 模式) */
-#if CONFIG_DCACHE_ENABLE
-                if (priv->current_config.transfer_mode == LISA_UART_TRANSFER_MODE_DMA) {
-                    dcache_invalidate_range((uint32_t)circ->buffers[circ->ready_idx],
-                                            (uint32_t)circ->buffers[circ->ready_idx] + rx_count);
-                }
-#endif
+                LISA_LOGD(LOG_TAG, "No overflow, switching to next buffer");
 
                 /* 切换到下一个缓冲区 */
-                uint32_t next_idx = (circ->active_idx + 1) % circ->buffer_count;
                 circ->active_idx = next_idx;
 
 #if CONFIG_DCACHE_ENABLE
@@ -443,7 +450,7 @@ static void uart_hal_event_callback(uint32_t event, void *workspace)
                 UART_Receive(priv->hal_handler, circ->buffers[next_idx], circ->buffer_size);
 
                 LISA_LOGD(LOG_TAG, "Giving semaphore to wake up read_sync");
-                /* 通知应用层 */
+                /* 通知应用层有新数据 */
                 lisa_semaphore_give(circ->data_sem);
 
                 LISA_LOGD(LOG_TAG, "=== IDLE INT END ===");
@@ -558,6 +565,18 @@ static int arcs_uart_configure(lisa_device_t *dev, const lisa_uart_config_t *con
 
     /* 配置 DMA 通道（如果是 DMA 模式） */
     if (config->transfer_mode == LISA_UART_TRANSFER_MODE_DMA) {
+        /* 验证 TX DMA 通道有效性 (0-3 或 0xFF) */
+        if (config->dma_tx_channel != 0xFF && config->dma_tx_channel > 3) {
+            LISA_LOGE(LOG_TAG, "Invalid DMA TX channel: %d (valid range: 0-3 or 0xFF for auto)", config->dma_tx_channel);
+            return LISA_DEVICE_ERR_INVALID;
+        }
+
+        /* 验证 RX DMA 通道有效性 (0-3 或 0xFF) */
+        if (config->dma_rx_channel != 0xFF && config->dma_rx_channel > 3) {
+            LISA_LOGE(LOG_TAG, "Invalid DMA RX channel: %d (valid range: 0-3 or 0xFF for auto)", config->dma_rx_channel);
+            return LISA_DEVICE_ERR_INVALID;
+        }
+
         /* 配置 TX DMA 通道 */
         ret = UART_SetDMATxChannel(priv->hal_handler, config->dma_tx_channel);
         if (ret != CSK_DRIVER_OK) {
@@ -671,6 +690,13 @@ static int arcs_uart_write_sync(lisa_device_t *dev, const uint8_t *buf, uint32_t
 
     priv->tx_busy = true;
 
+    /* 兜底策略：如果之前的 tx_aligned_buf 未被释放，先释放它，避免内存泄漏 */
+    if (priv->tx_aligned_buf) {
+        LISA_LOGW(LOG_TAG, "tx_aligned_buf not freed in previous transfer, freeing now");
+        lisa_mem_free(priv->tx_aligned_buf);
+        priv->tx_aligned_buf = NULL;
+    }
+
     /* DMA模式下需要刷新Cache，确保内存数据同步到主存 */
 #if CONFIG_DCACHE_ENABLE
     if (priv->current_config.transfer_mode == LISA_UART_TRANSFER_MODE_DMA) {
@@ -710,24 +736,24 @@ static int arcs_uart_write_sync(lisa_device_t *dev, const uint8_t *buf, uint32_t
         return LISA_DEVICE_ERR_IO;
     }
 
+    /* 保存对齐缓冲区指针，在发送完成回调中释放 */
+    if (aligned_buf) {
+        priv->tx_aligned_buf = aligned_buf;
+    }
+
     /* 等待发送完成信号量 */
     lisa_err_t sem_ret = lisa_semaphore_take(priv->tx_sem, timeout_ms);
     if (sem_ret != LISA_OK) {
         /* 超时或失败，中止发送 */
         arcs_uart_write_abort(dev);
-        if (aligned_buf) {
-            lisa_mem_free(aligned_buf);
-        }
+        /* 注意: aligned_buf 会在 write_abort 或中断回调中释放，这里不再手动释放 */
         return LISA_DEVICE_ERR_TIMEOUT;
     }
 
     /* 获取实际发送的字节数 */
     uint32_t tx_count = UART_GetTxCount(priv->hal_handler);
 
-    /* 释放对齐缓冲区 */
-    if (aligned_buf) {
-        lisa_mem_free(aligned_buf);
-    }
+    /* 注意: aligned_buf 已在发送完成中断回调中释放，这里不再手动释放 */
 
     return tx_count;
 }
@@ -803,85 +829,95 @@ static int arcs_uart_read_sync(lisa_device_t *dev, uint8_t *buf, uint32_t len, u
 
     uint32_t total_read = 0;
     uint32_t remaining = len;
+    uint64_t start_tick_ms = lisa_os_get_tick_ms();  /* 记录开始时间(毫秒) */
 
     while (remaining > 0) {
-        LISA_LOGD(LOG_TAG, "[read_sync] Waiting for data, total_read=%u, remaining=%u", total_read, remaining);
+        /* ===== 1. 先检查当前 ready_idx 缓冲区是否有数据 ===== */
+        uint32_t buf_len_with_flag = circ->buffers_len[circ->ready_idx];
 
-        /* 等待数据就绪 (永久阻塞) */
-        lisa_err_t sem_ret = lisa_semaphore_take(circ->data_sem, timeout_ms);
+        if (buf_len_with_flag != 0) {
+            /* 当前缓冲区有数据，提取实际长度和空闲标志 */
+            bool is_idle = (buf_len_with_flag & BUFFER_IDLE_FLAG) != 0;
+            uint32_t buf_len = buf_len_with_flag & BUFFER_LEN_MASK;
+
+            LISA_LOGD(LOG_TAG, "[read_sync] Buffer %u has data: len=%u, is_idle=%d, read_offset=%u",
+                      circ->ready_idx, buf_len, is_idle, circ->read_offset);
+
+            /* 计算可读取长度 */
+            uint32_t available = buf_len - circ->read_offset;
+            uint32_t copy_len = (remaining < available) ? remaining : available;
+
+            /* 复制数据 */
+            memcpy(buf + total_read, circ->buffers[circ->ready_idx] + circ->read_offset, copy_len);
+
+            total_read += copy_len;
+            remaining -= copy_len;
+            circ->read_offset += copy_len;
+
+            /* 检查当前缓冲区是否读完 */
+            if (circ->read_offset >= buf_len) {
+                LISA_LOGD(LOG_TAG, "[read_sync] Buffer %u exhausted, is_idle=%d, total_read=%u",
+                          circ->ready_idx, is_idle, total_read);
+
+                /* 清空当前缓冲区（中断可以重新使用） */
+                circ->buffers_len[circ->ready_idx] = 0;
+                circ->read_offset = 0;
+
+                /* 移动到下一个缓冲区 */
+                circ->ready_idx = (circ->ready_idx + 1) % circ->buffer_count;
+
+                /* 如果是空闲中断触发的数据，立即返回 */
+                if (is_idle) {
+                    LISA_LOGD(LOG_TAG, "[read_sync] Idle interrupt data, returning %u bytes", total_read);
+                    return total_read;
+                }
+
+                /* 如果已读满指定长度，返回 */
+                if (remaining == 0) {
+                    LISA_LOGD(LOG_TAG, "[read_sync] Read complete, returning %u bytes", total_read);
+                    return total_read;
+                }
+
+                /* 继续循环，检查下一个缓冲区 */
+            } else {
+                /* 缓冲区还有数据，但用户要的数据已读满 */
+                LISA_LOGD(LOG_TAG, "[read_sync] Read complete (buffer partial), returning %u bytes", total_read);
+                return total_read;
+            }
+
+            continue;  /* 重新进入循环，检查下一个缓冲区 */
+        }
+
+        /* ===== 2. 当前 ready_idx 没有数据，等待信号量 ===== */
+        LISA_LOGD(LOG_TAG, "[read_sync] No data in buffer %u, waiting for semaphore (total_read=%u, remaining=%u)",
+                  circ->ready_idx, total_read, remaining);
+
+        /* 计算剩余超时时间 */
+        uint64_t elapsed_ms = lisa_os_get_tick_ms() - start_tick_ms;
+        uint32_t remaining_timeout = (elapsed_ms >= timeout_ms) ? 0 : (timeout_ms - (uint32_t)elapsed_ms);
+
+        lisa_err_t sem_ret = lisa_semaphore_take(circ->data_sem, remaining_timeout);
         if (sem_ret != LISA_OK) {
-            /* 信号量获取失败 */
+            /* 超时 */
+            LISA_LOGD(LOG_TAG, "[read_sync] Semaphore timeout, total_read=%u", total_read);
             return (total_read > 0) ? total_read : LISA_DEVICE_ERR_TIMEOUT;
         }
 
-        LISA_LOGD(LOG_TAG, "[read_sync] Semaphore taken, overflow=%d, ready_len=%u, enabled=%d",
-                  circ->overflow, circ->ready_len, circ->enabled);
-
-        /* 再次检查溢出状态 */
+        /* 信号量获取成功，检查溢出和禁用状态 */
         if (circ->overflow) {
-            LISA_LOGI(LOG_TAG, "[read_sync] Overflow detected, returning error");
+            LISA_LOGW(LOG_TAG, "[read_sync] Overflow detected");
             return LISA_DEVICE_ERR_OVERFLOW;
         }
 
-        /* 检查是否有可读数据 */
-        if (circ->ready_len == 0) {
-            /* 没有数据,可能是 rx_disable 被调用 */
-            LISA_LOGD(LOG_TAG, "[read_sync] ready_len=0, enabled=%d", circ->enabled);
-            if (!circ->enabled) {
-                return total_read;
-            }
-            /* 否则继续等待 */
-            continue;
+        if (!circ->enabled) {
+            LISA_LOGD(LOG_TAG, "[read_sync] RX disabled, returning %u bytes", total_read);
+            return total_read;
         }
 
-        /* 计算可读取长度 */
-        uint32_t available = circ->ready_len - circ->read_offset;
-        uint32_t copy_len = (remaining < available) ? remaining : available;
-
-        LISA_LOGD(LOG_TAG, "[read_sync] Copying data: ready_idx=%u, ready_len=%u, read_offset=%u, copy_len=%u",
-                  circ->ready_idx, circ->ready_len, circ->read_offset, copy_len);
-
-        /* 复制数据 */
-        memcpy(buf + total_read, circ->buffers[circ->ready_idx] + circ->read_offset, copy_len);
-
-        total_read += copy_len;
-        remaining -= copy_len;
-        circ->read_offset += copy_len;
-
-        /* 判断当前缓冲区是否读完 */
-        if (circ->read_offset >= circ->ready_len) {
-            /* 缓冲区读完 */
-            bool was_idle = circ->idle_triggered;
-
-            LISA_LOGD(LOG_TAG, "[read_sync] Buffer exhausted: was_idle=%d, total_read=%u", was_idle, total_read);
-
-            /* 重置 ready 状态 */
-            circ->ready_len = 0;
-            circ->read_offset = 0;
-            circ->idle_triggered = false;
-
-            /* 如果是空闲中断触发,立即返回 */
-            if (was_idle) {
-                return total_read;  /* 条件 5.2: 空闲中断返回 */
-            }
-
-            /* 如果已读满指定长度,返回 */
-            if (remaining == 0) {
-                return total_read;  /* 条件 5.1: 收到指定长度返回 */
-            }
-
-            /* 否则继续等待下一个缓冲区 */
-        } else {
-            /* 缓冲区还有数据,再次释放信号量供下次读取 */
-            lisa_semaphore_give(circ->data_sem);
-
-            /* 已读满指定长度,返回 */
-            if (remaining == 0) {
-                return total_read;  /* 条件 5.1: 收到指定长度返回 */
-            }
-        }
+        /* 重新进入循环，检查是否有新数据 */
     }
 
+    LISA_LOGD(LOG_TAG, "[read_sync] Complete, returning %u bytes", total_read);
     return total_read;
 }
 
@@ -898,6 +934,14 @@ static int arcs_uart_poll_in(lisa_device_t *dev, uint8_t *byte)
         return LISA_DEVICE_ERR_NOT_READY;
     }
 
+    /* 检查是否配置了循环缓冲区模式 */
+    if (priv->rx_circ_buf != NULL) {
+        /* 循环缓冲区模式下,硬件中断/DMA会自动搬运FIFO数据到缓冲区,
+         * poll_in无法从FIFO读取数据,请使用read_sync代替 */
+        LISA_LOGW(LOG_TAG, "poll_in is not supported when circular buffer is enabled, use read_sync instead");
+        return LISA_DEVICE_ERR_NOT_SUPPORT;
+    }
+
     UART_RESOURCES *uart_res = (UART_RESOURCES *)priv->hal_handler;
     UART_RegDef *uart_reg = uart_res->reg;
 
@@ -905,7 +949,7 @@ static int arcs_uart_poll_in(lisa_device_t *dev, uint8_t *byte)
         *byte = (uint8_t)(uart_reg->REG_RXTX_BUFFER.all & 0xFF);
         return LISA_DEVICE_OK;
     }
-    
+
     return LISA_DEVICE_ERR_TIMEOUT;
 }
 
@@ -1012,10 +1056,13 @@ static int arcs_uart_rx_enable(lisa_device_t *dev)
     /* 重置状态 */
     circ->active_idx = 0;
     circ->ready_idx = 0;
-    circ->ready_len = 0;
     circ->read_offset = 0;
-    circ->idle_triggered = false;
     circ->overflow = false;
+
+    /* 清空所有缓冲区的长度标记 */
+    for (uint32_t i = 0; i < circ->buffer_count; i++) {
+        circ->buffers_len[i] = 0;
+    }
 
     /* 清空信号量 */
     lisa_semaphore_clear(circ->data_sem);

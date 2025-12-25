@@ -44,10 +44,10 @@ LVFS 提供 POSIX 兼容接口，应用层通过标准的 `open()`, `read()`, `w
    - 使用 `fclose()` 关闭文件流
 6. 卸载文件系统
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

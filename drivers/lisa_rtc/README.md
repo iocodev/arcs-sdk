@@ -96,7 +96,7 @@ void rtc_event_handler(uint32_t event, void *user_data)
 // 注册回调函数
 lisa_rtc_set_callback(rtc, rtc_event_handler, NULL);
 
-// 配置闹钟在 2025-01-15 13:00:00 触发
+// 配置闹钟时间为 2025-01-15 13:00:00
 lisa_rtc_alarm_t alarm = {
     .year = 25,
     .month = 1,
@@ -104,8 +104,7 @@ lisa_rtc_alarm_t alarm = {
     .weekday = 0,
     .hour = 13,
     .minute = 0,
-    .second = 0,
-    .enabled = false,
+    .second = 0
 };
 lisa_rtc_set_alarm(rtc, 0, &alarm);
 

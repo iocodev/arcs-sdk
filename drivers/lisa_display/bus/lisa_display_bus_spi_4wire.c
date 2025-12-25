@@ -62,30 +62,24 @@ static int bus_spi4_attach(lisa_device_t *bus_dev, lisa_display_bus_type_t bus_t
     lisa_gpio_configure(priv->cs_gpio, priv->cs_pin, LISA_GPIO_CONFIG_OUTPUT_HIGH);
     lisa_gpio_configure(priv->dc_gpio, priv->dc_pin, LISA_GPIO_CONFIG_OUTPUT_HIGH);
 
+    /* 初始配置为中断模式 */
     lisa_spi_config_t spi_cfg = {
         .frequency        = spi_config->spi_freq ? spi_config->spi_freq : 50*1000*1000,
         .bit_order        = LISA_SPI_BIT_ORDER_MSB_FIRST,
         .flags            = LISA_SPI_FLAG_SOFTWARE_CS,
+        .tx_transfer_mode = LISA_SPI_INTERRUPT_TRANSFER,
+        .rx_transfer_mode = LISA_SPI_INTERRUPT_TRANSFER,
         .tx_dma_channel   = CONFIG_LISA_DISPLAY_SPI_4WIRE_DMA_CH,
-        .tx_transfer_mode = LISA_SPI_DMA_TRANSFER,
-        .rx_transfer_mode = LISA_SPI_PIO_TRANSFER,
         .mode             = LISA_SPI_MODE_3,
         .master_mode      = true,
         .data_bits        = 8,
     };
-    int ret = lisa_spi_configure_dma(priv->spi_dev, &spi_cfg);
-    if (ret) {
-        LISA_LOGE(LOG_TAG, "Failed to configure SPI DMA: %d", ret);
-        return ret;
-    }
-    lisa_spi_register_callback(priv->spi_dev, spi_transfer_callback, priv);
-
-    spi_cfg.tx_transfer_mode = LISA_SPI_PIO_TRANSFER;
-    ret = lisa_spi_configure(priv->spi_dev, &spi_cfg);
+    int ret = lisa_spi_configure(priv->spi_dev, &spi_cfg);
     if (ret) {
         LISA_LOGE(LOG_TAG, "Failed to configure SPI: %d", ret);
         return ret;
     }
+    lisa_spi_register_callback(priv->spi_dev, spi_transfer_callback, priv);
 
 
     return LISA_DEVICE_OK;
@@ -136,6 +130,7 @@ static int bus_spi4_write_pixels(lisa_device_t *bus_dev, const void *pixels, siz
 {
     bus_spi4_priv_t *priv = (bus_spi4_priv_t *)bus_dev->priv_data;
 
+    /* 切换到DMA模式用于像素传输 */
     lisa_spi_config_t spi_config;
     lisa_spi_get_config(priv->spi_dev, &spi_config);
 
@@ -154,17 +149,17 @@ static int bus_spi4_write_pixels(lisa_device_t *bus_dev, const void *pixels, siz
 
 static int bus_spi4_wait_for_completion(lisa_device_t *bus_dev, int32_t timeout_ms)
 {
-    // lisa_thread_mdelay(10);
     bus_spi4_priv_t *priv = (bus_spi4_priv_t *)bus_dev->priv_data;
     if (lisa_semaphore_take(priv->tx_complete_sem, timeout_ms) != LISA_OK) {
         LISA_LOGE(LOG_TAG, "%s: semaphore take failed.", __func__);
         return LISA_DEVICE_ERR_TIMEOUT;
     }
 
+    /* 切换回中断模式用于命令传输 */
     lisa_spi_config_t spi_config;
     lisa_spi_get_config(priv->spi_dev, &spi_config);
 
-    spi_config.tx_transfer_mode = LISA_SPI_PIO_TRANSFER;
+    spi_config.tx_transfer_mode = LISA_SPI_INTERRUPT_TRANSFER;
     spi_config.data_bits = 8;
     int ret = lisa_spi_configure(priv->spi_dev, &spi_config);
     if (ret != LISA_DEVICE_OK) {
@@ -192,4 +187,4 @@ static int bus_spi4_init(void)
     return LISA_DEVICE_OK;
 }
 
-LISA_DEVICE_REGISTER(panel_bus, &display_bus_spi4_api, &display_bus_spi4_priv, NULL, bus_spi4_init, LISA_DEVICE_PRIORITY_HIGH);
+LISA_DEVICE_REGISTER(panel_bus_spi_4wire, &display_bus_spi4_api, &display_bus_spi4_priv, NULL, bus_spi4_init, LISA_DEVICE_PRIORITY_HIGH);

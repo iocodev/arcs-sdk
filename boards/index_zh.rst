@@ -14,29 +14,15 @@
 - **简单易用**：通过 ``build.sh`` 命令行参数即可切换板型
 - **配置管理**：通过 Kconfig 管理板型配置选项
 
-快速开始
---------
+已支持板型列表
+--------------
 
-使用 SDK 内置板型编译项目：
+SDK 当前内置以下板型：
 
-.. code-block:: bash
+* **arcs_mini** - ARCS Mini 开发板，紧凑型设计，适用于快速原型开发
+* **arcs_evb** - ARCS EVB 评估板，功能丰富，适用于产品原型开发和功能评估
 
-   cd arcs-sdk
-
-   # 使用 arcs_mini 板型
-   ./build.sh -S samples/helloworld -DBOARD=arcs_mini
-
-   # 使用 arcs_evb 板型
-   ./build.sh -S samples/helloworld -DBOARD=arcs_evb
-
-文档组织
---------
-
-本文档分为以下三个部分：
-
-1. **板型使用指南** - 说明如何使用板型支持系统，包括内置板型和自定义板型的使用方法
-2. **如何新增板型** - 详细的自定义板型开发指南，包括文件结构、接口规范和开发步骤
-3. **已支持板型资料** - SDK 内置板型的详细技术资料和使用说明
+详细的板型技术资料请参考各板型目录下的 README.md 文档。
 
 详细文档
 --------
@@ -48,14 +34,4 @@
    BOARD_TEMPLATE.md
    arcs_mini/README.md
    arcs_evb/README.md
-
-已支持板型列表
---------------
-
-SDK 当前内置以下板型：
-
-* **arcs_mini** - ARCS Mini 开发板，紧凑型设计，适用于快速原型开发
-* **arcs_evb** - ARCS EVB 评估板，功能丰富，适用于产品原型开发和功能评估
-
-详细的板型技术资料请参考各板型目录下的 README.md 文档。
 

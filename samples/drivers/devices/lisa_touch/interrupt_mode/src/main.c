@@ -79,23 +79,29 @@ static void touch_event_callback(const lisa_touch_event_t *event, void *user_dat
 {
     (void)user_data;
 
-    /* 静态变量：记录上一次触摸状态，用于 RELEASE 事件去重 */
-    static bool last_pressed = false;
-
     /* 此回调在驱动内部的任务上下文中调用，可以安全使用 printf */
-    if (event->type == LISA_TOUCH_EVENT_PRESS && event->point_count > 0) {
-        /* 按下事件：输出坐标 */
-        printf("[Callback] Touch: x=%4d, y=%4d, type=PRESS\n",
-               event->points[0].x, event->points[0].y);
-        last_pressed = true;
-        touch_active = true;  /* 标记有触摸活动 */
-    } else if (event->type == LISA_TOUCH_EVENT_RELEASE) {
-        /* 释放事件：仅在上一次是按下状态时输出一次，避免重复 */
-        if (last_pressed) {
+    switch (event->type) {
+        case LISA_TOUCH_EVENT_PRESS:
+            /* 按下事件：输出坐标 */
+            if (event->point_count > 0) {
+                printf("[Callback] Touch: x=%4d, y=%4d, type=PRESS\n",
+                       event->points[0].x, event->points[0].y);
+            }
+            touch_active = true;  /* 标记有触摸活动 */
+            break;
+            
+        case LISA_TOUCH_EVENT_RELEASE:
+            /* 释放事件 */
             printf("[Callback] Touch: type=RELEASE\n");
-            last_pressed = false;
             touch_active = false;  /* 清除触摸活动标志 */
-        }
+            break;
+            
+        case LISA_TOUCH_EVENT_NONE:
+            /* 无事件，不处理 */
+            break;
+            
+        default:
+            break;
     }
 }
 

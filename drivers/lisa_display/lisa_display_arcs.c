@@ -5,6 +5,7 @@
  */
 
 #include <string.h>
+#include "lisa_device.h"
 #include "lisa_display.h"
 #include "lisa_display_panel.h"
 #include "lisa_display_bus.h"
@@ -57,7 +58,28 @@ static int arcs_attach_bus(const lisa_device_t *dev, const lisa_display_config_t
     lisa_display_priv_t *priv = (lisa_display_priv_t *)dev->priv_data;
     lisa_display_panel_t *panel = priv->panel;
 
-    lisa_display_bus_api_t *bus_api = (lisa_display_bus_api_t *)panel->bus_dev->api;
+    lisa_device_t *bus_dev = NULL;
+    if (config->bus_type == LISA_DISPLAY_BUS_QSPI) {
+        bus_dev = lisa_device_get("panel_bus_qspi");
+    }
+    else if (config->bus_type == LISA_DISPLAY_BUS_SPI_4WIRE) {
+        bus_dev = lisa_device_get("panel_bus_spi_4wire");
+    }
+    else if (config->bus_type == LISA_DISPLAY_BUS_RGB) {
+        bus_dev = lisa_device_get("panel_bus_rgb");
+    }
+    else {
+        LISA_LOGE(LOG_TAG, "Unsupported bus type: %d", config->bus_type);
+        return LISA_DEVICE_ERR_NOT_SUPPORT;
+    }
+
+    if (!bus_dev) {
+        LISA_LOGE(LOG_TAG, "Failed to get bus device");
+        return LISA_DEVICE_ERR_INIT_FAIL;
+    }
+
+    panel->bus_dev = bus_dev;
+    lisa_display_bus_api_t *bus_api = (lisa_display_bus_api_t *)bus_dev->api;
     if (!bus_api || !bus_api->attach) {
         return LISA_DEVICE_ERR_NOT_SUPPORT;
     }
@@ -70,6 +92,39 @@ static int arcs_attach_bus(const lisa_device_t *dev, const lisa_display_config_t
     panel->rst_gpio  = config->rst_gpio;
     panel->rst_pin   = config->rst_pin;
     panel->backlight = config->backlight;
+
+    /* 配置命令总线(如果指定了独立命令总线) */
+    if (config->cmd_bus_type != LISA_DISPLAY_CMD_BUS_NONE) {
+        const lisa_display_cmd_bus_api_t *cmd_bus_api = NULL;
+        lisa_device_t *cmd_bus_dev = NULL;
+
+        /* 根据命令总线类型获取对应的 API */
+        switch (config->cmd_bus_type) {
+        case LISA_DISPLAY_CMD_BUS_SW_SPI:
+            cmd_bus_dev = lisa_device_get("cmd_bus_sw_spi");
+            if (!cmd_bus_dev) {
+                LOGE("Failed to get cmd bus device");
+                return LISA_DEVICE_ERR_INIT_FAIL;
+            }
+            cmd_bus_api = (lisa_display_cmd_bus_api_t *)cmd_bus_dev->api;
+            break;
+        default:
+            LOGE("Unsupported cmd_bus_type: %d", config->cmd_bus_type);
+            return LISA_DEVICE_ERR_NOT_SUPPORT;
+        }
+
+        if (cmd_bus_api && cmd_bus_api->configure) {
+            /* 调用配置接口初始化命令总线 */
+            int ret = cmd_bus_api->configure(config->cmd_bus_type, &config->cmd_bus_config);
+            if (ret != LISA_DEVICE_OK) {
+                LOGE("Failed to configure command bus: %d", ret);
+                return ret;
+            }
+            /* 保存命令总线设备到 Panel（关键：自动路由依赖此指针）*/
+            panel->cmd_bus_dev = cmd_bus_dev;
+            LOGI("Command bus configured successfully");
+        }
+    }
 
     if (panel->rst_gpio) {
         lisa_gpio_configure(panel->rst_gpio, panel->rst_pin, LISA_GPIO_CONFIG_OUTPUT_LOW);
@@ -149,6 +204,12 @@ static int arcs_set_orientation(lisa_device_t *dev, lisa_display_orientation_t o
     if (!driver || !driver->set_orientation) {
         return LISA_DEVICE_ERR_NOT_READY;
     }
+
+    if (orientation != LISA_DISPLAY_ORIENTATION_0 && orientation != LISA_DISPLAY_ORIENTATION_90
+        && orientation != LISA_DISPLAY_ORIENTATION_270) {
+        return LISA_DEVICE_ERR_NOT_SUPPORT;
+    }
+
     DEVICE_LOCK(priv);
     int ret = driver->set_orientation(priv->panel, orientation);
     DEVICE_UNLOCK(priv);
@@ -200,12 +261,6 @@ static int lisa_display_device_init(void)
 {
     memset(&arcs_display_priv, 0, sizeof(arcs_display_priv));
 
-    lisa_device_t *bus_dev = lisa_device_get("panel_bus");
-    if (!bus_dev) {
-        LISA_LOGE(LOG_TAG, "Failed to get bus device");
-        return LISA_DEVICE_ERR_INIT_FAIL;
-    }
-
     lisa_device_t *panel_dev = lisa_device_get("lcd_panel");
     if (!panel_dev) {
         LISA_LOGE(LOG_TAG, "Failed to get panel device");
@@ -227,7 +282,6 @@ static int lisa_display_device_init(void)
     }
     memset(arcs_display_priv.panel, 0, sizeof(lisa_display_panel_t));
 
-    arcs_display_priv.panel->bus_dev = bus_dev;
     arcs_display_priv.panel->panel_dev = panel_dev;
 
     panel_rotate_init();

@@ -76,7 +76,7 @@ int main(int argc, char **argv)
                                .spi_freq = 50 * 1000 * 1000,
 
                            }},
-        .backlight = {.type = LISA_DISPLAY_BACKLIGHT_TYPE_PWM,
+        .backlight = {.type = LISA_DISPLAY_BACKLIGHT_TYPE_PWM, .blacklight_polarity = LISA_DISPLAY_BLACKLIGHT_POLARITY_LOW,
                       .config.pwm = {.channel = 0, .dev = lisa_device_get("pwm0"), .freq = 2000}},
         .rst_gpio = gpioa_dev,
         .rst_pin = LCD_RST_PIN,
@@ -138,6 +138,7 @@ int main(int argc, char **argv)
         // Update color index for next loop
         color_idx = (color_idx + 1) % 3;
         brightness = (brightness + 1) % 100;
+        LOGI("brightness: %d", brightness);
         lisa_display_set_brightness(display_device, brightness);
 
         lisa_thread_mdelay(1000);
