@@ -28,10 +28,10 @@
 3. 配置 UART
 4. 循环轮询发送每个字节
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

@@ -19,10 +19,10 @@ PWM（脉冲宽度调制）信号广泛应用于 LED 调光、电机控制、音
 3. 启动 PWM 输出
 4. 保持 PWM 持续输出
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

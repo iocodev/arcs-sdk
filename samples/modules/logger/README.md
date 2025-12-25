@@ -26,10 +26,10 @@
 5. **动态调整日志级别**: 演示在运行时改变日志输出级别
 6. **异步日志刷新**: 演示使用 `log_flush()` 刷新日志缓冲区
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

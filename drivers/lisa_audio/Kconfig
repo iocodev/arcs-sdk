@@ -63,6 +63,41 @@ config LISA_AUDIO_RECORD_USE_DMIC
       Enable PDM mode for digital microphones.
       Disable for analog microphones (ADC mode).
 
+choice
+    prompt "LDOVA Output Voltage Level"
+    default LISA_AUDIO_RECORD_LDOVA_1V905
+    help
+      Select the LDOVA (Low Dropout Voltage for Analog) output voltage level.
+      This controls the analog power supply voltage for the ADC module.
+
+config LISA_AUDIO_RECORD_LDOVA_1V68
+    bool "1.68V"
+    help
+      LDOVA output voltage: 1.68V (SEL_VOUT_LDOVA = 0x8)
+
+config LISA_AUDIO_RECORD_LDOVA_1V785
+    bool "1.785V"
+    help
+      LDOVA output voltage: 1.785V (SEL_VOUT_LDOVA = 0xf)
+
+config LISA_AUDIO_RECORD_LDOVA_1V8
+    bool "1.8V - Default"
+    help
+      LDOVA output voltage: 1.8V (SEL_VOUT_LDOVA = 0x0)
+      This is the default voltage level.
+
+config LISA_AUDIO_RECORD_LDOVA_1V815
+    bool "1.815V"
+    help
+      LDOVA output voltage: 1.815V (SEL_VOUT_LDOVA = 0x1)
+
+config LISA_AUDIO_RECORD_LDOVA_1V905
+    bool "1.905V"
+    help
+      LDOVA output voltage: 1.905V (SEL_VOUT_LDOVA = 0x7)
+
+endchoice
+
 endmenu
 
 # ===== Play (DAC) Configuration =====

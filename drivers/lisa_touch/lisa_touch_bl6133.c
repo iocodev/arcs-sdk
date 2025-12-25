@@ -235,6 +235,7 @@ static int bl6133_touch_read_event_internal(lisa_touch_bl6133_priv_t *priv, lisa
     /* 注意：该芯片在触摸时总是输出 event 2 (CONTACT_OR_MOVE)，而不是 event 0 (DOWN) */
     uint16_t x = (((uint16_t)(buf[2] & 0x3F)) << 8) | buf[3];
     uint16_t y = (((uint16_t)(buf[4] & 0x0F)) << 8) | buf[5];
+    uint8_t touch_id = (buf[4] >> 4) & 0x0F;
     
     memset(event, 0, sizeof(lisa_touch_event_t));
     if (pressed) {
@@ -264,6 +265,13 @@ static int bl6133_touch_read_event(lisa_device_t *dev, lisa_touch_event_t *event
     }
     
     lisa_touch_bl6133_priv_t *priv = (lisa_touch_bl6133_priv_t *)dev->priv_data;
+    
+    /* 中断模式下禁止轮询读取，避免与中断任务产生资源竞争 */
+    if (priv->interrupt_mode_active) {
+        LISA_LOGW(LOG_TAG, "Cannot read_event in interrupt mode, use callback instead");
+        return LISA_DEVICE_ERR_NOT_SUPPORT;
+    }
+    
     return bl6133_touch_read_event_internal(priv, event);
 }
 

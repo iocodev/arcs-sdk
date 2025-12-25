@@ -30,10 +30,10 @@
 5. 满足返回条件后自动返回（收满、空闲、溢出）
 6. 如遇缓冲区溢出，调用 `rx_disable` + `rx_enable` 恢复接收
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

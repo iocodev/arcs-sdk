@@ -17,10 +17,10 @@
 3. 周期性读取引脚电平状态（每秒读取一次）
 4. 打印引脚电平状态（HIGH/LOW）
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

@@ -16,10 +16,10 @@
 4. 循环读取 ADC 通道2的原始值
 5. 将原始值转换为电压值（毫伏）
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

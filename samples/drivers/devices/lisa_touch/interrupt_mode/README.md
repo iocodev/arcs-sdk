@@ -34,10 +34,10 @@
 6. 启用 Touch 设备
 7. 触摸事件通过中断自动处理，回调在任务上下文中调用
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出
@@ -64,6 +64,7 @@ Press the touch screen to see coordinates in callback
 
 [Main Loop] System running, waiting for touch events...
 [Callback] Touch: x= 120, y= 160, type=PRESS
+[Callback] Touch: x= 121, y= 161, type=PRESS
 [Callback] Touch: x= 125, y= 165, type=PRESS
 [Callback] Touch: type=RELEASE
 [Main Loop] System running, waiting for touch events...
@@ -82,12 +83,38 @@ Press the touch screen to see coordinates in callback
 
 ## 中断模式说明
 
+### 工作原理
+
 `lisa_touch_set_int_mode(INTERRUPT)` 在中断模式下的工作原理：
 
 - **驱动内部任务**：创建专用任务等待触摸中断通知
 - **中断回调（ISR 上下文）**：只发送任务通知（`vTaskNotifyGiveFromISR`），执行时间 < 1μs，快速返回
 - **任务上下文读取**：被中断唤醒后，在任务上下文中读取 I2C 数据，可以安全使用阻塞 API
 - **用户回调**：读取完成后在任务上下文中调用用户回调，可以安全使用 `printf`、`malloc` 等操作
+
+### 事件类型行为
+
+驱动检测到触摸状态并返回相应的事件类型：
+
+| 触摸操作 | 返回事件类型 | 触发时机 |
+|---------|------------|---------|
+| 按下 | `LISA_TOUCH_EVENT_PRESS` | INT 引脚产生中断，检测到触摸，包含坐标信息 |
+| 释放 | `LISA_TOUCH_EVENT_RELEASE` | INT 引脚产生中断，检测到释放 |
+
+**说明**：
+- 中断模式下，每次 INT 引脚产生中断时，如果检测到触摸，都会返回 `PRESS` 事件
+- 如果手指在滑动，坐标会在每次 `PRESS` 事件中更新
+- 检测到释放时返回 `RELEASE` 事件
+
+**示例事件序列**（手指按下后滑动，然后抬起）：
+```
+[Callback] Touch: x= 120, y= 160, type=PRESS      // 按下中断
+[Callback] Touch: x= 121, y= 161, type=PRESS      // 滑动中断（坐标更新）
+[Callback] Touch: x= 125, y= 165, type=PRESS      // 滑动中断（坐标更新）
+[Callback] Touch: type=RELEASE                    // 释放中断
+```
+
+**注意**：中断模式下，事件的频率取决于触摸芯片的中断生成频率，通常比轮询模式更快更实时。
 
 ## 关键代码
 
@@ -96,11 +123,18 @@ Press the touch screen to see coordinates in callback
 ```c
 static void touch_event_callback(const lisa_touch_event_t *event, void *user_data)
 {
-    if (event->type == LISA_TOUCH_EVENT_PRESS && event->point_count > 0) {
-        printf("[Callback] Touch: x=%4d, y=%4d, type=PRESS\n",
-               event->points[0].x, event->points[0].y);
-    } else if (event->type == LISA_TOUCH_EVENT_RELEASE) {
-        printf("[Callback] Touch: type=RELEASE\n");
+    switch (event->type) {
+        case LISA_TOUCH_EVENT_PRESS:
+            /* 按下事件 */
+            if (event->point_count > 0) {
+                printf("[Callback] Touch: x=%4d, y=%4d, type=PRESS\n",
+                       event->points[0].x, event->points[0].y);
+            }
+            break;
+        case LISA_TOUCH_EVENT_RELEASE:
+            /* 释放事件 */
+            printf("[Callback] Touch: type=RELEASE\n");
+            break;
     }
 }
 
@@ -168,7 +202,13 @@ CONFIG_LISA_GPIOA=y
 
 ## 注意事项
 
-1. **回调函数安全**：回调函数在任务上下文中调用，可以安全使用各种 API。可以执行耗时操作，但建议保持简短以保持响应性
+1. **禁止混用模式**：⚠️ **中断模式下不能调用 `lisa_touch_read_event()`**
+   - 设置为中断模式后，必须使用回调函数接收触摸事件
+   - 如果在中断模式下调用 `lisa_touch_read_event()`，将返回 `LISA_DEVICE_ERR_NOT_SUPPORT` 错误
+   - 原因：避免轮询读取与中断任务产生资源竞争，导致状态混乱和重复事件
+   - 如需切换回轮询模式，请先调用 `lisa_touch_set_int_mode(LISA_TOUCH_INT_MODE_POLLING)`
+
+2. **回调函数安全**：回调函数在任务上下文中调用，可以安全使用各种 API。可以执行耗时操作，但建议保持简短以保持响应性
 
 2. **任务优先级**：驱动内部任务优先级为 `tskIDLE_PRIORITY + 2`，可以通过 Kconfig 调整优先级
 

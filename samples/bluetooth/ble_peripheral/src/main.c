@@ -117,6 +117,9 @@ int main(int argc, char **argv)
 
     LISA_LOGI(LOG_TAG, "BLE Stack Initialized");
 
+    // Start Advertising
+    app_ble_adv_start(0, BLE_ADV_GEN);
+
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(1000));
     }

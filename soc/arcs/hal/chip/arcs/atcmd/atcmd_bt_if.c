@@ -1213,6 +1213,7 @@ uint8_t atcmd_bt_hci_mode_send()
 
 }
 
+#if defined(CONFIG_ARCS_HAL_AT_CMD_BT_HCI_MODE) && CONFIG_ARCS_HAL_AT_CMD_BT_HCI_MODE
 uint32_t atcmd_bt_hci_mode_handler()
 {
     uint8_t status = CO_ERROR_NO_ERROR;
@@ -1231,6 +1232,7 @@ uint32_t atcmd_bt_hci_mode_handler()
 
     return status;
 }
+#endif
 
 void bt_at_cmd_msg_handle(bt_at_cmd_t* msg)
 {
@@ -1372,7 +1374,11 @@ void bt_at_cmd_msg_handle(bt_at_cmd_t* msg)
             }break;
             case BT_AT_BT_HCI_TEST_CMD:
             {
+#if defined(CONFIG_ARCS_HAL_AT_CMD_BT_HCI_MODE) && CONFIG_ARCS_HAL_AT_CMD_BT_HCI_MODE
                 atcmd_bt_hci_mode_handler();
+#else
+                CLOGD("BT HCI test mode disabled by Kconfig");
+#endif
             }break;
 
             /// host

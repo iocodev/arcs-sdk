@@ -35,6 +35,46 @@ typedef enum {
 } lisa_display_bus_type_t;
 
 /**
+ * @brief Display 命令总线类型（用于 RGB 等需要独立配置通道的场景）
+ */
+typedef enum {
+    LISA_DISPLAY_CMD_BUS_NONE = 0,     /* 命令和数据共用总线 */
+    LISA_DISPLAY_CMD_BUS_SW_SPI = 1,   /* 软件 SPI 命令总线 */
+} lisa_display_cmd_bus_type_t;
+
+/* ========================================================================
+ * RGB LCD 配置数据结构
+ * ======================================================================== */
+/**
+ * @brief RGB 输入格式
+ */
+typedef enum {
+    LISA_RGB_INPUT_FORMAT_RGB888 = 0,
+    LISA_RGB_INPUT_FORMAT_XRGB8888 = 1,
+    LISA_RGB_INPUT_FORMAT_RGB565 = 2,
+} lisa_rgb_input_format_t;
+
+/**
+ * @brief RGB 信号极性
+ */
+typedef enum {
+    LISA_RGB_POLARITY_POSITIVE = 0,  /**< 正极性（上升沿有效） */
+    LISA_RGB_POLARITY_NEGATIVE = 1,  /**< 负极性（下降沿有效） */
+} lisa_rgb_polarity_t;
+
+/**
+ * @brief RGB 输出格式
+ */
+typedef enum {
+    LISA_RGB_OUTPUT_FORMAT_RGB888 = 0,
+    LISA_RGB_OUTPUT_FORMAT_RGB666 = 1,
+    LISA_RGB_OUTPUT_FORMAT_RGB565 = 2,
+    LISA_RGB_OUTPUT_FORMAT_BGR888 = 3,
+    LISA_RGB_OUTPUT_FORMAT_BGR666 = 4,
+    LISA_RGB_OUTPUT_FORMAT_BGR565 = 5,
+} lisa_rgb_output_format_t;
+
+/**
  * @brief Display 总线配置（4线SPI）
  */
 typedef struct {
@@ -68,12 +108,56 @@ typedef struct {
  * @brief Display 总线配置（RGB并行）
  */
 typedef struct {
-    void *rgb_controller;      /* RGB控制器句柄 */
-    uint32_t hsync_pin;        /* HSYNC引脚 */
-    uint32_t vsync_pin;        /* VSYNC引脚 */
-    uint32_t de_pin;           /* DE引脚 */
-    uint32_t pixel_clock;      /* 像素时钟频率 */
+    lisa_device_t *rgb_dev;    /* RGB控制器句柄 */
+    uint32_t pclk_hz;          /* PCLK时钟频率 */
+    lisa_rgb_input_format_t input_format;
+    lisa_rgb_output_format_t output_format;
+    bool output_lsb_first;
+    lisa_rgb_polarity_t vsync_polarity;
+    lisa_rgb_polarity_t hsync_polarity;
+    lisa_rgb_polarity_t de_polarity;
+    lisa_rgb_polarity_t pclk_polarity;
+    uint32_t bounce_buffer_size;
+    struct {
+        uint16_t h_res;
+        uint16_t v_res;
+        uint8_t h_pulse_width;
+        uint8_t v_pulse_width;
+        uint8_t h_front_blanking;
+        uint8_t h_back_blanking;
+        uint8_t v_front_blanking;
+        uint8_t v_back_blanking;
+    } timings;
 } lisa_display_bus_rgb_config_t;
+
+/**
+ * @brief Display 命令通道配置（软件模拟 3 线 SPI）
+ */
+typedef struct {
+    lisa_device_t *cs_gpio;     /* CS 信号的 GPIO 设备 */
+    uint32_t cs_pin;            /* CS 引脚号 */
+    lisa_device_t *scl_gpio;    /* SCL 信号的 GPIO 设备 */
+    uint32_t scl_pin;           /* SCL 引脚号 */
+    lisa_device_t *sda_gpio;    /* SDA 信号的 GPIO 设备 */
+    uint32_t sda_pin;           /* SDA 引脚号 */
+    uint32_t spi_freq;          /* SPI 频率（Hz）*/
+
+    /* 时序和选项配置 */
+    uint8_t lsb_first;          /* 1=LSB先传输, 0=MSB先传输 */
+    uint8_t cs_high_active;     /* 1=CS高电平有效, 0=CS低电平有效 */
+    uint8_t spi_mode;           /* SPI模式 0-3 (CPOL/CPHA) */
+
+    /* 3线DC位编码配置 */
+    uint8_t use_dc_bit;         /* 1=使用DC位（9位协议）, 0=标准8位 */
+    uint8_t dc_zero_on_data;    /* 1=数据时DC=0,命令时DC=1; 0=相反 */
+} lisa_display_cmd_sw_spi_config_t;
+
+/**
+ * @brief Display 命令通道配置联合体
+ */
+typedef union {
+    lisa_display_cmd_sw_spi_config_t sw_spi;
+} lisa_display_cmd_bus_config_u;
 
 
 /* --- 背光控制 --- */
@@ -84,6 +168,11 @@ typedef enum {
     LISA_DISPLAY_BACKLIGHT_TYPE_PWM,        /**< PWM 控制 */
     LISA_DISPLAY_BACKLIGHT_TYPE_SINGLE_WIRE,/**< 单线控制 */
 } lisa_display_backlight_type_t;
+
+typedef enum {
+    LISA_DISPLAY_BLACKLIGHT_POLARITY_LOW,  /* 低电平有效 */
+    LISA_DISPLAY_BLACKLIGHT_POLARITY_HIGH, /* 高电平有效 */
+} lisa_display_backlight_polarity_t;
 
 /**
  * @brief PWM 背光配置
@@ -113,6 +202,7 @@ typedef struct {
         lisa_display_backlight_pwm_config_t pwm; /**< PWM 配置 */
         lisa_display_backlight_single_wire_config_t sw; /**< 单线调光配置 */
     } config;
+    lisa_display_backlight_polarity_t blacklight_polarity;
     void *priv_data; /**< 背光驱动私有数据 */
 } lisa_display_backlight_t;
 
@@ -132,6 +222,11 @@ typedef union {
 typedef struct {
     lisa_display_bus_type_t bus_type;               /* 总线类型 */
     lisa_display_bus_config_u bus_config;           /* 总线配置 */
+
+    /* 命令总线配置 */
+    lisa_display_cmd_bus_type_t cmd_bus_type;      /* 命令总线类型 */
+    lisa_display_cmd_bus_config_u cmd_bus_config;  /* 命令总线配置 */
+
     lisa_device_t *rst_gpio;                        /* 复位信号的GPIO设备（可选）*/
     uint32_t rst_pin;                               /* 复位引脚号 */
     lisa_device_t *te_gpio;                         /* TE信号的GPIO设备（可选）*/

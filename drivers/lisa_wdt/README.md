@@ -1,4 +1,4 @@
-# LISA WDT 驱动
+# WDT 驱动
 
 基于 lisa_device 框架的看门狗定时器（Watchdog Timer）设备驱动，为 ARCS 平台提供统一的看门狗管理接口。
 

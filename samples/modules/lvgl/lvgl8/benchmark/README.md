@@ -37,10 +37,10 @@
 5. 启动 LVGL benchmark 性能测试
 6. 在 UI 任务中循环调用 `lv_task_handler()` 处理界面刷新
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出
@@ -175,11 +175,27 @@ CONFIG_LV_USE_PERF_MONITOR=y
 ### 性能优化配置
 
 ```
-CONFIG_LV_USE_GPU_CSK_DMA2D=y         # 启用 DMA2D 硬件加速
-CONFIG_LV_DOUBLE_VDB=y                 # 双缓冲
-CONFIG_LV_DRIVER_FULL_REFRESH=y        # 全屏刷新
-CONFIG_LV_REFR_UNCONDITIONAL_AREA_JOIN=y  # 区域合并优化
+CONFIG_LV_USE_GPU_CSK_DMA2D=y                # 启用 DMA2D 硬件加速
+CONFIG_LV_DOUBLE_VDB=y                        # 双缓冲
+CONFIG_LV_DRIVER_FULL_REFRESH=y               # 全屏刷新
+CONFIG_LV_REFR_UNCONDITIONAL_AREA_JOIN=y      # 区域合并优化
+CONFIG_LV_ATTRIBUTE_FAST_MEM_USE_IRAM=y       # 将性能关键函数放入 ITCM 内存
 ```
+
+**CONFIG_LV_ATTRIBUTE_FAST_MEM_USE_IRAM 说明:**
+
+启用此选项后,LVGL 的性能关键函数(如绘图函数)将被放置到 ITCM(Instruction Tightly-Coupled Memory)内存区域。ITCM 是一种与 CPU 紧密耦合的快速内存,具有以下优势:
+
+- **零等待访问**: CPU 可以以零等待周期访问 ITCM,无需通过总线仲裁
+- **更快的执行速度**: 相比普通 Flash 或 SRAM,ITCM 的访问速度更快
+- **降低功耗**: 减少总线访问次数,降低系统功耗
+- **提升 UI 流畅度**: 加速 LVGL 的绘图和刷新操作,提高帧率
+
+通过在编译时添加 `__attribute__((section(".itcm.text")))` 属性,标记为 `LV_ATTRIBUTE_FAST_MEM` 的函数会被链接器放置到 ITCM 段。这对于需要高性能 UI 渲染的应用场景特别有用。
+
+**在 Benchmark 测试中的意义:**
+
+启用此选项后,可以在 Benchmark 测试中获得更高的 FPS 数据,更准确地反映系统的实际渲染能力。对比启用/禁用该选项的测试结果,可以直观地看到 ITCM 优化带来的性能提升。
 
 ## 注意事项
 
@@ -198,3 +214,5 @@ CONFIG_LV_REFR_UNCONDITIONAL_AREA_JOIN=y  # 区域合并优化
 5. **性能监控**：启用 `CONFIG_LV_USE_PERF_MONITOR=y` 可在屏幕左上角显示实时 FPS 和 CPU 占用率
 
 6. **LVGL8 vs LVGL7**：LVGL8 相比 LVGL7 有更好的性能和更丰富的功能，API 略有不同
+
+7. **ITCM 内存优化**：启用 `CONFIG_LV_ATTRIBUTE_FAST_MEM_USE_IRAM=y` 可显著提升 Benchmark 测试的 FPS 数据,但会占用部分 ITCM 空间。建议在性能测试时启用此选项,以获得最佳性能表现

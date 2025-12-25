@@ -12,13 +12,20 @@
 ## 构建和运行
 
 1. 编译：
-   ```bash
-   ./build.sh
-   ```
+
+```{eval-rst}
+.. include:: /sample_build.rst
+```
 
 2. 烧录：
-- 将生成的scanpen.bin文件烧录到开发板子的0x00地址;
-- 将预置的带有数据库的文件系统镜像fatfs_db.bin烧录到EMMC的0x00地址;
+
+- 将生成的 arcs.bin 文件烧录到开发板子的 0x00 地址;
+
+> cskburn -C arcs -s /dev/ttyACM0 -b 3000000 0x0 ./build/arcs.bin
+
+- 将预置的带有数据库的文件系统镜像 fatfs_db.bin 烧录到 EMMC 的 0x00 地址;
+
+> cskburn -s /dev/ttyACM0 -b 3000000 -C arcs --emmc 0x0 ./tools/image/fatfs_db.bin
 
 3. 运行:
 -  重启设备，可以看到一下日志信息：
@@ -36,13 +43,13 @@
     SDK: WX_SQLITE3
     DB: /SD:/test_wx_enc.db
     SQL: select docid,type,audio_type,word_text from v_word WHERE word_text MATCH '小*时*不*识*月*，*呼*作*白*玉*盘*。'
-    +------------+-------+
-    | Operation  | Time  |
-    +------------+-------+
-    | Open      |    2  |
-    | Key       |  115  |
-    | Query     |  216  |
-    +------------+-------+
+    +------------+---------+
+    | Operation  | Time(ms)  |
+    +------------+---------+
+    | Open      |    2    |
+    | Key       |  115    |
+    | Query     |  216    |
+    +------------+---------+
     /SD: unmount success!
 
     ```

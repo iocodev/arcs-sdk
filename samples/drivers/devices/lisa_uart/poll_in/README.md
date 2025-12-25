@@ -31,10 +31,10 @@
 6. 如果成功，处理接收到的字节
 7. 短暂延时，避免CPU占用过高
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

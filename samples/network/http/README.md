@@ -87,14 +87,14 @@ ip addr show | grep "inet "
 
 ### 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ### 烧录
 
-```bash
-cskburn -C arcs -s /dev/ttyACM0 -b 3000000 0x0 build/arcs.bin
+```{eval-rst}
+.. include:: /sample_flash.rst
 ```
 
 ## 预期输出

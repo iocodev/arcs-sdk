@@ -27,4 +27,5 @@ ARCS SDK 设备驱动基于 LISA 轻量级设备框架，提供统一的设备�
     lisa_touch/README.md
     lisa_dvp/README.md
     lisa_camera/README.md
+    lisa_rgb/README.md
 

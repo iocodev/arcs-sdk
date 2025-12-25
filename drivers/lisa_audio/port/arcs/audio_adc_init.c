@@ -71,6 +71,20 @@ int audio_adc_platform_init(void)
     audio_adc_gpio_init();
 
     /* ADC/PDM 时钟和电源在 HAL 层初始化时自动配置 */
-
+    /* 配置 LDOVA 电压等级（根据 Kconfig 配置） */
+#if defined(CONFIG_LISA_AUDIO_RECORD_LDOVA_1V68)
+    IP_AON_CTRL->REG_AON_TUNE1.bit.TUNE_LDOVA = 0x8;
+#elif defined(CONFIG_LISA_AUDIO_RECORD_LDOVA_1V785)
+    IP_AON_CTRL->REG_AON_TUNE1.bit.TUNE_LDOVA = 0xf;
+#elif defined(CONFIG_LISA_AUDIO_RECORD_LDOVA_1V8)
+    IP_AON_CTRL->REG_AON_TUNE1.bit.TUNE_LDOVA = 0x0;
+#elif defined(CONFIG_LISA_AUDIO_RECORD_LDOVA_1V815)
+    IP_AON_CTRL->REG_AON_TUNE1.bit.TUNE_LDOVA = 0x1;
+#elif defined(CONFIG_LISA_AUDIO_RECORD_LDOVA_1V905)
+    IP_AON_CTRL->REG_AON_TUNE1.bit.TUNE_LDOVA = 0x7;
+#else
+    /* 默认使用 1.8V (0x0) */
+    IP_AON_CTRL->REG_AON_TUNE1.bit.TUNE_LDOVA = 0x7;
+#endif
     return 0;
 }

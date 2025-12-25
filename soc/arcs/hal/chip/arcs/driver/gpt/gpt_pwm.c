@@ -252,11 +252,7 @@ int32_t HAL_GPT_PWMControl(void *pGpt, uint32_t control, GPT_CHANNEL_TYPE channe
 		return CSK_DRIVER_ERROR;
 	}
 
-	if(pGptPWM->gpt_resources->hardware->channel_stat[channel] != HARDWARE_CHANNEL_STAT_IDLE)
-	{
-		return CSK_GPT_ERROR_HARDWARE_CONFLICTION;
-	}
-	else if((control & CSK_GPT_PWM_OPERATION_MODE_Msk) == CSK_GPT_PWM_OPERATION_MODE_LEDC){
+	if((control & CSK_GPT_PWM_OPERATION_MODE_Msk) == CSK_GPT_PWM_OPERATION_MODE_LEDC){
 		pGptPWM->gpt_resources->hardware->channel_stat[channel] = HARDWARE_CHANNEL_STAT_USED_BY_LEDC;
 	}
 	else{

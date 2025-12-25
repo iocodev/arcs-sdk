@@ -27,7 +27,7 @@ extern "C" {
  * @brief RTC 时间结构体
  */
 typedef struct {
-    uint16_t year;       /* 年份 (0-127 或完整年份，取决于硬件) */
+    uint16_t year;       /* 年份 (0-127,起始年份2000年,即0表示2000年,127表示2127年) */
     uint8_t month;       /* 月份 (1-12) */
     uint8_t day;         /* 日期 (1-31) */
     uint8_t weekday;     /* 星期 (0-6, 0=Sunday) */
@@ -40,14 +40,13 @@ typedef struct {
  * @brief RTC 闹钟结构体
  */
 typedef struct {
-    uint16_t year;       /* 年份 (可选，0 表示忽略) */
-    uint8_t month;       /* 月份 (1-12, 0 表示忽略) */
-    uint8_t day;         /* 日期 (1-31, 0 表示忽略) */
-    uint8_t weekday;     /* 星期 (0-6, 0xFF 表示忽略) */
+    uint16_t year;       /* 年份 (0-127,起始年份2000年,即0表示2000年,127表示2127年) */
+    uint8_t month;       /* 月份 (1-12) */
+    uint8_t day;         /* 日期 (1-31) */
+    uint8_t weekday;     /* 星期 (0-6, 0=Sunday) */
     uint8_t hour;        /* 小时 (0-23) */
     uint8_t minute;      /* 分钟 (0-59) */
     uint8_t second;      /* 秒 (0-59) */
-    bool enabled;        /* 是否启用: set_alarm时用于设置启用状态, get_alarm时返回当前启用状态 */
 } lisa_rtc_alarm_t;
 
 /**
@@ -113,6 +112,14 @@ static inline int lisa_rtc_set_time(lisa_device_t *dev, const lisa_rtc_time_t *t
     if (!dev || !dev->api || !time) {
         return LISA_DEVICE_ERR_INVALID;
     }
+
+    /* 参数合法性检查 */
+    if (time->year > 127U || time->month < 1U || time->month > 12U ||
+        time->day < 1U || time->day > 31U || time->weekday > 6U ||
+        time->hour > 23U || time->minute > 59U || time->second > 59U) {
+        return LISA_DEVICE_ERR_INVALID;
+    }
+
     lisa_rtc_api_t *api = (lisa_rtc_api_t *)dev->api;
     return api->set_time ? api->set_time(dev, time) : LISA_DEVICE_ERR_NOT_SUPPORT;
 }
@@ -154,6 +161,14 @@ static inline int lisa_rtc_set_alarm(lisa_device_t *dev, uint8_t alarm_id, const
     if (!dev || !dev->api || !alarm) {
         return LISA_DEVICE_ERR_INVALID;
     }
+
+    /* 参数合法性检查 */
+    if (alarm->year > 127U || alarm->month < 1U || alarm->month > 12U ||
+        alarm->day < 1U || alarm->day > 31U ||
+        alarm->hour > 23U || alarm->minute > 59U || alarm->second > 59U) {
+        return LISA_DEVICE_ERR_INVALID;
+    }
+
     lisa_rtc_api_t *api = (lisa_rtc_api_t *)dev->api;
     return api->set_alarm ? api->set_alarm(dev, alarm_id, alarm) : LISA_DEVICE_ERR_NOT_SUPPORT;
 }
@@ -219,6 +234,14 @@ static inline int lisa_rtc_set_periodic_int(lisa_device_t *dev, lisa_rtc_event_t
     if (!dev || !dev->api) {
         return LISA_DEVICE_ERR_INVALID;
     }
+
+    /* 参数合法性检查：event必须是有效的周期性中断类型 */
+    if (event != LISA_RTC_EVENT_SECOND &&
+        event != LISA_RTC_EVENT_MINUTE &&
+        event != LISA_RTC_EVENT_HOUR) {
+        return LISA_DEVICE_ERR_INVALID;
+    }
+
     lisa_rtc_api_t *api = (lisa_rtc_api_t *)dev->api;
     return api->set_periodic_int ? api->set_periodic_int(dev, event, enable) : LISA_DEVICE_ERR_NOT_SUPPORT;
 }

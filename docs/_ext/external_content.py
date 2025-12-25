@@ -114,16 +114,24 @@ def sync_contents(app: Sphinx) -> None:
 
     for content in app.config.external_content_contents:
         prefix_src, glob = content
+
+        # Build exclude set using glob patterns for this content base path
+        exclude_set = set()
+        for pattern in exclude_patterns:
+            # Use glob to find all files matching the exclude pattern from this base path
+            for excluded_file in prefix_src.glob(pattern):
+                if not excluded_file.is_dir():
+                    exclude_set.add(excluded_file.resolve())
+
         for src in prefix_src.glob(glob):
-            # Check if src matches any exclude pattern
-            src_relative = src.relative_to(prefix_src)
-            if any(src_relative.match(pattern) for pattern in exclude_patterns):
+            # Check if src is in the exclude set
+            if src.resolve() in exclude_set:
                 continue
 
             if src.is_dir():
                 to_copy.extend(
                     [(f, prefix_src) for f in src.glob("**/*")
-                     if not f.is_dir() and not any(f.relative_to(prefix_src).match(pattern) for pattern in exclude_patterns)]
+                     if not f.is_dir() and f.resolve() not in exclude_set]
                 )
             else:
                 to_copy.append((src, prefix_src))

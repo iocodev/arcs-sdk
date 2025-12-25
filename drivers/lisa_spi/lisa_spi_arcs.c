@@ -83,8 +83,7 @@ static void spi_hal_event_callback(uint32_t event, uint32_t usr_param)
 
     if (event & CSK_SPI_EVENT_TRANSFER_COMPLETE) {
 #if CONFIG_DCACHE_ENABLE
-    if (priv->current_config.rx_transfer_mode == LISA_SPI_DMA_TRANSFER ||
-        priv->current_config.rx_transfer_mode == LISA_SPI_AUTO_TRANSFER) {
+    if (priv->current_config.rx_transfer_mode == LISA_SPI_DMA_TRANSFER) {
         // DMA模式需要刷cache
         if (priv->rx_buf_addr && priv->rx_size) {
             HAL_InvalidateDCache_by_Addr((unsigned long)priv->rx_buf_addr, priv->rx_size);
@@ -111,7 +110,39 @@ static int arcs_spi_configure(lisa_device_t *dev, const lisa_spi_config_t *confi
     uint32_t control = 0;
     int32_t ret;
 
+    /* 验证 DMA 通道 (仅当使用 DMA 传输模式时) */
+    if (config->tx_transfer_mode == LISA_SPI_DMA_TRANSFER) {
+        if (config->tx_dma_channel > 3) {
+            LISA_LOGE(LOG_TAG, "Invalid DMA TX channel: %d (valid range: 0-3)", config->tx_dma_channel);
+            return LISA_DEVICE_ERR_INVALID;
+        }
+    }
+
+    if (config->rx_transfer_mode == LISA_SPI_DMA_TRANSFER) {
+        if (config->rx_dma_channel > 3) {
+            LISA_LOGE(LOG_TAG, "Invalid DMA RX channel: %d (valid range: 0-3)", config->rx_dma_channel);
+            return LISA_DEVICE_ERR_INVALID;
+        }
+    }
+
     CONFIG_LOCK(priv);
+
+    /* 检查是否需要释放旧的DMA通道 */
+    bool old_tx_is_dma = (priv->current_config.tx_transfer_mode == LISA_SPI_DMA_TRANSFER);
+    bool old_rx_is_dma = (priv->current_config.rx_transfer_mode == LISA_SPI_DMA_TRANSFER);
+    bool new_tx_is_dma = (config->tx_transfer_mode == LISA_SPI_DMA_TRANSFER);
+    bool new_rx_is_dma = (config->rx_transfer_mode == LISA_SPI_DMA_TRANSFER);
+
+    /* 如果从DMA模式切换到中断模式，释放DMA通道 */
+    if (old_tx_is_dma && !new_tx_is_dma) {
+        dma_channel_unreserve(priv->current_config.tx_dma_channel);
+    }
+    
+    if (old_rx_is_dma && !new_rx_is_dma) {
+        dma_channel_unreserve(priv->current_config.rx_dma_channel);
+    }
+
+    /* 配置SPI基本参数 */
     if (config->master_mode) {
         control |= CSK_SPI_MODE_MASTER;
     } else {
@@ -136,22 +167,20 @@ static int arcs_spi_configure(lisa_device_t *dev, const lisa_spi_config_t *confi
 
     control |= CSK_SPI_DATA_BITS(config->data_bits);
 
+    /* 配置传输模式 */
     if (config->tx_transfer_mode == LISA_SPI_DMA_TRANSFER) {
         control |= CSK_SPI_TXIO_DMA;
-    } else if (config->tx_transfer_mode == LISA_SPI_AUTO_TRANSFER) {
-        control |= CSK_SPI_TXIO_AUTO;
     } else {
         control |= CSK_SPI_TXIO_PIO;
     }
 
     if (config->rx_transfer_mode == LISA_SPI_DMA_TRANSFER) {
         control |= CSK_SPI_RXIO_DMA;
-    } else if (config->rx_transfer_mode == LISA_SPI_AUTO_TRANSFER) {
-        control |= CSK_SPI_RXIO_AUTO;
     } else {
         control |= CSK_SPI_RXIO_PIO;
     }
 
+    /* 执行SPI控制配置 */
     if (priv->current_config.frequency == config->frequency) {
         ret = SPI_Control(priv->hal_handler, control, 0);
     }
@@ -164,7 +193,32 @@ static int arcs_spi_configure(lisa_device_t *dev, const lisa_spi_config_t *confi
         goto exit;
     }
 
-    /* 保存配置 */
+    /* 如果新配置使用DMA模式，配置DMA通道 */
+    if (new_tx_is_dma || new_rx_is_dma) {
+        SPI_ADV_ATTR spi_attr = {0};
+
+        if (new_tx_is_dma) {
+            spi_attr.flags |= SPI_ATTR_TX_DMACH_RSVD | SPI_ATTR_TX_NSYNCA | SPI_ATTR_TX_DMA_BSIZE;
+            spi_attr.tx_dmach_rsvd = config->tx_dma_channel;
+            spi_attr.tx_nsynca = 1;
+            spi_attr.tx_dma_bsize = DMA_WIDTH_HALFWORD;
+        }
+
+        if (new_rx_is_dma) {
+            spi_attr.flags |= SPI_ATTR_RX_NSYNCA | SPI_ATTR_RX_DMACH_RSVD;
+            spi_attr.rx_dmach_rsvd = config->rx_dma_channel;
+            spi_attr.rx_nsynca = 1;
+        }
+
+        ret = SPI_Control(priv->hal_handler, CSK_SPI_SET_ADV_ATTR, (uint32_t)&spi_attr);
+        if (ret != CSK_DRIVER_OK) {
+            LISA_LOGE(LOG_TAG, "SPI_Control set ADV_ATTR failed: %d", ret);
+            ret = LISA_DEVICE_ERR_NOT_SUPPORT;
+            goto exit;
+        }
+    }
+
+    /* 保存新配置 */
     memcpy(&priv->current_config, config, sizeof(lisa_spi_config_t));
 
     ret = LISA_DEVICE_OK;
@@ -172,68 +226,6 @@ static int arcs_spi_configure(lisa_device_t *dev, const lisa_spi_config_t *confi
 exit:
     CONFIG_UNLOCK(priv);
     return ret;
-}
-
-static int arcs_spi_configure_dma(lisa_device_t *dev, const lisa_spi_config_t *config)
-{
-    if (!lisa_device_is_initialized(dev) || !config) {
-        return LISA_DEVICE_ERR_INVALID;
-    }
-    lisa_spi_priv_t *priv = (lisa_spi_priv_t *)dev->priv_data;
-    SPI_ADV_ATTR spi_attr = {0};
-    int32_t ret;
-        
-    CONFIG_LOCK(priv);
-    if (config->tx_transfer_mode == LISA_SPI_DMA_TRANSFER) {
-        spi_attr.flags = SPI_ATTR_TX_DMACH_RSVD | SPI_ATTR_TX_NSYNCA | SPI_ATTR_TX_DMA_BSIZE;
-    } else if (config->tx_transfer_mode == LISA_SPI_AUTO_TRANSFER) {
-        spi_attr.flags = SPI_ATTR_TX_DMACH_PRIO | SPI_ATTR_TX_NSYNCA | SPI_ATTR_TX_DMA_BSIZE;
-        spi_attr.tx_dmach_prio = config->tx_dma_priority;
-    }
-
-    if (config->rx_transfer_mode == LISA_SPI_DMA_TRANSFER) {
-        spi_attr.flags = SPI_ATTR_RX_NSYNCA | SPI_ATTR_RX_DMACH_RSVD;
-    } else if (config->rx_transfer_mode == LISA_SPI_AUTO_TRANSFER) {
-        spi_attr.flags = SPI_ATTR_RX_NSYNCA | SPI_ATTR_RX_DMACH_PRIO;
-        spi_attr.rx_dmach_prio = config->rx_dma_priority;
-    }
-
-    if (config->tx_transfer_mode == LISA_SPI_DMA_TRANSFER || config->tx_transfer_mode == LISA_SPI_AUTO_TRANSFER) {
-        spi_attr.tx_dmach_rsvd = config->tx_dma_channel;
-        spi_attr.tx_nsynca = 1;
-        spi_attr.tx_dma_bsize = DMA_WIDTH_HALFWORD;
-    }
-
-    if (config->rx_transfer_mode == LISA_SPI_DMA_TRANSFER || config->rx_transfer_mode == LISA_SPI_AUTO_TRANSFER) {
-        spi_attr.rx_nsynca = 1;
-        spi_attr.rx_dmach_rsvd = config->rx_dma_channel;
-    }
-
-    ret = SPI_Control(priv->hal_handler, CSK_SPI_SET_ADV_ATTR, (uint32_t)&spi_attr);
-    if (ret != CSK_DRIVER_OK) {
-        LISA_LOGE(LOG_TAG, "SPI_Control set ADV_ATTR failed: %d", ret);
-        ret = LISA_DEVICE_ERR_NOT_SUPPORT;
-        goto exit;
-    }
-
-    ret = LISA_DEVICE_OK;
-exit:
-    CONFIG_UNLOCK(priv);
-    return ret;
-}
-
-static int arcs_spi_unreserve_dma_channel(lisa_device_t *dev, const lisa_spi_config_t *config)
-{
-    if (!lisa_device_is_initialized(dev) || !config) {
-        return LISA_DEVICE_ERR_INVALID;
-    }
-    lisa_spi_priv_t *priv = (lisa_spi_priv_t *)dev->priv_data;
-
-    CONFIG_LOCK(priv);
-    dma_channel_unreserve(config->rx_dma_channel);
-    CONFIG_UNLOCK(priv);
-
-    return LISA_DEVICE_OK;
 }
 
 static int arcs_spi_get_config(lisa_device_t *dev, lisa_spi_config_t *config)
@@ -278,8 +270,7 @@ static int arcs_spi_transfer(lisa_device_t *dev, const lisa_spi_transfer_t *xfer
     TRANSFER_LOCK(priv);
 
 #if CONFIG_DCACHE_ENABLE
-    if (priv->current_config.tx_transfer_mode == LISA_SPI_DMA_TRANSFER ||
-        priv->current_config.tx_transfer_mode == LISA_SPI_AUTO_TRANSFER) {
+    if (priv->current_config.tx_transfer_mode == LISA_SPI_DMA_TRANSFER) {
         // DMA模式需要刷cache
         HAL_FlushDCache_by_Addr((unsigned long)xfer->tx_buf, xfer->len);
         HAL_FlushDCache_by_Addr((unsigned long)xfer->rx_buf, xfer->len);
@@ -313,8 +304,7 @@ static int arcs_spi_write(lisa_device_t *dev, const uint8_t *buf, uint32_t len)
 
     TRANSFER_LOCK(priv);
 #if CONFIG_DCACHE_ENABLE
-    if (priv->current_config.tx_transfer_mode == LISA_SPI_DMA_TRANSFER ||
-        priv->current_config.tx_transfer_mode == LISA_SPI_AUTO_TRANSFER) {
+    if (priv->current_config.tx_transfer_mode == LISA_SPI_DMA_TRANSFER) {
         // DMA模式需要刷cache
         HAL_FlushDCache_by_Addr((unsigned long)buf, len);
     }
@@ -345,8 +335,7 @@ static int arcs_spi_read(lisa_device_t *dev, uint8_t *buf, uint32_t len)
 
     TRANSFER_LOCK(priv);
 #if CONFIG_DCACHE_ENABLE
-    if (priv->current_config.rx_transfer_mode == LISA_SPI_DMA_TRANSFER ||
-        priv->current_config.rx_transfer_mode == LISA_SPI_AUTO_TRANSFER) {
+    if (priv->current_config.rx_transfer_mode == LISA_SPI_DMA_TRANSFER) {
         // DMA模式需要刷cache
         HAL_FlushDCache_by_Addr((unsigned long)buf, len);
     }
@@ -510,8 +499,6 @@ static int arcs_spi2_init(void)
  /* ===== ARCS SPI API 实例 ===== */
  static const lisa_spi_api_t arcs_spi_api = {
     .configure = arcs_spi_configure,
-    .configure_dma = arcs_spi_configure_dma,
-    .unreserve_dma_channels = arcs_spi_unreserve_dma_channel,
     .get_config = arcs_spi_get_config,
     .transfer = arcs_spi_transfer,
     .write = arcs_spi_write,

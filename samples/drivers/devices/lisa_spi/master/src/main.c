@@ -80,16 +80,10 @@ int main(int argc, char **argv)
         return -1;
     }
 
-    /* 配置 SPI 参数 */
+    /* 配置 SPI 参数 (使用中断模式) */
     lisa_spi_config_t spi_config = LISA_SPI_CONFIG_DEFAULT();
     if (lisa_spi_configure(spi_dev, &spi_config) != LISA_DEVICE_OK) {
         LISA_LOGE(LOG_TAG, "Failed to configure SPI device");
-        return -1;
-    }
-
-    // 配置 SPI DMA
-    if (lisa_spi_configure_dma(spi_dev, &spi_config) != LISA_DEVICE_OK) {
-        LISA_LOGE(LOG_TAG, "Failed to configure SPI DMA");
         return -1;
     }
 
@@ -100,33 +94,21 @@ int main(int argc, char **argv)
         return -1;
     }
 
-    // SPI 仅发送演示, DMA模式需要刷cache, tx_buf要32字节对齐
-    uint8_t *tx_buf = lisa_mem_align_alloc(32, 4);
-    if (!tx_buf) {
-        LISA_LOGE(LOG_TAG, "Failed to allocate TX buffer");
-        return -1;
-    }
-    memcpy(tx_buf, (uint8_t[]){0x11, 0x22, 0x33, 0x44}, 4);
+    // SPI 仅发送演示
+    uint8_t tx_buf[] = {0x11, 0x22, 0x33, 0x44};
 
     ret = lisa_spi_write(spi_dev, tx_buf, 4);
     if (ret != LISA_DEVICE_OK) {
         LISA_LOGE(LOG_TAG, "SPI transfer failed");
-        goto err;
+        return -1;
     }
     ret = lisa_semaphore_take(tx_complete_sem, pdMS_TO_TICKS(100));
     if (ret != LISA_OK) {
         LISA_LOGE(LOG_TAG, "SPI transfer timeout");
-        goto err;
+        return -1;
     }
 
     LISA_LOGI(LOG_TAG, "SPI transfer success, sent: %02X %02X %02X %02X", tx_buf[0], tx_buf[1], tx_buf[2], tx_buf[3]);
-    lisa_mem_free(tx_buf);
 
     return 0;
-err:
-    if (tx_buf) {
-        lisa_mem_free(tx_buf);
-    }
-    return -1;
-
 }

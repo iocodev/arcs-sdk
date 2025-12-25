@@ -26,10 +26,10 @@
 5. 调用 `lisa_uart_write_async()` 异步发送
 6. 等待信号量确认发送完成
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出

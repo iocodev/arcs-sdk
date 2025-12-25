@@ -77,10 +77,10 @@ ret = lisa_hwtimer_start(hwtimer_dev, 0, count, LISA_HWTIMER_MODE_PERIODIC);
 - 100ms: `count = caps.max_freq_hz / 10`
 - 10ms: `count = caps.max_freq_hz / 100`
 
-## 编译运行
+## 编译
 
-```bash
-./build.sh -C -DBOARD=arcs_evb
+```{eval-rst}
+.. include:: /sample_build.rst
 ```
 
 ## 预期输出
