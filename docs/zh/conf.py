@@ -138,10 +138,12 @@ html_context = {
 # Add custom CSS and JS files
 html_css_files = [
     'version-switcher.css',
+    'feedback-widget.css',
 ]
 
 html_js_files = [
     'version-switcher.js',
+    'feedback-widget.js',
 ]
 
 suppress_warnings = ['toc.excluded',
