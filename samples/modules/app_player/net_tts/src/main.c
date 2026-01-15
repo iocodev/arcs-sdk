@@ -14,13 +14,14 @@
 #include "app_player.h"
 #include "lisa_gpio.h"
 
-#define PA_PIN_NUM 27
-#define PA_GPIO_DEVICE "gpioa"
-
 /*
     为满足不同板型示例场景，重定向gpioa设备的pinmux配置
 */
 #ifdef CONFIG_BOARD_ARCS_EVB
+
+#define PA_PIN_NUM 27
+#define PA_GPIO_DEVICE "gpioa"
+
 void lisa_gpioa_pinmux()
 {
     IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, PA_PIN_NUM, CSK_IOMUX_FUNC_DEFAULT);

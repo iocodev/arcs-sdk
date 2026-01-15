@@ -1,5 +1,3 @@
-listenai_library_named(tone)
-
 listenai_library_sources(
     app_tone.c
 )

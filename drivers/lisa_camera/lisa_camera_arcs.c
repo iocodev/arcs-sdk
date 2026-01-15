@@ -316,6 +316,8 @@ static int lisa_camera_fb_reinit(arcs_camera_priv_t *priv)
         }
         priv->fb_list[i].buf = priv->fb_buf[i];
         priv->fb_list[i].len = frame_size;
+        priv->fb_list[i].width = priv->frame_width;
+        priv->fb_list[i].height = priv->frame_height;
     }
 
     LOGI("Frame buffers re-initialized: count=%d, size=%lu", priv->fb_count, frame_size);
@@ -638,6 +640,58 @@ static int lisa_camera_set_crop_arcs(lisa_device_t *dev, const lisa_camera_crop_
 }
 
 /**
+ * @brief 设置寄存器
+ */
+static int lisa_camera_set_reg_arcs(lisa_device_t *dev, int reg, int mask, int value)
+{
+    if (!dev) {
+        return LISA_DEVICE_ERR_INVALID;
+    }
+
+    arcs_camera_priv_t *priv = (arcs_camera_priv_t *)dev->priv_data;
+    if (!priv) {
+        return LISA_DEVICE_ERR_INVALID;
+    }
+
+    if (!priv->is_initialized) {
+        LOGE("Camera not initialized");
+        return LISA_DEVICE_ERR_NOT_READY;
+    }
+
+    if (priv->sensor.set_reg) {
+        return priv->sensor.set_reg(&priv->sensor, reg, mask, value);
+    }
+
+    return LISA_DEVICE_ERR_NOT_SUPPORT;
+}
+
+/**
+ * @brief 获取寄存器
+ */
+static int lisa_camera_get_reg_arcs(lisa_device_t *dev, int reg, int mask)
+{
+    if (!dev) {
+        return LISA_DEVICE_ERR_INVALID;
+    }
+
+    arcs_camera_priv_t *priv = (arcs_camera_priv_t *)dev->priv_data;
+    if (!priv) {
+        return LISA_DEVICE_ERR_INVALID;
+    }
+
+    if (!priv->is_initialized) {
+        LOGE("Camera not initialized");
+        return LISA_DEVICE_ERR_NOT_READY;
+    }
+
+    if (priv->sensor.get_reg) {
+        return priv->sensor.get_reg(&priv->sensor, reg, mask);
+    }
+
+    return LISA_DEVICE_ERR_NOT_SUPPORT;
+}
+
+/**
  * @brief 设置帧回调函数
  */
 static int lisa_camera_set_callback_arcs(lisa_device_t *dev, lisa_camera_frame_callback_t callback, void *user_data)
@@ -923,6 +977,29 @@ static int lisa_camera_stop_arcs(lisa_device_t *dev)
         priv->sensor.stop(&priv->sensor);
     }
 
+    /* 重置帧缓冲区队列：清空 filled 队列，将所有帧放回 free 队列 */
+    if (priv->queue_free && priv->queue_filled) {
+        lisa_camera_fb_t *fb;
+
+        /* 清空 filled 队列 */
+        while (lisa_queue_pop(priv->queue_filled, (void *)&fb, sizeof(fb), LISA_NO_WAIT) == LISA_OK) {
+            /* 帧已取出，稍后统一放入 free 队列 */
+        }
+
+        /* 清空 free 队列（可能有重复或残留）*/
+        while (lisa_queue_pop(priv->queue_free, (void *)&fb, sizeof(fb), LISA_NO_WAIT) == LISA_OK) {
+            /* 清空 */
+        }
+
+        /* 将所有帧缓冲区重新放入 free 队列 */
+        for (uint8_t i = 0; i < priv->fb_count; i++) {
+            lisa_camera_fb_t *fb_ptr = &priv->fb_list[i];
+            lisa_queue_push(priv->queue_free, (void *)&fb_ptr, sizeof(fb_ptr), LISA_NO_WAIT);
+        }
+
+        LOGI("Frame buffer queues reset: %d buffers available", priv->fb_count);
+    }
+
     priv->is_started = false;
     LOGI("Camera stopped");
     return LISA_DEVICE_OK;
@@ -1023,6 +1100,8 @@ static const lisa_camera_api_t arcs_camera_api = {
     .set_crop         = lisa_camera_set_crop_arcs,
     .get_framesize    = lisa_camera_get_framesize_arcs,
     .set_pixformat    = lisa_camera_set_pixformat_arcs,
+    .set_reg          = lisa_camera_set_reg_arcs,
+    .get_reg          = lisa_camera_get_reg_arcs,
     .set_callback     = lisa_camera_set_callback_arcs,
     .get_pixformat    = lisa_camera_get_pixformat_arcs,
 };

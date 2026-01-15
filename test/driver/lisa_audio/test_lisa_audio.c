@@ -67,8 +67,7 @@ static void audio_test_callback(const lisa_audio_event_t *event, void *user_data
     }
 }
 
-static lisa_audio_record_config_t make_record_config(int analog_gain, int digital_gain,
-                                                     uint8_t buffer_count, uint16_t buffer_samples)
+static lisa_audio_record_config_t make_record_config(int analog_gain, int digital_gain)
 {
     lisa_audio_record_config_t cfg = {
         .format = {
@@ -80,8 +79,6 @@ static lisa_audio_record_config_t make_record_config(int analog_gain, int digita
             .analog_gain = analog_gain,
             .digital_gain = digital_gain,
         },
-        .buffer_count = buffer_count,
-        .buffer_samples = buffer_samples,
     };
     return cfg;
 }
@@ -114,7 +111,7 @@ static void fill_play_buffer(void)
 
 static int audio_configure_record(void)
 {
-    lisa_audio_record_config_t config = make_record_config(16, 0, RECORD_BUFFER_COUNT, RECORD_BUFFER_SAMPLES);
+    lisa_audio_record_config_t config = make_record_config(16, 0);
     config.enable_hpf = true;
     config.differential_input = true;
     return lisa_audio_record_config(g_audio_dev, &config);
@@ -182,12 +179,10 @@ void test_audio_record_reconfig(void)
 {
     TEST_ASSERT_NOT_NULL(g_audio_dev);
 
-    lisa_audio_record_config_t cfg = make_record_config(10, -2, RECORD_BUFFER_COUNT, RECORD_BUFFER_SAMPLES);
+    lisa_audio_record_config_t cfg = make_record_config(10, -2);
     TEST_ASSERT_EQUAL_INT(LISA_DEVICE_OK, lisa_audio_record_config(g_audio_dev, &cfg));
 
     cfg.gain.analog_gain = 20;
-    cfg.buffer_count = RECORD_BUFFER_COUNT - 2;
-    cfg.buffer_samples = RECORD_BUFFER_SAMPLES / 2;
     TEST_ASSERT_EQUAL_INT(LISA_DEVICE_OK, lisa_audio_record_config(g_audio_dev, &cfg));
 }
 

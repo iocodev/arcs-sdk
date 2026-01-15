@@ -126,8 +126,6 @@ typedef struct {
     lisa_audio_gain_t gain;           /* 增益配置（模拟增益、数字增益） */
     bool enable_hpf;                  /* 启用高通滤波器 */
     bool differential_input;          /* 启用差分输入 */
-    uint8_t buffer_count;             /* 缓冲区数量 */
-    uint16_t buffer_samples;          /* 每个缓冲区采样点数 */
 } lisa_audio_record_config_t;
 
 /**

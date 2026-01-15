@@ -21,3 +21,8 @@
     png/README.md
     sys_heap/README.md
     usb/index_zh
+    jpeg_turbo/index_zh
+    quirc/README.md
+    cAT/basic/README.md
+    cAT/demo/README.md
+    cAT/unsolicited/README.md

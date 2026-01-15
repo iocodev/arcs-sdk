@@ -12,7 +12,6 @@
 #include "lisa_log.h"
 
 #define ACOMP_WAKEUP_DEV_NAME "acomp.wakeup"
-#define ALIGN_SIZE(len) ((len + IPC_ALIGN_SIZE - 1) / IPC_ALIGN_SIZE * IPC_ALIGN_SIZE) 
 
 typedef struct {
     uint32_t dev_index;
@@ -172,10 +171,6 @@ int acomp_wakeup_prepare(void)
 {
     LISA_LOGI(TAG, "acomp wakeup prepare enter");
 
-    #define ACOMP_WAKEUP_RES_NUMBER  (2)
-    #define WAKEUP_INDEX_CAE_ESR_MLP (1)
-    #define WAKEUP_INDEX_AI_WRAP (2)
-
     acomp_ipc_prepare_t *prepare;
     uint32_t size;
     int ret;
@@ -206,6 +201,34 @@ int acomp_wakeup_prepare(void)
     }
 
     psram_free(prepare);
+
+    LISA_LOGI(TAG, "acomp wakeup prepare exit");
+    return ret;
+}
+
+int acomp_wakeup_prepare_with_config(acomp_ipc_prepare_t *prepare)
+{
+    LISA_LOGI(TAG, "acomp wakeup prepare enter");
+
+    if (prepare == NULL) {
+        return -1;
+    }
+
+    uint32_t size;
+    int ret;
+
+    size = sizeof(acomp_ipc_prepare_t) + sizeof(acomp_res_item_t) * ACOMP_WAKEUP_RES_NUMBER;
+    size = ALIGN_SIZE(size);
+
+    prepare->number = ACOMP_WAKEUP_RES_NUMBER;
+    prepare->item[0].index = WAKEUP_INDEX_CAE_ESR_MLP;
+    prepare->item[1].index = WAKEUP_INDEX_AI_WRAP;
+
+    ret = acomp_ipc_build_frame_send_sync(wakeup_handle->dev_index, ACOMP_CONTEXT_IPC_GLB_CONTROL | IPC_HEADER_REQ_REPALY,
+                                          ACOMP_IPC_CMD_PREPARE, 0, prepare, size);
+    if (ret != ACOMP_ERR_OK) {
+        LISA_LOGE(TAG, "acomp wakeup prepare failed!");
+    }
 
     LISA_LOGI(TAG, "acomp wakeup prepare exit");
     return ret;

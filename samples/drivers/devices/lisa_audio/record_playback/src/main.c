@@ -123,8 +123,6 @@ static int record_audio(lisa_device_t *record_dev)
         },
         .differential_input = true,
         .enable_hpf = true,
-        .buffer_count = BUFFER_COUNT,
-        .buffer_samples = BUFFER_SAMPLES,
     };
 
     ret = lisa_audio_record_config(record_dev, &record_config);

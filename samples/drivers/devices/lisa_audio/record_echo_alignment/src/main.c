@@ -358,8 +358,6 @@ int main(int argc, char **argv)
         .gain = { .analog_gain = RECORD_ANALOG_GAIN, .digital_gain = RECORD_DIGITAL_GAIN },
         .differential_input = true,
         .enable_hpf = false,
-        .buffer_count = BUFFER_COUNT,
-        .buffer_samples = BUFFER_SAMPLES,
     };
     ret = lisa_audio_record_config(audio_dev, &record_config);
     if (ret != LISA_DEVICE_OK) {
