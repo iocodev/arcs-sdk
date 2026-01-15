@@ -12,7 +12,7 @@
 
 #define VIF_MAX (1)
 
-#define MAX_AP_SCAN (50)
+#define MAX_AP_SCAN (32)
 
 #ifndef __PACKED
 #define __PACKED __attribute__ ((__packed__))
@@ -95,13 +95,19 @@ typedef enum
 
 }wifi_cipher_e;
 
-// wifi error reason code
-#define WIFI_ERROR_STA_AUTH_FAIL                              100
-#define WIFI_ERROR_STA_ASSOC_FAIL                             101
-#define WIFI_ERROR_STA_CONNECT_NO_TARGET_AP                   102
-#define WIFI_ERROR_STA_LINK_LOSS                              103
-#define WIFI_ERROR_WPA3_PWD_OR_AUTH_FAIL                      104
-#define WIFI_ERROR_FOUND_SSID_BUT_KEY_MISMATCH                105
+// wifi error code
+#define WIFI_ERROR_STA_AUTH_FAIL                              200
+#define WIFI_ERROR_STA_ASSOC_FAIL                             201
+#define WIFI_ERROR_STA_CONNECT_NO_TARGET_AP                   202
+#define WIFI_ERROR_STA_LINK_LOSS                              203
+#define WIFI_ERROR_WPA3_PWD_OR_AUTH_FAIL                      204
+#define WIFI_ERROR_FOUND_SSID_BUT_KEY_MISMATCH                205
+#define WIFI_ERROR_NO_FRAME_ALLC_FOR_AUTH_ASSO                206
+#define WIFI_ERROR_ADD_STA_FAIL                               207
+#define WIFI_ERROR_AUTH_ASSOC_TIMEOUT                         208
+#define WIFI_ERROR_DEAUTH_BY_AP                               209
+#define WIFI_ERROR_DEAUTH_BY_LOCAL                            210
+
 // 1-99 is for spec definitions
 #define WIFI_ERROR_UNSPECIFIED_REASON                         1
 #define WIFI_ERROR_INVALID_AUTHENTICATION                     2
@@ -189,7 +195,9 @@ typedef struct
 // parameters for EVENT_WIFI_CONNECT_FAIL report,  use to get connect fail reason code
 typedef struct
 {
-    uint32_t reason_code;
+    uint16_t erro_code;
+    uint16_t status_code;   /* status in associate response*/
+    uint16_t reason_code;   /* reason code in deauth */
     // it would be true when max retry count reach
     bool max_retry_reach;
 } event_connect_fail_param_t;
@@ -197,7 +205,9 @@ typedef struct
 // parameters for EVENT_WIFI_DISCONNECT report,  use to get disconnect reason code
 typedef struct
 {
-    uint32_t reason_code;
+    uint16_t erro_code;
+    uint16_t status_code;        /* status in associate response*/
+    uint16_t reason_code;   /* reason code in deauth */
     // it would be true when max retry count reach
     bool max_retry_reach;
 } event_disconnect_param_t;
@@ -702,8 +712,9 @@ struct wifi_mac_hdr
 typedef const struct wifi_ops {
     uint8_t dpd_track_temp_disable;
     uint8_t dpd_track_connect_en;
+    uint8_t fw_log_level; /* 1~5 CRT/ERR/WAR/INFO/VRB, default level 4*/
     int8_t (* get_mac)(uint8_t *mac_addr);
-    int32_t (* temp_update)(void);
+    bool (* temp_update)(void);
 
 } _wifi_ops, *pwifi_ops;
 

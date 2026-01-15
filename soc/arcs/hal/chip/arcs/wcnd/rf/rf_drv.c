@@ -693,9 +693,9 @@ void calculate_interpolated_values(int32_t temp, int32_t ref, int32_t *hd, int32
     calculate_bias_values(TEMP_LOW, ref, &hd_l, &ho_l, &ld_l, &lo_l);
     calculate_bias_values(TEMP_HIGH, ref, &hd_h, &ho_h, &ld_h, &lo_h);
 
-    CLOGI("25' - hd:%d, ho:%d, ld:%d, lo:%d\n", hd_n, ho_n, ld_n, lo_n);
-    CLOGI("-40' - hd:%d, ho:%d, ld:%d, lo:%d\n", hd_l, ho_l, ld_l, lo_l);
-    CLOGI("85' - hd:%d, ho:%d, ld:%d, lo:%d\n", hd_h, ho_h, ld_h, lo_h);
+    CLOGV("25' - hd:%d, ho:%d, ld:%d, lo:%d\n", hd_n, ho_n, ld_n, lo_n);
+    CLOGV("-40' - hd:%d, ho:%d, ld:%d, lo:%d\n", hd_l, ho_l, ld_l, lo_l);
+    CLOGV("85' - hd:%d, ho:%d, ld:%d, lo:%d\n", hd_h, ho_h, ld_h, lo_h);
 
     // Perform linear interpolation
     if (temp >= TEMP_NORMAL) {
@@ -719,27 +719,34 @@ void calculate_interpolated_values(int32_t temp, int32_t ref, int32_t *hd, int32
 }
 
 /* Reserve API here for temp PoR configuration */
-void rf_por_temp_config(int32_t temp, uint32_t ref)
+bool rf_por_temp_config(int32_t temp, uint32_t ref)
 {
+    bool ret = false;
 #if 1
-    CLOGI("Current die temperature :%d, ref = %d\n", temp, ref);
+    CLOGV("Current die temperature :%d, ref = %d\n", temp, ref);
     int32_t hd, ho, ld, lo;
+    int32_t last_ld, last_hd;
     IP_RFIF->REG_TX_DAC_LOGIC0.bit.REG_RFDAC_SRC_10U_TRIM_DSSS = temp_reg_map[temp2idx(temp)][0];
     IP_RFIF->REG_TX_DAC_LOGIC0.bit.REG_RFDAC_SRC_10U_TRIM_OFDM = temp_reg_map[temp2idx(temp)][0];
     IP_RFIF->REG_TX_REG1.bit.RF_TX_PPA_IN_ATT_RES = temp_reg_map[temp2idx(temp)][1];
 
     if (!ref) {
-        CLOGW("BIAS REF not programmed in efuse :%d\n", ref);
+        //CLOGW("BIAS REF not programmed in efuse :%d\n", ref);
         ref = DEF_BIASL_WF;
     }
 
     calculate_interpolated_values(temp, ref, &hd, &ho, &ld, &lo);
 
-    CLOGI("HD:%d, HO:%d, LD:%d, LO:%d\n", hd, ho, ld, lo);
-    IP_RFIF->REG_TX_LOGIC9.bit.REG_RF_TX_PA_BIASL_WF_DSSS = ld;
-    IP_RFIF->REG_TX_LOGIC9.bit.REG_RF_TX_PA_BIASL_WF_OFDM = ld;
-    IP_RFIF->REG_TX_LOGIC9.bit.REG_RF_TX_PA_BIASH_WF_DSSS = hd;
-    IP_RFIF->REG_TX_LOGIC9.bit.REG_RF_TX_PA_BIASH_WF_OFDM = hd;
+    CLOGV("HD:%d, HO:%d, LD:%d, LO:%d\n", hd, ho, ld, lo);
+    last_ld = IP_RFIF->REG_TX_LOGIC9.bit.REG_RF_TX_PA_BIASL_WF_DSSS;
+    last_hd = IP_RFIF->REG_TX_LOGIC9.bit.REG_RF_TX_PA_BIASH_WF_DSSS;
+    if (last_ld != ld || last_hd != hd) {
+        ret = true;
+        IP_RFIF->REG_TX_LOGIC9.bit.REG_RF_TX_PA_BIASL_WF_DSSS = ld;
+        IP_RFIF->REG_TX_LOGIC9.bit.REG_RF_TX_PA_BIASL_WF_OFDM = ld;
+        IP_RFIF->REG_TX_LOGIC9.bit.REG_RF_TX_PA_BIASH_WF_DSSS = hd;
+        IP_RFIF->REG_TX_LOGIC9.bit.REG_RF_TX_PA_BIASH_WF_OFDM = hd;
+    }
     IP_RFIF->REG_TX_REG1.bit.RF_TX_PA_BIASL_BT = lo;
     IP_RFIF->REG_TX_REG1.bit.RF_TX_PA_BIASH_BT = ho;
     if(temp < TEMP_LDO_THRESH) {
@@ -748,6 +755,7 @@ void rf_por_temp_config(int32_t temp, uint32_t ref)
         IP_RFIF->REG_SX_REG0.bit.RF_SX_LDO_OUT = 4;
     }
 #endif
+    return ret;
 }
 
 #define BT_CRM_CLKGATEPHYFCTRL0_ADDR   0x4B400010
@@ -930,6 +938,11 @@ void bt_rf_set_channel(uint16_t freq)
     rf_set_channel_sx(freq);
 }
 
+void rf_set_tx_power(uint8_t power)
+{
+    RFIF->REG_TX_LOGIC3.bit.REG_RF_TX_PPA_GAIN_BT_7 = power;
+}
+
 void rf_start_test_tone(uint16_t channel, uint8_t power)
 {
     // BT_WF force free, auto end, wifi end
@@ -952,7 +965,7 @@ void rf_start_test_tone(uint16_t channel, uint8_t power)
 
     // set power
     RFIF->REG_TX_LOGIC4.bit.RF_TX_PPA_GAIN_WF_FORCE = 1;
-    RFIF->REG_TX_LOGIC4.bit.REG_RF_TX_PPA_GAIN_WF_0 = 10;
+    RFIF->REG_TX_LOGIC4.bit.REG_RF_TX_PPA_GAIN_WF_0 = power;
 
     RFIF->REG_TX_LOGIC9.bit.RF_TX_PA_EN_FORCE = 1;
     //RFIF->REG_TX_LOGIC9.bit.REG_RF_TX_PA_EN = 1
@@ -1091,7 +1104,7 @@ void ls_rf_sw_reset(void)
     rf_entry.ops->sw_reset();
 }
 
-_PM_RAM_TEXT void ls_rf_set_channel(uint16_t freq)
+void ls_rf_set_channel(uint16_t freq)
 {
     rf_entry.ops->set_channel(freq);
 }

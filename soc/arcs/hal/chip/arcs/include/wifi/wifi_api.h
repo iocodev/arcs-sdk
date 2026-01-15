@@ -793,6 +793,84 @@ ls_err_t wifi_free_rx_buff(void);
 ls_err_t wifi_reinit_rx_buff(void);
 
 /**
+ * @brief     This API is to get pmk after connect success
+ *
+ * @attention
+ *
+ * @params
+ *    - pmk: wpa/wpa2 pmk
+ *
+ * @return
+ *    - LS_OK: succeed
+ *    - others: other errors
+ */
+ls_err_t wifi_get_pmk(uint8_t pmk[32]);
+
+/**
+ * @brief     This API is to set pmk for sta mode
+ *
+ * @attention
+ *
+ * @params
+ *    - pmk:  wpa/wpa2 pmk
+ *
+ * @return
+ *    - LS_OK: succeed
+ *    - others: other errors
+ */
+ls_err_t wifi_set_pmk(uint8_t pmk[32]);
+
+/**
+ * @brief     This API is to calculate pmk by ssid/passphrase directly, would take nearly 100ms
+ *
+ * @attention
+ *
+ * @params
+ *    - ssid: input ssid stream
+ *    - ssid_len: input ssid str lenght
+ *    - passphrase: input passphrase
+ *    - passphrase_len: input length of passphrase
+ *    - pmk:  output wpa/wpa2 pmk
+ *
+ * @return
+ *    - LS_OK: succeed
+ *    - others: other errors
+ */
+ls_err_t wifi_calc_pmk(uint8_t *ssid, uint8_t ssid_len, uint8_t *passphrase, uint8_t passphrase_len, uint8_t *pmk);
+
+/**
+ * @brief     This function callback for user to handle received management frame
+ *
+ * @attention
+ *    - these manage frame did not be filtered by wifi driver, user should process the frame they interested.
+ *    - don't do any modify to the incoming frame or free the frame, the frame also should be processed by upper layer, like wpa supplicant
+ * @params
+ *    - frame: received management frame
+ *    - len: length of frame
+ *    - param: specified by user
+ *
+ * @return
+ *    - LS_OK: succeed
+ *    - others: other errors
+ */
+typedef void (* wifi_mgmt_frame_cb_func)(uint8_t *frame, uint32_t len, void *param);
+
+/**
+ * @brief     This API register customer specified callback to process mgmt frame
+ *
+ * @attention
+ *
+ * @params
+ *    - wifi_mgmt_frame_cb_func: callback function
+ *    - param: specified by user
+ *
+ * @return
+ *    - LS_OK: succeed
+ *    - others: other errors
+ */
+ls_err_t wifi_mgmt_frame_cb_register(wifi_mgmt_frame_cb_func cb, void *param);
+
+/**
  * @brief     This API is to set ps mode.
  *
  * @attention
@@ -872,4 +950,18 @@ ls_err_t wifi_sta_get_dont_wait_bcmc(uint8_t *dont_wait_bcmc);
  *    - others: other errors
  */
 ls_err_t wifi_dpd_track_connect_switch(uint8_t en);
+
+/**
+ * @brief     This API is to set the debug level of PS module.
+ *
+ * @attention
+ *
+ * @params
+ *    - level :
+ *
+ * @return
+ *    - LS_OK: succeed
+ *    - others: other errors
+ */
+ls_err_t wifi_ps_dbg_level_set(uint8_t level);
 #endif

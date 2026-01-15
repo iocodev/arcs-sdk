@@ -669,6 +669,8 @@ __STATIC int8_t rf_cali_txdpd_one(uint8_t tbl_idx, int8_t pwr_idx, uint8_t iter_
     uint8_t meas_time = 0;
     uint8_t power_violation = 0;
     complexint32 mix_on_dc_luna = {0};
+    int8_t dpd_res;
+    uint8_t dpd_itr = 0;
 
 #if 0 //TODO: DPD cLegcyPara from registers
     cali->txdpd_get_result(tbl_idx, (void *)&cLegcyPara[0]);
@@ -832,31 +834,29 @@ __STATIC int8_t rf_cali_txdpd_one(uint8_t tbl_idx, int8_t pwr_idx, uint8_t iter_
             CLOGI("[RF][TXIQ] @c22=%d\n", c22);
         }
     #if DPD_LUNA
-        CalculateDpdParaLuna(iTxSignalVecLunaRe, iTxSignalVecLunaIm, iFbSignalVecLunaRe + iIntDelay, iFbSignalVecLunaIm + iIntDelay, MAX_ORDER, MAX_MEMORY, cLegcyPara, cParaEst, 4080, t, uGainOffsetDiv);
+        CalculateDpdParaLuna(iTxSignalVecLunaRe, iTxSignalVecLunaIm, iFbSignalVecLunaRe + iIntDelay, iFbSignalVecLunaIm + iIntDelay, MAX_ORDER, MAX_MEMORY, cLegcyPara, cParaEst, 4080, dpd_itr, uGainOffsetDiv);
     #if DPD_LUNA_DEBUG
         complexint16 cParaEstR[MAX_PARALEN] = {0};
-        CalculateDpdPara(iTxSignalVec, iFbSignalVec + iIntDelay, MAX_ORDER, MAX_MEMORY, cLegcyPara, cParaEstR, 4080, t, uGainOffsetDiv);
+        CalculateDpdPara(iTxSignalVec, iFbSignalVec + iIntDelay, MAX_ORDER, MAX_MEMORY, cLegcyPara, cParaEstR, 4080, dpd_itr, uGainOffsetDiv);
         rf_cali_txdpd_print_para(tbl_idx, pwr_idx, cParaEstR);
     #endif
     #else
-        CalculateDpdPara(iTxSignalVec, iFbSignalVec + iIntDelay, MAX_ORDER, MAX_MEMORY, cLegcyPara, cParaEst, 4080, t, uGainOffsetDiv);
+        CalculateDpdPara(iTxSignalVec, iFbSignalVec + iIntDelay, MAX_ORDER, MAX_MEMORY, cLegcyPara, cParaEst, 4080, dpd_itr, uGainOffsetDiv);
     #endif
     #if defined(CALI_CHECK_RESULT)
-        if (t == iter_times - 1) {
-            if (rf_cali_check_dpd_result(cParaEst)) {
-                CLOGW("TXDPD abort since cParaEst out of range\n");
-                for (int i = 0; i < MAX_PARALEN; i++)
-                {
-                    cParaEst[i].re = 0;
-                    cParaEst[i].im = 0;
-                }
-                cParaEst[0].re = 512;
-            }
+        dpd_res = rf_cali_check_dpd_result(cParaEst);
+        if (dpd_res) {
+            CLOGW("TXDPD abort since cParaEst out of range\n");
+            memcpy(cParaEst, cLegcyPara, MAX_PARALEN*sizeof(int32_t));
+        }
+        else {
+            dpd_itr++;
+            memcpy(cLegcyPara, cParaEst, MAX_PARALEN*sizeof(int32_t));
         }
     #endif
         cali->txdpd_result(tbl_idx, (void *)&cParaEst[0]);
         rf_cali_txdpd_print_para(tbl_idx, pwr_idx, cParaEst);
-        memcpy(cLegcyPara, cParaEst, MAX_PARALEN*sizeof(int32_t));
+        CLOGI("dpd_itr=%d\n", dpd_itr);
     }
     if (dpd_para_est)
         memcpy(dpd_para_est, cParaEst, 15*sizeof(int32_t));
@@ -1463,7 +1463,7 @@ int8_t rf_selfcali_one_time_proc(int8_t ppa_cali)
 #if RF_BOARD_VER == 2
 extern int8_t  wf_power_offset_reg[3];
 #endif
-void ls_rf_cali_redo(int8_t ppa_cap)
+int ls_rf_cali_redo(int8_t ppa_cap)
 {
     int res = 0;
 
@@ -1475,7 +1475,7 @@ void ls_rf_cali_redo(int8_t ppa_cap)
     res = wifi_free_rx_buff();
     if (res) {
         CLOGI("free rx buff fail \n");
-        return;
+        return res;
     }
 #if defined(RF_SELF_CALI_FROM_NV)
     res = rf_selfcali_one_time_proc(ppa_cap);
@@ -1484,6 +1484,7 @@ void ls_rf_cali_redo(int8_t ppa_cap)
     rf_cali_runtime_proc(-1);
 #endif
     wifi_reinit_rx_buff();
+    return res;
 }
 
 int32_t ls_rf_cali_proc(void)
@@ -1511,13 +1512,10 @@ int32_t ls_rf_cali_proc(void)
     wf_crm_rcclkforce_setf(1);
     newriu_init();
 #if !defined(RF_SELF_CALI_FROM_NV)
-  #if !defined(WIFI_RAM_ATE)
-    rf_cali_ppacap_proc();
-  #if !defined(RF_SELF_CALI_WRITE_TO_NV)
+  #if !defined(WIFI_RAM_ATE) && !defined(RF_SELF_CALI_WRITE_TO_NV)
     ls_rf_set_channel(2442);
     rf_udelay(100);
     rf_cali_runtime_proc(-1);
-  #endif
   #endif
 #else
 #if RF_BOARD_VER == 2

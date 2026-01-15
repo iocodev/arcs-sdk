@@ -151,17 +151,18 @@ int32_t ls_get_cur_temp(void)
 {
     float vptat = 0.0;
     float die_temp = 0.0;
-    ls_read_temp_voltage(100, &vptat);
+    ls_read_temp_voltage(&vptat);
     die_temp = tcal + (tcal + 273.15) / vptat_cal * (vptat - vptat_cal);
 
     return (int32_t)die_temp;
 }
 
-int32_t ls_temp_por_update(void)
+bool ls_temp_por_update(void)
 {
     int32_t temp = 0;
     static int32_t last_temp = -273;
     uint32_t ref;
+    bool need_cali = false;
 
     if (ls_efuse_read_word(11, &ref))
     {
@@ -176,15 +177,15 @@ int32_t ls_temp_por_update(void)
     while(delay_count--);
 
     temp = ls_get_cur_temp();
-   // CLOG("temp %d \r\n", temp);
+    //CLOGD("temp %d\n", temp);
 
     if (abs(temp - last_temp) >= HYSTERESIS_THRESHOLD)
     {
-        rf_por_temp_config(temp, ref);
+        need_cali = rf_por_temp_config(temp, ref);
         last_temp = temp;
     }
 
-    return temp;
+    return need_cali;
 }
 
 void ls_temp_default_por(void)

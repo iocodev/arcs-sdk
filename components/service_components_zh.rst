@@ -12,4 +12,4 @@
     lisa_log/README.md
     lisa_evt_pub/README.md
     work_queue/README.md
-    app_player/README.md
+    app_player/README.rst

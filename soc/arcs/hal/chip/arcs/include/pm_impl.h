@@ -15,10 +15,12 @@
 #define _PM_IMPL_H_
 
 #include <stdint.h>
+#include <stdbool.h>
 
-#define PM_DEBUG            0
+#define CONFIG_PM_KEEP_ALIVE_PERIOD      30000
+#define PM_GPIO_DBG         0
 
-#if PM_DEBUG
+#if PM_GPIO_DBG
 #define pm_dbg(fmt, ...)    logDbg(fmt, ##__VA_ARGS__)
 #define pm_err(fmt, ...)    logDbg(fmt, ##__VA_ARGS__)
 #define PM_SET_GPIOB(pin, level) (((union CORE_IOMUX_REG_PAD_GPIOB_00*)(0x48100000UL + (pin<<2)))->bit.PAD_GPIOB_00_OUT_REG = level)
@@ -33,13 +35,13 @@
 #define PM_SLEEP_PIN   1
 #endif
 
-
-typedef enum {
-    PM_MODE_ACTIVE = 0,
-    PM_MODE_LIGHT_SLEEP,   // Light sleep
-    PM_MODE_DEEP_SLEEP,    // Deep sleep
-    PM_MODE_MAX
-} pm_mode_t;
+#if !defined(CFG_AMP_IPC) || defined(CFG_AMP_IPC_MASTER)
+#define PM_GPIO_ACTIVE_DET      1
+#if CONFIG_PM_UART_WAKEUP
+#undef PM_GPIO_ACTIVE_DET
+#define PM_GPIO_ACTIVE_DET      1
+#endif
+#endif
 
 #define PM_WAKEUP_RTC     (1U << 0)
 #define PM_WAKEUP_GPIO    (1U << 1)
@@ -49,8 +51,16 @@ typedef enum {
 
 #define PM_GPIO_PIN_MAX   10
 #define PM_UART_IDLE_TIME  1000000
+#define PM_GPIO_IDLE_TIME  1000000
 #define PM_RAM_RETENTION_BIT_MASK  0xFFFF
 
+
+typedef enum {
+    PM_MODE_ACTIVE = 0,
+    PM_MODE_LIGHT_SLEEP,   // Light sleep
+    PM_MODE_DEEP_SLEEP,    // Deep sleep
+    PM_MODE_MAX
+} pm_mode_t;
 
 typedef enum {
     PM_CLOCK_LEVEL0,  /*maximum clock frequency*/
@@ -64,7 +74,12 @@ typedef struct {
     uint32_t    wakeup_source;  // PM_WAKEUP_* 位掩码
     uint32_t    gpio_pin_mask;  // 当使用 GPIO 唤醒时的引脚编号
     uint32_t    retention_bits; // 位掩码
-    uint32_t    clock_level;
+    int32_t     clock_level;
+    bool        auto_mode;
+    bool        keep_alive;
+#if CONFIG_PM_DEBUG
+    uint8_t     dbg_level;
+#endif
 } pm_config_t;
 
 typedef struct {
@@ -81,6 +96,14 @@ typedef enum {
     PM_LOCK_APP,
 	PM_LOCK_MAX = 32
 } pm_lock_t;
+
+enum {
+    PM_DBG_OFF,
+    PM_DBG_CRT,
+    PM_DBG_INF,
+    PM_DBG_VRB,
+    PM_DBG_MAX
+};
 
 /**
  * @brief 外设低功耗操作集合，每个外设模块需实现并注册到 Power Manager。
@@ -159,10 +182,8 @@ int32_t pm_lock_acquire(pm_lock_t lock);
  */
 int32_t pm_lock_release(pm_lock_t lock);
 
-void pm_restore_context(struct pm_reg_info *reg);
-
-void pm_save_context(struct pm_reg_info *reg);
-
 int32_t pm_init(void);
+
+int32_t pm_enable_keep_alive(bool enable);
 #endif  /* _PM_IMPL_H_ */
 

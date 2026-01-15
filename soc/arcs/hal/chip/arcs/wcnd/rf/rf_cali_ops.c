@@ -2358,8 +2358,19 @@ __STATIC int8_t wf_cali_txdcdpd_toggle_mixen(uint8_t en)
     return 0;
 }
 
-__STATIC int8_t wf_cali_txdpd_map_pred_lut(uint8_t pwr_idx, uint8_t lut_idx)
+static int32_t wf_cali_txdpd_map_pred_lut(uint32_t pwr_idx, uint32_t lut_idx)
 {
+    #if 1
+    uint32_t reg, idx;
+    volatile uint32_t val, *ptr = &NEW_DFE->REG_PRE_D_EN_AND_LUT_IDX_0.all;
+
+    reg = pwr_idx >> 2;
+    idx = (pwr_idx & 0x3) << 3;
+    val = *(ptr + reg);
+    val &= ~(0xFF << idx);
+    val |= ((lut_idx & 0xF) | (1<<4)) << idx;
+    *(ptr + reg) = val;
+    #else
      switch(pwr_idx) {
         case 0:
             NEW_DFE->REG_PRE_D_EN_AND_LUT_IDX_0.bit.REG_PRE_D_LUT_IDX_0 = lut_idx;
@@ -2440,7 +2451,8 @@ __STATIC int8_t wf_cali_txdpd_map_pred_lut(uint8_t pwr_idx, uint8_t lut_idx)
         default:
             break;
      }
-     return 0;
+    #endif
+    return 0;
 }
 
 static int8_t wf_cali_calc_table_shift(int8_t power_offset)
@@ -2466,26 +2478,26 @@ static void wf_cali_remap_dpd_cfg(P_RF_CALI_DPD_CFG entry, int8_t shift_table)
         entry->pwr_idx = 18;
     if (entry->tssi > 22)
         entry->tssi = 22;
-    wf_cali_txdpd_map_pred_lut(entry->pwr_idx, entry->pred_lut_idx);
+    wf_cali_txdpd_map_pred_lut((uint32_t)entry->pwr_idx, (uint32_t)entry->pred_lut_idx);
     //CLOGI("DPD TSSI=%d, PWR_IDX=%d, LUT_IDX=%d\n", entry->tssi, entry->pwr_idx, entry->pred_lut_idx);
 }
 
-__STATIC int8_t wf_cali_txdpd_remap_table(P_RF_CALI_DPD_CFG dst, P_RF_CALI_DPD_CFG src, uint8_t cnt, int8_t shift_table)
+static int8_t wf_cali_txdpd_remap_table(P_RF_CALI_DPD_CFG dst, P_RF_CALI_DPD_CFG src, uint8_t cnt, int8_t shift_table)
 {
     P_RF_CALI_PARAMS params = &rf_cali.params;
-    uint8_t tbl_idx = (params->txdpd_tbl_idx < cnt) ? params->txdpd_tbl_idx : 0;
-    uint8_t dpd_tr_lut_idx, dpd_tr_pwr_idx;
+    uint32_t tbl_idx = (params->txdpd_tbl_idx < cnt) ? params->txdpd_tbl_idx : 0;
+    uint32_t dpd_tr_lut_idx, dpd_tr_pwr_idx;
 
-    for (uint8_t i = 0; i < cnt; i++) {
+    for (uint32_t i = 0; i < cnt; i++) {
         dst[i] = src[i];
         wf_cali_remap_dpd_cfg(&dst[i], shift_table);
     }
-    dpd_tr_lut_idx = src[tbl_idx].pred_lut_idx;
-    dpd_tr_pwr_idx = src[tbl_idx].pwr_idx;
-    for (uint8_t i = 0; i < 2; i++) {
-        int8_t rest_pwr_idx = dpd_tr_pwr_idx - i - 1 + shift_table;
-        int8_t rest_pred_lut_idx = dpd_tr_lut_idx - i - 1;
-        if (rest_pred_lut_idx < 0)
+    dpd_tr_lut_idx = (uint32_t)src[tbl_idx].pred_lut_idx;
+    dpd_tr_pwr_idx = (uint32_t)src[tbl_idx].pwr_idx;
+    for (uint32_t i = 0; i < 2; i++) {
+        uint32_t rest_pwr_idx = dpd_tr_pwr_idx - i - 1 + shift_table;
+        uint32_t rest_pred_lut_idx = dpd_tr_lut_idx - i - 1;
+        if ((int32_t)rest_pred_lut_idx < 0)
             break;
         wf_cali_txdpd_map_pred_lut(rest_pwr_idx, rest_pred_lut_idx);
         //CLOGI("DPD rest PWR_IDX=%d, LUT_IDX=%d\n", rest_pwr_idx, rest_pred_lut_idx);
