@@ -2,6 +2,10 @@ import os
 import fnmatch
 import argparse
 import sys
+try:
+    import yaml
+except ImportError:
+    yaml = None
 
 def find_files(directory, filename):
     """递归查找指定目录下的文件"""
@@ -51,8 +55,110 @@ def check_cmakelists_and_yaml(directory, verbose=False):
     
     return result
 
+def extract_test_ids(yaml_file, verbose=False):
+    """提取yaml中tests下的用例ID（key）列表；优先使用PyYAML，不可用时做轻量文本解析"""
+    if yaml is not None:
+        with open(yaml_file, 'r', encoding='utf-8') as f:
+            data = yaml.safe_load(f)
+
+        if not isinstance(data, dict) or 'tests' not in data:
+            if verbose:
+                print(f"Skipping yaml without `tests` mapping: {yaml_file}")
+            return []
+
+        tests = data.get('tests')
+        if not isinstance(tests, dict):
+            raise ValueError("`tests` must be a mapping")
+        return list(tests.keys())
+
+    # Fallback: 仅解析形如
+    # tests:
+    #   some.id:
+    #     ...
+    with open(yaml_file, 'r', encoding='utf-8') as f:
+        lines = f.readlines()
+
+    tests_line_index = None
+    tests_indent = 0
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        if not stripped or stripped.startswith('#'):
+            continue
+        leading = len(line) - len(line.lstrip(' '))
+        if stripped == 'tests:' or stripped.startswith('tests: '):
+            tests_line_index = i
+            tests_indent = leading
+            break
+
+    if tests_line_index is None:
+        if verbose:
+            print(f"Skipping yaml without `tests` mapping: {yaml_file}")
+        return []
+
+    test_ids = []
+    child_indent = None
+    for line in lines[tests_line_index + 1:]:
+        stripped = line.strip()
+        if not stripped or stripped.startswith('#'):
+            continue
+        indent = len(line) - len(line.lstrip(' '))
+        if indent <= tests_indent:
+            break
+
+        if stripped.startswith('-'):
+            continue
+
+        if not stripped.endswith(':'):
+            continue
+
+        key = stripped[:-1].strip()
+        if not key:
+            continue
+
+        if child_indent is None:
+            child_indent = indent
+        if indent == child_indent:
+            test_ids.append(key)
+
+    return test_ids
+
+def check_duplicate_test_ids(directories, verbose=False):
+    """遍历所有sample.yaml/testcase.yaml，检查tests下的用例ID是否重复"""
+    yaml_files = []
+    for directory in directories:
+        if not os.path.isdir(directory):
+            continue
+        yaml_files.extend(find_files(directory, 'sample.yaml'))
+        yaml_files.extend(find_files(directory, 'testcase.yaml'))
+
+    test_id_to_files = {}
+    for yaml_file in yaml_files:
+        try:
+            test_ids = extract_test_ids(yaml_file, verbose=verbose)
+        except Exception as e:
+            print(f"Failed to parse yaml: {yaml_file} ({e})")
+            return False
+
+        for test_id in test_ids:
+            test_id_to_files.setdefault(test_id, []).append(yaml_file)
+
+    duplicates = {k: v for k, v in test_id_to_files.items() if len(v) > 1}
+    if duplicates:
+        print("Duplicate test IDs found across yaml files:")
+        for test_id, files in sorted(duplicates.items()):
+            print(f"  - {test_id}")
+            for f in sorted(set(files)):
+                print(f"      {f}")
+        return False
+
+    if verbose:
+        print(f"No duplicate test IDs found across {len(yaml_files)} yaml files")
+    return True
+
 def main():
-    parser = argparse.ArgumentParser(description='Check for CMakeLists.txt and testcase.yaml/sample.yaml files.')
+    parser = argparse.ArgumentParser(
+        description='Check for CMakeLists.txt and testcase.yaml/sample.yaml files, and ensure test IDs are unique.'
+    )
     parser.add_argument('-d', '--directory', type=str, nargs='+', required=True,
                         help='Directory to search for CMakeLists.txt files (can specify multiple directories).')
     parser.add_argument('-v', '--verbose', action='store_true',
@@ -71,6 +177,9 @@ def main():
             all_valid = all_valid and result
         else:
             print(f"Warning: {directory} is not a valid directory, skipping")
+
+    # 额外检查：所有sample.yaml/testcase.yaml里tests下的key不能重复
+    all_valid = all_valid and check_duplicate_test_ids(args.directory, verbose=args.verbose)
     
     if args.verbose:
         print(f"\nSummary: Check {'PASSED' if all_valid else 'FAILED'}")

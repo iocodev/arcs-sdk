@@ -1,12 +1,27 @@
 
 check:
-  image: $DOCKER_SOURCE/arcs-sdk-ubuntu:v18.04-0.3.1
+  image: $DOCKER_SOURCE/arcs-sdk-ubuntu:v18.04-0.3.2
   stage: check
   interruptible: true
   tags:
     - generic
   rules:
-    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master"
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master" || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^develop\/.*/
   script:
     - python3 .gitlab/scripts/check_new_sample_testcase.py -d ./
+
+doc:
+  image: $DOCKER_SOURCE/docker_sphinx_doxygen:0.2.0
+  stage: check
+  interruptible: true
+  tags:
+    - generic
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master" || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^develop\/.*/
+  script:
+    - cd docs
+    - uv venv .venv
+    - source .venv/bin/activate
+    - uv pip install -r requirements.txt
+    - make zh SPHINXOPTS="-W"
 

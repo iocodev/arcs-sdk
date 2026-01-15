@@ -10,6 +10,17 @@ import sys
 import os
 import glob
 import stat
+import re
+
+
+def _split_serials(serial_args):
+    serials = []
+    for arg in serial_args:
+        if arg is None:
+            continue
+        parts = [p for p in re.split(r'[\s,]+', str(arg).strip()) if p]
+        serials.extend(parts)
+    return serials
 
 def get_device_serial(device_path):
     """获取设备的序列号"""
@@ -21,7 +32,7 @@ def get_device_serial(device_path):
         sys_path = "/sys/class/tty/" + device_name
         if not os.path.exists(sys_path):
             return None
-        
+
         # 可能的序列号路径
         serial_paths = [
             os.path.join(sys_path, "device", "serial"),
@@ -30,7 +41,7 @@ def get_device_serial(device_path):
             os.path.join(sys_path, "device", "id", "serial"),
             os.path.join(sys_path, "device", "device", "serial")
         ]
-        
+
         # 尝试读取序列号
         for path in serial_paths:
             if os.path.exists(path):
@@ -83,24 +94,40 @@ def find_device_by_serial(target_serial):
     
     return None
 
+
+def find_devices_by_serials(serial_numbers):
+    results = []
+    not_found = []
+
+    for s in serial_numbers:
+        device_path = find_device_by_serial(s)
+        if device_path:
+            results.append(device_path)
+        else:
+            not_found.append(s)
+
+    return results, not_found
+
 def main():
     # 检查参数
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2:
         sys.stdout.write("Usage: {} <serial_number>\n".format(sys.argv[0]))
         sys.exit(1)
-    
-    serial_number = sys.argv[1]
-    
-    # 执行设备搜索
-    device_path = find_device_by_serial(serial_number)
-    
-    if device_path:
-        # 只输出设备路径，便于脚本捕获
-        sys.stdout.write(device_path + "\n")
-        sys.exit(0)
-    else:
-        sys.stderr.write("Device with serial number {} not found\n".format(serial_number))
+
+    serial_numbers = _split_serials(sys.argv[1:])
+    if not serial_numbers:
+        sys.stderr.write("No serial numbers provided\n")
         sys.exit(1)
+
+    device_paths, not_found = find_devices_by_serials(serial_numbers)
+
+    if not_found:
+        sys.stderr.write("Device with serial number(s) {} not found\n".format(",".join(not_found)))
+        sys.exit(1)
+
+    # 只输出设备路径，便于脚本捕获
+    sys.stdout.write(",".join(device_paths) + "\n")
+    sys.exit(0)
 
 if __name__ == "__main__":
     main()

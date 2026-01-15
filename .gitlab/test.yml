@@ -5,7 +5,7 @@
   - git config --global --add safe.directory ${CI_PROJECT_DIR}
 
 .prepare_tools: &prepare_tools
-  - curl -o ${CI_PROJECT_DIR}/listenai-tools.tar.gz http://listenai-firmware-delivery.oss-cn-beijing.aliyuncs.com/ARCS/tools/dev-tools/linux-amd64/listenai-tools-20250312.tar.gz
+  - curl -o ${CI_PROJECT_DIR}/listenai-tools.tar.gz http://listenai-firmware-delivery.oss-cn-beijing.aliyuncs.com/ARCS/tools/dev-tools/linux-amd64/listenai-tools-20251230.tar.gz
   - tar -xzf ${CI_PROJECT_DIR}/listenai-tools.tar.gz
   - export LISTENAI_TOOLS_PATH=${CI_PROJECT_DIR}/listenai-tools
   - rm -rf ${CI_PROJECT_DIR}/listenai-tools.tar.gz
@@ -17,23 +17,29 @@
 
 .find_device_by_serial: &find_device_by_serial
   - DEVICE_PORT=$(.gitlab/scripts/find_port_by_serial.py $TARGET_SERIAL_NUM)
+  - 'echo "Found device port: $DEVICE_PORT"'
   - export DEVICE_PORT="$DEVICE_PORT"
 
 .update_device_config: &update_device_config
   - cp .gitlab/device_map/device_map.yaml /builds/device_map.yaml
-  - .gitlab/scripts/update_device_map.py "$DEVICE_PORT" "/builds/device_map.yaml"
+  - .gitlab/scripts/update_device_map.py "${DEVICE_PORT}" "/builds/device_map.yaml"
   - export DEVICE_MAP="/builds/device_map.yaml"
 
+.prepare_tmpdir: &prepare_tmpdir
+  - export TMPDIR="${CI_PROJECT_DIR}/../tmp-${CI_JOB_ID}"
+  - export TMP="$TMPDIR"
+  - export TEMP="$TMPDIR"
+  - mkdir -p "$TMPDIR"
 
 test:
-  image: $DOCKER_SOURCE/arcs-sdk-ubuntu:v18.04-0.3.1
+  image: $DOCKER_SOURCE/arcs-sdk-ubuntu:v18.04-0.3.2
   stage: test
   interruptible: true
   tags:
-    - generic
+    - with-device
     - zgsz-03
   rules:
-    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master"
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master" || $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^develop\/.*/
   script:
     - *git_config_init
     - *find_device_by_serial
@@ -41,8 +47,11 @@ test:
     - *prepare_tools
     - *prepare_guardian
     - ./tools/scripts/clean_git_repos.py -y
+    - git reset --hard
+    - git clean -f -d
     - git submodule update --init --recursive
     - git status
+    - *prepare_tmpdir
     - guardian -C .gitlab/guardian_config/ -M ${DEVICE_MAP} ${GUARDIAN_TEST_PATH}
   artifacts:
     name: "test-result-$CI_JOB_NAME-$CI_JOB_ID"
@@ -58,7 +67,6 @@ test:
   cache:
     key: submodules-cache-${CI_PROJECT_ID}
     paths:
-      - arcs-base
       - modules
       - .git/modules
     policy: pull-push
