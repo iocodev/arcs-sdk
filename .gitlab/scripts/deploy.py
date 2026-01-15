@@ -6,28 +6,47 @@ def read_deployignore(file_path):
     """读取 .deployignore 文件，并返回一个忽略模式列表"""
     ignore_patterns = []
     if os.path.exists(file_path):
-        with open(file_path, 'r') as f:
+        with open(file_path, 'r', encoding='utf-8') as f:
             for line in f:
                 line = line.strip()
                 if line and not line.startswith('#'):
                     ignore_patterns.append(line)
     return ignore_patterns
 
-def should_ignore(file_path, ignore_patterns):
-    """检查文件或目录名称是否应该被忽略"""
-    # 获取文件或目录的名称
-    file_name = os.path.basename(file_path)
+def should_ignore(relative_path, ignore_patterns):
+    """检查文件或目录的相对路径是否应该被忽略"""
+    # 规范化路径，确保使用正斜杠
+    relative_path = relative_path.replace('\\', '/')
+    # 移除前导 ./ (不能用 lstrip，因为它会移除所有 . 和 / 字符)
+    if relative_path.startswith('./'):
+        relative_path = relative_path[2:]
 
     for pattern in ignore_patterns:
+        # 规范化模式
+        pattern = pattern.replace('\\', '/')
+        # 移除前导 ./
+        if pattern.startswith('./'):
+            pattern = pattern[2:]
+
         if pattern.endswith('/'):
-            # 如果模式是目录，比较名称
-            if file_name == pattern[:-1]:
-                print(f"ignore directory:{file_path}, {file_name}")
-                return True
-        else:
-            # 检查名称是否匹配
-            if file_name == pattern:
-                print(f"ignore file:{file_path}, {file_name}")
+            # 目录模式，去掉末尾的斜杠
+            pattern = pattern[:-1]
+
+        # 1. 完全匹配相对路径
+        if relative_path == pattern:
+            print(f"ignore (exact match): {relative_path}")
+            return True
+
+        # 2. 如果是目录，检查是否在该目录下
+        if relative_path.startswith(pattern + '/'):
+            print(f"ignore (under directory): {relative_path} (pattern: {pattern})")
+            return True
+
+        # 3. 支持只匹配basename的情况(向后兼容)
+        if '/' not in pattern:
+            basename = os.path.basename(relative_path)
+            if basename == pattern:
+                print(f"ignore (basename match): {relative_path} (basename: {basename})")
                 return True
 
     return False
@@ -40,11 +59,14 @@ def copy_with_ignore(src, dst, ignore_patterns):
         # 计算当前目录的相对路径
         relative_path = os.path.relpath(root, src)
 
-        # 过滤被忽略的目录
-        dirs[:] = [d for d in dirs if not should_ignore(os.path.join(root, d), ignore_patterns)]
+        # 过滤被忽略的目录 - 传递相对路径
+        dirs[:] = [d for d in dirs if not should_ignore(
+            os.path.join(relative_path, d) if relative_path != '.' else d,
+            ignore_patterns
+        )]
 
         # 如果当前目录被忽略，跳过该目录及其内容
-        if should_ignore(root, ignore_patterns):
+        if relative_path != '.' and should_ignore(relative_path, ignore_patterns):
             continue
 
         # 创建目标目录
@@ -52,8 +74,10 @@ def copy_with_ignore(src, dst, ignore_patterns):
         os.makedirs(target_dir, exist_ok=True)
 
         for file_name in files:
-            file_path = os.path.join(root, file_name)
-            if not should_ignore(file_path, ignore_patterns):
+            # 计算文件的相对路径
+            file_relative_path = os.path.join(relative_path, file_name) if relative_path != '.' else file_name
+            if not should_ignore(file_relative_path, ignore_patterns):
+                file_path = os.path.join(root, file_name)
                 shutil.copy(file_path, target_dir)
 
 
