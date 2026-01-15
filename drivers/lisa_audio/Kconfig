@@ -158,27 +158,25 @@ config LISA_AUDIO_PLAY_ECHO_ENABLE
 
       Cannot enable simultaneously with Record stereo configuration.
 
-if LISA_AUDIO_PLAY_ECHO_ENABLE
 
-config LISA_AUDIO_PLAY_ECHO_BUFFER_COUNT
-    int "Echo buffer count"
-    default 4
-    range 2 12
+config LISA_AUDIO_RECORD_BUFFER_COUNT
+    int "Record buffer count"
+    default 32
     help
-      Number of Echo buffers for ping-pong reception.
+      Number of Record buffers for ping-pong reception.
       More buffers reduce the risk of data loss but consume more RAM.
 
       Minimum: 2 (for ping-pong mode)
-      Recommended: 4-8
+      Recommended: 4-32
 
       Memory usage = buffer_count × buffer_samples × 2 bytes
 
-config LISA_AUDIO_PLAY_ECHO_BUFFER_SAMPLES
-    int "Echo buffer samples per buffer"
+config LISA_AUDIO_RECORD_BUFFER_SAMPLES
+    int "Record buffer samples per buffer"
     default 256
     range 64 2048
     help
-      Number of audio samples (16-bit) per Echo buffer.
+      Number of audio samples (16-bit) per Record buffer.
 
       Smaller buffers = lower latency, higher CPU overhead
       Larger buffers = higher latency, lower CPU overhead
@@ -186,8 +184,6 @@ config LISA_AUDIO_PLAY_ECHO_BUFFER_SAMPLES
       Example: 256 samples @ 16kHz = 16ms latency
 
       Memory per buffer = samples × 2 bytes
-
-endif # LISA_AUDIO_PLAY_ECHO_ENABLE
 
 endmenu
 

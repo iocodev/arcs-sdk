@@ -205,3 +205,19 @@ const char *url = "https://listenai-firmware-delivery.oss-cn-beijing.aliyuncs.co
 6. **网络稳定性**: 网络不稳定可能导致播放中断或失败，建议添加重试机制
 7. **资源清理**: 使用完毕后记得调用 `app_player_destroy()` 释放资源
 8. **HTTPS 支持**: 播放 HTTPS 音频需要确保系统支持 TLS/SSL
+
+### WiFi 连接失败
+
+**问题描述**：示例程序无法连接到 WiFi 网络，或者网络连接超时。
+
+**解决方法**：
+
+本示例需要联网才能播放网络音频和在线 TTS，请按以下步骤配置 WiFi：
+
+1. 打开 [src/net/net_connect.c](src/net/net_connect.c#L28-L29) 文件
+
+2. 修改WiFi配置为你的实际网络信息：
+
+```c
+#define TARGET_WIFI_SSID "your_wifi_ssid"      // 替换为你的 WiFi 名称
+#define TARGET_WIFI_PWD "your_wifi_password"   // 替换为你的 WiFi 密码

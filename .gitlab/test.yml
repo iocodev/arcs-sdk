@@ -5,10 +5,11 @@
   - git config --global --add safe.directory ${CI_PROJECT_DIR}
 
 .prepare_tools: &prepare_tools
-  - curl -o ${CI_PROJECT_DIR}/listenai-tools.tar.gz http://listenai-firmware-delivery.oss-cn-beijing.aliyuncs.com/ARCS/tools/dev-tools/linux-amd64/listenai-tools-20251230.tar.gz
-  - tar -xzf ${CI_PROJECT_DIR}/listenai-tools.tar.gz
-  - export LISTENAI_TOOLS_PATH=${CI_PROJECT_DIR}/listenai-tools
-  - rm -rf ${CI_PROJECT_DIR}/listenai-tools.tar.gz
+  - mkdir -p "${CI_PROJECT_DIR}/../listenai-tools-${CI_JOB_ID}"
+  - curl -o "${CI_PROJECT_DIR}/../listenai-tools-${CI_JOB_ID}.tar.gz" http://listenai-firmware-delivery.oss-cn-beijing.aliyuncs.com/ARCS/tools/dev-tools/linux-amd64/listenai-tools-20251230.tar.gz
+  - tar -xzf "${CI_PROJECT_DIR}/../listenai-tools-${CI_JOB_ID}.tar.gz" -C "${CI_PROJECT_DIR}/../listenai-tools-${CI_JOB_ID}"
+  - rm -f "${CI_PROJECT_DIR}/../listenai-tools-${CI_JOB_ID}.tar.gz"
+  - export LISTENAI_TOOLS_PATH="${CI_PROJECT_DIR}/../listenai-tools-${CI_JOB_ID}/listenai-tools"
 
 .prepare_guardian: &prepare_guardian
   - curl -o /usr/bin/guardian https://listenai-firmware-delivery.oss-cn-beijing.aliyuncs.com/tools/guardian/${GUARDIAN_VERSION}/guardian_linux_amd64

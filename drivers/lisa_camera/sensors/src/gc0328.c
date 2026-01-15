@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include "systick.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -103,6 +104,7 @@ static int set_reg_bits(uint8_t slv_addr, uint16_t reg, uint8_t offset, uint8_t 
     c_value = ret;
     new_value = (c_value & ~(mask << offset)) | ((value & mask) << offset);
     ret = write_reg(slv_addr, reg, new_value);
+    SysTick_Delay_Ms(60);
     return ret;
 }
 
@@ -153,6 +155,7 @@ static int set_pixformat(sensor_t *sensor, pixformat_t pixformat)
         case PIXFORMAT_RGB565:
             write_reg(sensor->slv_addr, RESET_RELATED, 0x00);
             ret = set_reg_bits(sensor->slv_addr, 0x44, 0, 0x1f, 0x06);  // 0x06:RGB565
+            ret = set_reg_bits(sensor->slv_addr, 0x49, 0, 0x20, 0x20);  // little endian
             break;
 
         case PIXFORMAT_YUV422:
@@ -178,7 +181,6 @@ static int set_pixformat(sensor_t *sensor, pixformat_t pixformat)
 static int set_window(sensor_t *sensor, int16_t x, int16_t y, uint16_t w, uint16_t h)
 {
     int ret = 0;
-
 
     uint16_t row_s = (uint16_t)y;
     uint16_t col_s = (uint16_t)x;

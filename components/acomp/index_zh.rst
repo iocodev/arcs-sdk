@@ -7,3 +7,4 @@
     :maxdepth: 2
 
     wakeup/README.md
+    fd/README.rst

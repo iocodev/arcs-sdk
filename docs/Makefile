@@ -33,3 +33,5 @@ clean:
 	@rm -rf zh/modules
 	@rm -rf zh/boards
 	@rm -rf zh/CHANGELOG.md
+	@rm -rf zh/tools
+	@rm -rf zh/demos

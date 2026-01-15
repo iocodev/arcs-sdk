@@ -291,7 +291,7 @@ size_t flash_get_write_block_size(FLASH_DEV *dev);
 struct flash_pages_info {
 	off_t start_offset; /* offset from the base of flash address */
 	size_t size;
-	u32_t index;
+	uint32_t index;
 };
 
 /**

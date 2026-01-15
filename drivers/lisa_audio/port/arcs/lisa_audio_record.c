@@ -18,7 +18,7 @@
 #include "systick.h"
 
 /* Must be defined in lisa_audio_arcs.c */
-extern void audio_submit_event_from_isr(internal_audio_event_t *event);
+extern int audio_submit_event_from_isr(internal_audio_event_t *event);
 
 /* DMA 通道定义 */
 #define GPDMA_ADC0_CHN  (1)
@@ -76,6 +76,7 @@ static void record_event_callback(uint32_t event, uint32_t user)
 {
     lisa_audio_record_priv_t *priv = (lisa_audio_record_priv_t *)user;
     int32_t ret;
+    int submit_ret = -1;
 
     if (event & (CSK_ADCPDM_EVENT_RECEIVE_COMPLETE | CSK_ADCPDM_EVENT_BLOCK_COMPLETE)) {
         /* 获取已完成的缓冲区 */
@@ -84,10 +85,29 @@ static void record_event_callback(uint32_t event, uint32_t user)
         /* Invalidate cache to ensure CPU reads fresh data from DMA */
         dcache_invalidate_range((uint32_t)completed_buf, (uint32_t)completed_buf + priv->buffer_size);
 
-        if (++priv->current_index >= priv->buffer_count) {
-            priv->current_index = 0;
+        /* 先尝试提交事件，只有成功时才更新索引，避免数据错乱 */
+        
+        if (priv->is_running) {
+            internal_audio_event_t new_event = {
+                .type = AUDIO_EVENT_TYPE_RECORD,
+                .buffer = completed_buf,
+                .samples = priv->buffer_samples,
+                .timestamp = SysTimeMsGet() * 1000000ULL,
+            };
+            submit_ret = audio_submit_event_from_isr(&new_event);
         }
 
+        /* 只有在事件成功提交后才更新 current_index */
+        if (submit_ret == 0) {
+            if (++priv->current_index >= priv->buffer_count) {
+                priv->current_index = 0;
+            }
+        } else if (submit_ret != 0 && priv->is_running) {
+            /* 事件提交失败，保持 current_index 不变，下次继续使用同一个 buffer */
+            LOGW("Event submit failed, reusing buffer %d", priv->current_index);
+        }
+
+        /* 计算下一个用于 DMA 的 buffer 索引 */
         int next_index = priv->current_index;
         if (++next_index >= priv->buffer_count) {
             next_index = 0;
@@ -117,16 +137,6 @@ static void record_event_callback(uint32_t event, uint32_t user)
 
         if(ret != CSK_DRIVER_OK){
             CLOG("record_event_callback ADC_PDM_Receive ret:%d", ret);
-        }
-
-        if (priv->is_running) {
-            internal_audio_event_t new_event = {
-                .type = AUDIO_EVENT_TYPE_RECORD,
-                .buffer = completed_buf,
-                .samples = priv->buffer_samples,
-                .timestamp = SysTimeMsGet() * 1000000ULL,
-            };
-            audio_submit_event_from_isr(&new_event);
         }
     }
 
@@ -281,8 +291,8 @@ static int record_start_locked(lisa_audio_record_priv_t *priv)
     int ret = LISA_DEVICE_OK;
 
     if (!priv->is_running) {
-        priv->buffer_count = priv->config.buffer_count;
-        priv->buffer_samples = priv->config.buffer_samples * channel_count(priv->config.format.channels);
+        priv->buffer_count = CONFIG_LISA_AUDIO_RECORD_BUFFER_COUNT;
+        priv->buffer_samples = CONFIG_LISA_AUDIO_RECORD_BUFFER_SAMPLES * channel_count(priv->config.format.channels);
         priv->buffer_size = priv->buffer_samples * (RECORD_SAMPLE_BITS / 8);
 
         if (!priv->buffers) {

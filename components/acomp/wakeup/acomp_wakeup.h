@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "../utils/acomp_err.h"
 #include "acomp_stream_ipc.h"
+#include "ipc/acomp_ipc.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,6 +14,12 @@ extern "C" {
 #ifndef BIT
 #define BIT(x) (1 << (x))
 #endif
+
+#define ACOMP_WAKEUP_RES_NUMBER  (2)
+#define WAKEUP_INDEX_CAE_ESR_MLP (1)
+#define WAKEUP_INDEX_AI_WRAP (2)
+
+#define ALIGN_SIZE(len) ((len + IPC_ALIGN_SIZE - 1) / IPC_ALIGN_SIZE * IPC_ALIGN_SIZE)
 
 /*语音唤醒组件回调事件定义*/
 #define WAKEUP_CB_EVENT_ENGINE_RLT       BIT(0) /*语音唤醒引擎结果返回*/
@@ -300,6 +307,13 @@ extern void* acomp_wakeup_stream_tx_buffer_alloc(int chn, uint32_t* len, uint16_
  *
  */
 extern int acomp_wakeup_stream_tx_buffer_submit(int chn, void* buffer, uint32_t len, uint16_t desc_idx);
+
+/**
+ *
+ * @note 索引0必须是WAKEUP_INDEX_CAE_ESR_MLP资源
+ * @note 索引1必须是WAKEUP_INDEX_AI_WRAP资源
+ */
+int acomp_wakeup_prepare_with_config(acomp_ipc_prepare_t *prepare);
 
 #ifdef __cplusplus
 }

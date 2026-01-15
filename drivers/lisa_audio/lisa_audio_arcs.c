@@ -12,7 +12,9 @@
 #include "lisa_audio_internal.h"
 
 #define MAX_AUDIO_OBSERVERS 4
-#define DISPATCH_QUEUE_SIZE 16
+#define WAIT_DATA_TIMEOUT    (20)
+#define DISPATCH_QUEUE_SIZE (CONFIG_LISA_AUDIO_RECORD_BUFFER_COUNT - 1)
+
 
 // Observer for the unified callback
 typedef struct {
@@ -28,13 +30,12 @@ typedef struct {
     /* Unified Dispatcher State */
     lisa_mutex_t *mutex;
     TaskHandle_t dispatch_task;
-    QueueHandle_t dispatch_queue; // Receives events from ISR
 
     /* Queues for pairing record and echo events */
     QueueHandle_t record_queue;
     QueueHandle_t echo_queue;
 
-    /* Phase compensation */
+    /* Phase compensation (samples to skip) */
     lisa_audio_phase_compensation_t phase_comp;
 
     /* Unified Callback Observers */
@@ -44,12 +45,17 @@ typedef struct {
     /* Track which streams are active */
     bool record_running;
     bool play_running;
+    uint32_t record_drop_samples;
+    uint32_t echo_drop_samples;
 
+    volatile uint32_t pending_record_drops;  // Number of record frames to drop for sync
+    volatile uint32_t pending_echo_drops;    // Number of echo frames to drop for
 } lisa_audio_priv_t;
 
 static int audio_record_config(lisa_device_t *dev, const lisa_audio_record_config_t *config)
 {
     lisa_audio_priv_t *priv = (lisa_audio_priv_t *)dev->priv_data;
+
     return arcs_audio_record_config(&priv->record, config);
 }
 
@@ -62,9 +68,12 @@ static int audio_record_control(lisa_device_t *dev, uint32_t cmd, void *arg)
     if (ret == LISA_DEVICE_OK) {
         lisa_mutex_lock(priv->mutex, -1);
         if (cmd == LISA_AUDIO_IOCTL_RECORD_START) {
+            xQueueReset(priv->record_queue);
             priv->record_running = true;
+            priv->record_drop_samples = 0;
         } else if (cmd == LISA_AUDIO_IOCTL_RECORD_STOP) {
             priv->record_running = false;
+            xQueueReset(priv->record_queue);
         }
         lisa_mutex_unlock(priv->mutex);
     }
@@ -99,9 +108,12 @@ static int audio_play_control(lisa_device_t *dev, uint32_t cmd, void *arg)
     if (ret == LISA_DEVICE_OK) {
         lisa_mutex_lock(priv->mutex, -1);
         if (cmd == LISA_AUDIO_IOCTL_PLAY_START) {
+            xQueueReset(priv->echo_queue);
             priv->play_running = true;
+            priv->echo_drop_samples = 0;
         } else if (cmd == LISA_AUDIO_IOCTL_PLAY_STOP) {
             priv->play_running = false;
+            xQueueReset(priv->echo_queue);
         }
         lisa_mutex_unlock(priv->mutex);
     }
@@ -138,18 +150,6 @@ static int audio_ioctl(lisa_device_t *dev, uint8_t cmd, void *arg)
 }
 
 static void audio_dispatch_thread(void *arg);
-
-static inline void apply_phase_compensation(const void *buffer, uint32_t samples, uint16_t skip_samples,
-                                            uint8_t sample_bits, const void **out_buffer, uint32_t *out_samples)
-{
-    if (skip_samples >= samples) {
-        *out_buffer = NULL;
-        *out_samples = 0;
-    } else {
-        *out_buffer = (const uint8_t *)buffer + (skip_samples * sample_bits);
-        *out_samples = samples - skip_samples;
-    }
-}
 
 static int audio_register_callback(lisa_device_t *dev, lisa_audio_callback_t callback, void *user_data)
 {
@@ -215,13 +215,56 @@ static const lisa_audio_api_t audio_api = {
 
 static lisa_audio_priv_t audio_priv = { 0 };
 
-void audio_submit_event_from_isr(internal_audio_event_t *event)
+int audio_submit_event_from_isr(internal_audio_event_t *event)
 {
-    if (audio_priv.dispatch_queue) {
-        BaseType_t yield = pdFALSE;
-        xQueueSendFromISR(audio_priv.dispatch_queue, event, &yield);
-        portYIELD_FROM_ISR(yield);
+    int ret = 0;
+    if (!event) return LISA_DEVICE_ERR_INVALID;
+
+    BaseType_t yield = pdFALSE;
+    /* Select target queue and skip counter based on event type */
+    if (event->type == AUDIO_EVENT_TYPE_RECORD) {
+        
+        if(audio_priv.pending_record_drops > 0){
+            audio_priv.pending_record_drops--;
+            return 0;
+        }
+
+        if(audio_priv.phase_comp.record_skip_samples > audio_priv.record_drop_samples){
+            audio_priv.record_drop_samples += event->samples;
+            return 0;
+        }
+            /* Send to target queue */
+        if (xQueueSendFromISR(audio_priv.record_queue, event, &yield) != pdPASS) {
+            /* Queue full - frame dropped (logged in dispatch thread) */
+            audio_priv.pending_echo_drops++;
+            LOGE("Record queue full, frame dropped");
+            ret = LISA_DEVICE_ERR_NO_MEM;
+        }
+    } else if (event->type == AUDIO_EVENT_TYPE_ECHO) {
+
+        if(audio_priv.pending_echo_drops > 0){
+            audio_priv.pending_echo_drops--;
+            return 0;
+        }
+
+        if(audio_priv.phase_comp.record_skip_samples > audio_priv.echo_drop_samples){
+            audio_priv.echo_drop_samples += event->samples;
+            return 0;
+        }
+
+        /* Send to target queue */
+        if (xQueueSendFromISR(audio_priv.echo_queue, event, &yield) != pdPASS) {
+            /* Queue full - frame dropped (logged in dispatch thread) */
+            audio_priv.pending_record_drops++;
+            LOGE("Echo queue full, frame dropped");
+            ret = LISA_DEVICE_ERR_NO_MEM;
+            
+        }
     }
+
+    portYIELD_FROM_ISR(yield);
+
+    return ret;
 }
 
 
@@ -236,12 +279,13 @@ static int audio_init(void)
         return LISA_DEVICE_ERR_INIT_FAIL;
     }
 
-    audio_priv.dispatch_queue = xQueueCreate(DISPATCH_QUEUE_SIZE, sizeof(internal_audio_event_t));
+    /* Create queues for record and echo events */
     audio_priv.record_queue = xQueueCreate(DISPATCH_QUEUE_SIZE, sizeof(internal_audio_event_t));
     audio_priv.echo_queue = xQueueCreate(DISPATCH_QUEUE_SIZE, sizeof(internal_audio_event_t));
 
-    if (!audio_priv.dispatch_queue || !audio_priv.record_queue || !audio_priv.echo_queue) {
-        if (audio_priv.dispatch_queue) vQueueDelete(audio_priv.dispatch_queue);
+
+
+    if (!audio_priv.record_queue || !audio_priv.echo_queue) {
         if (audio_priv.record_queue) vQueueDelete(audio_priv.record_queue);
         if (audio_priv.echo_queue) vQueueDelete(audio_priv.echo_queue);
         lisa_mutex_delete(audio_priv.mutex);
@@ -253,7 +297,6 @@ static int audio_init(void)
                     &audio_priv,
                     configMAX_PRIORITIES - CONFIG_LISA_AUDIO_DISPATCH_TASK_PRIORITY - 1,
                     &audio_priv.dispatch_task) != pdPASS) {
-        vQueueDelete(audio_priv.dispatch_queue);
         vQueueDelete(audio_priv.record_queue);
         vQueueDelete(audio_priv.echo_queue);
         lisa_mutex_delete(audio_priv.mutex);
@@ -276,106 +319,44 @@ static int audio_init(void)
 static void audio_dispatch_thread(void *arg)
 {
     lisa_audio_priv_t *priv = (lisa_audio_priv_t *)arg;
-    internal_audio_event_t event;
+    bool has_data;
 
     while (1) {
-        if (xQueueReceive(priv->dispatch_queue, &event, portMAX_DELAY) == pdPASS) {
-            
-            lisa_mutex_lock(priv->mutex, -1);
+        internal_audio_event_t rec_evt = {0}, echo_evt = {0};
 
-            // Apply phase compensation by skipping samples from the start of the stream
-            if (event.type == AUDIO_EVENT_TYPE_RECORD) {
-                if (priv->phase_comp.record_skip_samples > 0) {
-                    if (priv->phase_comp.record_skip_samples >= event.samples) {
-                        priv->phase_comp.record_skip_samples -= event.samples;
-                        event.samples = 0; // Skip entire buffer
-                    } else {
-                        apply_phase_compensation(event.buffer, event.samples,
-                                               priv->phase_comp.record_skip_samples,
-                                               priv->record.config.format.sample_bits,
-                                               (const void**)&event.buffer, &event.samples);
-                        priv->phase_comp.record_skip_samples = 0;
-                    }
-                }
-            } else { // AUDIO_EVENT_TYPE_ECHO
-                if (priv->phase_comp.echo_skip_samples > 0) {
-                    if (priv->phase_comp.echo_skip_samples >= event.samples) {
-                        priv->phase_comp.echo_skip_samples -= event.samples;
-                        event.samples = 0; // Skip entire buffer
-                    } else {
-                        apply_phase_compensation(event.buffer, event.samples,
-                                               priv->phase_comp.echo_skip_samples,
-                                               priv->play.config.format.sample_bits,
-                                               (const void**)&event.buffer, &event.samples);
-                        priv->phase_comp.echo_skip_samples = 0;
-                    }
+        has_data = false;
+        if ((priv->record_running) || (priv->play_running)) {
+
+            if (priv->record_running) {
+                if(pdPASS != xQueueReceive(priv->record_queue, &rec_evt,  pdMS_TO_TICKS(WAIT_DATA_TIMEOUT))){
+                    continue;
+                }  
+            }
+
+            if (priv->play_running) {
+                if(pdPASS != xQueueReceive(priv->echo_queue, &echo_evt,  pdMS_TO_TICKS(WAIT_DATA_TIMEOUT))){
+                    continue;
                 }
             }
 
-            // If the entire buffer was skipped, don't process it further
-            if (event.samples == 0) {
-                lisa_mutex_unlock(priv->mutex);
-                continue;
-            }
 
-            // Enqueue the (potentially modified) event into the correct stream queue
-            if (event.type == AUDIO_EVENT_TYPE_RECORD) {
-                if (xQueueSend(priv->record_queue, &event, 0) != pdPASS) {
-                    LOGW("Record queue full, dropping frame!");
-                }
-            } else {
-                if (xQueueSend(priv->echo_queue, &event, 0) != pdPASS) {
-                    LOGW("Echo queue full, dropping frame!");
-                }
+            lisa_audio_event_t out_event = {
+                .record_buffer = rec_evt.buffer,
+                .record_samples = rec_evt.samples,
+                .echo_buffer = echo_evt.buffer,
+                .echo_samples = echo_evt.samples,
+            };
+
+            /* Dispatch the event (paired or single) */
+            for (int i = 0; i < priv->observer_count; i++) {
+                priv->observers[i].callback(&out_event, priv->observers[i].user_data);
             }
             
-            // Dispatch strategy:
-            // - If both record and play are running: wait for both (strict pairing)
-            // - If only one is running: dispatch that one alone
-            bool has_record = (uxQueueMessagesWaiting(priv->record_queue) > 0);
-            bool has_echo = (uxQueueMessagesWaiting(priv->echo_queue) > 0);
-            bool both_running = priv->record_running && priv->play_running;
-            
-            bool should_dispatch = false;
-            if (both_running) {
-                // Both active: require both to be present
-                should_dispatch = (has_record && has_echo);
-            } else {
-                // Only one active: dispatch whichever is available
-                should_dispatch = (has_record || has_echo);
-            }
 
-            if (should_dispatch) {
-                internal_audio_event_t rec_evt = {0}, echo_evt = {0};
-
-                if (has_record) {
-                    xQueueReceive(priv->record_queue, &rec_evt, 0);
-                }
-                if (has_echo) {
-                    xQueueReceive(priv->echo_queue, &echo_evt, 0);
-                }
-
-                lisa_audio_event_t out_event = {
-                    .record_buffer = has_record ? rec_evt.buffer : NULL,
-                    .record_samples = has_record ? rec_evt.samples : 0,
-                    .echo_buffer = has_echo ? echo_evt.buffer : NULL,
-                    .echo_samples = has_echo ? echo_evt.samples : 0
-                };
-
-                // Copy observers to call them outside the lock
-                audio_observer_t observers_copy[MAX_AUDIO_OBSERVERS];
-                uint8_t observer_count_copy = priv->observer_count;
-                memcpy(observers_copy, priv->observers, sizeof(audio_observer_t) * observer_count_copy);
-
-                lisa_mutex_unlock(priv->mutex);
-
-                // Dispatch the event (paired or single)
-                for (int i = 0; i < observer_count_copy; i++) {
-                    observers_copy[i].callback(&out_event, observers_copy[i].user_data);
-                }
-            } else {
-                lisa_mutex_unlock(priv->mutex);
-            }
+        }
+        /*waiting for running*/
+        else {
+            vTaskDelay(pdMS_TO_TICKS(10));
         }
     }
 }

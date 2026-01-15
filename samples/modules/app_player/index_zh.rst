@@ -8,3 +8,6 @@
 
     local_tone/README.md
     net_tts/README.md
+    stream_playback/README.md
+    local_fs/README.md
+    audio_focus/README.md

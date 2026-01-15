@@ -1,4 +1,3 @@
-add_subdirectory(misc)
 add_subdirectory(lisa_device)
 add_subdirectory(lisa_adc)
 add_subdirectory(lisa_audio)

@@ -15,11 +15,98 @@
 #include "ls_misc.h"
 #include "lisa_wifi.h"
 #include "sys_init.h"
+#include "lisa_queue.h"
+#include "lisa_thread.h"
+#include "lisa_typedef.h"
 
 #include <string.h>
+#include <stdbool.h>
 
 // 保存用户设置的 ops
 static lisa_wifi_ops_t g_user_ops = {0};
+
+#define LISA_WIFI_CB_TASK_STACK_SIZE CONFIG_LISA_WIFI_CB_TASK_STACK_SIZE
+#define LISA_WIFI_CB_TASK_PRIORITY   CONFIG_LISA_WIFI_CB_TASK_PRIORITY
+#define LISA_WIFI_CB_QUEUE_LEN       CONFIG_LISA_WIFI_CB_QUEUE_LEN
+
+typedef enum {
+    LISA_WIFI_CB_EVENT_INIT_DONE = 0,
+} lisa_wifi_cb_event_t;
+
+typedef struct {
+    lisa_wifi_cb_event_t event;
+} lisa_wifi_cb_msg_t;
+
+static lisa_queue_t *s_wifi_cb_queue;
+static lisa_thread_t *s_wifi_cb_thread;
+static bool s_wifi_cb_inited;
+
+static void lisa_wifi_cb_task(void *arg)
+{
+    (void)arg;
+
+    for (;;) {
+        lisa_wifi_cb_msg_t msg = {0};
+        if (lisa_queue_pop(s_wifi_cb_queue, &msg, sizeof(msg), LISA_OS_WAIT_FOREVER) != LISA_OK) {
+            lisa_thread_mdelay(10);
+            continue;
+        }
+
+        switch (msg.event) {
+            case LISA_WIFI_CB_EVENT_INIT_DONE:
+                if (g_user_ops.init_done) {
+                    g_user_ops.init_done();
+                }
+                break;
+            default:
+                break;
+        }
+    }
+}
+
+static int lisa_wifi_cb_task_init(void)
+{
+    lisa_thread_attr_t thread_attr = {
+        .name = (uint8_t *)"lisa_wifi",
+        .stack_size = LISA_WIFI_CB_TASK_STACK_SIZE,
+        .priority = LISA_WIFI_CB_TASK_PRIORITY,
+    };
+
+    if (s_wifi_cb_inited) {
+        return 0;
+    }
+
+    s_wifi_cb_queue = lisa_queue_create(LISA_WIFI_CB_QUEUE_LEN,
+                                        (uint8_t *)"lisa_wifi_cbq",
+                                        sizeof(lisa_wifi_cb_msg_t));
+    if (s_wifi_cb_queue == NULL) {
+        LOGE("Failed to create WiFi callback queue");
+        return -1;
+    }
+
+    s_wifi_cb_thread = lisa_thread_create(&thread_attr, lisa_wifi_cb_task, NULL);
+    if (s_wifi_cb_thread == NULL) {
+        LOGE("Failed to create WiFi callback task");
+        lisa_queue_delete(s_wifi_cb_queue);
+        s_wifi_cb_queue = NULL;
+        return -1;
+    }
+
+    s_wifi_cb_inited = true;
+    return 0;
+}
+
+static void lisa_wifi_cb_post(lisa_wifi_cb_event_t event)
+{
+    lisa_wifi_cb_msg_t msg = {.event = event};
+    if (s_wifi_cb_queue == NULL) {
+        return;
+    }
+
+    if (lisa_queue_push(s_wifi_cb_queue, &msg, sizeof(msg), 0) != LISA_OK) {
+        LOGE("WiFi callback queue full, drop event %d", (int)event);
+    }
+}
 
 #if CONFIG_WIFI_LWIP_DIFF_CORE
 #include "ic_lock.h"
@@ -33,20 +120,60 @@ static lisa_wifi_ops_t g_user_ops = {0};
 #endif
 #endif
 
+static void wifi_error_status_info(uint16_t erro, uint16_t status_code, uint16_t reason_code)
+{
+    switch(erro) {
+        case WIFI_ERROR_STA_AUTH_FAIL:
+            CLOGI("wifi auth fail \n");
+            break;
+        case WIFI_ERROR_STA_ASSOC_FAIL:
+            CLOGI("wifi associate fail , statu code %d\n", status_code);
+            break;
+        case WIFI_ERROR_STA_CONNECT_NO_TARGET_AP:
+            CLOGI("wifi connect fail, did not find targe AP \n");
+            break;
+        case WIFI_ERROR_STA_LINK_LOSS:
+            CLOGI("wifi beacon lost \n");
+            break;
+        case WIFI_ERROR_WPA3_PWD_OR_AUTH_FAIL:
+        case WIFI_ERROR_FOUND_SSID_BUT_KEY_MISMATCH:
+             CLOGI("wifi password may wrong \n");
+             break;
+        case WIFI_ERROR_NO_FRAME_ALLC_FOR_AUTH_ASSO:
+        case WIFI_ERROR_ADD_STA_FAIL:
+            CLOGI("wifi connect fail caused by allocate fail \n");
+            break;
+        case WIFI_ERROR_AUTH_ASSOC_TIMEOUT:
+            CLOGI("wifi auth/associate time out \n");
+            break;
+        case WIFI_ERROR_DEAUTH_BY_AP:
+            CLOGI("Receive deauth from AP, reason code %d \n",reason_code);
+            if (reason_code == 15)
+                CLOGI("May password wrong \n");
+            break;
+        case WIFI_ERROR_DEAUTH_BY_LOCAL:
+            CLOGI("wifi disconnect by local, reason code %d \n", reason_code);
+            if (reason_code == 15)
+                CLOGI("May password wrong \n");
+            break;
+        default:
+            break;
+    }
+}
+
+
 static int _app_wifi_event_cb(void *arg, event_module_t event_module, int event_id, void *event_data)
 {
     event_ap_sta_add_param_t *sta_add_param;
     event_ap_sta_del_param_t *sta_del_param;
-    event_connect_fail_param_t *conn_fail_evt;
     event_disconnect_param_t *disc_evt;
+    event_scan_done_param_t *scan_evt;
 
     switch (event_id) 
     {
         case EVENT_WIFI_INIT_DONE:
         LISA_LOGI(TAG, "EVENT_WIFI_INIT_DONE");
-        if (g_user_ops.init_done) {
-            g_user_ops.init_done();
-        }
+        lisa_wifi_cb_post(LISA_WIFI_CB_EVENT_INIT_DONE);
         break;
         case EVENT_WIFI_CONNECTED:
         LISA_LOGI(TAG, "EVENT_WIFI_CONNECTED");
@@ -57,16 +184,18 @@ static int _app_wifi_event_cb(void *arg, event_module_t event_module, int event_
         case EVENT_WIFI_STA_DHCP_FAIL:
         LISA_LOGI(TAG, "EVENT_WIFI_STA_DHCP_FAIL");
         break;
-        case EVENT_WIFI_DISCONNECT:
-        disc_evt = (event_disconnect_param_t *)event_data;
-        LISA_LOGI(TAG, "EVENT_WIFI_DISCONNECT");
-        break;
         case EVENT_WIFI_SCAN_DONE:
         LISA_LOGI(TAG, "EVENT_WIFI_SCAN_DONE");
         break;
+        case EVENT_WIFI_DISCONNECT:
         case EVENT_WIFI_STA_CONNECT_FAIL:
-        conn_fail_evt = (event_connect_fail_param_t *)event_data;
-        LISA_LOGI(TAG, "EVENT_WIFI_STA_CONNECT_FAIL, reason: %d", conn_fail_evt->reason_code);
+        disc_evt = (event_disconnect_param_t *)event_data;
+        LISA_LOGI(TAG,
+                  "event <%d %d> disconnected or connect fail, max retry reach %d",
+                  (int)event_module,
+                  (int)event_id,
+                  disc_evt->max_retry_reach);
+        wifi_error_status_info(disc_evt->erro_code, disc_evt->status_code, disc_evt->reason_code);
         break;
         case EVENT_WIFI_AP_STARTED:
         LISA_LOGI(TAG, "EVENT_WIFI_AP_STARTED");
@@ -101,6 +230,11 @@ static int single_core_wifi_init(lisa_wifi_ops_t *ops)
 
     // 保存用户的 ops
     memcpy(&g_user_ops, ops, sizeof(lisa_wifi_ops_t));
+
+    ret = lisa_wifi_cb_task_init();
+    if (ret != 0) {
+        return ret;
+    }
 
     struct wifi_ops wifi_ops = {
         .get_mac = ops->custom_mac,
@@ -147,6 +281,13 @@ static int single_core_wifi_init(lisa_wifi_ops_t *ops)
 
 static int diff_core_lwip_init(void)
 {
+    int ret = 0;
+
+    ret = lisa_wifi_cb_task_init();
+    if (ret != 0) {
+        return ret;
+    }
+
     ipc_master_wifi_init();
 
     // register event

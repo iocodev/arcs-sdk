@@ -13,4 +13,9 @@
     http/README.md
     http_download_perf/README.md
     websocket/README.md
+    mqtt/tcp/README.md
+    mqtt/ssl/README.md
+    mqtt/ws/README.md
+    mqtt/wss/README.md
+    mqtt/agent/README.md
 

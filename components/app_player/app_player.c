@@ -9,21 +9,21 @@
 #include <string.h>
 #include "lisa_mem.h"
 #include "lisa_log.h"
-#include "lisa_mutex.h"
-#include "lisa_semaphore.h"
-#include "lisa_thread.h"
-#include "lisa_typedef.h"
-#include "lisa_player.h"
-#include "app_player.h"
+#include "app_player_internal.h"
+#include "app_player_core.h"
 #include "pa_manager.h"
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+#include "app_player_focus.h"
+#include "listen_audiomgr.h"
+#endif
 
 #define TAG "APP_PLAYER"
 
 #define APP_PLAYER_VOL_MIN (1)
 #define APP_PLAYER_VOL_MAX (100)
 
-#define CALLBACK_THREAD_STACK_SIZE (4096)
-#define CALLBACK_THREAD_PRIORITY   (5)
+// 注意：互斥锁宏和数据结构已移到 app_player_internal.h
 
 /**
  * @brief 全局播放器 ID 计数器
@@ -33,7 +33,7 @@ static uint32_t s_player_id_counter = 0;
 /**
  * @brief 全局 ID 计数器锁
  */
-static lisa_mutex_t *s_id_counter_lock = NULL;
+static SemaphoreHandle_t s_id_counter_lock = NULL;
 
 /**
  * @brief 全局模块初始化标志
@@ -56,62 +56,10 @@ static player_instance_node_t *s_player_list_head = NULL;
 /**
  * @brief 全局实例链表锁
  */
-static lisa_mutex_t *s_player_list_lock = NULL;
+static SemaphoreHandle_t s_player_list_lock = NULL;
 
-/**
- * @brief 回调事件项
- */
-typedef struct callback_event {
-    app_player_event_t event;       /**< 事件类型 */
-    struct callback_event *next;    /**< 链表指针 */
-} callback_event_t;
-
-/**
- * @brief 回调事件队列
- */
-typedef struct {
-    callback_event_t *head;         /**< 队列头 */
-    callback_event_t *tail;         /**< 队列尾 */
-    lisa_mutex_t *lock;             /**< 队列锁 */
-    lisa_semaphore_t *sem;          /**< 队列信号量 */
-    bool running;                   /**< 线程运行标志 */
-} callback_queue_t;
-
-/**
- * @brief 回调映射管理
- */
-typedef struct {
-    lisa_mutex_t *lock;            /**< 回调锁 */
-    app_player_event_cb_t callback; /**< 事件回调函数 */
-    void *user_data;                /**< 用户数据 */
-} callback_map_t;
-
-/**
- * @brief 播放器实例内部结构
- */
-struct app_player_s {
-    char *name;                     /**< 播放器名称 */
-    uint32_t id;                    /**< 播放器 ID */
-    PLAYER_HANDLE hld;              /**< lisa_player 句柄 */
-
-    callback_map_t cb_map;          /**< 回调管理 */
-
-    app_player_state_t state;       /**< 当前状态 */
-    PlayerEvt last_evt;             /**< 最后一次事件 */
-
-    bool is_preparing;              /**< 准备中标志 */
-    bool wait_prepare_intercepted;  /**< 等待准备中断标志 */
-    bool pause_preparing;           /**< 准备时暂停标志 */
-    lisa_semaphore_t *preparing_sem; /**< 准备同步信号量 */
-
-    uint8_t vol_min;                /**< 音量最小值 */
-    uint8_t vol_max;                /**< 音量最大值 */
-
-    bool is_stream_mode;            /**< 流式播放模式标志 */
-
-    callback_queue_t *cb_queue;     /**< 回调事件队列 */
-    lisa_thread_t *cb_thread;       /**< 回调处理线程 */
-};
+// 注意：callback_event_t, callback_queue_t, callback_map_t, app_player_s 结构体
+// 已移到 app_player_internal.h
 
 /**
  * @brief 初始化全局实例链表锁
@@ -119,7 +67,7 @@ struct app_player_s {
 static void __init_player_list(void)
 {
     if (!s_player_list_lock) {
-        s_player_list_lock = lisa_mutex_create();
+        s_player_list_lock = PLAYER_MUTEX_CREATE();
     }
 }
 
@@ -144,10 +92,10 @@ static int __register_player_instance(app_player_t *player)
 
     node->player = player;
 
-    lisa_mutex_lock(s_player_list_lock, LISA_OS_WAIT_FOREVER);
+    PLAYER_MUTEX_LOCK(s_player_list_lock, LISA_OS_WAIT_FOREVER);
     node->next = s_player_list_head;
     s_player_list_head = node;
-    lisa_mutex_unlock(s_player_list_lock);
+    PLAYER_MUTEX_UNLOCK(s_player_list_lock);
 
     LISA_LOGD(TAG, "Instance registered: id=%u", player->id);
     return 0;
@@ -163,7 +111,7 @@ static void __unregister_player_instance(app_player_t *player)
         return;
     }
 
-    lisa_mutex_lock(s_player_list_lock, LISA_OS_WAIT_FOREVER);
+    PLAYER_MUTEX_LOCK(s_player_list_lock, LISA_OS_WAIT_FOREVER);
 
     player_instance_node_t **curr = &s_player_list_head;
     while (*curr) {
@@ -177,7 +125,7 @@ static void __unregister_player_instance(app_player_t *player)
         curr = &((*curr)->next);
     }
 
-    lisa_mutex_unlock(s_player_list_lock);
+    PLAYER_MUTEX_UNLOCK(s_player_list_lock);
 }
 
 /**
@@ -193,7 +141,7 @@ static app_player_t *__find_player_by_id(uint32_t id)
 
     app_player_t *result = NULL;
 
-    lisa_mutex_lock(s_player_list_lock, LISA_OS_WAIT_FOREVER);
+    PLAYER_MUTEX_LOCK(s_player_list_lock, LISA_OS_WAIT_FOREVER);
 
     player_instance_node_t *curr = s_player_list_head;
     while (curr) {
@@ -204,10 +152,41 @@ static app_player_t *__find_player_by_id(uint32_t id)
         curr = curr->next;
     }
 
-    lisa_mutex_unlock(s_player_list_lock);
+    PLAYER_MUTEX_UNLOCK(s_player_list_lock);
 
     return result;
 }
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+/**
+ * @brief 通过焦点通道ID查找播放器实例（导出给 focus 模块使用）
+ * @param focus_channel_id 焦点通道ID
+ * @return 播放器实例指针，未找到返回 NULL
+ */
+app_player_t *__find_player_by_focus_channel_id(int focus_channel_id)
+{
+    if (!s_player_list_lock || focus_channel_id < 0) {
+        return NULL;
+    }
+
+    app_player_t *result = NULL;
+
+    PLAYER_MUTEX_LOCK(s_player_list_lock, LISA_OS_WAIT_FOREVER);
+
+    player_instance_node_t *curr = s_player_list_head;
+    while (curr) {
+        if (curr->player && curr->player->focus_channel_id == focus_channel_id) {
+            result = curr->player;
+            break;
+        }
+        curr = curr->next;
+    }
+
+    PLAYER_MUTEX_UNLOCK(s_player_list_lock);
+
+    return result;
+}
+#endif // CONFIG_APP_PLAYER_AUDIO_FOCUS
 
 /**
  * @brief   初始化 app_player 模块
@@ -245,7 +224,20 @@ int app_player_init(const app_player_config_t *config)
         return APP_PLAYER_ERR_INVALID_STATE;
     }
 
-    lisa_player_set_loglev(3);
+    lisa_player_set_loglev(2);
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 初始化焦点管理器（如果配置了焦点通道）
+    if (config->focus_configs && config->focus_config_count > 0) {
+        ret = app_player_focus_init(config->focus_configs, config->focus_config_count);
+        if (ret != 0) {
+            LISA_LOGE(TAG, "Init failed: app_player_focus_init error %d", ret);
+            return APP_PLAYER_ERR_INVALID_STATE;
+        }
+    } else {
+        LISA_LOGI(TAG, "Audio focus disabled (no focus configs)");
+    }
+#endif
 
     s_app_player_initialized = true;
 
@@ -261,16 +253,16 @@ static uint32_t __alloc_player_id(void)
 {
     // 延迟初始化全局锁（首次调用时创建）
     if (!s_id_counter_lock) {
-        s_id_counter_lock = lisa_mutex_create();
+        s_id_counter_lock = PLAYER_MUTEX_CREATE();
         if (!s_id_counter_lock) {
             LISA_LOGE(TAG, "Failed to create ID counter lock");
             return 0;  // 返回 0 表示失败
         }
     }
 
-    lisa_mutex_lock(s_id_counter_lock, LISA_OS_WAIT_FOREVER);
+    PLAYER_MUTEX_LOCK(s_id_counter_lock, LISA_OS_WAIT_FOREVER);
     uint32_t id = s_player_id_counter++;
-    lisa_mutex_unlock(s_id_counter_lock);
+    PLAYER_MUTEX_UNLOCK(s_id_counter_lock);
 
     return id;
 }
@@ -302,22 +294,21 @@ static app_player_event_t __convert_player_evt_to_app_event(PlayerEvt evt)
 }
 
 /**
- * @brief 将事件加入回调队列
+ * @brief 将事件加入回调队列（导出给 core 模块使用）
  * @param player 播放器实例
  * @param event 事件类型
- * @return 0成功，负数失败
  */
-static int __enqueue_callback_event(app_player_t *player, app_player_event_t event)
+void __enqueue_callback_event(app_player_t *player, app_player_event_t event)
 {
     if (!player || !player->cb_queue) {
-        return -1;
+        return;
     }
 
     // 创建事件
     callback_event_t *evt = lisa_mem_calloc(1, sizeof(callback_event_t));
     if (!evt) {
         LISA_LOGE(TAG, "Enqueue event failed: no memory");
-        return -1;
+        return;
     }
 
     evt->event = event;
@@ -325,7 +316,7 @@ static int __enqueue_callback_event(app_player_t *player, app_player_event_t eve
 
     // 加入队列
     callback_queue_t *queue = player->cb_queue;
-    lisa_mutex_lock(queue->lock, LISA_OS_WAIT_FOREVER);
+    PLAYER_MUTEX_LOCK(queue->lock, LISA_OS_WAIT_FOREVER);
 
     if (queue->tail) {
         queue->tail->next = evt;
@@ -334,12 +325,10 @@ static int __enqueue_callback_event(app_player_t *player, app_player_event_t eve
     }
     queue->tail = evt;
 
-    lisa_mutex_unlock(queue->lock);
+    PLAYER_MUTEX_UNLOCK(queue->lock);
 
     // 通知回调线程
     lisa_semaphore_give(queue->sem);
-
-    return 0;
 }
 
 /**
@@ -365,7 +354,7 @@ static void __callback_thread_func(void *arg)
 
         while (1) {
             // 从队列取出事件
-            lisa_mutex_lock(queue->lock, LISA_OS_WAIT_FOREVER);
+            PLAYER_MUTEX_LOCK(queue->lock, LISA_OS_WAIT_FOREVER);
             callback_event_t *evt = queue->head;
             if (evt) {
                 queue->head = evt->next;
@@ -373,17 +362,17 @@ static void __callback_thread_func(void *arg)
                     queue->tail = NULL;
                 }
             }
-            lisa_mutex_unlock(queue->lock);
+            PLAYER_MUTEX_UNLOCK(queue->lock);
 
             if (!evt) {
                 break; // 队列为空
             }
 
             // 读取回调信息
-            lisa_mutex_lock(player->cb_map.lock, LISA_OS_WAIT_FOREVER);
+            PLAYER_MUTEX_LOCK(player->cb_map.lock, LISA_OS_WAIT_FOREVER);
             app_player_event_cb_t cb = player->cb_map.callback;
             void *user_data = player->cb_map.user_data;
-            lisa_mutex_unlock(player->cb_map.lock);
+            PLAYER_MUTEX_UNLOCK(player->cb_map.lock);
 
             // 调用用户回调（不持锁）
             if (cb) {
@@ -397,6 +386,9 @@ static void __callback_thread_func(void *arg)
 
     LISA_LOGI(TAG, "Callback thread stopped for player[%d] %s", player->id, player->name);
 }
+
+// 注意：__inner_player_pause/resume/stop, __execute_focus_loss_policy,
+// __audio_focus_change_bridge 已移到 app_player_focus.c
 
 /**
  * @brief lisa_player回调处理函数（中间层，快速返回）
@@ -470,6 +462,21 @@ static int __lisa_player_callback_handler(PlayerEvt evt, int arg1, int arg2, int
                 pa_manager_control(0, CONFIG_APP_PLAYER_PA_OFF_DELAY_MS);
             }
 
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+            // 播放完成、停止、错误或用户主动暂停时释放焦点
+            // 注意：被焦点管理器暂停时(user_initiated_stop=false)不释放焦点，以便后续自动恢复
+            bool user_initiated = app_player_focus_is_user_initiated(player);
+            if (evt == PLAYER_EVT_STOPED || evt == PLAYER_EVT_PLAYBACK_COMPLETE ||
+                evt == PLAYER_EVT_ERROR || (evt == PLAYER_EVT_PAUSED && user_initiated)) {
+                LISA_LOGD(TAG, "Releasing audio focus for player %s (evt=%d, user_initiated=%d)",
+                         player->name, evt, user_initiated);
+                bool is_user_initiated = user_initiated;
+                app_player_focus_release(player, is_user_initiated);
+                // 释放后清除用户主动标志
+                app_player_focus_set_user_initiated(player, false);
+            }
+#endif
+
             // ERROR事件需要自动reset
             if (evt == PLAYER_EVT_ERROR) {
                 LISA_LOGW(TAG, "Player %s error, auto reset", player->name);
@@ -537,6 +544,20 @@ app_player_t *app_player_create(const char *name)
     // 分配唯一 ID（线程安全）
     player->id = __alloc_player_id();
 
+    // 创建实例操作互斥锁
+    player->operation_lock = PLAYER_MUTEX_CREATE();
+    if (!player->operation_lock) {
+        LISA_LOGE(TAG, "Create failed: operation_lock create failed");
+        goto _err;
+    }
+
+    // 创建核心层操作互斥锁
+    player->core_lock = PLAYER_MUTEX_CREATE();
+    if (!player->core_lock) {
+        LISA_LOGE(TAG, "Create failed: core_lock create failed");
+        goto _err;
+    }
+
     // 创建底层播放器句柄
     player->hld = lisa_player_create(name, player->id);
     if (!player->hld) {
@@ -545,7 +566,7 @@ app_player_t *app_player_create(const char *name)
     }
 
     // 初始化回调管理
-    player->cb_map.lock = lisa_mutex_create();
+    player->cb_map.lock = PLAYER_MUTEX_CREATE();
     if (!player->cb_map.lock) {
         LISA_LOGE(TAG, "Create failed: mutex create failed");
         goto _err;
@@ -572,6 +593,22 @@ app_player_t *app_player_create(const char *name)
     player->vol_min = APP_PLAYER_VOL_MIN;
     player->vol_max = APP_PLAYER_VOL_MAX;
 
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 初始化焦点相关字段
+    player->focus_channel_id = -1;
+    player->focus_cb = NULL;
+    player->focus_user_data = NULL;
+    player->focus_cb_lock = PLAYER_MUTEX_CREATE();
+    if (!player->focus_cb_lock) {
+        LISA_LOGE(TAG, "Create failed: focus_cb_lock create failed");
+        goto _err;
+    }
+    player->paused_by_focus = false;
+    app_player_focus_set_user_initiated(player, false);
+    player->last_focus_state = APP_PLAYER_FOCUS_NONE;
+    // behavior 将在注册焦点通道时从配置中复制
+#endif
+
     // 创建回调事件队列
     player->cb_queue = lisa_mem_calloc(1, sizeof(callback_queue_t));
     if (!player->cb_queue) {
@@ -579,7 +616,7 @@ app_player_t *app_player_create(const char *name)
         goto _err;
     }
 
-    player->cb_queue->lock = lisa_mutex_create();
+    player->cb_queue->lock = PLAYER_MUTEX_CREATE();
     if (!player->cb_queue->lock) {
         LISA_LOGE(TAG, "Create failed: callback queue mutex create failed");
         goto _err;
@@ -600,8 +637,8 @@ app_player_t *app_player_create(const char *name)
     snprintf(thread_name, sizeof(thread_name), "cb_%s", name);
     lisa_thread_attr_t thread_attr = {
         .name = (uint8_t *)thread_name,
-        .stack_size = CALLBACK_THREAD_STACK_SIZE,
-        .priority = CALLBACK_THREAD_PRIORITY
+        .stack_size = CONFIG_APP_PLAYER_CALLBACK_THREAD_STACK_SIZE,
+        .priority = CONFIG_APP_PLAYER_CALLBACK_THREAD_PRIORITY
     };
     player->cb_thread = lisa_thread_create(&thread_attr,
                                            __callback_thread_func,
@@ -630,18 +667,32 @@ app_player_t *app_player_create(const char *name)
         goto _err;
     }
 
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 注册焦点通道（如果焦点管理器已初始化且配置了对应通道）
+    int ret = app_player_focus_register(player, name);
+    if (ret != 0 && ret != -2) {  // -2 表示没有找到配置，可以忽略
+        LISA_LOGW(TAG, "Failed to register player %s to focus manager: %d", name, ret);
+    }
+#endif
+
     LISA_LOGI(TAG, "Player created successfully: %s (id=%u, handle=%p)", name, player->id, player);
 
     return player;
 
 _err:
     // 统一错误处理：按相反顺序清理资源
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    if (player->focus_cb_lock) {
+        PLAYER_MUTEX_DELETE(player->focus_cb_lock);
+    }
+#endif
+
     if (player->cb_queue) {
         if (player->cb_queue->sem) {
             lisa_semaphore_delete(player->cb_queue->sem);
         }
         if (player->cb_queue->lock) {
-            lisa_mutex_delete(player->cb_queue->lock);
+            PLAYER_MUTEX_DELETE(player->cb_queue->lock);
         }
         lisa_mem_free(player->cb_queue);
     }
@@ -651,11 +702,19 @@ _err:
     }
 
     if (player->cb_map.lock) {
-        lisa_mutex_delete(player->cb_map.lock);
+        PLAYER_MUTEX_DELETE(player->cb_map.lock);
     }
 
     if (player->hld) {
         lisa_player_destory(player->hld);
+    }
+
+    if (player->operation_lock) {
+        PLAYER_MUTEX_DELETE(player->operation_lock);
+    }
+
+    if (player->core_lock) {
+        PLAYER_MUTEX_DELETE(player->core_lock);
     }
 
     if (player->name) {
@@ -690,12 +749,12 @@ int app_player_register_callback(app_player_t *player, app_player_event_cb_t eve
     LISA_LOGI(TAG, "Registering callback for player: %s (id=%u)", player->name, player->id);
 
     // 加锁保护回调注册
-    lisa_mutex_lock(player->cb_map.lock, LISA_OS_WAIT_FOREVER);
+    PLAYER_MUTEX_LOCK(player->cb_map.lock, LISA_OS_WAIT_FOREVER);
 
     player->cb_map.callback = event_cb;
     player->cb_map.user_data = user_data;
 
-    lisa_mutex_unlock(player->cb_map.lock);
+    PLAYER_MUTEX_UNLOCK(player->cb_map.lock);
 
     LISA_LOGD(TAG, "Callback registered successfully: %s (cb=%p, user_data=%p)",
               player->name, event_cb, user_data);
@@ -703,45 +762,7 @@ int app_player_register_callback(app_player_t *player, app_player_event_cb_t eve
     return APP_PLAYER_OK;
 }
 
-/**
- * @brief 准备状态检查，如果正在准备则等待并中断
- * @param player 播放器实例
- * @return true 需要reset，false 已处理完毕
- *
- * @note 关键逻辑：
- * 1. 如果播放器正在preparing状态，需要先中断当前准备过程
- * 2. 调用lisa_player_pre_close关闭准备流程
- * 3. 等待preparing完成（通过信号量同步）
- * 4. 停止并reset播放器
- */
-static bool __player_prepare_check(app_player_t *player)
-{
-    if (!player) {
-        return false;
-    }
-
-    if (player->is_preparing) {
-        // is_preparing判断完后打印后，可能引起时间片由player回调线程调度
-        LISA_LOGD(TAG, "Wait %s prepare complete...", player->name);
-        lisa_player_pre_close(player->hld);
-
-        // 回调线程执行后，is_preparing会被置为false
-        // 因此此处信号量可能会一直等待
-        if (player->is_preparing) {
-            player->wait_prepare_intercepted = true;
-            lisa_semaphore_take(player->preparing_sem, LISA_OS_WAIT_FOREVER);
-            player->wait_prepare_intercepted = false;
-        }
-
-        LISA_LOGD(TAG, "Pre %s prepare complete", player->name);
-        lisa_player_stop_sync(player->hld);
-        lisa_player_reset(player->hld);
-        LISA_LOGD(TAG, "Pre %s status check end", player->name);
-        return false;
-    }
-
-    return true;
-}
+// 注意：__player_prepare_check 已移到 app_player_core.c 作为 app_player_core_prepare_check
 
 /**
  * @brief   播放音频（扩展版本，支持播放选项）
@@ -772,36 +793,29 @@ int app_player_play_ex(app_player_t *player, const app_player_play_opt_t *opt)
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
-    // 开启PA
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 清除焦点暂停标志（用户主动播放）
+    app_player_focus_set_paused_by_focus(player, false);
+
+    // 申请音频焦点（如果已注册焦点通道）
+    app_player_focus_acquire(player);
+#endif
+
+    // 开启 PA
     pa_manager_control(1, 0);
 
-    // 检查并处理preparing状态
-    if (__player_prepare_check(player)) {
-        // 如果返回true，需要reset
-        lisa_player_reset(player->hld);
-    }
-
-    // 设置流式模式标志为false（URL播放模式）
-    player->is_stream_mode = false;
-
-    // 设置低能量抛弃时间（用于抛掉开头静音）
-    if (opt->throw_time_ms > 0) {
-        lisa_player_throw_low_energy(player->hld, opt->throw_time_ms);
-    }
-
-    // 设置preparing标志
-    player->is_preparing = true;
-    player->pause_preparing = false;
-
-    // 设置URL并准备
-    PlayerErr ret = lisa_player_seturl(player->hld, opt->url);
-    if (ret != PLAYER_OK) {
-        LISA_LOGE(TAG, "Play failed: seturl error %d", ret);
-        player->is_preparing = false;
+    // 调用 core 层播放（纯播放控制）
+    int ret = app_player_core_play(player, opt->url, opt->throw_time_ms);
+    if (ret != 0) {
+        LISA_LOGE(TAG, "Play failed: app_player_core_play error %d", ret);
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
         return APP_PLAYER_ERR_IO;
     }
 
     LISA_LOGI(TAG, "Play started: %s", player->name);
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
     return APP_PLAYER_OK;
 }
 
@@ -845,17 +859,38 @@ int app_player_stop(app_player_t *player)
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
+    // 流式播放模式下不支持 stop 操作
+    if (player->is_stream_mode) {
+        LISA_LOGE(TAG, "Stop failed: not supported in stream mode");
+        return APP_PLAYER_ERR_NOT_SUPPORTED;
+    }
+
     LISA_LOGI(TAG, "Stop: %s", player->name);
+
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 标记为用户主动stop，后续焦点释放时跳过策略执行
+    app_player_focus_set_user_initiated(player, true);
+#endif
 
     // 关闭PA
     pa_manager_control(0, CONFIG_APP_PLAYER_PA_OFF_DELAY_MS);
 
-    // 检查并处理preparing状态
-    if (__player_prepare_check(player)) {
-        // 不在preparing状态，直接调用stop
-        lisa_player_stop(player->hld);
+    // 调用 core 层停止（纯播放控制）
+    int ret = app_player_core_stop(player);
+    if (ret != 0) {
+        LISA_LOGE(TAG, "Stop failed: app_player_core_stop error %d", ret);
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
+        return APP_PLAYER_ERR_INVALID_STATE;
     }
-    // 如果在preparing状态，__player_prepare_check已经处理完毕（stop_sync + reset）
+
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 用户主动停止，释放焦点（在锁外执行）
+    app_player_focus_release(player, true);
+#endif
 
     return APP_PLAYER_OK;
 }
@@ -873,25 +908,38 @@ int app_player_stop_sync(app_player_t *player)
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
+    // 流式播放模式下不支持 stop 操作
+    if (player->is_stream_mode) {
+        LISA_LOGE(TAG, "Stop sync failed: not supported in stream mode");
+        return APP_PLAYER_ERR_NOT_SUPPORTED;
+    }
+
     LISA_LOGI(TAG, "Stop sync: %s", player->name);
+
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 标记为用户主动stop，后续焦点释放时跳过策略执行
+    app_player_focus_set_user_initiated(player, true);
+#endif
 
     // 关闭PA
     pa_manager_control(0, CONFIG_APP_PLAYER_PA_OFF_DELAY_MS);
 
-    // 检查并处理preparing状态
-    if (__player_prepare_check(player)) {
-        // 不在preparing状态，调用同步stop
-        int ret = lisa_player_stop_sync(player->hld);
-        if (ret != PLAYER_OK) {
-            // 同步stop失败，手动发送STOPPED事件
-            LISA_LOGW(TAG, "Stop sync failed: %d, manually send event", ret);
-            __enqueue_callback_event(player, APP_PLAYER_EVENT_STOPPED);
-        }
-    } else {
-        // 在preparing状态，__player_prepare_check已经处理完毕
-        // 手动发送STOPPED事件（因为已经reset，不会有回调）
-        __enqueue_callback_event(player, APP_PLAYER_EVENT_STOPPED);
+    // 调用 core 层同步停止（纯播放控制）
+    int ret = app_player_core_stop_sync(player);
+    if (ret != 0) {
+        LISA_LOGE(TAG, "%s Stop sync failed: app_player_core_stop_sync error %d", player->name, ret);
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
+        return APP_PLAYER_ERR_INVALID_STATE;
     }
+
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 用户主动停止，释放焦点（在锁外执行）
+    app_player_focus_release(player, true);
+#endif
 
     return APP_PLAYER_OK;
 }
@@ -909,24 +957,45 @@ int app_player_pause(app_player_t *player)
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
+    // 流式播放模式下不支持 pause 操作
+    if (player->is_stream_mode) {
+        LISA_LOGE(TAG, "Pause failed: not supported in stream mode");
+        return APP_PLAYER_ERR_NOT_SUPPORTED;
+    }
+
+    // 检查当前状态，如果已经是PAUSED，无需重复pause
+    PlayerState state = lisa_player_get_state(player->hld);
+    if (state == PLAYER_ST_PAUSED) {
+        LISA_LOGI(TAG, "Pause: %s already paused, skip", player->name);
+        return APP_PLAYER_OK;
+    }
+
     LISA_LOGI(TAG, "Pause: %s", player->name);
+
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 标记为用户主动pause，后续焦点释放时跳过策略执行
+    app_player_focus_set_user_initiated(player, true);
+#endif
 
     // 关闭PA
     pa_manager_control(0, CONFIG_APP_PLAYER_PA_OFF_DELAY_MS);
 
-    // 如果正在准备中，设置pause_preparing标志
-    // 准备完成后会直接进入暂停状态，不会自动播放
-    if (player->is_preparing) {
-        LISA_LOGD(TAG, "Player %s is preparing, set pause_preparing flag", player->name);
-        player->pause_preparing = true;
-    } else {
-        // 否则直接调用底层暂停
-        PlayerErr ret = lisa_player_pause(player->hld);
-        if (ret != PLAYER_OK) {
-            LISA_LOGE(TAG, "Pause failed: lisa_player_pause error %d", ret);
-            return APP_PLAYER_ERR_INVALID_STATE;
-        }
+    // 调用 core 层暂停（纯播放控制）
+    int ret = app_player_core_pause(player);
+    if (ret != 0) {
+        LISA_LOGE(TAG, "Pause failed: app_player_core_pause error %d", ret);
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
+        return APP_PLAYER_ERR_INVALID_STATE;
     }
+
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 用户主动暂停，释放焦点（在锁外执行）
+    app_player_focus_release(player, true);
+#endif
 
     return APP_PLAYER_OK;
 }
@@ -944,29 +1013,34 @@ int app_player_resume(app_player_t *player)
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
+    // 流式播放模式下不支持 resume 操作
+    if (player->is_stream_mode) {
+        LISA_LOGE(TAG, "Resume failed: not supported in stream mode");
+        return APP_PLAYER_ERR_NOT_SUPPORTED;
+    }
+
     LISA_LOGI(TAG, "Resume: %s", player->name);
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 用户主动恢复，申请焦点
+    app_player_focus_acquire(player);
+    app_player_focus_set_paused_by_focus(player, false);
+#endif
+
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
 
     // 开启PA
     pa_manager_control(1, 0);
 
-    // 如果是在准备阶段被暂停的，清除pause_preparing标志并开始播放
-    if (player->pause_preparing) {
-        LISA_LOGD(TAG, "Player %s was paused during preparing, start playing", player->name);
-        player->pause_preparing = false;
-        PlayerErr ret = lisa_player_play(player->hld);
-        if (ret != PLAYER_OK) {
-            LISA_LOGE(TAG, "Resume failed: lisa_player_play error %d", ret);
-            return APP_PLAYER_ERR_INVALID_STATE;
-        }
-    } else {
-        // 否则调用底层的恢复接口
-        PlayerErr ret = lisa_player_resume(player->hld);
-        if (ret != PLAYER_OK) {
-            LISA_LOGE(TAG, "Resume failed: lisa_player_resume error %d", ret);
-            return APP_PLAYER_ERR_INVALID_STATE;
-        }
+    // 调用 core 层恢复（纯播放控制）
+    int ret = app_player_core_resume(player);
+    if (ret != 0) {
+        LISA_LOGE(TAG, "Resume failed: app_player_core_resume error %d", ret);
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
+        return APP_PLAYER_ERR_INVALID_STATE;
     }
 
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
     return APP_PLAYER_OK;
 }
 
@@ -983,7 +1057,20 @@ int app_player_resume_sync(app_player_t *player)
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
+    // 流式播放模式下不支持 resume 操作
+    if (player->is_stream_mode) {
+        LISA_LOGE(TAG, "Resume sync failed: not supported in stream mode");
+        return APP_PLAYER_ERR_NOT_SUPPORTED;
+    }
+
     LISA_LOGI(TAG, "Resume sync: %s", player->name);
+
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 清除焦点暂停标志（用户主动恢复）
+    player->paused_by_focus = false;
+#endif
 
     // 开启PA
     pa_manager_control(1, 0);
@@ -995,6 +1082,7 @@ int app_player_resume_sync(app_player_t *player)
         PlayerErr ret = lisa_player_play(player->hld);
         if (ret != PLAYER_OK) {
             LISA_LOGE(TAG, "Resume sync failed: lisa_player_play error %d", ret);
+            PLAYER_MUTEX_UNLOCK(player->operation_lock);
             return APP_PLAYER_ERR_INVALID_STATE;
         }
     } else {
@@ -1002,10 +1090,12 @@ int app_player_resume_sync(app_player_t *player)
         PlayerErr ret = lisa_player_resume_sync(player->hld);
         if (ret != PLAYER_OK) {
             LISA_LOGE(TAG, "Resume sync failed: lisa_player_resume_sync error %d", ret);
+            PLAYER_MUTEX_UNLOCK(player->operation_lock);
             return APP_PLAYER_ERR_INVALID_STATE;
         }
     }
 
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
     return APP_PLAYER_OK;
 }
 
@@ -1022,6 +1112,8 @@ int app_player_reset(app_player_t *player)
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
+
     LISA_LOGI(TAG, "Reset: %s", player->name);
 
     // 清除准备中标志
@@ -1033,6 +1125,7 @@ int app_player_reset(app_player_t *player)
     PlayerErr ret = lisa_player_reset(player->hld);
     if (ret != PLAYER_OK) {
         LISA_LOGE(TAG, "Reset failed: lisa_player_reset error %d", ret);
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
         return APP_PLAYER_ERR_INVALID_STATE;
     }
 
@@ -1042,6 +1135,7 @@ int app_player_reset(app_player_t *player)
 
     LISA_LOGD(TAG, "Player %s reset to IDLE state", player->name);
 
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
     return APP_PLAYER_OK;
 }
 
@@ -1059,15 +1153,25 @@ int app_player_seek(app_player_t *player, uint32_t seek_ms)
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
+    // 流式播放模式下不支持 seek 操作
+    if (player->is_stream_mode) {
+        LISA_LOGE(TAG, "Seek failed: not supported in stream mode");
+        return APP_PLAYER_ERR_NOT_SUPPORTED;
+    }
+
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
+
     LISA_LOGI(TAG, "Seek: %s to %u ms", player->name, seek_ms);
 
     // 调用底层seek
     PlayerErr ret = lisa_player_seek(player->hld, seek_ms);
     if (ret != PLAYER_OK) {
         LISA_LOGE(TAG, "Seek failed: lisa_player_seek error %d", ret);
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
         return APP_PLAYER_ERR_INVALID_STATE;
     }
 
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
     return APP_PLAYER_OK;
 }
 
@@ -1082,6 +1186,8 @@ app_player_state_t app_player_get_state(app_player_t *player)
         LISA_LOGE(TAG, "Get state failed: player is NULL");
         return APP_PLAYER_STATE_ERROR;
     }
+
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
 
     // 获取底层播放器状态
     PlayerState state = lisa_player_get_state(player->hld);
@@ -1119,6 +1225,8 @@ app_player_state_t app_player_get_state(app_player_t *player)
     // 更新内部状态缓存
     player->state = app_state;
 
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
+
     return app_state;
 }
 
@@ -1140,16 +1248,20 @@ int app_player_get_position(app_player_t *player, uint32_t *position)
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
+
     // 获取底层播放位置
     int32_t pos = lisa_player_get_pos(player->hld);
     if (pos < 0) {
         LISA_LOGE(TAG, "Get position failed: lisa_player_get_pos error %d", pos);
         *position = 0;
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
         return APP_PLAYER_ERR_INVALID_STATE;
     }
 
     *position = (uint32_t)pos;
 
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
     return APP_PLAYER_OK;
 }
 
@@ -1171,16 +1283,20 @@ int app_player_get_duration(app_player_t *player, uint32_t *duration)
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
+
     // 获取底层播放时长
     int32_t dur = lisa_player_get_duration(player->hld);
     if (dur < 0) {
         LISA_LOGE(TAG, "Get duration failed: lisa_player_get_duration error %d", dur);
         *duration = 0;
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
         return APP_PLAYER_ERR_INVALID_STATE;
     }
 
     *duration = (uint32_t)dur;
 
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
     return APP_PLAYER_OK;
 }
 
@@ -1207,13 +1323,17 @@ int app_player_set_volume(app_player_t *player, uint8_t volume)
 
     LISA_LOGI(TAG, "Set volume: %d", volume);
 
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
+
     // 调用底层设置音量
     PlayerErr ret = lisa_player_set_vol(player->hld, volume);
     if (ret != PLAYER_OK) {
         LISA_LOGE(TAG, "Set volume failed: lisa_player_set_vol error %d", ret);
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
         return APP_PLAYER_ERR_INVALID_STATE;
     }
 
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
     return APP_PLAYER_OK;
 }
 
@@ -1224,7 +1344,7 @@ int app_player_set_volume(app_player_t *player, uint8_t volume)
  * @param   channels 声道数（1=单声道, 2=立体声）
  * @param   bits 位深度（8, 16, 24, 32）
  * @return  APP_PLAYER_OK 成功，其他表示错误
- * @note    此接口暂未实现，预留用于未来支持
+ * @note    调用此函数后，使用 app_player_write_stream 写入 PCM 数据
  */
 int app_player_play_stream(app_player_t *player, uint32_t sample_rate, uint8_t channels, uint8_t bits)
 {
@@ -1233,10 +1353,49 @@ int app_player_play_stream(app_player_t *player, uint32_t sample_rate, uint8_t c
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
-    LISA_LOGW(TAG, "Play stream not supported: sample_rate=%u, channels=%u, bits=%u",
-              sample_rate, channels, bits);
+    // 参数验证
+    if (sample_rate == 0) {
+        LISA_LOGE(TAG, "Play stream failed: invalid sample rate 0");
+        return APP_PLAYER_ERR_INVALID_PARAM;
+    }
 
-    return APP_PLAYER_ERR_NOT_SUPPORTED;
+    if (channels != 1) {
+        LISA_LOGE(TAG, "Play stream failed: only mono channel supported (channels=%u)", channels);
+        return APP_PLAYER_ERR_NOT_SUPPORTED;
+    }
+
+    if (bits != 16) {
+        LISA_LOGE(TAG, "Play stream failed: only 16-bit supported (bits=%u)", bits);
+        return APP_PLAYER_ERR_NOT_SUPPORTED;
+    }
+
+    LISA_LOGI(TAG, "Play stream: %s, rate=%u, ch=%u, bits=%u",
+              player->name, sample_rate, channels, bits);
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 清除焦点暂停标志（用户主动播放）
+    app_player_focus_set_paused_by_focus(player, false);
+
+    // 申请音频焦点（如果已注册焦点通道）
+    app_player_focus_acquire(player);
+#endif
+
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
+
+    // 开启PA
+    pa_manager_control(1, 0);
+
+    // 调用 core 层流式播放（纯播放控制）
+    int ret = app_player_core_play_stream(player, sample_rate, channels, bits);
+    if (ret != 0) {
+        LISA_LOGE(TAG, "Play stream failed: app_player_core_play_stream error %d", ret);
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
+        return APP_PLAYER_ERR_IO;
+    }
+
+    LISA_LOGI(TAG, "Stream playback started: %s", player->name);
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
+    return APP_PLAYER_OK;
 }
 
 /**
@@ -1246,7 +1405,7 @@ int app_player_play_stream(app_player_t *player, uint32_t sample_rate, uint8_t c
  * @param   size 数据大小（字节）
  * @param   timeout_ms 超时时间（毫秒）
  * @return  实际写入的字节数，<0 表示错误
- * @note    此接口暂未实现，预留用于未来支持
+ * @note    必须先调用 app_player_play_stream 开启流式播放
  */
 int app_player_write_stream(app_player_t *player, const uint8_t *data, uint32_t size, uint32_t timeout_ms)
 {
@@ -1255,21 +1414,31 @@ int app_player_write_stream(app_player_t *player, const uint8_t *data, uint32_t 
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
-    if (!data) {
-        LISA_LOGE(TAG, "Write stream failed: data is NULL");
+    if (!data && size > 0) {
+        LISA_LOGE(TAG, "Write stream failed: data is NULL but size > 0");
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
-    LISA_LOGW(TAG, "Write stream not supported: size=%u, timeout=%u", size, timeout_ms);
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
 
-    return APP_PLAYER_ERR_NOT_SUPPORTED;
+    // 调用 core 层写入流数据（纯播放控制）
+    int ret = app_player_core_stream_write(player, data, size, timeout_ms);
+    if (ret < 0) {
+        LISA_LOGE(TAG, "Write stream failed: app_player_core_stream_write error %d", ret);
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
+        return APP_PLAYER_ERR_IO;
+    }
+
+    LISA_LOGD(TAG, "Stream data written: %d bytes", ret);
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
+    return ret;
 }
 
 /**
  * @brief   结束流式播放
  * @param   player 播放器实例
  * @return  APP_PLAYER_OK 成功，其他表示错误
- * @note    此接口暂未实现，预留用于未来支持
+ * @note    通知播放器所有流数据已写入完毕，等待播放完成
  */
 int app_player_finish_stream(app_player_t *player)
 {
@@ -1278,10 +1447,71 @@ int app_player_finish_stream(app_player_t *player)
         return APP_PLAYER_ERR_INVALID_PARAM;
     }
 
-    LISA_LOGW(TAG, "Finish stream not supported");
+    PLAYER_MUTEX_LOCK(player->operation_lock, LISA_OS_WAIT_FOREVER);
 
-    return APP_PLAYER_ERR_NOT_SUPPORTED;
+    // 检查是否处于流式播放模式
+    if (!player->is_stream_mode) {
+        LISA_LOGE(TAG, "Finish stream failed: not in stream mode");
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
+        return APP_PLAYER_ERR_INVALID_STATE;
+    }
+
+    LISA_LOGI(TAG, "Finish stream: %s", player->name);
+
+    // 发送结束信号（data=NULL, size=0）
+    int ret = lisa_player_put_stream_data(player->hld, NULL, 0, 0);
+    if (ret < 0) {
+        LISA_LOGE(TAG, "Finish stream failed: lisa_player_put_stream_data error %d", ret);
+        PLAYER_MUTEX_UNLOCK(player->operation_lock);
+        return APP_PLAYER_ERR_IO;
+    }
+
+    // 清除流式模式标志
+    player->is_stream_mode = false;
+
+    LISA_LOGI(TAG, "Stream playback finished: %s", player->name);
+    PLAYER_MUTEX_UNLOCK(player->operation_lock);
+    return APP_PLAYER_OK;
 }
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+/**
+ * @brief   注册播放器焦点变化回调
+ * @param   player 播放器实例
+ * @param   on_focus_change 焦点状态变化回调函数（可为 NULL 清除回调）
+ * @param   user_data 用户自定义数据（传递给回调）
+ * @return  APP_PLAYER_OK 成功，其他表示错误
+ */
+int app_player_register_focus_cb(app_player_t *player,
+                                  app_player_focus_change_cb_t on_focus_change,
+                                  void *user_data)
+{
+    if (!player) {
+        LISA_LOGE(TAG, "Register focus callback failed: player is NULL");
+        return APP_PLAYER_ERR_INVALID_PARAM;
+    }
+
+    // 检查播放器是否已注册焦点通道
+    if (player->focus_channel_id < 0) {
+        LISA_LOGW(TAG, "Register focus callback failed: player %s not registered to focus manager",
+                  player->name);
+        return APP_PLAYER_ERR_INVALID_STATE;
+    }
+
+    LISA_LOGI(TAG, "Registering focus callback for player: %s (id=%u)", player->name, player->id);
+
+    // 加锁保护焦点回调注册
+    PLAYER_MUTEX_LOCK(player->focus_cb_lock, LISA_OS_WAIT_FOREVER);
+    player->focus_cb = on_focus_change;
+    player->focus_user_data = user_data;
+    PLAYER_MUTEX_UNLOCK(player->focus_cb_lock);
+
+    LISA_LOGD(TAG, "Focus callback registered successfully: %s (cb=%p, user_data=%p)",
+              player->name, on_focus_change, user_data);
+
+    return APP_PLAYER_OK;
+}
+#endif
 
 /**
  * @brief   销毁播放器实例
@@ -1297,6 +1527,11 @@ int app_player_destroy(app_player_t *player)
 
     LISA_LOGI(TAG, "Destroying player: %s (id=%u)", player->name, player->id);
 
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 注销焦点通道
+    app_player_focus_unregister(player);
+#endif
+
     // 从全局链表注销实例
     __unregister_player_instance(player);
 
@@ -1310,7 +1545,7 @@ int app_player_destroy(app_player_t *player)
     // 清空并销毁回调队列
     if (player->cb_queue) {
         // 清空队列中的所有事件
-        lisa_mutex_lock(player->cb_queue->lock, LISA_OS_WAIT_FOREVER);
+        PLAYER_MUTEX_LOCK(player->cb_queue->lock, LISA_OS_WAIT_FOREVER);
         callback_event_t *evt = player->cb_queue->head;
         while (evt) {
             callback_event_t *next = evt->next;
@@ -1319,14 +1554,14 @@ int app_player_destroy(app_player_t *player)
         }
         player->cb_queue->head = NULL;
         player->cb_queue->tail = NULL;
-        lisa_mutex_unlock(player->cb_queue->lock);
+        PLAYER_MUTEX_UNLOCK(player->cb_queue->lock);
 
         // 销毁队列资源
         if (player->cb_queue->sem) {
             lisa_semaphore_delete(player->cb_queue->sem);
         }
         if (player->cb_queue->lock) {
-            lisa_mutex_delete(player->cb_queue->lock);
+            PLAYER_MUTEX_DELETE(player->cb_queue->lock);
         }
         lisa_mem_free(player->cb_queue);
         player->cb_queue = NULL;
@@ -1346,8 +1581,28 @@ int app_player_destroy(app_player_t *player)
 
     // 销毁回调管理锁
     if (player->cb_map.lock) {
-        lisa_mutex_delete(player->cb_map.lock);
+        PLAYER_MUTEX_DELETE(player->cb_map.lock);
         player->cb_map.lock = NULL;
+    }
+
+#ifdef CONFIG_APP_PLAYER_AUDIO_FOCUS
+    // 销毁焦点回调锁
+    if (player->focus_cb_lock) {
+        PLAYER_MUTEX_DELETE(player->focus_cb_lock);
+        player->focus_cb_lock = NULL;
+    }
+#endif
+
+    // 销毁实例操作互斥锁
+    if (player->operation_lock) {
+        PLAYER_MUTEX_DELETE(player->operation_lock);
+        player->operation_lock = NULL;
+    }
+
+    // 销毁核心层操作互斥锁
+    if (player->core_lock) {
+        PLAYER_MUTEX_DELETE(player->core_lock);
+        player->core_lock = NULL;
     }
 
     // 释放名称内存

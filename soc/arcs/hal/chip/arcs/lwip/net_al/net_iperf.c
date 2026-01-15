@@ -355,6 +355,7 @@ rtos_task_handle net_iperf_start(void *args)
     }
 #endif
     iperf_stream->used = true;
+    iperf_stream->exit = false;
     if (rtos_task_create(net_iperf_main, "IPERF", IPERF_TASK, CLI_IPERF_STACK_SIZE,
                          iperf_stream, CLI_IPERF_PRIORITY, &iperf_stream->iperf_handle)) {
         iperf_stream->used = false;
@@ -618,6 +619,7 @@ int net_iperf_sigkill_handler(rtos_task_handle iperf_handle)
     int stream_id;
     struct net_iperf_stream *iperf_stream = NULL;
     const struct net_iperf_settings *iperf_settings;
+    bool send_sem = false;
 
     // Search iperf stream
     for (stream_id = 0; stream_id < NET_IPERF_MAX_STREAMS; stream_id++)
@@ -641,10 +643,19 @@ int net_iperf_sigkill_handler(rtos_task_handle iperf_handle)
     else
     {
         LOCK_TCPIP_CORE();
+        ///because iperf tcp server is wait for TCP traffic to end
+        if ((iperf_stream->arg == NULL)
+            && (iperf_stream->iperf_settings.flags.is_server))
+            send_sem = true;
+
+        iperf_stream->exit = true;
         net_iperf_tcp_close(iperf_stream, true);
         UNLOCK_TCPIP_CORE();
     }
     iperf_stream->active = false;
+
+    if (send_sem)
+        rtos_semaphore_signal(iperf_stream->iperf_task_semaphore, false);
 
     return CLI_SUCCESS;
 }

@@ -18,7 +18,7 @@
 #include "mrpc_utils_s2m_api_msg.h"
 #include "mrpc_utils_s2m_api_server.h"
 
-int ls_read_temp_voltage(int count, float * vout)
+int ls_read_temp_voltage(float * vout)
 {
     mrpc_ls_read_temp_voltage_req_t req;
     mrpc_ls_read_temp_voltage_resp_t resp;
@@ -27,7 +27,6 @@ int ls_read_temp_voltage(int count, float * vout)
         return LS_FAIL;
 
     req.hdr.id = MRPC_MSG_ID_LS_READ_TEMP_VOLTAGE;
-    req.count = count;
     if (mrpc_msg_send(&req, sizeof(mrpc_ls_read_temp_voltage_req_t), &resp))
         return LS_FAIL;
     *vout = resp.vout;
@@ -60,7 +59,6 @@ int8_t ls_get_mac_customized(uint8_t mac_addr[6])
         return LS_FAIL;
 
     req.hdr.id = MRPC_MSG_ID_LS_GET_MAC_CUSTOMIZED;
-    memcpy(req.mac_addr, mac_addr, sizeof(req.mac_addr));
     if (mrpc_msg_send(&req, sizeof(mrpc_ls_get_mac_customized_req_t), &resp))
         return LS_FAIL;
     memcpy(mac_addr, resp.mac_addr, sizeof(resp.mac_addr));

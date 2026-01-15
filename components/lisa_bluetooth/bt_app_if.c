@@ -327,24 +327,24 @@ uint8_t app_ble_adv_start_handler(ble_adv_info_t *adv_info)
             adv_param.disc_mode = GAPM_ADV_MODE_GEN_DISC;
             adv_param.flags = GAPM_ADV_PROP_CONNECTABLE | GAPM_ADV_PROP_SCANNABLE;
             adv_param.adv_filter = GAP_ADV_SCAN_ANY_CON_ANY;
-            #if (ADV_USER_DATA)
+#if (ADV_USER_DATA)
             {
-                /* 从可覆盖接口获取广告数据，sample 可自行实现 `lisa_bt_get_adv_data` 来定制 */
+                /* 从可覆盖接口获取广播数据，sample 可自行实现 `lisa_bt_get_adv_data` 来定制 */
                 uint8_t adv_len = 0;
                 const uint8_t *adv_ptr = lisa_bt_get_adv_data(&adv_len);
                 if (adv_ptr && adv_len) {
                     adv_param.adv_param.gen_adv.user_data_len = adv_len;
                     adv_param.adv_param.gen_adv.user_data = (uint8_t*)adv_ptr;
                 } else {
-            uint8_t adv_user_data[LEGA_ADV_DATA_LEN];
-                    /* fallback: 无实现或返回空则使用组件内置默认数据 */
-            adv_param.adv_param.gen_adv.user_data_len = ble_gen_user_adv_data(adv_user_data);
-            adv_param.adv_param.gen_adv.user_data = (uint8_t*)adv_user_data;
+                    uint8_t adv_user_data[LEGA_ADV_DATA_LEN];
+                            /* fallback: 无实现或返回空则使用组件内置默认数据 */
+                    adv_param.adv_param.gen_adv.user_data_len = ble_gen_user_adv_data(adv_user_data);
+                    adv_param.adv_param.gen_adv.user_data = (uint8_t*)adv_user_data;
                 }
             }
-            #else
-            adv_param.adv_param.gen_adv.user_data_len = 0;
-            #endif
+#else
+                adv_param.adv_param.gen_adv.user_data_len = 0;
+#endif
             {
                 /* 从可覆盖接口获取扫描响应数据，sample 可自行实现 `lisa_bt_get_scan_rsp_data` 来定制 */
                 uint8_t rsp_len = 0;
@@ -354,8 +354,8 @@ uint8_t app_ble_adv_start_handler(ble_adv_info_t *adv_info)
                     adv_param.adv_param.gen_adv.rsp_data = (uint8_t*)rsp_ptr;
                 } else {
                     /* fallback: 无实现或返回空则使用组件内置默认数据 */
-            adv_param.adv_param.gen_adv.rsp_data_len = sizeof(APP_UUID_DATA) - 1;
-            adv_param.adv_param.gen_adv.rsp_data = (uint8_t*)APP_UUID_DATA;
+                    adv_param.adv_param.gen_adv.rsp_data_len = sizeof(APP_UUID_DATA) - 1;
+                    adv_param.adv_param.gen_adv.rsp_data = (uint8_t*)APP_UUID_DATA;
                 }
             }
             #if WHITE_LIST_ADV_ENABLE
