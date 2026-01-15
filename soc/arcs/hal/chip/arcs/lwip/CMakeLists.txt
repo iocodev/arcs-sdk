@@ -63,8 +63,13 @@ if (DEFINED CONFIG_LWIP)
         net_al/net_ip.c
         net_al/net_tg_al.c
         ${LWIP_VERSION_DIR}/contrib/ports/rtos/sys_arch.c
-        port/netif/dhcp_state.c
     )
+
+    if (DEFINED CONFIG_LWIP_DHCP_RESTORE_LAST_IP_FROM_LISA_KV)
+        list(APPEND LWIP_NET_SRCS port/netif/dhcp_state_kv.c)
+    else()
+        list(APPEND LWIP_NET_SRCS port/netif/dhcp_state.c)
+    endif()
 
     # IPv6 files
     set(LWIP_IPV6_SRCS

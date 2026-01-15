@@ -157,6 +157,33 @@ static inline int check_device_initialized(lisa_device_t *dev)
     return LISA_DEVICE_OK;
 }
 
+/**
+ * @brief 检查访问范围是否超出 Flash 边界
+ *
+ * @param priv Flash 私有数据结构
+ * @param offset 访问偏移量
+ * @param size 访问大小
+ * @return LISA_DEVICE_OK 范围有效
+ * @return LISA_DEVICE_ERR_INVALID 范围超出边界
+ */
+static inline int check_flash_boundary(lisa_flash_priv_t *priv, size_t offset, size_t size)
+{
+    size_t flash_size = priv->layout.pages_count * priv->layout.pages_size;
+    
+    if (offset >= flash_size) {
+        LISA_LOGE(LOG_TAG, "Offset 0x%zx exceeds flash size 0x%zx", offset, flash_size);
+        return LISA_DEVICE_ERR_INVALID;
+    }
+    
+    if (offset + size > flash_size) {
+        LISA_LOGE(LOG_TAG, "Access range [0x%zx, 0x%zx) exceeds flash boundary 0x%zx", 
+                  offset, offset + size, flash_size);
+        return LISA_DEVICE_ERR_INVALID;
+    }
+    
+    return LISA_DEVICE_OK;
+}
+
 /* ===== API 实现函数 ===== */
 
 /**
@@ -174,6 +201,11 @@ static int arcs_flash_read(lisa_device_t *dev, size_t offset, void *data, size_t
     }
 
     lisa_flash_priv_t *priv = (lisa_flash_priv_t *)dev->priv_data;
+
+    ret = check_flash_boundary(priv, offset, len);
+    if (ret != LISA_DEVICE_OK) {
+        return ret;
+    }
 
     DEVICE_LOCK(priv);
 
@@ -208,6 +240,11 @@ static int arcs_flash_write(lisa_device_t *dev, size_t offset, const void *data,
     }
 
     int ret = check_device_initialized(dev);
+    if (ret != LISA_DEVICE_OK) {
+        return ret;
+    }
+
+    ret = check_flash_boundary(priv, offset, len);
     if (ret != LISA_DEVICE_OK) {
         return ret;
     }
@@ -309,6 +346,11 @@ static int arcs_flash_erase(lisa_device_t *dev, size_t offset, size_t size)
     }
 
     lisa_flash_priv_t *priv = (lisa_flash_priv_t *)dev->priv_data;
+
+    ret = check_flash_boundary(priv, offset, size);
+    if (ret != LISA_DEVICE_OK) {
+        return ret;
+    }
 
     DEVICE_LOCK(priv);
 

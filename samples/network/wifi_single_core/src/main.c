@@ -4,6 +4,7 @@
 
 #include "FreeRTOS.h"
 #include "task.h"
+ #include "queue.h"
 
 #define TAG "app-wifi"
 #include "lisa_log.h"
@@ -16,7 +17,6 @@
 #include "wifi_manager/wifi_manager.h"
 #include "user_fs.h"
 #include "lisa_wifi.h"
-#include "ls_wifi_type.h"
 #include "net_al.h"
 #include "net_def.h"
 
@@ -25,9 +25,41 @@
 
 #define WIFI_MGR_SEARCH_AP_BUFFER_SIZE 10
 #define WIFI_MGR_AUTO_CONNECT_INTERVAL_MS 2000
+ 
+ #define WIFI_SAVE_AP_DELAY_MS 2000
+ #define WIFI_SAVE_AP_QUEUE_LEN 1
 
 static mac_manager_t *m_mac_manager;
 static wifi_mgr_sta_config_t list[WIFI_MGR_SEARCH_AP_BUFFER_SIZE] = { 0 };
+
+static QueueHandle_t s_save_ap_queue;
+
+static void wifi_save_ap_worker(void *arg)
+{
+    (void)arg;
+    wifi_mgr_sta_config_t ap;
+    while (1) {
+        if (xQueueReceive(s_save_ap_queue, &ap, portMAX_DELAY) == pdTRUE) {
+            vTaskDelay(pdMS_TO_TICKS(WIFI_SAVE_AP_DELAY_MS));
+            int ret = wifi_mgr_storage_save_ap(&ap);
+            LOGI("save ap delayed: ret=%d, ssid=%s, bssid=%s, pmk_valid=%d", ret, ap.ssid, ap.bssid, ap.pmk_valid);
+        }
+    }
+}
+
+static void wifi_schedule_save_ap(const wifi_mgr_connection_info_t *connection_info)
+{
+    if (connection_info == NULL || connection_info->sta_info == NULL) {
+        return;
+    }
+
+    wifi_mgr_sta_config_t ap = {0};
+    memcpy(&ap, connection_info->sta_info, sizeof(ap));
+    if (s_save_ap_queue != NULL) {
+        // 这是耗时操作，为了不影响此次连接的速度，放到队列中异步处理
+        (void)xQueueOverwrite(s_save_ap_queue, &ap);
+    }
+}
 
 static void user_wifi_manager_init(void);
 
@@ -80,8 +112,14 @@ static void wifi_mgr_connection_cb(wifi_mgr_connection_info_t *connection_info, 
             if (!net_if->static_ip) {
                 ls_dhcpc_start(WIFI_VIF_STA_IDX);
             }
+
+            // 如果需要快速连接，需要保存AP信息到存储，可以加快下次wifi_manager自动连接的速度
+            wifi_schedule_save_ap(connection_info);
             break;
 
+        case WIFI_MGR_STA_CONNECT_FAILED:
+            LOGE("WiFi manager connect failed, reason: %d", connection_info->reason);
+            break;
         case WIFI_MGR_STA_DISCONNECTED:
             LOGI("WiFi disconnected, stopping network interface");
             ls_dhcpc_stop(WIFI_VIF_STA_IDX);
@@ -123,6 +161,13 @@ static void user_wifi_manager_init(void)
     
     wifi_mgr_init(wifi_mgr_ops_get());
     wifi_mgr_sta_enable();
+
+    if (s_save_ap_queue == NULL) {
+        s_save_ap_queue = xQueueCreate(WIFI_SAVE_AP_QUEUE_LEN, sizeof(wifi_mgr_sta_config_t));
+        if (s_save_ap_queue != NULL) {
+            (void)xTaskCreate(wifi_save_ap_worker, "wifi_save_ap", 2048, NULL, tskIDLE_PRIORITY + 1, NULL);
+        }
+    }
 
     wifi_mgr_sta_add_connection_cb(wifi_mgr_connection_cb, NULL);
 

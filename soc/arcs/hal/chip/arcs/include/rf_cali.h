@@ -130,7 +130,7 @@ extern RF_CALI_TXDC_WORD g_bt_txdc_comp;
 extern RF_CALI_TXIQ_WORD g_bt_txiq_comp;
 extern uint8_t g_bt_rxrc_comp;
 
-void ls_rf_cali_redo(int8_t ppa_cap);
+int ls_rf_cali_redo(int8_t ppa_cap);
 
 extern int32_t ls_rf_cali_probe(rf_cali_runtime *do_rfcali, void *params);
 extern int32_t ls_rf_cali_proc(void);

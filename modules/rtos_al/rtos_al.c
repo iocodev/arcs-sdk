@@ -740,9 +740,9 @@ int32_t rtos_timer_reload(rtos_timer timer)
     return xTimerReset(timer, 0);
 }
 
-void rtos_timer_schedule(rtos_timer timer)
+void rtos_timer_schedule(rtos_timer timer, uint32_t period_ms)
 {
-    xTimerChangePeriod(timer, 0, 0);
+    xTimerChangePeriod(timer, period_ms, 0);
 }
 
 void rtos_timer_id_set(rtos_timer timer, void *id)
@@ -753,6 +753,21 @@ void rtos_timer_id_set(rtos_timer timer, void *id)
 void *rtos_timer_id_get(rtos_timer timer)
 {
     return pvTimerGetTimerID(timer);
+}
+
+uint32_t rtos_timer_get_period(rtos_timer timer)
+{
+    return xTimerGetPeriod(timer);
+}
+
+void rtos_timer_set_reload_mode(rtos_timer timer, bool reload)
+{
+    vTimerSetReloadMode(timer, reload);
+}
+
+int32_t rtos_timer_is_active(rtos_timer timer)
+{
+    return xTimerIsTimerActive(timer);
 }
 
 #if ( ( configGENERATE_RUN_TIME_STATS == 1 ) && ( configUSE_STATS_FORMATTING_FUNCTIONS > 0 ) && ( configUSE_TRACE_FACILITY == 1 ) )

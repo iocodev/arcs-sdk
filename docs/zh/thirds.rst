@@ -60,6 +60,10 @@ ARCS SDK 集成了多个第三方开源库，以提供丰富的功能支持。�
      - WebSocket 客户端和服务器库
    * - mbedtls
      - 轻量级 SSL/TLS 加密库
+   * - coreMQTT
+     - 轻量级的MQTT客户端库，适用于嵌入式设备
+   * - coreMQTT-Agent
+     - 针对coreMQTT接口的线程安全封装库
 
 数据格式与解析
 ============================

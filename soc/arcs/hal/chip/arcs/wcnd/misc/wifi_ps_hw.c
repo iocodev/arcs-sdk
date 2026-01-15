@@ -77,7 +77,7 @@ static void wifi_ps_hw_mac_wakup_isr(void)
 
 static int32_t wifi_ps_hw_check_idle(void)
 {
-    if (IP_AON_CTRL->REG_AON_WF_BCNINTCNT_RPT.bit.BCNINTCNT > 8000)
+    if (IP_AON_CTRL->REG_AON_WF_BCNINTCNT_RPT.bit.BCNINTCNT > 5000)
         return 1;
 
     return 0;
@@ -86,7 +86,7 @@ static int32_t wifi_ps_hw_check_idle(void)
 static void wifi_ps_hw_set_wakeup(uint32_t time)
 {
     #ifndef CFG_AMP_IPC
-    time -= 400;
+    time -= 100;
     #endif
     time = time >> 5;/*In units of 32us*/
     IP_AON_CTRL->REG_AON_WF_WAKEUP_TIME.bit.CFG_CORE_RADIOWAKEUPTIME = time;

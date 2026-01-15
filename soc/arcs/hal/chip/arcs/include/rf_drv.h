@@ -40,6 +40,7 @@
 #define RFIF_DELAY9_US  2500
 
 #include <stdint.h>
+#include <stdbool.h>
 
 typedef struct rf_params {
     uint8_t version;
@@ -109,7 +110,7 @@ extern void ls_rf_set_bt_ppa_gain(uint8_t index, uint8_t ppa_val);
 extern uint8_t ls_rf_get_bt_ppa_gain(uint8_t index);
 extern void ls_rf_set_wf_abb_gain(uint8_t index, uint8_t abb_val);
 extern void ls_rf_set_wf_dig_gain(uint8_t index, uint8_t dig_val);
-void rf_por_temp_config(int32_t temp, uint32_t ref);
+bool rf_por_temp_config(int32_t temp, uint32_t ref);
 int32_t ls_rf_suspend(int32_t rf_mode, int32_t power_off);
 int32_t ls_rf_resume(int32_t rf_mode, int32_t power_off);
 void wf_crm_rcclkforce_setf(uint8_t rcclkforce);

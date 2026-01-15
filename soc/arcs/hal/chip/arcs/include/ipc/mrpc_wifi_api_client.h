@@ -111,7 +111,7 @@ ls_err_t wifi_free_rx_buff(void);
 
 ls_err_t wifi_reinit_rx_buff(void);
 
-void ls_rf_cali_redo(int8_t ppa_cap);
+ls_err_t ls_rf_cali_redo(int8_t ppa_cap);
 
 ls_err_t wifi_dpd_track_connect_switch(uint8_t en);
 
@@ -120,6 +120,14 @@ ls_err_t wifi_ps_mode_set(wifi_ps_mode_e mode);
 ls_err_t wifi_sta_set_dont_wait_bcmc(uint8_t dont_wait_bcmc);
 
 ls_err_t wifi_sta_get_dont_wait_bcmc(uint8_t * dont_wait_bcmc);
+
+ls_err_t wifi_ps_dbg_level_set(uint8_t level);
+
+ls_err_t wifi_get_pmk(uint8_t pmk[32]);
+
+ls_err_t wifi_set_pmk(uint8_t pmk[32]);
+
+ls_err_t wifi_calc_pmk(uint8_t ssid[33], uint8_t ssid_len, uint8_t passphrase[65], uint8_t passphrase_len, uint8_t pmk[32]);
 
 
 #endif

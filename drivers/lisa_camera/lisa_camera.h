@@ -193,6 +193,8 @@ typedef struct {
     int (*set_crop)(lisa_device_t *dev, const lisa_camera_crop_t *crop);
     int (*get_framesize)(lisa_device_t *dev, uint16_t *width, uint16_t *height);
     int (*set_pixformat)(lisa_device_t *dev, lisa_camera_pixel_format_t format);
+    int (*set_reg)(lisa_device_t *dev, int reg, int mask, int value);
+    int (*get_reg)(lisa_device_t *dev, int reg, int mask);
     int (*set_callback)(lisa_device_t *dev, lisa_camera_frame_callback_t callback, void *user_data);
     lisa_camera_pixel_format_t (*get_pixformat)(lisa_device_t *dev);
 } lisa_camera_api_t;
@@ -456,6 +458,49 @@ static inline int lisa_camera_set_pixformat(lisa_device_t *dev, lisa_camera_pixe
     }
     lisa_camera_api_t *api = (lisa_camera_api_t *)dev->api;
     return api->set_pixformat ? api->set_pixformat(dev, format) : LISA_DEVICE_ERR_NOT_SUPPORT;
+}
+
+/**
+ * @brief 设置camera寄存器
+ *
+ * @param dev Camera设备指针
+ * @param reg 寄存器地址
+ * @param mask 寄存器掩码
+ * @param value 寄存器值
+ *
+ * @return 0 成功
+ * @return LISA_DEVICE_ERR_INVALID 参数无效
+ * @return LISA_DEVICE_ERR_NOT_SUPPORT 不支持该操作
+ * @return <0 其他错误
+ */
+static inline int lisa_camera_set_reg(lisa_device_t *dev, int reg, int mask, int value)
+{
+    if (!dev || !dev->api) {
+        return LISA_DEVICE_ERR_INVALID;
+    }
+    lisa_camera_api_t *api = (lisa_camera_api_t *)dev->api;
+    return api->set_reg ? api->set_reg(dev, reg, mask, value) : LISA_DEVICE_ERR_NOT_SUPPORT;
+}
+
+/**
+ * @brief 获取camera寄存器的值
+ *
+ * @param dev Camera设备指针
+ * @param reg 寄存器地址
+ * @param mask 寄存器掩码
+ *
+ * @return 寄存器值
+ * @return LISA_DEVICE_ERR_INVALID 参数无效
+ * @return LISA_DEVICE_ERR_NOT_SUPPORT 不支持该操作
+ * @return <0 其他错误
+ */
+static inline int lisa_camera_get_reg(lisa_device_t *dev, int reg, int mask)
+{
+    if (!dev || !dev->api) {
+        return LISA_DEVICE_ERR_INVALID;
+    }
+    lisa_camera_api_t *api = (lisa_camera_api_t *)dev->api;
+    return api->get_reg ? api->get_reg(dev, reg, mask) : LISA_DEVICE_ERR_NOT_SUPPORT;
 }
 
 /**

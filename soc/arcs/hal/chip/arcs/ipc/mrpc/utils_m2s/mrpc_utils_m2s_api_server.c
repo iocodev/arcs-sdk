@@ -22,6 +22,7 @@
 
 static void mrpc_pm_sync_config(void *msg, struct mrpc_resp_msg *resp_msg)
 {
+#ifdef CONFIG_PM
     mrpc_pm_sync_config_req_t *req;
     mrpc_pm_sync_config_resp_t *resp;
 
@@ -29,10 +30,7 @@ static void mrpc_pm_sync_config(void *msg, struct mrpc_resp_msg *resp_msg)
     resp = (mrpc_pm_sync_config_resp_t*)resp_msg;
     memset(resp, 0, sizeof(mrpc_pm_sync_config_resp_t));
     resp_msg->len = sizeof(mrpc_pm_sync_config_resp_t);
-#if CONFIG_PM
     resp_msg->status = pm_sync_config(&req->config);
-#else
-    resp_msg->status = LS_FAIL;
 #endif
 }
 
