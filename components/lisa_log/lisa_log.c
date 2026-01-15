@@ -39,7 +39,7 @@ static void lisa_log_output(const uint8_t *log, uint32_t len)
     if (LISA_LOG_CAN_LOCK()) {
         lock_count++;
         if (lock_count == 1) {
-            xSemaphoreTake(lisa_log_backend_list_mutex, portMAX_DELAY);
+            xSemaphoreTakeRecursive(lisa_log_backend_list_mutex, portMAX_DELAY);
         } else {
             /**
              * 出现这种情况, 说明日志输出过程中发生了assert,
@@ -53,9 +53,14 @@ static void lisa_log_output(const uint8_t *log, uint32_t len)
         while (backend) {
             if (backend->enabled) {
                 if (LISA_LOG_PANIC_MODE() || lock_count > 1) {
-                    backend->output_panic(log, len, backend->data);
+                    if(backend->output_panic){
+                        backend->output_panic(log, len, backend->data);
+                    }
                 } else {
-                    backend->output(log, len, backend->data);
+                    if(backend->output){
+                        backend->output(log, len, backend->data);
+                    }
+                    
                 }
             }
             backend = backend->next;
@@ -65,7 +70,7 @@ static void lisa_log_output(const uint8_t *log, uint32_t len)
     if (LISA_LOG_CAN_LOCK()) {
         lock_count--;
         if(lock_count == 0) {
-            xSemaphoreGive(lisa_log_backend_list_mutex);
+            xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
         }
     }
 }
@@ -179,7 +184,7 @@ int lisa_log_backend_remove(const char *name)
     }
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreTake(lisa_log_backend_list_mutex, portMAX_DELAY);
+        xSemaphoreTakeRecursive(lisa_log_backend_list_mutex, portMAX_DELAY);
     }
     struct lisa_log_backend *prev = NULL;
     struct lisa_log_backend *curr = lisa_log_backend_list;
@@ -192,7 +197,7 @@ int lisa_log_backend_remove(const char *name)
             }
             lisa_log_backend_destroy(curr);
             if (LISA_LOG_CAN_LOCK()) {
-                xSemaphoreGive(lisa_log_backend_list_mutex);
+                xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
             }
 
             return 0;
@@ -202,7 +207,7 @@ int lisa_log_backend_remove(const char *name)
     }
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreGive(lisa_log_backend_list_mutex);
+        xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
     }
 
     return -1;
@@ -215,13 +220,13 @@ static struct lisa_log_backend *lisa_log_backend_find(const char *name)
     }
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreTake(lisa_log_backend_list_mutex, portMAX_DELAY);
+        xSemaphoreTakeRecursive(lisa_log_backend_list_mutex, portMAX_DELAY);
     }
     struct lisa_log_backend *curr = lisa_log_backend_list;
     while (curr) {
         if (strcmp(curr->name, name) == 0) {
             if (LISA_LOG_CAN_LOCK()) {
-                xSemaphoreGive(lisa_log_backend_list_mutex);
+                xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
             }
             return curr;
         }
@@ -229,7 +234,7 @@ static struct lisa_log_backend *lisa_log_backend_find(const char *name)
     }
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreGive(lisa_log_backend_list_mutex);
+        xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
     }
 
     return NULL;
@@ -248,13 +253,13 @@ int lisa_log_backend_add(const char *name, lisa_log_output_t output, void *data)
     }
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreTake(lisa_log_backend_list_mutex, portMAX_DELAY);
+        xSemaphoreTakeRecursive(lisa_log_backend_list_mutex, portMAX_DELAY);
     }
     backend->next = lisa_log_backend_list;
     lisa_log_backend_list = backend;
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreGive(lisa_log_backend_list_mutex);
+        xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
     }
 
     return 0;
@@ -278,14 +283,14 @@ int lisa_log_backend_add_v2(const char *name, lisa_log_output_t output, lisa_log
     }
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreTake(lisa_log_backend_list_mutex, portMAX_DELAY);
+        xSemaphoreTakeRecursive(lisa_log_backend_list_mutex, portMAX_DELAY);
     }
 
     backend->next = lisa_log_backend_list;
     lisa_log_backend_list = backend;
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreGive(lisa_log_backend_list_mutex);
+        xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
     }
 
     return 0;
@@ -298,14 +303,14 @@ int lisa_log_backend_pause(const char *name)
     }
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreTake(lisa_log_backend_list_mutex, portMAX_DELAY);
+        xSemaphoreTakeRecursive(lisa_log_backend_list_mutex, portMAX_DELAY);
     }
     struct lisa_log_backend *curr = lisa_log_backend_list;
     while (curr) {
         if (strcmp(curr->name, name) == 0) {
             curr->enabled = false;
             if (LISA_LOG_CAN_LOCK()) {
-                xSemaphoreGive(lisa_log_backend_list_mutex);
+                xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
             }
             return 0;
         }
@@ -313,7 +318,7 @@ int lisa_log_backend_pause(const char *name)
     }
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreGive(lisa_log_backend_list_mutex);
+        xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
     }
 
     return -1;
@@ -326,14 +331,14 @@ int lisa_log_backend_resume(const char *name)
     }
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreTake(lisa_log_backend_list_mutex, portMAX_DELAY);
+        xSemaphoreTakeRecursive(lisa_log_backend_list_mutex, portMAX_DELAY);
     }
     struct lisa_log_backend *curr = lisa_log_backend_list;
     while (curr) {
         if (strcmp(curr->name, name) == 0) {
             curr->enabled = true;
             if (LISA_LOG_CAN_LOCK()) {
-                xSemaphoreGive(lisa_log_backend_list_mutex);
+                xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
             }
             return 0;
         }
@@ -341,7 +346,7 @@ int lisa_log_backend_resume(const char *name)
     }
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreGive(lisa_log_backend_list_mutex);
+        xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
     }
 
     return -1;
@@ -350,7 +355,7 @@ int lisa_log_backend_resume(const char *name)
 int lisa_log_backend_pause_all(void)
 {
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreTake(lisa_log_backend_list_mutex, portMAX_DELAY);
+        xSemaphoreTakeRecursive(lisa_log_backend_list_mutex, portMAX_DELAY);
     }
     struct lisa_log_backend *curr = lisa_log_backend_list;
 
@@ -359,7 +364,7 @@ int lisa_log_backend_pause_all(void)
         curr = curr->next;
     }
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreGive(lisa_log_backend_list_mutex);
+        xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
     }
 
     return 0;
@@ -368,7 +373,7 @@ int lisa_log_backend_pause_all(void)
 int lisa_log_backend_resume_all(void)
 {
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreTake(lisa_log_backend_list_mutex, portMAX_DELAY);
+        xSemaphoreTakeRecursive(lisa_log_backend_list_mutex, portMAX_DELAY);
     }
     struct lisa_log_backend *curr = lisa_log_backend_list;
 
@@ -378,7 +383,7 @@ int lisa_log_backend_resume_all(void)
     }
 
     if (LISA_LOG_CAN_LOCK()) {
-        xSemaphoreGive(lisa_log_backend_list_mutex);
+        xSemaphoreGiveRecursive(lisa_log_backend_list_mutex);
     }
 
     return 0;

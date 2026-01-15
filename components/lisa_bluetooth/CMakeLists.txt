@@ -22,7 +22,6 @@ if (CONFIG_LISA_BLUETOOTH)
         bt_stack_if.c
         bt_classic_if.c
         lisa_bluetooth.c
-        app_net_cfg.c
     )
 
     if (CONFIG_LISA_BLUETOOTH_CLASSIC_AUDIO)

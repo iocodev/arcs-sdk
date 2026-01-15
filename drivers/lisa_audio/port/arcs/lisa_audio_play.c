@@ -20,14 +20,14 @@
 #include "lisa_mem.h"
 
 /* Must be defined in lisa_audio_arcs.c */
-extern void audio_submit_event_from_isr(internal_audio_event_t *event);
+extern int audio_submit_event_from_isr(internal_audio_event_t *event);
 
 /* DMA 通道定义 */
 #define GPDMA_DAC0_CHN  (2)
 #ifdef CONFIG_LISA_AUDIO_PLAY_ECHO_ENABLE
 #define GPDMA_ECHO_CHN        (3)
-#define ECHO_BUFFER_COUNT     CONFIG_LISA_AUDIO_PLAY_ECHO_BUFFER_COUNT
-#define ECHO_BUFFER_SAMPLES   CONFIG_LISA_AUDIO_PLAY_ECHO_BUFFER_SAMPLES
+#define ECHO_BUFFER_COUNT     CONFIG_LISA_AUDIO_RECORD_BUFFER_COUNT
+#define ECHO_BUFFER_SAMPLES   CONFIG_LISA_AUDIO_RECORD_BUFFER_SAMPLES
 #endif
 
 /* PA 控制配置 */
@@ -224,11 +224,31 @@ static void play_event_callback(uint32_t event, uint32_t user)
 
 #ifdef CONFIG_LISA_AUDIO_PLAY_ECHO_ENABLE
     if (event & (CSK_DAC_EVENT_ECHO_RX_COMPLETE | CSK_DAC_EVENT_ECHO_BLOCK_COMPLETE)) {
-		int ret = CSK_DRIVER_OK;
+        int ret = CSK_DRIVER_OK;
         void *recv = priv->echo_fifo[priv->echo_xpos];
-        if (++priv->echo_xpos >= priv->echo_buffer_count) {
-            priv->echo_xpos = 0;
+
+        dcache_invalidate_range((uint32_t)recv, (uint32_t)recv + priv->echo_buffer_size);
+
+        /* 先尝试提交事件，只有成功时才更新索引，避免数据错乱 */
+        internal_audio_event_t new_event = {
+            .type = AUDIO_EVENT_TYPE_ECHO,
+            .buffer = recv,
+            .samples = priv->echo_buffer_samples,
+            .timestamp = SysTimeMsGet() * 1000000ULL,
+        };
+        int submit_ret = audio_submit_event_from_isr(&new_event);
+
+        /* 只有在事件成功提交后才更新 echo_xpos */
+        if (submit_ret == 0) {
+            if (++priv->echo_xpos >= priv->echo_buffer_count) {
+                priv->echo_xpos = 0;
+            }
+        } else {
+            /* 事件提交失败，保持 echo_xpos 不变，下次继续使用同一个 buffer */
+            LOGW("Echo event submit failed, reusing buffer %d", priv->echo_xpos);
         }
+
+        /* 计算下一个用于 DMA 的 buffer 索引 */
         int ipos = priv->echo_xpos;
         if (++ipos >= priv->echo_buffer_count) {
             ipos = 0;
@@ -241,16 +261,6 @@ static void play_event_callback(uint32_t event, uint32_t user)
         if (CSK_DRIVER_OK != ret){
             LOGE("DAC_Echo_Receive_PiPo:%d", ret);
         }
-
-        dcache_invalidate_range((uint32_t)recv, (uint32_t)recv + priv->echo_buffer_size);
-
-        internal_audio_event_t new_event = {
-            .type = AUDIO_EVENT_TYPE_ECHO,
-            .buffer = recv,
-            .samples = priv->echo_buffer_samples,
-            .timestamp = SysTimeMsGet() * 1000000ULL,
-        };
-        audio_submit_event_from_isr(&new_event);
     }
 #endif
 

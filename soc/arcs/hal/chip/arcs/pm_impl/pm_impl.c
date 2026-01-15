@@ -67,6 +67,7 @@ enum
     PM_CORE_STATE_IDLE,
     PM_CORE_STATE_SLEEP,
     PM_CORE_STATE_WAKEUP,
+    PM_CORE_STATE_WAIT,
     PM_CORE_STATE_MAX
 };
 
@@ -83,14 +84,18 @@ extern void BootClock_save(void);
 extern void vPortSetupTimerInterrupt(void);
 static int32_t pm_peripheral_ctrl(uint32_t cause, int32_t opteration);
 static void pm_force_ap_pd(void);
-
+#if CONFIG_PM_KEEP_ALIVE
+static void pm_keep_alive(void);
+#endif
 struct pm_env_t
 {
     pm_config_t config;
     pm_peripheral_dev_t *dev;
     uint32_t lock_bits;
-#if PM_UART_WAKEUP
-    uint64_t wakeup_time;
+    uint32_t wakeup_time;
+#if CONFIG_PM_KEEP_ALIVE
+    uint32_t arp_time;
+    rtos_timer arp_timer_handle;
 #endif
 };
 
@@ -103,10 +108,8 @@ static struct pm_env_t pm_env =
     .config.mode = PM_MODE_ACTIVE,
 };
 
-#if !defined(CFG_AMP_IPC) || defined(CFG_AMP_IPC_MASTER)
-#if PM_UART_WAKEUP
-static bool pm_uart_active = false;
-#endif
+#if PM_GPIO_ACTIVE_DET
+static bool pm_gpio_active = false;
 #endif
 static struct pm_reg_info pm_reg_context[] =
 {
@@ -159,7 +162,7 @@ static struct pm_reg_info pm_reg_context[] =
 #endif
 #if (UART2_IO_RX_PAD == CSK_IOMUX_PAD_B)
     {&IP_CMN_IOMUX->REG_PAD_GPIOB_00.all + UART2_IO_RX_PIN},
-#if PM_UART_WAKEUP
+#if CONFIG_PM_UART_WAKEUP
     {&IP_AON_IOMUX->REG_PAD_AON_GPIOB_00.all + UART2_IO_RX_PIN},
 #endif
 #else
@@ -176,7 +179,7 @@ static struct pm_reg_info pm_reg_context[] =
     {0}
 };
 
-_PM_RAM_TEXT void pm_restore_context(struct pm_reg_info *reg)
+static _PM_RAM_TEXT void pm_restore_context(struct pm_reg_info *reg)
 {
 #if (BOOT_HARTID == 0) || !defined(CFG_AMP_IPC)
 #if defined(UART0_IO_TX_PAD) || defined(UART1_IO_TX_PAD) || defined(UART2_IO_TX_PAD)
@@ -214,7 +217,7 @@ _PM_RAM_TEXT void pm_restore_context(struct pm_reg_info *reg)
 #endif
 }
 
-_PM_RAM_TEXT void pm_save_context(struct pm_reg_info *reg)
+static _PM_RAM_TEXT void pm_save_context(struct pm_reg_info *reg)
 {
     while (reg->addr)
     {
@@ -252,26 +255,72 @@ static void pm_ram_retention(uint32_t reten_bits)
     IP_AON_CTRL->REG_RAM_PGEN_FRC.bit.RAM_PGEN_FRC = PM_RAM_RETENTION_BIT_MASK & (~reten_bits);
 }
 
+#if CONFIG_PM_KEEP_ALIVE
+static void pm_arp_timer_cb(rtos_timer timer)
+{
+    net_arp_announce();
+    if ((pm_env.config.mode == PM_MODE_ACTIVE) && (rtos_timer_get_period(timer) == 1))
+        rtos_timer_schedule(timer, CONFIG_PM_KEEP_ALIVE_PERIOD);
+}
+#endif
 int32_t pm_set_config(pm_config_t *config)
 {
+    int32_t clock = -1;
+
     if (config->mode >= PM_MODE_MAX)
         return -1;
 
-    if ((config->clock_level != pm_env.config.clock_level) && (config->clock_level < PM_CLOCK_LEVEL_COUNT))
+    if (config->mode > PM_MODE_ACTIVE)
+    {
+        if ((config->clock_level != pm_env.config.clock_level) && (config->clock_level < PM_CLOCK_LEVEL_COUNT))
+        {
+            pm_env.config.clock_level = config->clock_level;
+            clock = config->clock_level;
+        }
+    }
+    else if (pm_env.config.clock_level)
+    {
+        clock = BOARD_BOOTCLOCKRUN_SYSPLL_CORE_CFG_PARA;
+    }
+
+    if (clock >= 0)
     {
         vPortEnterCritical();
         HAL_CRM_SetHclkClkSrc(CRM_IpSrcXtalClk);
-        CRM_InitCoreSrc(config->clock_level);
+        CRM_InitCoreSrc(clock);
         HAL_CRM_SetHclkClkSrc(CRM_IpSrcCoreClk);
         vPortExitCritical();
     }
+
 #ifdef CFG_AMP_IPC_MASTER
     pm_sync_config(config);
 #endif
 #if CONFIG_PM_CLOSE_AP
     pm_force_ap_off();
 #endif
-
+#if CONFIG_PM_KEEP_ALIVE
+    if (pm_env.arp_timer_handle)
+    {
+        if (config->mode == PM_MODE_LIGHT_SLEEP)
+        {
+            if (config->keep_alive)
+            {
+                rtos_timer_set_reload_mode(pm_env.arp_timer_handle, false);
+                pm_keep_alive();
+            }
+            else if (rtos_timer_is_active(pm_env.arp_timer_handle))
+            {
+                rtos_timer_stop(pm_env.arp_timer_handle);
+            }
+        }
+        else if (config->mode == PM_MODE_ACTIVE)
+        {
+            rtos_timer_set_reload_mode(pm_env.arp_timer_handle, true);
+            rtos_timer_schedule(pm_env.arp_timer_handle, 1);
+            rtos_timer_start(pm_env.arp_timer_handle);
+        }
+    }
+#endif
     pm_env.config = *config;
 
     return 0;
@@ -295,12 +344,12 @@ static int32_t pm_can_sleep(void)
     if ((pm_env.config.mode != PM_MODE_LIGHT_SLEEP) ||  pm_env.lock_bits)
         return 0;
 #if !defined(CFG_AMP_IPC) || defined(CFG_AMP_IPC_MASTER)
-#if PM_UART_WAKEUP
-    if (pm_uart_active && (rtos_get_sys_us() - pm_env.wakeup_time) < PM_UART_IDLE_TIME)
+#if PM_GPIO_ACTIVE_DET
+    if (pm_gpio_active && ((int32_t)((pm_env.wakeup_time + PM_GPIO_IDLE_TIME) - (uint32_t)rtos_get_sys_us()) > 0))
         return 0;
-
-    pm_uart_active = false;
+    pm_gpio_active = false;
 #endif
+
 #endif
 
     while (dev && status)
@@ -379,7 +428,7 @@ typedef void (*proc_ptr) (void);
 */
 void startup_check(void)
 {
-    #if PM_UART_WAKEUP
+    #if CONFIG_PM_UART_WAKEUP && ((UART0_IO_RX_PAD == CSK_IOMUX_PAD_B) || (UART1_IO_RX_PAD == CSK_IOMUX_PAD_B))
     if ((IP_AON_CTRL->REG_AON_DIG_RSVD0.all == WAKEUP_ACT_JUMP_RAM) && IP_AON_CTRL->REG_AON_DIG_RSVD1.all)
     {
         proc_ptr entry = (proc_ptr)(IP_AON_CTRL->REG_AON_DIG_RSVD1.all);
@@ -415,8 +464,10 @@ static void pm_set_wakeup_entry(uint32_t entry)
 
 static void pm_set_wakeup_source(void)
 {
-    HAL_PMU_EnableWakeUpSrc(PMU_WAKEUP_WIFI);
-
+    if (pm_env.config.auto_mode)
+        IP_AON_CTRL->REG_WAKEUP_ENABLE.all = (1 << PMU_WAKEUP_WIFI) | (1 << PMU_WAKEUP_TIMER);
+    else
+        IP_AON_CTRL->REG_WAKEUP_ENABLE.all = (1 << PMU_WAKEUP_WIFI);
     if (pm_env.config.gpio_pin_mask)
     {
         volatile union CORE_IOMUX_REG_PAD_GPIOB_00 *ptr;
@@ -425,7 +476,7 @@ static void pm_set_wakeup_source(void)
         {
             if (pm_env.config.gpio_pin_mask & (1<<i))
             {
-                #if PM_UART_WAKEUP
+                #if CONFIG_PM_UART_WAKEUP && ((UART0_IO_RX_PAD == CSK_IOMUX_PAD_B) || (UART1_IO_RX_PAD == CSK_IOMUX_PAD_B))
                 if ((i == UART0_IO_RX_PIN) || (i == UART1_IO_RX_PIN))
                     IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, i, 0);
                 #endif
@@ -439,22 +490,15 @@ static void pm_set_wakeup_source(void)
                     AON_IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, i, 0);
                 }
                 HAL_PMU_GPIOPolaritySelect(PMU_WAKEUP_GPIOB_00 + i, 1);
-                HAL_PMU_EnableWakeUpSrc(PMU_WAKEUP_GPIOB_00 + i);
+                IP_AON_CTRL->REG_WAKEUP_ENABLE.all |= 1 << (PMU_WAKEUP_GPIOB_00 + i);
             }
         }
-#if PM_UART_WAKEUP
         IP_AON_CTRL->REG_GPIO_WAKEUP_CTRL.bit.GPIO_DB_CNT = 1;
-#endif
     }
 }
 
 extern int32_t _mem_copy_func_start, _mem_copy_func_end, _mem_copy_func_lma, __copy_table_start__, __copy_table_end__;
-#define VRTC_START_CALI() do {\
-                            IP_AON_CTRL->REG_BT_RC_CALI_IRQ.bit.RCCAL_DONE_CLR = 1;\
-                            IP_AON_CTRL->REG_BT_RC_CALI.bit.RCCAL_LENGTH = 0x4;\
-                            IP_AON_CTRL->REG_BT_RC_CALI.bit.AFC_MODE = 0x0;\
-                            IP_AON_CTRL->REG_BT_RC_CALI.bit.RCCAL_START = 0x1;\
-                          } while(0)
+
 static FLASH_DEV arcs_flash_dev = {
     .base_addr = CMN_FLASHC_BASE,
     .d_width = 4,
@@ -490,7 +534,7 @@ _PM_RAM_TEXT void pm_sleep_startup(void)
 #endif
 #ifdef CFG_AMP_IPC_MASTER
     shared = ipc_get_shared_info();
-    shared->master_state.state = PM_CORE_STATE_ACTIVE;
+    shared->master_state.state = PM_CORE_STATE_WAIT;
 #endif
 
     PM_SET_GPIOB(PM_SLEEP_PIN, 0);
@@ -521,41 +565,34 @@ _PM_RAM_TEXT void pm_sleep_startup(void)
     ECLIC_SetCfgNlbits(__ECLIC_INTCTLBITS);
     wakeup_cause = pm_get_wakeup_cause();
     #ifdef CFG_AMP_IPC_MASTER
-    #if PM_UART_WAKEUP
+    #if CONFIG_PM_UART_WAKEUP && ((UART0_IO_RX_PAD == CSK_IOMUX_PAD_B) || (UART1_IO_RX_PAD == CSK_IOMUX_PAD_B))
     if (wakeup_cause == 0)
     {
-        pm_uart_active = true;
+        pm_gpio_active = true;
     }
-    #if (UART0_IO_RX_PAD == CSK_IOMUX_PAD_B)
-    else if (wakeup_cause & ( 1 << (UART0_IO_RX_PIN + PMU_WAKEUP_GPIOB_00)))
-    {
-        pm_uart_active = true;
-    }
+    else
     #endif
-    #if (UART1_IO_RX_PAD == CSK_IOMUX_PAD_B)
-    else if (wakeup_cause & (1 << (UART1_IO_RX_PIN + PMU_WAKEUP_GPIOB_00)))
-    {
-        pm_uart_active = true;
-    }
-    #endif
+    #if PM_GPIO_ACTIVE_DET
+    if (wakeup_cause & (((1 << PM_GPIO_PIN_MAX) - 1) << PMU_WAKEUP_GPIOB_00))
+        pm_gpio_active = true;
     #endif
     #endif
 
 #if (BOOT_HARTID == 0)
     HAL_PMU_ClearWakeUpCause();
-#if PM_DEBUG
-    wifi_ps_gpio_init();
+#if CONFIG_PM_DEBUG
+    //wifi_ps_gpio_init();
 #endif
     IP_CMN_SYS->REG_N300_CP_RST_ADDR.all = IP_AON_CTRL->REG_AON_DIG_RSVD4.all;
     IP_SYSCTRL->REG_SW_RESET_CP0.all = 0xCAFE000A;
 #endif
     irq_vectors_reinit();
     ECLIC_SetShvIRQ(SysTimerSW_IRQn, ECLIC_VECTOR_INTERRUPT);
-    PM_SET_GPIOB(PM_SLEEP_PIN, 1);
+    PM_SET_GPIOB(PM_SLEEP_PIN, 0);
     __idle_restore();
 }
 
-#if PM_DEBUG
+#if CONFIG_PM_DEBUG
 static uint32_t pm_irq_status[(IRQ_MAX + 31) / 32];
 #endif
 static void pm_light_sleep(TickType_t xExpectedIdleTime)
@@ -611,7 +648,8 @@ static void pm_light_sleep(TickType_t xExpectedIdleTime)
         pm_peripheral_ctrl(PM_MODE_LIGHT_SLEEP, 1);
         pm_save_context(pm_reg_context);
         BootClock_save();
-        //vrtc_set_timer(VRTC_TIMER_IDX_LOCAL, ((xExpectedIdleTime * 1000) - WAKEUP_DELAY_US), NULL);
+        if (pm_env.config.auto_mode)
+            vrtc_set_timer(VRTC_TIMER_IDX_LOCAL, ((xExpectedIdleTime * 1000) - WAKEUP_DELAY_US), NULL);
         pm_set_wakeup_entry((uint32_t)__light_sleep_entry);
         pm_set_wakeup_source();
         PM_SET_GPIOB(PM_SLEEP_PIN, 1);
@@ -620,15 +658,15 @@ static void pm_light_sleep(TickType_t xExpectedIdleTime)
         PM_SET_GPIOB(PM_SLEEP_PIN, 0);
         wakeup_cause = 0;
         __idle_save();
+        pm_restore_context(pm_reg_context);
 #else
         sleep_time   = vrtc_get_time_us();
         system_timer = SysTimer_GetLoadValue();
         PM_SET_GPIOB(PM_SLEEP_PIN, 0);
         ipc_clear_app_status(IPC_APP_STATUS_VRTC_ALERT);
         pm_save_context(pm_reg_context);
-        #if 0
-        vrtc_set_timer(VRTC_TIMER_IDX_IPC, ((xExpectedIdleTime * 1000) - WAKEUP_DELAY_US), NULL);
-        #endif
+        if (pm_env.config.auto_mode)
+            vrtc_set_timer(VRTC_TIMER_IDX_IPC, ((xExpectedIdleTime * 1000) - WAKEUP_DELAY_US), NULL);
         pm_set_wakeup_entry((uint32_t)__light_sleep_entry);
         PM_SET_GPIOB(PM_SLEEP_PIN, 1);
         shared->master_state.sleep_time  = sleep_time;
@@ -639,19 +677,23 @@ static void pm_light_sleep(TickType_t xExpectedIdleTime)
         PM_SET_GPIOB(PM_SLEEP_PIN, 0);
         wakeup_cause = 0;
         __idle_save();
+        pm_restore_context(pm_reg_context);
+        if (shared->master_state.state == PM_CORE_STATE_WAIT)
+            __WFI();
         shared->master_state.state = PM_CORE_STATE_ACTIVE;
 #endif
-        pm_restore_context(pm_reg_context);
         PM_SET_GPIOB(PM_SLEEP_PIN, 1);
-
-#if PM_DEBUG
-        pm_irq_status[0] = 0;
-        pm_irq_status[1] = 0;
-        pm_irq_status[2] = 0;
-        for (int32_t i = 0; i < IRQ_MAX; i++)
+#if CONFIG_PM_DEBUG
+        if (pm_env.config.dbg_level)
         {
-            if (ECLIC_GetPendingIRQ(i) && ECLIC_GetEnableIRQ(i))
-                pm_irq_status[i>>5] |= 1 << (i & 0x1F);
+            pm_irq_status[0] = 0;
+            pm_irq_status[1] = 0;
+            pm_irq_status[2] = 0;
+            for (int32_t i = 0; i < IRQ_MAX; i++)
+            {
+                if (ECLIC_GetPendingIRQ(i) && ECLIC_GetEnableIRQ(i))
+                    pm_irq_status[i>>5] |= 1 << (i & 0x1F);
+            }
         }
 #endif
         wakeup_time = vrtc_get_time_us();
@@ -665,28 +707,45 @@ static void pm_light_sleep(TickType_t xExpectedIdleTime)
 #endif
         #ifdef CFG_AMP_IPC_SLAVE
         pm_peripheral_ctrl(wakeup_cause, 0);
-        #endif
 
+        if (shared->master_state.state == PM_CORE_STATE_WAIT)
+            ipc_send_notify(IPC_EVT_WAKEUP);
+        #endif
+        PM_SET_GPIOB(PM_SLEEP_PIN, 0);
         complete_tick_periods = (gap/1000) / (1000/configTICK_RATE_HZ);
-        if (complete_tick_periods <= xExpectedIdleTime)
-            vTaskStepTick(complete_tick_periods);
-        else
+        //logDbg("T 0x%x %u %u %u\n", wakeup_cause, gap, complete_tick_periods, xExpectedIdleTime);
+
+        if (complete_tick_periods > xExpectedIdleTime)
             vTaskStepTick(xExpectedIdleTime);
+        else
+            vTaskStepTick(complete_tick_periods);
         vPortSetupTimerInterrupt();
         SysTimer_Start();
-#if PM_UART_WAKEUP
+#if PM_GPIO_ACTIVE_DET
         pm_env.wakeup_time = rtos_get_sys_us();
 #endif
 #ifdef CFG_AMP_IPC_MASTER
         ECLIC_SetLevelIRQ(IRQ_MAILBOX_2_VECTOR, priority);
 #endif
         PM_SET_GPIOB(PM_SLEEP_PIN, 1);
-#if PM_DEBUG
-        for (int32_t i = 0; i < sizeof(pm_irq_status) / sizeof(uint32_t); i++)
+#if CONFIG_PM_DEBUG
+        if (pm_env.config.dbg_level && pm_env.config.dbg_level <= PM_DBG_MAX)
         {
-            if (pm_irq_status[i])
-                logDbg("irq[%d]=0x%x\n", i, pm_irq_status[i]);
+            logDbg("wk:%u cause:0x%x\n", gap, wakeup_cause);
+            if (pm_env.config.dbg_level >= PM_DBG_INF)
+            {
+                for (int32_t i = 0; i < sizeof(pm_irq_status) / sizeof(uint32_t); i++)
+                {
+                    if (pm_irq_status[i])
+                        logDbg("irq[%d]=0x%x\n", i, pm_irq_status[i]);
+                }
+                if (pm_env.config.dbg_level >= PM_DBG_VRB)
+                    logDbg("sleep:%u wake:%u\n", sleep_time, wakeup_time);
+            }
         }
+#endif
+#if CONFIG_PM_KEEP_ALIVE
+        pm_keep_alive();
 #endif
     }
     else
@@ -753,37 +812,30 @@ _PM_RAM_TEXT void pm_sleep_startup(void)
 //    ECLIC_Init();//mth
     ECLIC_SetCfgNlbits(__ECLIC_INTCTLBITS);
     wakeup_cause = pm_get_wakeup_cause();
-    #if PM_UART_WAKEUP
+    #if CONFIG_PM_UART_WAKEUP && ((UART0_IO_RX_PAD == CSK_IOMUX_PAD_B) || (UART1_IO_RX_PAD == CSK_IOMUX_PAD_B))
     if (wakeup_cause == 0)
     {
-        pm_uart_active = true;
+        pm_gpio_active = true;
     }
-    #if (UART0_IO_RX_PAD == CSK_IOMUX_PAD_B)
-    else if (wakeup_cause & ( 1 << (UART0_IO_RX_PIN + PMU_WAKEUP_GPIOB_00)))
-    {
-        pm_uart_active = true;
-    }
+    else
     #endif
-    #if (UART1_IO_RX_PAD == CSK_IOMUX_PAD_B)
-    else if (wakeup_cause & (1 << (UART1_IO_RX_PIN + PMU_WAKEUP_GPIOB_00)))
-    {
-        pm_uart_active = true;
-    }
-    #endif
+    #if PM_GPIO_ACTIVE_DET
+    if (wakeup_cause & (((1 << PM_GPIO_PIN_MAX) - 1) << PMU_WAKEUP_GPIOB_00))
+        pm_gpio_active = true;
     #endif
 
     HAL_PMU_ClearWakeUpCause();
     irq_vectors_reinit();
     PM_SET_GPIOB(0, 0);
     PM_SET_GPIOB(0, 1);
-#if PM_DEBUG
-    wifi_ps_gpio_init();
+#if CONFIG_PM_DEBUG
+    //wifi_ps_gpio_init();
 #endif
     ECLIC_SetShvIRQ(SysTimerSW_IRQn, ECLIC_VECTOR_INTERRUPT);
     __idle_restore();
 }
 
-#if PM_DEBUG
+#if CONFIG_PM_DEBUG
 static uint32_t pm_irq_status[(IRQ_MAX + 31) / 32];
 #endif
 static void pm_light_sleep(TickType_t xExpectedIdleTime)
@@ -816,9 +868,8 @@ static void pm_light_sleep(TickType_t xExpectedIdleTime)
         pm_save_context(pm_reg_context);
 
         BootClock_save();
-        #if 0
-        vrtc_set_timer(VRTC_TIMER_IDX_IPC, ((xExpectedIdleTime * 1000) - WAKEUP_DELAY_US), NULL);
-        #endif
+        if (pm_env.config.auto_mode)
+            vrtc_set_timer(VRTC_TIMER_IDX_IPC, ((xExpectedIdleTime * 1000) - WAKEUP_DELAY_US), NULL);
         pm_set_wakeup_entry((uint32_t)__light_sleep_entry);
         pm_set_wakeup_source();
         //PM_SET_GPIOB(PM_SLEEP_PIN, 1);
@@ -833,14 +884,17 @@ static void pm_light_sleep(TickType_t xExpectedIdleTime)
         PM_SET_GPIOB(PM_SLEEP_PIN, 1);
         pm_restore_context(pm_reg_context);
         PM_SET_GPIOB(PM_SLEEP_PIN, 0);
-#if PM_DEBUG
-        pm_irq_status[0] = 0;
-        pm_irq_status[1] = 0;
-        pm_irq_status[2] = 0;
-        for (int32_t i = 0; i < IRQ_MAX; i++)
+#if CONFIG_PM_DEBUG
+        if (pm_env.config.dbg_level)
         {
-            if (ECLIC_GetPendingIRQ(i) && ECLIC_GetEnableIRQ(i))
-                pm_irq_status[i>>5] |= 1 << (i & 0x1F);
+            pm_irq_status[0] = 0;
+            pm_irq_status[1] = 0;
+            pm_irq_status[2] = 0;
+            for (int32_t i = 0; i < IRQ_MAX; i++)
+            {
+                if (ECLIC_GetPendingIRQ(i) && ECLIC_GetEnableIRQ(i))
+                    pm_irq_status[i>>5] |= 1 << (i & 0x1F);
+            }
         }
 #endif
         PM_SET_GPIOB(PM_SLEEP_PIN, 1);
@@ -864,22 +918,31 @@ static void pm_light_sleep(TickType_t xExpectedIdleTime)
             vTaskStepTick(complete_tick_periods);
         else
             vTaskStepTick(xExpectedIdleTime);
-        vPortSetupTimerInterrupt();//µôµçÖØÆô²ÅÐèÒª
+        vPortSetupTimerInterrupt();
         SysTimer_Start();
-#if PM_UART_WAKEUP
+#if PM_GPIO_ACTIVE_DET
         pm_env.wakeup_time = rtos_get_sys_us();
 #endif
-
         PM_SET_GPIOB(PM_SLEEP_PIN, 1);
 
-        PM_SET_GPIOB(9, 1);
-#if PM_DEBUG
-        for (int32_t i = 0; i < sizeof(pm_irq_status) / sizeof(uint32_t); i++)
+#if CONFIG_PM_DEBUG
+        if (pm_env.config.dbg_level && pm_env.config.dbg_level <= PM_DBG_MAX)
         {
-            if (pm_irq_status[i])
-                logDbg("irq[%d]=0x%x\n", i, pm_irq_status[i]);
+            logDbg("wk:%u cause:0x%x\n", gap, wakeup_cause);
+            if (pm_env.config.dbg_level >= PM_DBG_INF)
+            {
+                for (int32_t i = 0; i < sizeof(pm_irq_status) / sizeof(uint32_t); i++)
+                {
+                    if (pm_irq_status[i])
+                        logDbg("irq[%d]=0x%x\n", i, pm_irq_status[i]);
+                }
+                if (pm_env.config.dbg_level >= PM_DBG_VRB)
+                    logDbg("slep:%u wake:%u\n", sleep_time, wakeup_time);
+            }
         }
-        logDbg("wk:%d 0x%x\n", gap, wakeup_cause);
+#endif
+#if CONFIG_PM_KEEP_ALIVE
+        pm_keep_alive();
 #endif
     }
     else
@@ -986,31 +1049,52 @@ int32_t pm_peripheral_unregister(pm_peripheral_dev_t *pm_dev)
     return found ? 0 : -1;
 }
 
+int32_t pm_enable_keep_alive(bool enable)
+{
+#if CONFIG_PM_KEEP_ALIVE
+    if (enable)
+    {
+        if (!pm_env.arp_timer_handle)
+            pm_env.arp_timer_handle = rtos_timer_create(NULL, true, 1, pm_arp_timer_cb);
+        rtos_timer_start(pm_env.arp_timer_handle);
+    }
+    else
+    {
+        rtos_timer_stop(pm_env.arp_timer_handle);
+    }
+#endif
+    return 0;
+}
+#if CONFIG_PM_KEEP_ALIVE
+static void pm_keep_alive(void)
+{
+    if (pm_env.config.keep_alive)
+    {
+        if ((pm_env.arp_time == 0) || (((int32_t)((pm_env.arp_time + CONFIG_PM_KEEP_ALIVE_PERIOD*1000) - (uint32_t)rtos_get_sys_us())) < 0))
+        {
+            rtos_timer_schedule(pm_env.arp_timer_handle, 1);
+            pm_env.arp_time = (uint32_t)rtos_get_sys_us();
+        }
+    }
+}
+#endif
+
 int32_t pm_init(void)
 {
-    #if PM_DEBUG
-    //int32_t i = 0, pin_num[] = {0<<2, 1<<2, 7<<2, 8<<2, 9<<2, -1};
-    #ifdef CFG_AMP_IPC_SLAVE
-    int32_t i = 0, pin_num[] = {0<<2, 1<<2, 7<<2, 9<<2, -1};
-    #else
-    int32_t i = 0, pin_num[] = {0<<2, 1<<2, 9<<2, -1};
-    #endif
-    volatile union CORE_IOMUX_REG_PAD_GPIOB_00 *ptr;
+#if !defined(CFG_AMP_IPC) || defined(CFG_AMP_IPC_SLAVE)
+    #if PM_GPIO_DBG
+    int32_t i = 0, pin_num[] = {0<<2, 1<<2, 7<<2, 8<<2, 9<<2, -1};
+    volatile union AON_IOMUX_REG_PAD_AON_GPIOB_00 *ptr;
 
     do
     {
-        ptr = (volatile union CORE_IOMUX_REG_PAD_GPIOB_00*)(0x48100000UL + pin_num[i]);
-        ptr->bit.PAD_GPIOB_00_OUT_FRC = 1;
-        ptr->bit.PAD_GPIOB_00_OUT_REG = 1;
-        ptr->bit.PAD_GPIOB_00_OUT_REG = 0;
-        ptr->bit.PAD_GPIOB_00_OUT_REG = 1;
+        ptr = (volatile union AON_IOMUX_REG_PAD_AON_GPIOB_00*)(0x48100000UL + pin_num[i]);
+        ptr->bit.PAD_AON_GPIOB_00_OUT_REG = 1;
+        ptr->bit.PAD_AON_GPIOB_00_OUT_FRC = 1;
     } while (pin_num[++i] != -1);
-    #ifdef CFG_AMP_IPC_SLAVE
-    ptr = (volatile union AON_IOMUX_REG_PAD_GPIOB_00*)(0x48100000UL + (7<<2));
-    ptr->bit.PAD_GPIOB_00_FSEL = 1;
-    #endif
-    IP_AON_CTRL->REG_AON_DBG_OUT_SEL.bit.AON_DBG_OUT_SEL = 3;
-    #else
+
+    ptr = (volatile union AON_IOMUX_REG_PAD_AON_GPIOB_00*)(0x48100000UL + (7<<2));
+    ptr->bit.PAD_AON_GPIOB_00_FSEL = 1;
     IP_AON_CTRL->REG_AON_DBG_OUT_SEL.bit.AON_DBG_OUT_SEL = 3;
     #endif
 
@@ -1020,6 +1104,8 @@ int32_t pm_init(void)
     IP_AON_CTRL->REG_PWON_CNT_CFG1.bit.PWON_CNT3 = 12;
     IP_AON_CTRL->REG_PWON_CNT_CFG1.bit.PWON_CNT4 = 12;
     IP_AON_CTRL->REG_PWON_CNT_CFG1.bit.PWON_CNT5 = 12;
+
+#endif
 
     return 0;
 }

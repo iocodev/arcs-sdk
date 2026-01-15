@@ -743,6 +743,54 @@ static void mrpc_wifi_sta_get_dont_wait_bcmc(void *msg, struct mrpc_resp_msg *re
     resp_msg->status = wifi_sta_get_dont_wait_bcmc(&resp->dont_wait_bcmc);
 }
 
+static void mrpc_wifi_ps_dbg_level_set(void *msg, struct mrpc_resp_msg *resp_msg)
+{
+    mrpc_wifi_ps_dbg_level_set_req_t *req;
+    mrpc_wifi_ps_dbg_level_set_resp_t *resp;
+
+    req = (mrpc_wifi_ps_dbg_level_set_req_t*)msg;
+    resp = (mrpc_wifi_ps_dbg_level_set_resp_t*)resp_msg;
+    memset(resp, 0, sizeof(mrpc_wifi_ps_dbg_level_set_resp_t));
+    resp_msg->len = sizeof(mrpc_wifi_ps_dbg_level_set_resp_t);
+    resp_msg->status = wifi_ps_dbg_level_set(req->level);
+}
+
+static void mrpc_wifi_get_pmk(void *msg, struct mrpc_resp_msg *resp_msg)
+{
+    mrpc_wifi_get_pmk_req_t *req;
+    mrpc_wifi_get_pmk_resp_t *resp;
+
+    req = (mrpc_wifi_get_pmk_req_t*)msg;
+    resp = (mrpc_wifi_get_pmk_resp_t*)resp_msg;
+    memset(resp, 0, sizeof(mrpc_wifi_get_pmk_resp_t));
+    resp_msg->len = sizeof(mrpc_wifi_get_pmk_resp_t);
+    resp_msg->status = wifi_get_pmk(resp->pmk);
+}
+
+static void mrpc_wifi_set_pmk(void *msg, struct mrpc_resp_msg *resp_msg)
+{
+    mrpc_wifi_set_pmk_req_t *req;
+    mrpc_wifi_set_pmk_resp_t *resp;
+
+    req = (mrpc_wifi_set_pmk_req_t*)msg;
+    resp = (mrpc_wifi_set_pmk_resp_t*)resp_msg;
+    memset(resp, 0, sizeof(mrpc_wifi_set_pmk_resp_t));
+    resp_msg->len = sizeof(mrpc_wifi_set_pmk_resp_t);
+    resp_msg->status = wifi_set_pmk(req->pmk);
+}
+
+static void mrpc_wifi_calc_pmk(void *msg, struct mrpc_resp_msg *resp_msg)
+{
+    mrpc_wifi_calc_pmk_req_t *req;
+    mrpc_wifi_calc_pmk_resp_t *resp;
+
+    req = (mrpc_wifi_calc_pmk_req_t*)msg;
+    resp = (mrpc_wifi_calc_pmk_resp_t*)resp_msg;
+    memset(resp, 0, sizeof(mrpc_wifi_calc_pmk_resp_t));
+    resp_msg->len = sizeof(mrpc_wifi_calc_pmk_resp_t);
+    resp_msg->status = wifi_calc_pmk(req->ssid, req->ssid_len, req->passphrase, req->passphrase_len, resp->pmk);
+}
+
 
 mrpc_msg_handler_t mrpc_msg_wifi_handlers[MRPC_MSG_ID_WIFI_MAX - MRPC_MSG_ID_WIFI_START] =
 {
@@ -806,5 +854,9 @@ mrpc_msg_handler_t mrpc_msg_wifi_handlers[MRPC_MSG_ID_WIFI_MAX - MRPC_MSG_ID_WIF
     mrpc_wifi_ps_mode_set,  /*MRPC_MSG_ID_WIFI_PS_MODE_SET*/
     mrpc_wifi_sta_set_dont_wait_bcmc,  /*MRPC_MSG_ID_WIFI_STA_SET_DONT_WAIT_BCMC*/
     mrpc_wifi_sta_get_dont_wait_bcmc,  /*MRPC_MSG_ID_WIFI_STA_GET_DONT_WAIT_BCMC*/
+    mrpc_wifi_ps_dbg_level_set,  /*MRPC_MSG_ID_WIFI_PS_DBG_LEVEL_SET*/
+    mrpc_wifi_get_pmk,  /*MRPC_MSG_ID_WIFI_GET_PMK*/
+    mrpc_wifi_set_pmk,  /*MRPC_MSG_ID_WIFI_SET_PMK*/
+    mrpc_wifi_calc_pmk,  /*MRPC_MSG_ID_WIFI_CALC_PMK*/
     NULL
 };

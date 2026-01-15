@@ -28,7 +28,7 @@ static void mrpc_ls_read_temp_voltage(void *msg, struct mrpc_resp_msg *resp_msg)
     resp = (mrpc_ls_read_temp_voltage_resp_t*)resp_msg;
     memset(resp, 0, sizeof(mrpc_ls_read_temp_voltage_resp_t));
     resp_msg->len = sizeof(mrpc_ls_read_temp_voltage_resp_t);
-    resp_msg->status = ls_read_temp_voltage(req->count, &resp->vout);
+    resp_msg->status = ls_read_temp_voltage(&resp->vout);
 }
 
 static void mrpc_ls_get_mac_from_nvs(void *msg, struct mrpc_resp_msg *resp_msg)

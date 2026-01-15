@@ -674,4 +674,52 @@ typedef struct
     uint8_t dont_wait_bcmc;
 } mrpc_wifi_sta_get_dont_wait_bcmc_resp_t;
 
+typedef struct
+{
+    struct mrpc_req_msg hdr;
+    uint8_t level;
+} mrpc_wifi_ps_dbg_level_set_req_t;
+
+typedef struct
+{
+    struct mrpc_resp_msg hdr;
+} mrpc_wifi_ps_dbg_level_set_resp_t;
+
+typedef struct
+{
+    struct mrpc_req_msg hdr;
+} mrpc_wifi_get_pmk_req_t;
+
+typedef struct
+{
+    struct mrpc_resp_msg hdr;
+    uint8_t pmk[32];
+} mrpc_wifi_get_pmk_resp_t;
+
+typedef struct
+{
+    struct mrpc_req_msg hdr;
+    uint8_t pmk[32];
+} mrpc_wifi_set_pmk_req_t;
+
+typedef struct
+{
+    struct mrpc_resp_msg hdr;
+} mrpc_wifi_set_pmk_resp_t;
+
+typedef struct
+{
+    struct mrpc_req_msg hdr;
+    uint8_t ssid[33];
+    uint8_t ssid_len;
+    uint8_t passphrase[65];
+    uint8_t passphrase_len;
+} mrpc_wifi_calc_pmk_req_t;
+
+typedef struct
+{
+    struct mrpc_resp_msg hdr;
+    uint8_t pmk[32];
+} mrpc_wifi_calc_pmk_resp_t;
+
 #endif //__MRPC_WIFI_API_MSG_H__

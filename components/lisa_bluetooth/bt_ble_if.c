@@ -263,6 +263,7 @@ void bt_stack_ble_enable_cmp(uint16_t status)
     //CLOGD("memory info:");
     //CLOGD("Stack free=%d, heap_free=%d, noret_free=%d", info.stack_free, info.heap_free, info.non_ret_free);
     /// profile init
+    app_ble_init_cmp();
 #if 0
     //enable bass service
     ble_bass_init();

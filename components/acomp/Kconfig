@@ -22,7 +22,12 @@ if ACOMP
         bool "algo component logger"
         default n
 
+    config ACOMP_FD
+        bool "algo component face detection"
+        default n
+
 rsource "wakeup/Kconfig"
+rsource "fd/Kconfig"
 endif
 
 if ACOMP_LOGGER

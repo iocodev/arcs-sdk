@@ -182,6 +182,7 @@ struct net_iperf_stream
     bool active;
     bool connected;
     bool used;
+    bool exit;
     /// Iperf settings
     struct net_iperf_settings iperf_settings;
     /// Handle of iperf send task

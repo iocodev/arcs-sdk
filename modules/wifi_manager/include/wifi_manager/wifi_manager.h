@@ -35,13 +35,14 @@ typedef enum {
     WIFI_MGR_STA_CONNECTED = 0,
     WIFI_MGR_STA_CONNECTING,
     WIFI_MGR_STA_DISCONNECTED,
+    WIFI_MGR_STA_CONNECT_FAILED,
     WIFI_MGR_STA_MAX = 0xFF
 } wifi_mgr_connection_status_t;
 
 typedef struct {
     wifi_mgr_connection_status_t status;
     wifi_mgr_sta_config_t *sta_info;
-    int reason;      /* the error code is negative number of @see csk_wifi_event_t */
+    int reason;      /* IEEE 802.11 reason code */
 } wifi_mgr_connection_info_t;
 
 
@@ -251,12 +252,6 @@ int wifi_mgr_remove_scan_done_cb(wifi_mgr_scan_done_cb_t scandone_cb);
  * @return 0 if successful, negative errno code on failure. return -EEXIST when ap_info was existed.
  */
 int wifi_mgr_storage_save_ap(wifi_mgr_sta_config_t *ap_info);
-
-/**
- * @brief force save version of wifi_mgr_storage_save_ap whatever ap_info is exist or not.
- *
- */
-int wifi_mgr_storage_save_ap_force(wifi_mgr_sta_config_t *ap_info);
 
 /**
  * @brief Delete a AP device(router) information(ssid, bssid, password, etc...) from the WiFi NVS storage

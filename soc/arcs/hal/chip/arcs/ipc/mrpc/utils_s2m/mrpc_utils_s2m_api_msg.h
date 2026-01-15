@@ -7,7 +7,6 @@
 typedef struct
 {
     struct mrpc_req_msg hdr;
-    int count;
 } mrpc_ls_read_temp_voltage_req_t;
 
 typedef struct
@@ -30,7 +29,6 @@ typedef struct
 typedef struct
 {
     struct mrpc_req_msg hdr;
-    uint8_t mac_addr[6];
 } mrpc_ls_get_mac_customized_req_t;
 
 typedef struct

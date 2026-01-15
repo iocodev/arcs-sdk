@@ -92,7 +92,6 @@ CFLAGS := -I$(LWIPDIR)/src/include\
           -I$(TOPDIR)/include/bsp\
           -I$(TOPDIR)/modules/rtos/include\
           -I$(TOPDIR)/chip/$(CHIP)/rtos/rtos_al\
-          -I$(TOPDIR)/modules/debug/include\
           -I$(TOPDIR)/modules/rtos/portable/${BUILDTOOL}/non_secure\
           -I$(TOPDIR)/chip/$(CHIP)/include\
           -I$(TOPDIR)/chip/$(CHIP)/include/wifi\
