@@ -20,10 +20,16 @@ config LISA_DISPLAY_PANEL_ST7701S
     bool "ST7701S Panel Driver"
     help
         Enable Driver for ST7701S display panel.
+
+config LISA_DISPLAY_PANEL_SC919
+    bool "SC919 Panel Driver"
+    help
+        Enable driver for SC919 display panel (240x320, QSPI).
 endchoice
 
 rsource "Kconfig.axs15231b"
 rsource "Kconfig.st7789p3"
 rsource "Kconfig.st7701s"
+rsource "Kconfig.sc919"
 
 endif
