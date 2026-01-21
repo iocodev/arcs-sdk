@@ -24,18 +24,12 @@ extern "C" {
 #endif
 
 // Pin aliases
-#define LCD_PWM_PIN 0
-#define LCD_RST_PIN 1
 #define CP_LOG_RX_PIN 2
 #define CP_LOG_TX_PIN 3
-#define AP_LOG_TX_PIN 21
-#define TP_INT_PIN 24
+#define LCD_CS_PIN 5
 #define TP_RST_PIN 25
-#define PA_EN_PIN 27
-#define LCD_TE_PIN 8
-#define LED_PIN 9
-#define CAMERA_PWDN_PIN 7
-#define LCD_CD_PIN 0
+#define TP_INT_PIN 24
+#define LCD_RST_PIN 1
 
 void lisa_adc_pinmux();
 void lisa_capture_pinmux();

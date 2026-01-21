@@ -23,77 +23,45 @@
 #include "IOMuxManager.h"
 #include "board.h"
 #include "pinmux.h"
+#include <lisa_display.h>
 
 #include "FreeRTOS.h"
 #include "task.h"
 
-#define TOUCH_DEVICE     "touch_cst328"
-#define I2C_DEVICE       "i2c0"
-#define GPIO_DEVICE      "gpioa"
+#define LOG_TAG "sample_touch"
+#include <lisa_log.h>
 
-/* Touch I2C 引脚定义 */
-#define LISA_TOUCH_I2C_SDA_PORT  CSK_IOMUX_PAD_A
-#define LISA_TOUCH_I2C_SDA_PIN   22
-#define LISA_TOUCH_I2C_SDA_FUNC  8
+lisa_device_t *display_device = NULL;
 
-#define LISA_TOUCH_I2C_SCL_PORT  CSK_IOMUX_PAD_A
-#define LISA_TOUCH_I2C_SCL_PIN   23
-#define LISA_TOUCH_I2C_SCL_FUNC  8
+enum color {
+    COLOR_RED,
+    COLOR_GREEN,
+    COLOR_BLUE,
+};
 
-/* Touch GPIO 引脚定义 */
-#define LISA_TOUCH_I2C_RST_PORT  CSK_IOMUX_PAD_A
-#define LISA_TOUCH_I2C_RST_PIN   25
-#define LISA_TOUCH_I2C_RST_FUNC  0
-
-#define LISA_TOUCH_I2C_INT_PORT  CSK_IOMUX_PAD_A
-#define LISA_TOUCH_I2C_INT_PIN   24
-#define LISA_TOUCH_I2C_INT_FUNC  0
-
-/*
-    为满足不同板型示例场景，重定向 I2C0 和 GPIOA 的 pinmux 配置
-    
-    注意：此重定向会覆盖 boards/arcs_evb/pinmux.c 中的默认实现（使用 weak 符号机制）
-    - lisa_i2c0_pinmux(): 仅配置示例所需的 I2C 引脚（PA22=SDA, PA23=SCL）
-    - lisa_gpioa_pinmux(): 仅配置示例所需的 GPIO 引脚（PA25=RST, PA24=INT）
-    其他默认引脚配置（如 LCD_RST_PIN, PA_EN_PIN 等）在此示例中不会被配置
-*/
-#ifdef CONFIG_BOARD_ARCS_EVB
-void lisa_i2c0_pinmux()
+static void fill_buffer_with_color(uint16_t color, uint16_t *buf, size_t pixel_count)
 {
-    IOMuxManager_PinConfigure(LISA_TOUCH_I2C_SDA_PORT, LISA_TOUCH_I2C_SDA_PIN, LISA_TOUCH_I2C_SDA_FUNC);
-    IOMuxManager_PinConfigure(LISA_TOUCH_I2C_SCL_PORT, LISA_TOUCH_I2C_SCL_PIN, LISA_TOUCH_I2C_SCL_FUNC);
+    for (size_t i = 0; i < pixel_count; i++) {
+        buf[i] = color;
+    }
 }
 
-void lisa_gpioa_pinmux()
-{
-    IOMuxManager_PinConfigure(LISA_TOUCH_I2C_RST_PORT, LISA_TOUCH_I2C_RST_PIN, LISA_TOUCH_I2C_RST_FUNC);
-    IOMuxManager_PinConfigure(LISA_TOUCH_I2C_INT_PORT, LISA_TOUCH_I2C_INT_PIN, LISA_TOUCH_I2C_INT_FUNC);
-}
-#endif
-
-/* 触摸活动标志：用于主循环判断是否有触摸事件（volatile 保证多任务访问的正确性） */
-static volatile bool touch_active = false;
-
-/* 触摸事件回调函数（在任务上下文中调用，由驱动内部任务触发） */
 static void touch_event_callback(const lisa_touch_event_t *event, void *user_data)
 {
     (void)user_data;
 
-    /* 此回调在驱动内部的任务上下文中调用，可以安全使用 printf */
     switch (event->type) {
         case LISA_TOUCH_EVENT_PRESS:
             /* 按下事件：输出坐标 */
             if (event->point_count > 0) {
-                printf("[Callback] Touch: x=%4d, y=%4d, type=PRESS\n",
+                LOGI("[Callback] Touch: x=%4d, y=%4d, type=PRESS\n",
                        event->points[0].x, event->points[0].y);
             }
-            touch_active = true;  /* 标记有触摸活动 */
             break;
             
         case LISA_TOUCH_EVENT_RELEASE:
             /* 释放事件 */
-            printf("[Callback] Touch: type=RELEASE\n");
-            touch_active = false;  /* 清除触摸活动标志 */
+            LOGI("[Callback] Touch: type=RELEASE\n");
             break;
             
         case LISA_TOUCH_EVENT_NONE:
@@ -107,34 +75,66 @@ static void touch_event_callback(const lisa_touch_event_t *event, void *user_dat
 
 int main(int argc, char **argv)
 {
-    printf("=== LISA Touch Interrupt Mode Example ===\n");
+    lisa_device_t *gpiob_dev = lisa_device_get("gpiob");
+    if (!lisa_device_ready(gpiob_dev)) {
+        LOGE("Error: gpiob device not ready");
+        return -1;
+    }
+    lisa_device_t *gpioa_dev = lisa_device_get("gpioa");
+    if (!lisa_device_ready(gpioa_dev)) {
+        LOGE("Error: gpioa device not ready");
+        return -1;
+    }
 
-    /* I2C0 和 GPIOA 引脚复用配置已由驱动初始化时自动完成（调用示例中重写的 lisa_i2c0_pinmux, lisa_gpioa_pinmux） */
-    printf("I2C pins configured (SDA: PA%d, SCL: PA%d)\n", LISA_TOUCH_I2C_SDA_PIN, LISA_TOUCH_I2C_SCL_PIN);
-    printf("GPIO pins configured (RST: PA%d, INT: PA%d)\n", LISA_TOUCH_I2C_RST_PIN, LISA_TOUCH_I2C_INT_PIN);
+    lisa_device_t *qspi_dev = lisa_device_get("qspilcd0");
+    if (!lisa_device_ready(qspi_dev)) {
+        LOGE("Error: qspilcd0 device not ready");
+        return -1;
+    }
+    
+    lisa_display_config_t display_config = {
+        .bus_type = LISA_DISPLAY_BUS_QSPI,
+        .bus_config = {.qspi =
+                           {
+                                .qspi_dev = qspi_dev,
+                                .cs_gpio = gpiob_dev,
+                                .cs_pin = LCD_CS_PIN,
+                                .qspi_freq = 10 * 1000 * 1000,
+                           }},
+        .rst_gpio = gpioa_dev,
+        .rst_pin = LCD_RST_PIN,
+    };
+
+    display_device = lisa_device_get("display");
+    if (!display_device) {
+        LOGE("Failed to get display device");
+        return -1;
+    }
+
+    lisa_display_attach_bus(display_device, &display_config);
+
+    lisa_display_capabilities_t caps;
+    lisa_display_get_capabilities(display_device, &caps);
+    LOGI("Display capabilities: %d x %d", caps.width, caps.height);
+
+    lisa_display_blanking_off(display_device);
 
     /* 获取设备 */
-    lisa_device_t *touch_dev = lisa_device_get(TOUCH_DEVICE);
+    lisa_device_t *touch_dev = lisa_device_get("touch_cst328");
     if (!lisa_device_ready(touch_dev)) {
-        printf("Error: %s device not ready\n", TOUCH_DEVICE);
+        LOGE("Error: touch device not ready");
         return -1;
     }
-    printf("%s device ready\n", TOUCH_DEVICE);
+    LOGI("touch device ready");
 
     /* 获取I2C设备 */
-    lisa_device_t *i2c_dev = lisa_device_get(I2C_DEVICE);
+    lisa_device_t *i2c_dev = lisa_device_get("i2c0");
     if (!lisa_device_ready(i2c_dev)) {
-        printf("Error: %s device not ready\n", I2C_DEVICE);
+        LOGE("Error: i2c0 device not ready");
         return -1;
     }
-    printf("%s device ready\n", I2C_DEVICE);
+    LOGI("i2c0 device ready");
 
-    lisa_device_t *gpio_dev = lisa_device_get(GPIO_DEVICE);
-    if (!lisa_device_ready(gpio_dev)) {
-        printf("Error: %s device not ready\n", GPIO_DEVICE);
-        return -1;
-    }
-    printf("%s device ready\n", GPIO_DEVICE);
 
     /* 配置Touch总线 */
     lisa_touch_bus_config_t bus_config = {
@@ -142,68 +142,90 @@ int main(int argc, char **argv)
         .config = {
             .i2c = {
                 .i2c_dev = i2c_dev,
-                .int_gpio = gpio_dev,
-                .int_pin = LISA_TOUCH_I2C_INT_PIN,
-                .rst_gpio = gpio_dev,
-                .rst_pin = LISA_TOUCH_I2C_RST_PIN,
+                .int_gpio = gpioa_dev,
+                .int_pin = TP_INT_PIN,
+                .rst_gpio = gpioa_dev,
+                .rst_pin = TP_RST_PIN,
             }
         }
     };
 
     int ret = lisa_touch_attach_bus(touch_dev, &bus_config);
     if (ret != 0) {
-        printf("Error: Touch bus attach failed (code: %d)\n", ret);
+        LOGE("Error: Touch bus attach failed (code: %d)", ret);
         return -1;
     }
-    printf("Touch bus attached successfully\n");
+    LOGI("Touch bus attached successfully");
 
     /* 设置触摸事件回调函数 */
     ret = lisa_touch_set_callback(touch_dev, touch_event_callback, NULL);
     if (ret != 0) {
-        printf("Error: Touch callback set failed (code: %d)\n", ret);
+        LOGE("Error: Touch callback set failed (code: %d)", ret);
         return -1;
     }
-    printf("Touch callback set successfully\n");
+    LOGI("Touch callback set successfully");
 
     /* 设置中断模式 */
     ret = lisa_touch_set_int_mode(touch_dev, LISA_TOUCH_INT_MODE_INTERRUPT);
     if (ret != 0) {
-        printf("Error: Touch interrupt mode set failed (code: %d)\n", ret);
+        LOGE("Error: Touch interrupt mode set failed (code: %d)", ret);
         return -1;
     }
-    printf("Touch interrupt mode enabled\n");
+    LOGI("Touch interrupt mode enabled");
 
     /* 启用Touch设备 */
     ret = lisa_touch_enable(touch_dev);
     if (ret != 0) {
-        printf("Error: Touch enable failed (code: %d)\n", ret);
+        LOGE("Error: Touch enable failed (code: %d)", ret);
         return -1;
     }
-    printf("Touch device enabled\n");
+    LOGI("Touch device enabled");
 
     /* 获取设备能力 */
-    lisa_touch_capabilities_t caps;
-    ret = lisa_touch_get_capabilities(touch_dev, &caps);
+    lisa_touch_capabilities_t touch_caps;
+    ret = lisa_touch_get_capabilities(touch_dev, &touch_caps);
     if (ret == 0) {
-        printf("Touch capabilities: max_x=%d, max_y=%d, max_points=%d\n",
-               caps.max_x, caps.max_y, caps.max_points);
+        LOGI("Touch capabilities: max_x=%d, max_y=%d, max_points=%d\n",
+               touch_caps.max_x, touch_caps.max_y, touch_caps.max_points);
     }
 
-    printf("\n=== Interrupt Mode Active ===\n");
-    printf("Touch events will be reported via callback when GPIO interrupt triggers\n");
-    printf("Press the touch screen to see coordinates in callback\n");
-    printf("(Callback is called from driver's internal task, not from ISR)\n\n");
+    size_t buffer_pixels = caps.width * caps.height;
+    size_t buffer_size = buffer_pixels * sizeof(uint16_t);
+    uint16_t *buffer = lisa_mem_alloc(buffer_size);
+    if (!buffer) {
+        LOGI("Failed to allocate buffer");
+        return -1;
+    }
 
-    /* 主循环：保持程序运行，触摸事件通过回调自动处理 */
-    /* 驱动内部会创建一个任务来处理 I2C 读取，回调在任务上下文中调用 */
+    lisa_display_buffer_desc_t desc = {
+        .width = caps.width,
+        .height = caps.height,
+        .buf_size = buffer_size,
+    };
+
+    int color_idx = 0;
     while (1) {
-        vTaskDelay(pdMS_TO_TICKS(1000));  /* 每秒检查一次 */
-        /* 仅在无触摸活动时输出等待消息，避免与触摸事件消息交错 */
-        if (!touch_active) {
-            printf("[Main Loop] System running, waiting for touch events...\n");
+        uint16_t current_color = LISA_DISPLAY_COLOR_RED;
+        switch (color_idx) {
+        case COLOR_RED:
+            current_color = LISA_DISPLAY_COLOR_RED;
+            break;
+        case COLOR_GREEN:
+            current_color = LISA_DISPLAY_COLOR_GREEN;
+            break;
+        case COLOR_BLUE:
+            current_color = LISA_DISPLAY_COLOR_BLUE;
+            break;
+        default:
+            break;
         }
-    }
 
-    return 0;
+        fill_buffer_with_color(current_color, buffer, buffer_pixels);
+        lisa_display_write(display_device, 0, 0, &desc, buffer);
+
+        // Update color index for next loop
+        color_idx = (color_idx + 1) % 3;
+        lisa_thread_mdelay(1000);
+    }
 }
 

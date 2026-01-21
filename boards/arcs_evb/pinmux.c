@@ -22,7 +22,6 @@
 
 __attribute__((weak)) void lisa_adc_pinmux()
 {
-    AON_IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, 6, 3);
 }
 
 __attribute__((weak)) void lisa_capture_pinmux()
@@ -31,40 +30,24 @@ __attribute__((weak)) void lisa_capture_pinmux()
 
 __attribute__((weak)) void lisa_dvp_pinmux()
 {
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 10, 16);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 11, 16);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 12, 16);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 13, 16);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 14, 16);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 15, 16);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 16, 16);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 17, 16);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 18, 16);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 19, 16);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 20, 16);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 26, 16);
 }
 
 __attribute__((weak)) void lisa_gpioa_pinmux()
 {
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, LCD_RST_PIN, 1);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, TP_INT_PIN, 0);
     IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, TP_RST_PIN, 0);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, PA_EN_PIN, 0);
+    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, TP_INT_PIN, 0);
+    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, LCD_RST_PIN, 1);
 }
 
 __attribute__((weak)) void lisa_gpiob_pinmux()
 {
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, LCD_TE_PIN, 0);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, LED_PIN, 0);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, CAMERA_PWDN_PIN, 0);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, LCD_CD_PIN, 0);
+    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, LCD_CS_PIN, 0);
 }
 
 __attribute__((weak)) void lisa_i2c0_pinmux()
 {
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 22, 8);
     IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 23, 8);
+    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 22, 8);
 }
 
 __attribute__((weak)) void lisa_i2c1_pinmux()
@@ -85,11 +68,15 @@ __attribute__((weak)) void lisa_jtag_pinmux()
 
 __attribute__((weak)) void lisa_pwm_pinmux()
 {
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, LCD_PWM_PIN, 12);
 }
 
 __attribute__((weak)) void lisa_qspi_lcd_pinmux()
 {
+    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, 4, 30);
+    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, 2, 30);
+    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, 3, 30);
+    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, 1, 30);
+    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, 0, 30);
 }
 
 __attribute__((weak)) void lisa_rgb_pinmux()
@@ -98,12 +85,6 @@ __attribute__((weak)) void lisa_rgb_pinmux()
 
 __attribute__((weak)) void lisa_sdio_pinmux()
 {
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 4, 15);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 5, 15);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 6, 15);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 7, 15);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 8, 15);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 9, 15);
 }
 
 __attribute__((weak)) void lisa_spi0_pinmux()
@@ -112,9 +93,6 @@ __attribute__((weak)) void lisa_spi0_pinmux()
 
 __attribute__((weak)) void lisa_spi1_pinmux()
 {
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, 5, 6);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, 3, 6);
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_B, 1, 6);
 }
 
 __attribute__((weak)) void lisa_spi2_pinmux()
@@ -129,7 +107,6 @@ __attribute__((weak)) void lisa_uart0_pinmux()
 
 __attribute__((weak)) void lisa_uart1_pinmux()
 {
-    IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, AP_LOG_TX_PIN, 3);
 }
 
 __attribute__((weak)) void lisa_uart2_pinmux()
