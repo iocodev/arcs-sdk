@@ -20,6 +20,7 @@
 #include "lisa_flash.h"
 #include "flash_if.h"
 #include "arcs_ap.h"
+#include "cache.h"
 
 #define LOG_TAG "lisa_flash_arcs"
 #include <lisa_log.h>
@@ -184,6 +185,22 @@ static inline int check_flash_boundary(lisa_flash_priv_t *priv, size_t offset, s
     return LISA_DEVICE_OK;
 }
 
+static inline void _dcache_invalidate_range_expand(unsigned long start, unsigned long end){
+    uint32_t line_mask = HAL_DCACHE_CFG_LINE_SIZE - 1;
+    
+    // 对start向下取整到cache line边界
+    unsigned long aligned_start = start & (~line_mask);
+    
+    // 对end向上取整到cache line边界
+    unsigned long aligned_end = (end + line_mask) & (~line_mask);
+
+
+    // 只有当有完整的cache line需要处理时才进行操作
+    if (aligned_start < aligned_end) {
+        HAL_InvalidateDCache_by_Addr((uint32_t *)aligned_start, (aligned_end - aligned_start));
+    }
+}
+
 /* ===== API 实现函数 ===== */
 
 /**
@@ -191,6 +208,8 @@ static inline int check_flash_boundary(lisa_flash_priv_t *priv, size_t offset, s
  */
 static int arcs_flash_read(lisa_device_t *dev, size_t offset, void *data, size_t len)
 {
+    uint32_t start_phys_addr;
+
     if (!data || len == 0) {
         return LISA_DEVICE_ERR_INVALID;
     }
@@ -207,17 +226,9 @@ static int arcs_flash_read(lisa_device_t *dev, size_t offset, void *data, size_t
         return ret;
     }
 
-    DEVICE_LOCK(priv);
-
-    /* 调用 HAL 读取 */
-    int32_t hal_ret = flash_if_read(offset, data, len);
-
-    DEVICE_UNLOCK(priv);
-
-    if (hal_ret != 0) {
-        LISA_LOGE(LOG_TAG, "Flash read failed at offset 0x%x, len %u: %d", offset, len, hal_ret);
-        return LISA_DEVICE_ERR_IO;
-    }
+    start_phys_addr = CONFIG_LISA_FLASH_ARCS_FLASH_PHYS_ADDR + offset;
+    _dcache_invalidate_range_expand(start_phys_addr ,start_phys_addr + len);
+    memcpy(data,start_phys_addr,len);
 
     return LISA_DEVICE_OK;
 }

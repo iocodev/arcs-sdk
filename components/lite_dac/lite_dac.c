@@ -375,10 +375,10 @@ int lite_dac_ctrl(uint32_t uarg, void *parg)
         lite_dac.a_gain = gain->a_gain;
         lite_dac.d_gain = gain->d_gain;
 
-        // ret = DAC_SetVolume(lite_dac.hdrv
-        //     , DAC_GAIN_A_VAL(gain->a_gain), DAC_GAIN_D_VAL(gain->d_gain)
-        //     , DAC_VOL_FLAG_A_LEFT | DAC_VOL_FLAG_D_LEFT);
-        // PLAY_ASSERT(0 == ret, asm("nop"));
+        ret = DAC_SetVolume(lite_dac.hdrv
+            , DAC_GAIN_A_VAL(gain->a_gain), DAC_GAIN_D_VAL(gain->d_gain)
+            , DAC_VOL_FLAG_A_LEFT | DAC_VOL_FLAG_D_LEFT);
+        PLAY_ASSERT(0 == ret, asm("nop"));
         break;
     case ADAC_CTRL_AUD_CFG:
         PLAY_ASSERT(parg, ret=-1;goto EXIT);

@@ -332,6 +332,7 @@ int lite_adc_init(void)
     IP_CMN_IOMUX->REG_PAD_GPIOA_30.bit.PAD_GPIOA_30_FSEL = 21; // MIC0_INP
     IP_CMN_IOMUX->REG_PAD_GPIOA_31.bit.PAD_GPIOA_31_FSEL = 21; // MIC0_INN
     #endif
+    IP_AON_CTRL->REG_AON_TUNE1.bit.TUNE_LDOVA = 0x7;
     
 EXIT:
 

@@ -106,6 +106,7 @@ menu "Play (DAC) Configuration"
 config LISA_AUDIO_PLAY_PA_ENABLE
     bool "Enable power amplifier (PA) control"
     default n
+    select LISA_GPIO_DEVICE
     help
       Enable GPIO control for external power amplifier.
       PA will be enabled after playback output stabilizes to prevent pop noise.

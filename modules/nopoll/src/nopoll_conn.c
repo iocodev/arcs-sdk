@@ -80,7 +80,7 @@ nopoll_bool                 nopoll_conn_set_sock_block         (NOPOLL_SOCKET so
 		}
 #elif defined(NOPOLL_OS_FREERTOS) && defined(NOPOLL_LWIP)
 		flags = 0;
-		if (lwip_ioctl(socket, FIONBIO, &flags) < 0) {
+		if (ioctlsocket(socket, FIONBIO, &flags) < 0) {
 			return nopoll_false;
 		}
 #else
@@ -102,7 +102,7 @@ nopoll_bool                 nopoll_conn_set_sock_block         (NOPOLL_SOCKET so
 		}
 #elif defined(NOPOLL_OS_FREERTOS) && defined(NOPOLL_LWIP)
 		flags = 1;
-		if (lwip_ioctl(socket, FIONBIO, &flags) < 0) {
+		if (ioctlsocket(socket, FIONBIO, &flags) < 0) {
 			return nopoll_false;
 		}
 #else
@@ -867,7 +867,9 @@ noPollConn * __nopoll_conn_new_common (noPollCtx       * ctx,
 	/* set default connection port */
 	if (host_port == NULL)
 		host_port = "80";
-
+	#if 0
+		nopoll_ml307_set_ssl_status(enable_tls);
+	#endif
 	session = socket;
 	/* create socket connection in a non block manner */
 	if (session == NOPOLL_INVALID_SOCKET)
@@ -917,7 +919,7 @@ noPollConn * __nopoll_conn_new_common (noPollCtx       * ctx,
 
 	/* configure default handlers */
 	conn->receive = nopoll_conn_default_receive;
-	conn->send    = nopoll_conn_default_send;
+	conn->nopoll_send = nopoll_conn_default_send;
 
 	/* build host name */
 	if (host_name == NULL)
@@ -1054,31 +1056,7 @@ noPollConn * __nopoll_conn_new_common (noPollCtx       * ctx,
 		conn->fd_ctx->fd = session;
 		mbedtls_ssl_set_bio(conn->ssl, conn->fd_ctx, mbedtls_net_send, mbedtls_net_recv, NULL );
 
-		iterator = 0;
-		while (nopoll_true) {
-			FD_ZERO(&fdset);
-			FD_SET(session, &fdset);
-
-			tv.tv_sec = 0;
-			tv.tv_usec = 10000;
-
-			rc = select(session + 1, NULL, &fdset, NULL, &tv);
-			if (rc > 0) {
-				break;
-			} else if (rc == 0) {
-				if (iterator > 1000) {
-					nopoll_log (ctx, NOPOLL_LEVEL_CRITICAL, "Max retry calls=%d to select reached, shutting down connection id=%d",
-						    iterator, conn->id);
-					goto fail_ssl_connection2;
-				} else {
-					iterator++;
-					continue;
-				}
-			} else {
-				nopoll_log (ctx, NOPOLL_LEVEL_CRITICAL, "select failed, rc %d\n", rc);
-				goto fail_ssl_connection2;
-			}
-		}
+		nopoll_sleep(1000000);  /* Wait 1 second for connection to stabilize */
 
 		/* do the initial connect connect */
 		nopoll_log (ctx, NOPOLL_LEVEL_DEBUG, "connecting to remote TLS site %s:%s", conn->host, conn->port);
@@ -1260,7 +1238,7 @@ noPollConn * __nopoll_conn_new_common (noPollCtx       * ctx,
 #endif
 		/* configure default handlers */
 		conn->receive = nopoll_conn_tls_receive;
-		conn->send    = nopoll_conn_tls_send;
+		conn->nopoll_send = nopoll_conn_tls_send;
 
 		nopoll_log (ctx, NOPOLL_LEVEL_DEBUG, "TLS I/O handlers configured");
         conn->pending_ssl_connect = nopoll_false;
@@ -1273,7 +1251,7 @@ noPollConn * __nopoll_conn_new_common (noPollCtx       * ctx,
 	/* call to send content */
 	remaining_timeout = ctx->conn_connect_std_timeout;
 	while (remaining_timeout > 0) {
-		if (size != conn->send (conn, content, size)) {
+		if (size != conn->nopoll_send (conn, content, size)) {
 		        /* for some reason, under FreeBSD, a ENOTCONN is reported when they should be returning EINPROGRESS and/or EWOULDBLOCK */
 			if (errno == NOPOLL_EWOULDBLOCK || errno == NOPOLL_EINPROGRESS || errno == NOPOLL_ENOTCONN) {
 				/* nopoll_log (ctx, NOPOLL_LEVEL_CRITICAL, "Connection in progress (errno=%d), session: %d", errno, session); */
@@ -2525,11 +2503,7 @@ int nopoll_conn_default_receive (noPollConn * conn, char * buffer, int buffer_si
  */
 int nopoll_conn_default_send (noPollConn * conn, char * buffer, int buffer_size)
 {
-#if defined(NOPOLL_LWIP)
-	return lwip_send(conn->session, buffer, buffer_size, 0);
-#else
 	return send (conn->session, buffer, buffer_size, 0);
-#endif
 }
 
 /**
@@ -3076,7 +3050,7 @@ nopoll_bool nopoll_conn_complete_handshake_check_listener (noPollCtx * ctx, noPo
 	} /* end if */
 
 	reply_size = strlen (reply);
-	if (reply_size != conn->send (conn, reply, reply_size)) {
+	if (reply_size != conn->nopoll_send (conn, reply, reply_size)) {
 		nopoll_log (ctx, NOPOLL_LEVEL_CRITICAL, "Unable to send reply, there was a failure, error code was: %d", errno);
 		nopoll_free (reply);
 		return nopoll_false;
@@ -3543,7 +3517,7 @@ noPollMsg   * nopoll_conn_get_msg (noPollConn * conn)
 #endif
 		/* configure default handlers */
 		conn->receive = nopoll_conn_tls_receive;
-		conn->send    = nopoll_conn_tls_send;
+		conn->nopoll_send = nopoll_conn_tls_send;
 #if !defined(NOPOLL_MBEDTLS)
 		/* call to check post ssl checks after SSL finalization */
 		if (conn->ctx && conn->ctx->post_ssl_check) {
@@ -4645,7 +4619,7 @@ int nopoll_conn_complete_pending_write (noPollConn * conn)
 		return 0;
 
 	/* simple implementation */
-	bytes_written = conn->send (conn, conn->pending_write + conn->pending_write_desp, conn->pending_write_bytes);
+	bytes_written = conn->nopoll_send (conn, conn->pending_write + conn->pending_write_desp, conn->pending_write_bytes);
 	if (bytes_written == conn->pending_write_bytes) {
 		nopoll_log (conn->ctx, NOPOLL_LEVEL_DEBUG, "Completed pending write operation with bytes=%d", bytes_written);
 		nopoll_free (conn->pending_write);
@@ -4912,7 +4886,7 @@ int nopoll_conn_send_frame (noPollConn * conn, nopoll_bool fin, nopoll_bool mask
 		nopoll_log (conn->ctx, NOPOLL_LEVEL_WARNING, "Sending broken header (just %d bytes) and implement a pause on purpose...", conn->__force_stop_after_header);
 
 		/* send just 2 bytes for the header and then implement a very long pause */
-		bytes_written = conn->send (conn, send_buffer, conn->__force_stop_after_header);
+		bytes_written = conn->nopoll_send (conn, send_buffer, conn->__force_stop_after_header);
 		desp          = conn->__force_stop_after_header;
 		if (bytes_written != conn->__force_stop_after_header) {
 			nopoll_log (conn->ctx, NOPOLL_LEVEL_WARNING, "Requested to write %d bytes for the header but %d were written",
@@ -4929,16 +4903,16 @@ int nopoll_conn_send_frame (noPollConn * conn, nopoll_bool fin, nopoll_bool mask
 	while (nopoll_true) {
 		/* try to write bytes */
 		if (sleep_in_header == 0) {
-			bytes_written = conn->send (conn, send_buffer + desp, length + header_size - desp);
+			bytes_written = conn->nopoll_send (conn, send_buffer + desp, length + header_size - desp);
 		} else {
 			nopoll_log (conn->ctx, NOPOLL_LEVEL_DEBUG, "Found sleep in header indication, sending header: %d bytes (waiting %ld)", header_size, sleep_in_header);
-			bytes_written = conn->send (conn, send_buffer, header_size);
+			bytes_written = conn->nopoll_send (conn, send_buffer, header_size);
 			if (bytes_written == header_size) {
 				/* sleep after header ... */
 				nopoll_sleep (sleep_in_header);
 
 				/* now send the rest of the content (without the header) */
-				bytes_written = conn->send (conn, send_buffer + header_size, length);
+				bytes_written = conn->nopoll_send (conn, send_buffer + header_size, length);
 				nopoll_log (conn->ctx, NOPOLL_LEVEL_DEBUG, "Rest of content written %d (header size: %d, length: %d)",
 					    bytes_written, header_size, length);
 				bytes_written = length + header_size;

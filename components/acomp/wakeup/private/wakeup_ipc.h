@@ -15,6 +15,7 @@ typedef enum{
     WAKEUP_IPC_NOTIFY_SUBCMD_PCM_DATA = 1,
     WAKEUP_IPC_NOTIFY_SUBCMD_WAKEUP_TIMEOUT = 2,
     WAKEUP_IPC_NOTIFY_SUBCMD_ANGLE = 3,
+    WAKEUP_IPC_NOTIFY_SUBCMD_MODE_SWITCH = 4,
 }wakeup_ipc_notify_subcmd_e;
 
 typedef struct{
@@ -40,6 +41,10 @@ typedef struct{
     uint16_t angle_data[];
 }__attribute__((packed,aligned(32))) wakeup_ipc_notify_subcmd_angle_t;
 
+typedef struct{
+    wakeup_ipc_notify_subcmd_hdr_t hdr; 
+    uint32_t mode;
+}__attribute__((packed,aligned(32))) wakeup_ipc_notify_subcmd_switch_mode_t;
 /* CP -> AP  control subcmd */
 
 typedef enum {

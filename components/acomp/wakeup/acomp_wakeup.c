@@ -59,7 +59,21 @@ void event_callback(acomp_ipc_message_t *message, void *priv)
                     wakeup_ipc_notify_subcmd_angle_t *angle = (wakeup_ipc_notify_subcmd_angle_t *)subcmd->data;
                     gcl_cb_event_dispatch(handle->event_callbacks, WAKEUP_CB_EVENT_ENGINE_ANGLE, angle->angle_data,
                                               angle->angle_cnt * sizeof(short));
-                } else{
+                }else if(hdr->cmd == WAKEUP_IPC_NOTIFY_SUBCMD_MODE_SWITCH)
+                {
+                    wakeup_ipc_notify_subcmd_switch_mode_t *mode_switch = (wakeup_ipc_notify_subcmd_switch_mode_t *)subcmd->data;
+                    acomp_wakeup_algo_mode_e mode;
+
+                    if(mode_switch->mode == 0) {
+                        mode = ACOMP_WAKEUP_ALGO_MODE_WAKEUP;
+                    }
+                    else {
+                        mode = ACOMP_WAKEUP_ALGO_MODE_ESR;
+                    }
+                    gcl_cb_event_dispatch(handle->event_callbacks, WAKEUP_CB_EVENT_ENGINE_SWITCH_MODE, &mode,
+                                              sizeof(acomp_wakeup_algo_mode_e));
+                } 
+                else{
                     LISA_LOGW(TAG,"unknow notify hdr cmd:%d",hdr->cmd);
                 }
             }
@@ -350,7 +364,7 @@ int acomp_wakeup_set_threshold(acomp_wakeup_threshold_level_e level)
 {
     LISA_LOGI(TAG, "acomp wakeup set threshold enter, level=%d", level);
 
-    if (level < ACOMP_WAKEUP_THRESHOLD_LEVEL_1 || level > ACOMP_WAKEUP_THRESHOLD_LEVEL_6) {
+    if (level < ACOMP_WAKEUP_THRESHOLD_LEVEL_1 || level > ACOMP_WAKEUP_THRESHOLD_LEVEL_5) {
         LISA_LOGE(TAG, "invalid threshold level: %d", level);
         return ACOMP_ERR_INVALID_ARG;
     }
