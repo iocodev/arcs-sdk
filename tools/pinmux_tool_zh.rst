@@ -32,27 +32,24 @@ LISA Pinmux Tool 提供以下主要功能：
 创建新项目
 ----------
 
-.. raw:: html
-
-   <!-- 第一步：添加Flex布局容器，统一控制两个视频排列（全部在raw html指令内） -->
-   <div style="display: flex; justify-content: center; align-items: flex-start; gap: 20px; max-width: 1640px; margin: 20px auto;">
-     <!-- 第一个视频：保留原核心属性，微调样式适配并排（移除单独居中，添加flex:1自适应） -->
-     <video width="100%" controls loop muted style="max-width: 800px; flex: 1;">
-       <source src="../_static/pinmux_tool_create_project_PlanA.mp4" type="video/mp4">
-       您的浏览器不支持视频标签。
-     </video>
-     <!-- 第二个视频：与第一个视频保持一致格式，保留原核心属性 -->
-     <video width="100%" controls loop muted style="max-width: 800px; flex: 1;">
-       <source src="../_static/pinmux_tool_create_project_PlanB.mp4" type="video/mp4">
-       您的浏览器不支持视频标签。
-     </video>
-   </div>
-
 1. **访问工具网站**
 
    在浏览器中打开 `LISA Pinmux Tool <https://tool.listenai.com/ls-pinmux-tool/>`_
 
-2. **选择项目参数**
+2. **创建项目**
+
+   根据实际情况选择以下两种方式之一：
+
+   **方案 A：填写参数创建项目**
+
+   适用场景：自定义配置
+
+   .. raw:: html
+
+      <video width="100%" controls loop muted playsinline preload="auto" data-seamless-loop="1" data-loop-start="0.5" style="max-width: 800px; margin: 20px auto; display: block;">
+        <source src="../_static/pinmux_tool_create_project_PlanA.mp4" type="video/mp4">
+        您的浏览器不支持视频标签。
+      </video>
 
    在"创建项目"区域填写以下信息：
 
@@ -61,11 +58,24 @@ LISA Pinmux Tool 提供以下主要功能：
    - **封装类型**：选择芯片封装类型（如 QFN76 等）
    - **项目名称**：为项目起一个有意义的名称
 
-   或选择现有模版，更具手中版型选择对应的模版，若不确定手中版型，可以点击模版中的照片来辅助确认您所拥有的版型
+   **方案 B：使用现有模版创建项目**
 
-3. **创建项目**
+   适用场景：使用标准开发板
 
-   点击"创建项目"按钮，系统将创建一个新的配置项目。
+   .. raw:: html
+
+      <video width="100%" controls loop muted playsinline preload="auto" data-seamless-loop="1" data-loop-start="0.5" style="max-width: 800px; margin: 20px auto; display: block;">
+        <source src="../_static/pinmux_tool_create_project_PlanB.mp4" type="video/mp4">
+        您的浏览器不支持视频标签。
+      </video>
+
+   根据手中开发板选择对应的模版：
+
+   - 直接选择与您开发板型号匹配的模版
+   - 可点击模版中的照片来辅助确认开发板型号
+   - 快速启动项目，无需手动配置参数
+
+   完成参数填写或模版选择后，点击"创建项目"按钮，系统将创建一个新的配置项目。
 
 导入现有项目
 ------------
@@ -91,7 +101,7 @@ LISA Pinmux Tool 提供以下主要功能：
 
 .. raw:: html
 
-   <video width="100%" controls loop muted style="max-width: 800px; margin: 20px auto; display: block;">
+   <video width="100%" controls loop muted playsinline preload="auto" data-seamless-loop="1" data-loop-start="0.5" style="max-width: 800px; margin: 20px auto; display: block;">
      <source src="../_static/pinmux_tool_sidebar_driver.mp4" type="video/mp4">
      您的浏览器不支持视频标签。
    </video>
@@ -103,7 +113,7 @@ LISA Pinmux Tool 提供以下主要功能：
 
 .. raw:: html
 
-   <video width="100%" controls loop muted style="max-width: 800px; margin: 20px auto; display: block;">
+   <video width="100%" controls loop muted playsinline preload="auto" data-seamless-loop="1" data-loop-start="0.5" style="max-width: 800px; margin: 20px auto; display: block;">
      <source src="../_static/pinmux_tool_sidebar_pin.mp4" type="video/mp4">
      您的浏览器不支持视频标签。
    </video>
@@ -115,7 +125,7 @@ LISA Pinmux Tool 提供以下主要功能：
 
 .. raw:: html
 
-   <video width="100%" controls loop muted style="max-width: 800px; margin: 20px auto; display: block;">
+   <video width="100%" controls loop muted playsinline preload="auto" data-seamless-loop="1" data-loop-start="0.5" style="max-width: 800px; margin: 20px auto; display: block;">
      <source src="../_static/pinmux_tool_interactive_config.mp4" type="video/mp4">
      您的浏览器不支持视频标签。
    </video>
@@ -127,7 +137,7 @@ LISA Pinmux Tool 提供以下主要功能：
 ------------
 .. raw:: html
 
-   <video width="100%" controls loop muted style="max-width: 800px; margin: 20px auto; display: block;">
+   <video width="100%" controls loop muted playsinline preload="auto" data-seamless-loop="1" data-loop-start="0.5" style="max-width: 800px; margin: 20px auto; display: block;">
      <source src="../_static/pinmux_tool_export.mp4" type="video/mp4">
      您的浏览器不支持视频标签。
    </video>
@@ -318,11 +328,4 @@ Q: 如何回退到之前的配置？
 --------------------------
 
 A: 如果之前导出了配置文件，可以通过导入功能恢复。如果使用了版本控制，可以从版本历史中恢复之前的文件。
-
-相关资源
-========
-
-- `LISA Pinmux Tool 工具页面 <https://tool.listenai.com/ls-pinmux-tool/>`_
-- :ref:`快速入门 <getting_started>` - ARCS SDK 快速入门指南
-- :ref:`GDB 调试指南 <gdb_debugging>` - 使用 GDB 进行调试
 

@@ -126,16 +126,36 @@ struct net_tx_buf_head
     uint8_t tx_desc_rsv[NET_TX_BUF_DESC_LEN];
 };
 
+#ifndef CONFIG_LWIP_NETAL_TX_BUF_SIZE
 #define NET_TX_BUF_UNIT_SIZE 1536
+#else
+#define NET_TX_BUF_UNIT_SIZE CONFIG_LWIP_NETAL_TX_BUF_SIZE
+#endif
+
+#ifndef CONFIG_LWIP_NETAL_TX_BUF_CNT
 #define NET_TX_BUF_CNT 10
+#else
+#define NET_TX_BUF_CNT CONFIG_LWIP_NETAL_TX_BUF_CNT
+#endif
+
 struct net_tx_buf_tag
 {
     struct net_tx_buf_head head;
     uint8_t buf[NET_TX_BUF_UNIT_SIZE];
 };
 
+#ifndef CONFIG_LWIP_NETAL_TX_SMALL_BUF_SIZE
 #define NET_SHORT_TX_BUF_UNIT_SIZE 128
+#else
+#define NET_SHORT_TX_BUF_UNIT_SIZE CONFIG_LWIP_NETAL_TX_SMALL_BUF_SIZE
+#endif
+
+#ifndef CONFIG_LWIP_NETAL_TX_SMALL_BUF_CNT
 #define NET_SHORT_TX_BUF_CNT 6
+#else
+#define NET_SHORT_TX_BUF_CNT CONFIG_LWIP_NETAL_TX_SMALL_BUF_CNT
+#endif
+
 struct net_short_tx_buf_tag
 {
     struct net_tx_buf_head head;
