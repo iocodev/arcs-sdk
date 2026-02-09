@@ -26,6 +26,11 @@ config LISA_WEBSOCKET_THREAD_STACK_SIZE
     help
         Stack size for websocket thread.
 
+config LISA_WEBSOCKET_THREAD_PRIO
+    int "lisa websocket thread prio"
+    default 5
+    depends on LISA_WEBSOCKET
+
 config LISA_WEBSOCKET_QUEUE_COUNT
     int "lisa websocket queue count"
     default 150

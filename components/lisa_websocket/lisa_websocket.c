@@ -23,6 +23,7 @@
 #define LISA_WEBSOCKET_FRAME_MAX_SIZE (CONFIG_LISA_WEBSOCKET_FRAGMENT_SIZE)
 #define WS_FRAGMENT_RECV_TIMEOUT_MS   (CONFIG_LISA_WEBSOCKET_FRAGMENT_RECV_TIMEOUT_MS)
 #define WS_PING_PONG                  (CONFIG_LISA_WEBSOCKET_PING_PONG_MSG)
+#define WS_THREAD_PRIO                (CONFIG_LISA_WEBSOCKET_THREAD_PRIO)
 
 struct lisa_ws {
     url_info_t u_info;
@@ -139,7 +140,7 @@ lisa_ws_t *lisa_ws_init(lisa_ws_request_t *req)
     lisa_thread_attr_t thread_attr;
     thread_attr.name = "ws_send";
     thread_attr.stack_size = SEND_STACK_SIZE;
-    thread_attr.priority = 5; // OS_PRIORITY_HIGH
+    thread_attr.priority = WS_THREAD_PRIO;
     handle->thread = lisa_thread_create(&thread_attr, lisa_websocket_thread, (void *)handle);
 
     if (handle->thread == NULL) {
@@ -433,6 +434,8 @@ static int lisa_websocket_nopoll_conn(lisa_ws_t *ins)
     if (strcmp(ins->u_info.scheme, "ws") == 0) {
         nopoll_conn = nopoll_conn_new_opts(nopoll_ctx, nopoll_opts, ins->u_info.host, ins->u_info.port,
                                            ins->u_info.host, ins->u_info.path, NULL, NULL);
+        nopoll_opts =  NULL;
+
     } else if (strcmp(ins->u_info.scheme, "wss") == 0) {
         if (!nopoll_conn_opts_set_ssl_certs(nopoll_opts, NULL, 0, NULL, 0, NULL, 0, NULL, 0)) {
             LISA_NLOGE("set_ssl_certs err");
@@ -441,6 +444,7 @@ static int lisa_websocket_nopoll_conn(lisa_ws_t *ins)
         nopoll_conn_opts_ssl_peer_verify(nopoll_opts, nopoll_false);
         nopoll_conn = nopoll_conn_tls_new(nopoll_ctx, nopoll_opts, ins->u_info.host, ins->u_info.port, ins->u_info.host,
                                           ins->u_info.path, NULL, NULL);
+        nopoll_opts =  NULL;
     } else {
         LISA_NLOGE("invalid scheme:%s", ins->u_info.scheme);
         goto err_exit;

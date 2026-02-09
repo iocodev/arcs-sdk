@@ -99,6 +99,7 @@ external_content_exclude = [
     "samples/drivers/hal/**/README.md",
     "samples/Samples_Spec.md",
     "samples/drivers/devices/Devices_Samples_Spec.md",
+    "samples/modules/sqlite3/README.md",
     "components/acomp/logger/**/README.md",
     "demos/face_detect/src/button/FlexibleButton/README.md",
 ]
@@ -151,6 +152,7 @@ html_css_files = [
 html_js_files = [
     'version-switcher.js',
     'feedback-widget.js',
+    'video-fix.js',
 ]
 
 suppress_warnings = ['toc.excluded',

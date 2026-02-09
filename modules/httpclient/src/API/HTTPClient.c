@@ -1905,7 +1905,9 @@ UINT32 HTTPIntrnConnectionOpen (P_HTTP_SESSION pHTTPSession)
 #ifdef _WIN32
                 nRetCode = ioctlsocket(pHTTPSession->HttpConnection.HttpSocket, FIONBIO, &nNonBlocking);
 #else
-                nRetCode = sktSetNonblocking(pHTTPSession->HttpConnection.HttpSocket , nNonBlocking);
+                // nRetCode = sktSetNonblocking(pHTTPSession->HttpConnection.HttpSocket , nNonBlocking);
+                nNonBlocking = 0;
+                nRetCode = ioctlsocket(pHTTPSession->HttpConnection.HttpSocket, FIONBIO, &nNonBlocking);
 #endif
                 if(nRetCode != 0)
                 {
@@ -2098,88 +2100,48 @@ UINT32 HTTPIntrnSend (P_HTTP_SESSION pHTTPSession,
                                 break;
                         }
 
-                        // Reset socket events , only Error, since we don't want to get
-                        // a repeated Write events (socket is connected)
+                        /* Use send directly with timeout instead of select */
+                        /* Set socket send timeout using Timeval */
+                        setsockopt(pConnection->HttpSocket, SOL_SOCKET, SO_SNDTIMEO, &Timeval, sizeof(Timeval));
 
-                        FD_SET(pConnection->HttpSocket, &pConnection->FDError);
-
-#ifdef HTTPC_LWIP
-                        FD_SET(pConnection->HttpSocket, &pConnection->FDWrite);
-
-#endif
-                        // See if we got any events on the socket
-
-                        nSocketEvents = select((pConnection->HttpSocket + 1), 0,
-                                        &pConnection->FDWrite,
-                                        &pConnection->FDError,
-                                        &Timeval);
-                        if(nSocketEvents < 0) // No events on the socket
+                        // Send the data
+                        if((pHTTPSession->HttpFlags & HTTP_CLIENT_FLAG_SECURE) == HTTP_CLIENT_FLAG_SECURE)
                         {
-                                *(nLength) = 0;
-                                break; // To-Do: This might be an error
-                        }
-
-                        if(nSocketEvents == 0) // No new events so
-                        {
-                                continue; // restart this loop
-                        }
-
-
-                        // Socket is writable (we are connected) so send the data
-                        if(FD_ISSET(pConnection->HttpSocket ,&pConnection->FDWrite))
-                        {
-
-                                FD_CLR((UINT32)pConnection->HttpSocket,&pConnection->FDWrite);
-                                // Send the data
-                                if((pHTTPSession->HttpFlags & HTTP_CLIENT_FLAG_SECURE) == HTTP_CLIENT_FLAG_SECURE)
+                                // TLS Protected connection
+                                if(pConnection->TlsNego == FALSE)
                                 {
-                                        // TLS Protected connection
-                                        if(pConnection->TlsNego == FALSE)
+                                        nRetCode = HTTPWrapperSSLNegotiate(&(pHTTPSession->HttpSSL), pConnection->HttpSocket,0,0,"desktop");
+                                        if(nRetCode != 0)
                                         {
-                                                nRetCode = HTTPWrapperSSLNegotiate(&(pHTTPSession->HttpSSL), pConnection->HttpSocket,0,0,"desktop");
-                                                if(nRetCode != 0)
-                                                {
-                                                        // TLS Error
-                                                        nRetCode = HTTP_CLIENT_ERROR_TLS_NEGO;
-                                                        break;
-                                                }
-                                                pConnection->TlsNego = TRUE;
+                                                // TLS Error
+                                                nRetCode = HTTP_CLIENT_ERROR_TLS_NEGO;
+                                                break;
                                         }
-                                        nRetCode = HTTPWrapperSSLSend(&(pHTTPSession->HttpSSL), pConnection->HttpSocket,pData,*(nLength),0);
+                                        pConnection->TlsNego = TRUE;
                                 }
-                                else
-                                {
-                                        nRetCode = send(pConnection->HttpSocket,pData+nSendSize,*(nLength)-nSendSize,0);
-                                }
-
-                                if(nRetCode == SOCKET_ERROR)
-                                {
-                                        nRetCode = SocketGetErr(pHTTPSession->HttpConnection.HttpSocket);
-                                        nRetCode = HTTP_CLIENT_ERROR_SOCKET_SEND;
-                                        break;
-                                }
-								else
-								{
-									nSendSize += nRetCode;
-									if((UINT32)nSendSize != *(nLength))
-										continue;
-								}
-                                // The data was sent to the remote server
-                                *(nLength) = nSendSize;
-                                nRetCode = HTTP_CLIENT_SUCCESS;
-                                break;
+                                nRetCode = HTTPWrapperSSLSend(&(pHTTPSession->HttpSSL), pConnection->HttpSocket,pData,*(nLength),0);
+                        }
+                        else
+                        {
+                                nRetCode = send(pConnection->HttpSocket,pData+nSendSize,*(nLength)-nSendSize,0);
                         }
 
-                        // We had a socket related error
-                        if(FD_ISSET(pConnection->HttpSocket ,&pConnection->FDError))
+                        if(nRetCode == SOCKET_ERROR)
                         {
-                                FD_CLR((UINT32)pConnection->HttpSocket,&pConnection->FDError);
-                                *(nLength) = 0;
-                                // To-Do: Handle this case
+                                nRetCode = SocketGetErr(pHTTPSession->HttpConnection.HttpSocket);
                                 nRetCode = HTTP_CLIENT_ERROR_SOCKET_SEND;
                                 break;
                         }
-
+                        else
+                        {
+                                nSendSize += nRetCode;
+                                if((UINT32)nSendSize != *(nLength))
+                                        continue;
+                        }
+                        // The data was sent to the remote server
+                        *(nLength) = nSendSize;
+                        nRetCode = HTTP_CLIENT_SUCCESS;
+                        break;
                 }
         } while(0);
 
@@ -2211,7 +2173,7 @@ UINT32 HTTPIntrnRecv (P_HTTP_SESSION pHTTPSession,
 {
         INT32           nSocketEvents;
         INT32           nRetCode = HTTP_CLIENT_SUCCESS;
-        HTTP_TIMEVAL    Timeval         = { 0, 50000 };
+        HTTP_TIMEVAL    Timeval         = { 0, 1000000 };
         HTTP_CONNECTION *pConnection     = NULL;
 
         do
@@ -2264,33 +2226,10 @@ UINT32 HTTPIntrnRecv (P_HTTP_SESSION pHTTPSession,
 								break;
 						}
 
+                        setsockopt(pConnection->HttpSocket, SOL_SOCKET, SO_RCVTIMEO, &Timeval, sizeof(Timeval));
 
-                        // Reset socket events
-                        FD_SET(pConnection->HttpSocket, &pConnection->FDRead);
-                        FD_SET(pConnection->HttpSocket, &pConnection->FDError);
-
-                        // See if we got any events on the socket
-                        nSocketEvents = select(pConnection->HttpSocket + 1, &pConnection->FDRead,
-                                        0,
-                                        &pConnection->FDError,
-                                        &Timeval);
-
-                        if(nSocketEvents < 0) // Error or no new socket events
+                        if(PeekOnly == FALSE)
                         {
-                                *(nLength) = 0;
-                                break;
-                        }
-
-                        if(FD_ISSET(pConnection->HttpSocket ,&pConnection->FDRead)) // Are there any read events on the socket ?
-                        {
-
-                                // Clear the event
-                                FD_CLR((UINT32)pConnection->HttpSocket,&pConnection->FDRead);
-
-                                // Socket is readable so so read the data
-                                if(PeekOnly == FALSE)
-                                {
-
                                         if((nRetCode = recv(pConnection->HttpSocket,pData,*(nLength),0)) == SOCKET_ERROR)
                                         {
                                                 // Socket error
@@ -2319,26 +2258,14 @@ UINT32 HTTPIntrnRecv (P_HTTP_SESSION pHTTPSession,
 #else
                                         if ( nRetCode == 0 /*|| nRetCode == HTTP_ECONNRESET*/)
 #endif
-                                        {
-                                                // Connection closed, simply break - this is not an error
-                                                nRetCode =  HTTP_CLIENT_EOS;  // Signal end of stream
-                                                break;
-                                        }
-                                // We have successfully got the data from the server
-                                nRetCode = HTTP_CLIENT_SUCCESS;
-                                break;
-                        }
-                        // We had a socket related error
-                        if(FD_ISSET(pConnection->HttpSocket ,&pConnection->FDError))
                         {
-                                FD_CLR((UINT32)pConnection->HttpSocket,&pConnection->FDError);
-                                *(nLength) = 0;
-
-                                // To-Do: Handle this case
-                                nRetCode = HTTP_CLIENT_ERROR_SOCKET_RECV;
+                                // Connection closed, simply break - this is not an error
+                                nRetCode =  HTTP_CLIENT_EOS;  // Signal end of stream
                                 break;
-
                         }
+                        // We have successfully got the data from the server
+                        nRetCode = HTTP_CLIENT_SUCCESS;
+                        break;
                 }
         }while(0);
 
