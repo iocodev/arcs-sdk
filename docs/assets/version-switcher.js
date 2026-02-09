@@ -147,7 +147,7 @@
     function updateVersionLabel(currentVersion) {
         const versionLabel = document.querySelector('.current-version-label');
         if (versionLabel) {
-            versionLabel.textContent = `v: ${currentVersion}`;
+            versionLabel.textContent = currentVersion;
         }
     }
 
@@ -275,7 +275,7 @@
                 const versionName = e.target.textContent.trim();
                 const versionLabel = document.querySelector('.current-version-label');
                 if (versionLabel) {
-                    versionLabel.textContent = `v: ${versionName}`;
+                    versionLabel.textContent = versionName;
                 }
             }
         });

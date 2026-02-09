@@ -210,7 +210,7 @@ def setup(app):
 <div class="rst-versions" data-toggle="rst-versions" role="note">
   <span class="rst-current-version" data-toggle="rst-current-version">
     <span class="fa fa-book"> 文档版本 </span>
-    <span class="current-version-label">v: {current_version}</span>
+    <span class="current-version-label">{current_version}</span>
     <span class="fa fa-caret-down"></span>
   </span>
   <div class="rst-other-versions">
