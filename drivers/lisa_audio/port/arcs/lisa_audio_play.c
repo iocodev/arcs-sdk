@@ -24,10 +24,10 @@
 /* Must be defined in lisa_audio_arcs.c */
 extern int audio_submit_event_from_isr(internal_audio_event_t *event);
 
-/* DMA 通道定义 */
-#define GPDMA_DAC0_CHN  (2)
+/* DMA 通道定义 (通过 Kconfig 配置) */
+#define GPDMA_DAC0_CHN  CONFIG_LISA_AUDIO_PLAY_DMA_CHN
 #ifdef CONFIG_LISA_AUDIO_PLAY_ECHO_ENABLE
-#define GPDMA_ECHO_CHN        (3)
+#define GPDMA_ECHO_CHN        CONFIG_LISA_AUDIO_PLAY_ECHO_DMA_CHN
 #define ECHO_BUFFER_COUNT     CONFIG_LISA_AUDIO_RECORD_BUFFER_COUNT
 #define ECHO_BUFFER_SAMPLES   CONFIG_LISA_AUDIO_RECORD_BUFFER_SAMPLES
 #endif

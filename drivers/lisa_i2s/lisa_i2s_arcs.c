@@ -1135,9 +1135,9 @@ static const lisa_i2s_api_t arcs_i2s_api = {
 
 /* ===== 设备注册 ===== */
 #ifdef CONFIG_LISA_I2S0
-LISA_DEVICE_REGISTER(i2s0, &arcs_i2s_api, &i2s0_priv, NULL, arcs_i2s0_init, LISA_DEVICE_PRIORITY_NORMAL);
+LISA_DEVICE_REGISTER(i2s0, &arcs_i2s_api, &i2s0_priv, NULL, arcs_i2s0_init, LISA_DEVICE_LEVEL_NORMAL, LISA_DEVICE_PRIORITY_NORMAL);
 #endif
 
 #ifdef CONFIG_LISA_I2S1
-LISA_DEVICE_REGISTER(i2s1, &arcs_i2s_api, &i2s1_priv, NULL, arcs_i2s1_init, LISA_DEVICE_PRIORITY_NORMAL);
+LISA_DEVICE_REGISTER(i2s1, &arcs_i2s_api, &i2s1_priv, NULL, arcs_i2s1_init, LISA_DEVICE_LEVEL_NORMAL, LISA_DEVICE_PRIORITY_NORMAL);
 #endif

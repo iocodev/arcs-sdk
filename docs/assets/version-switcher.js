@@ -275,7 +275,7 @@
                 const versionName = e.target.textContent.trim();
                 const versionLabel = document.querySelector('.current-version-label');
                 if (versionLabel) {
-                    versionLabel.textContent = versionName;
+                    versionLabel.textContent = currentVersion;
                 }
             }
         });

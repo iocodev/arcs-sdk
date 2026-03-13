@@ -251,30 +251,23 @@ static int cst816d_touch_read_event_internal(lisa_touch_cst816d_priv_t *priv, li
         uint16_t y = ((read_buf[5] & 0x0F) << 8) | read_buf[6];
         
         /* 解析事件标志（XH 高4位）*/
-        uint8_t event_flag = (read_buf[3] >> 4) & 0x0F;
-        bool pressed = (event_flag != CST816D_EVENT_LIFT_UP);
+        bool pressed =  ((read_buf[3] >> 4) == CST816D_EVENT_LIFT_UP) ? false : true;
         
         if (pressed) {
-            event->type = (event_flag == CST816D_EVENT_CONTACT) ? 
-                          LISA_TOUCH_EVENT_CONTACT : LISA_TOUCH_EVENT_PRESS;
+            event->type = LISA_TOUCH_POINT_PRESSED;
             event->point_count = 1;
             event->points[0].id = 0;
             event->points[0].x = x;
             event->points[0].y = y;
-            event->points[0].state = (event_flag == CST816D_EVENT_CONTACT) ?
-                                     LISA_TOUCH_POINT_CONTACT : LISA_TOUCH_POINT_PRESSED;
+            event->points[0].state = LISA_TOUCH_POINT_PRESSED;
         } else {
             event->type = LISA_TOUCH_EVENT_RELEASE;
-            event->point_count = 1;
-            event->points[0].id = 0;
-            event->points[0].x = x;
-            event->points[0].y = y;
-            event->points[0].state = LISA_TOUCH_POINT_RELEASED;
+            event->point_count = 0;
         }
         
         LISA_LOGD(LOG_TAG, "Touch: press=%d, point_num=%d, x=%d, y=%d", pressed, point_num, x, y);
     } else {
-        event->type = LISA_TOUCH_EVENT_NONE;
+        event->type = LISA_TOUCH_EVENT_RELEASE;
         event->point_count = 0;
     }
     
@@ -571,4 +564,5 @@ LISA_DEVICE_REGISTER(touch_cst816d,                  /* 设备名称 */
                      &touch_cst816d_priv,            /* 私有数据指针 */
                      NULL,                           /* 用户数据 */
                      lisa_touch_cst816d_init,        /* 初始化函数 */
+                     LISA_DEVICE_LEVEL_NORMAL,       /* 级别 */
                      LISA_DEVICE_PRIORITY_NORMAL);   /* 优先级 */

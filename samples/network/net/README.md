@@ -58,15 +58,13 @@ NetDev 提供了统一的网络设备管理接口，支持多网卡共存和自�
 CONFIG_LISA_MODEM=y
 ```
 
-## 编译运行
-
-### 编译
+## 编译
 
 ```{eval-rst}
 .. include:: /sample_build.rst
 ```
 
-### 烧录
+## 烧录
 
 ```{eval-rst}
 .. include:: /sample_flash.rst

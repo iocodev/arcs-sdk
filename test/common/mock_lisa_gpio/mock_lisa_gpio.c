@@ -26,12 +26,14 @@ LISA_DEVICE_REGISTER(gpioa,
                      NULL,
                      NULL,
                      mock_lisa_gpio_init,
+                     LISA_DEVICE_LEVEL_NORMAL,
                      LISA_DEVICE_PRIORITY_LOWEST);
 LISA_DEVICE_REGISTER(gpiob,
                      &mock_gpio_api,
                      NULL,
                      NULL,
                      mock_lisa_gpio_init,
+                     LISA_DEVICE_LEVEL_NORMAL,
                      LISA_DEVICE_PRIORITY_LOWEST);
 
 void mock_lisa_gpio_reset(void)

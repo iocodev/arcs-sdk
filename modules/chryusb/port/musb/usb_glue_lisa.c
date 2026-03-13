@@ -26,10 +26,28 @@ static struct musb_fifo_cfg musb_device_table[] = {
 };
 // clang-format on
 
+static struct musb_fifo_cfg musb_host_table[] = {
+    { .ep_num =  0, .style = FIFO_TXRX, .maxpacket = 64   },
+    { .ep_num =  1, .style = FIFO_TXRX, .maxpacket = 512  },
+    { .ep_num =  2, .style = FIFO_TXRX, .maxpacket = 512  },
+    { .ep_num =  3, .style = FIFO_TXRX, .maxpacket = 1024 },
+    { .ep_num =  4, .style = FIFO_TXRX, .maxpacket = 64   },
+    { .ep_num =  5, .style = FIFO_TXRX, .maxpacket = 64   },
+    { .ep_num =  6, .style = FIFO_TXRX, .maxpacket = 64   },
+    { .ep_num =  7, .style = FIFO_TXRX, .maxpacket = 64   },
+};
+// clang-format on
+
 uint8_t usbd_get_musb_fifo_cfg(struct musb_fifo_cfg **cfg)
 {
     *cfg = musb_device_table;
     return sizeof(musb_device_table) / sizeof(musb_device_table[0]);
+}
+
+uint8_t usbh_get_musb_fifo_cfg(struct musb_fifo_cfg **cfg)
+{
+    *cfg = musb_host_table;
+    return sizeof(musb_host_table) / sizeof(musb_host_table[0]);
 }
 
 uint32_t usb_get_musb_ram_size(void)
@@ -81,3 +99,32 @@ void usb_dc_low_level_deinit(void)
     register_ISR(IRQ_USBC_VECTOR, NULL, NULL);
     __HAL_CRM_USB_CLK_DISABLE();
 }
+
+#if CONFIG_CHERRYUSB_HOST
+struct usbh_bus;
+static void usbh_irq_handler(void)
+{
+    extern void USBH_IRQHandler(uint8_t busid);
+    USBH_IRQHandler(0);
+
+}
+
+void usb_hc_low_level_init(struct usbh_bus *bus)
+{
+    // enable usb clock
+    // __HAL_CRM_USB_CLK_ENABLE();
+    // IP_CMN_SYS->REG_USB_CTRL1.bit.USBC_CFG_IDDIG = 0;
+    // IP_CMN_SYS->REG_USB_CTRL1.bit.UTMI_DATABUS16_8 = 1;
+
+    /* Register USB ISR */
+    register_ISR(IRQ_USBC_VECTOR, usbh_irq_handler, NULL);
+    enable_IRQ(IRQ_USBC_VECTOR);
+}
+
+void usb_hc_low_level_deinit(struct usbh_bus *bus)
+{
+    disable_IRQ(IRQ_USBC_VECTOR);
+    register_ISR(IRQ_USBC_VECTOR, NULL, NULL);
+    __HAL_CRM_USB_CLK_DISABLE();
+}
+#endif

@@ -84,9 +84,6 @@ CONFIG_MODULE_HEAP=y                  # 使能模块堆内存
 CONFIG_PSRAM_HEAP_SIZE=0x3b0000      # PSRAM堆大小
 CONFIG_BOOT=n                         # 禁用启动配置
 
-CONFIG_MEM_CONFIG=n                   # 禁用默认内存配置
-CONFIG_MEM_CONFIG_USE_CUSTOM_FILE=y  # 使用自定义内存配置
-
 CONFIG_BOOT_HART=n                    # 禁用HART启动
 
 CONFIG_ARCS_HAL_LSF=y                # 使能LSF硬件抽象层

@@ -7,13 +7,20 @@
 #define USBH_VIDEO_H
 
 #include "usb_video.h"
+#include "usb_hc.h"
 
 #define USBH_VIDEO_FORMAT_UNCOMPRESSED 0
 #define USBH_VIDEO_FORMAT_MJPEG        1
 
+/* Number of bulk URB receive chunks per streaming session */
+#ifndef CONFIG_USBH_VIDEO_BULK_CHUNK_SIZE
+#define CONFIG_USBH_VIDEO_BULK_CHUNK_SIZE 512
+#endif
+
 struct usbh_video_resolution {
     uint16_t wWidth;
     uint16_t wHeight;
+    uint32_t dwDefaultFrameInterval;
 };
 
 struct usbh_video_format {
@@ -22,25 +29,25 @@ struct usbh_video_format {
     uint8_t num_of_frames;
 };
 
-struct usbh_videoframe {
-    uint8_t *frame_buf;
-    uint32_t frame_bufsize;
-    uint32_t frame_format;
-    uint32_t frame_size;
-};
+/* Forward declaration so the callback typedef can reference struct usbh_video */
+struct usbh_video;
 
-struct usbh_videostreaming {
-    struct usbh_videoframe *frame;
-    uint32_t frame_format;
-    uint32_t bufoffset;
-    uint16_t width;
-    uint16_t height;
-};
+/**
+ * Frame callback: called once per complete UVC frame.
+ * @param video_class  the video instance
+ * @param frame_buf    pointer to the start of frame data (payload headers stripped)
+ * @param frame_size   number of valid bytes in frame_buf
+ * @param arg          user argument passed to usbh_video_start_streaming()
+ */
+typedef void (*usbh_video_frame_callback_t)(struct usbh_video *video_class,
+                                            uint8_t *frame_buf,
+                                            uint32_t frame_size,
+                                            void *arg);
 
 struct usbh_video {
     struct usbh_hubport *hport;
     struct usb_endpoint_descriptor *isoin;  /* ISO IN endpoint */
-    struct usb_endpoint_descriptor *isoout; /* ISO OUT endpoint */
+    struct usb_endpoint_descriptor *bulkin; /* Bulk IN endpoint */
 
     uint8_t ctrl_intf; /* interface number */
     uint8_t data_intf; /* interface number */
@@ -48,13 +55,26 @@ struct usbh_video {
     struct video_probe_and_commit_controls probe;
     struct video_probe_and_commit_controls commit;
     uint16_t isoin_mps;
-    uint16_t isoout_mps;
     bool is_opened;
     uint8_t current_format;
+    bool is_bulk;
     uint16_t bcdVDC;
     uint8_t num_of_intf_altsettings;
     uint8_t num_of_formats;
     struct usbh_video_format format[3];
+
+    /* bulk streaming state */
+    bool streaming;
+    uint8_t last_fid;                        /* last UVC FID bit, 0xFF = uninitialized */
+    uint8_t bulk_error_count;                /* consecutive bulk URB error counter; cleared on success */
+    uint8_t *frame_buf;                      /* user-provided frame assembly buffer */
+    uint32_t frame_bufsize;                  /* size of frame_buf */
+    uint32_t frame_offset;                   /* current write offset into frame_buf */
+    uint8_t *chunk_buf;                      /* user-provided DMA staging buffer (one UVC payload) */
+    uint32_t chunk_size;                     /* size of chunk_buf; equals dwMaxPayloadTransferSize */
+    usbh_video_frame_callback_t frame_cb;    /* called once per complete frame */
+    void *frame_cb_arg;                      /* user argument forwarded to frame_cb */
+    struct usbh_urb bulkin_urb;              /* URB for bulk IN streaming */
 
     void *user_data;
 };
@@ -77,6 +97,36 @@ void usbh_video_list_info(struct usbh_video *video_class);
 
 void usbh_video_run(struct usbh_video *video_class);
 void usbh_video_stop(struct usbh_video *video_class);
+
+/**
+ * Start bulk video streaming.
+ *
+ * @param video_class   video instance (must be opened via usbh_video_open first)
+ * @param frame_buf     caller-provided buffer for assembled frames (DMA-safe, PSRAM ok)
+ * @param frame_bufsize size of frame_buf in bytes
+ * @param chunk_buf     caller-provided DMA staging buffer for one UVC payload unit (must be
+ *                      DMA-safe and aligned to CONFIG_USB_ALIGN_SIZE).  Size should be at
+ *                      least video_class->probe.dwMaxPayloadTransferSize bytes.
+ * @param chunk_bufsize size of chunk_buf in bytes
+ * @param cb            callback invoked once per complete UVC frame
+ * @param arg           opaque argument forwarded to cb
+ * @return 0 on success, negative on error
+ */
+int usbh_video_start_streaming(struct usbh_video *video_class,
+                               uint8_t *frame_buf,
+                               uint32_t frame_bufsize,
+                               uint8_t *chunk_buf,
+                               uint32_t chunk_bufsize,
+                               usbh_video_frame_callback_t cb,
+                               void *arg);
+
+/**
+ * Stop bulk video streaming. Cancels the pending URB and clears streaming state.
+ *
+ * @param video_class   video instance
+ * @return 0 on success, negative on error
+ */
+int usbh_video_stop_streaming(struct usbh_video *video_class);
 
 #ifdef __cplusplus
 }

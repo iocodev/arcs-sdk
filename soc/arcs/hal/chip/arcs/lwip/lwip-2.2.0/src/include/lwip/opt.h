@@ -2012,8 +2012,8 @@
 #define LWIP_COMPAT_SOCKETS   1
 #else
 #define LWIP_COMPAT_SOCKETS   0
-#define SO_SSL_CONFIG  0xfff5 /*4g ssl配置*/
 #endif
+#define SO_SSL_CONFIG  0xfff5 /*4g ssl配置*/
 
 #endif
 
