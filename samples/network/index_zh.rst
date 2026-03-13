@@ -6,10 +6,10 @@
 .. toctree::
     :maxdepth: 1
 
-    wifi_single_core/README.md
-    wifi_ble_single_core/README.md
-    wifi_bt_single_core/README.md
-    wifi_dual_core/index_zh
+    coex/single_core/wifi_ble_netcfg/README.rst
+    wifi/single_core/README.md
+    wifi/dual_core/index_zh
+    coex/dual_core/wifi_ble_netcfg/index_zh
     http/README.md
     http_download_perf/README.md
     websocket/README.md
@@ -22,3 +22,4 @@
     micro-rtsp-c/av_stream/README.md
     modem/README.md
     net/README.md
+    wifi_httpdns/README.md

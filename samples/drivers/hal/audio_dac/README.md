@@ -73,9 +73,6 @@ CONFIG_MODULE_HEAP=y                  # 使能模块堆内存
 CONFIG_PSRAM_HEAP_SIZE=0x3b0000      # PSRAM堆大小
 CONFIG_BOOT=n                         # 禁用启动配置
 
-CONFIG_MEM_CONFIG=n                   # 禁用默认内存配置
-CONFIG_MEM_CONFIG_USE_CUSTOM_FILE=y  # 使用自定义内存配置
-
 CONFIG_BOOT_HART=n                    # 禁用HART启动
 
 CONFIG_ARCS_HAL_LSF=y                # 使能LSF硬件抽象层
@@ -266,7 +263,6 @@ Hello, world! Audio DAC
    - 使用 ICStream 进行核间数据传输
 
 3. **内存配置**：
-   - 使用自定义内存配置文件 `memap.h`（`CONFIG_MEM_CONFIG_USE_CUSTOM_FILE=y`）
    - PSRAM 堆大小配置为 3.7MB（`CONFIG_PSRAM_HEAP_SIZE=0x3b0000`）
 
 4. **音频数据格式**：

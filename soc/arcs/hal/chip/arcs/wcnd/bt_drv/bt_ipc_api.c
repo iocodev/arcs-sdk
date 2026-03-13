@@ -111,7 +111,7 @@ ls_err_t btos_send_app_evt_api(btos_task_id task_id, uint16_t msg_id, void *msg_
 
     CLOGD("btos_send_app_evt_api:0x%x", msg_id);
 
-#ifdef CFG_AMP_IPC
+#ifdef CFG_AMP_IPC_MRPC_CLIENT_BT
     btos_malloc_api(&(app_event.msg_body), sizeof(btos_msg_t)+msg_body_len);
 #else
     app_event.msg_body = btos_malloc(sizeof(btos_msg_t) + msg_body_len);

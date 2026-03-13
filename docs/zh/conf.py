@@ -80,6 +80,7 @@ external_content_contents = [
     (SDK_BASE, "boards/**/*.md"),
     (SDK_BASE, "components/**/*.rst"),
     (SDK_BASE, "components/**/*.md"),
+    (SDK_BASE, "system/**/*.md"),
     (SDK_BASE, "samples/**/*.rst"),
     (SDK_BASE, "samples/**/*.md"),
     (SDK_BASE, "demos/**/*.rst"),
@@ -172,7 +173,6 @@ html_js_files = [
 ]
 
 suppress_warnings = ['toc.excluded',
-                    'toc.not_readable',
                     'toc.not_included',  # 允许 sample_build.rst、sample_flash.rst 等被 include 的文件不在 toctree 中
                     'toc.secnum','toc.circular','epub.duplicated_toc_entry','autosectionlabel.*',
                     'app.add_source_parser',

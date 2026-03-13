@@ -369,4 +369,5 @@ LISA_DEVICE_REGISTER(audio0,
                      &audio_priv,
                      NULL,
                      audio_init,
+                     LISA_DEVICE_LEVEL_NORMAL,
                      CONFIG_LISA_AUDIO_INIT_PRIORITY);

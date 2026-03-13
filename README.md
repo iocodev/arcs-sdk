@@ -18,20 +18,20 @@ ARCS SDK 是一个专为嵌入式系统设计的轻量级软件开发工具包�
 ## 目录结构
 ```
 arcs-sdk/
-├── boards/                            ← 板级文件
-├── soc/                               ← soc相关文件                             
-├── startup/                           ← 系统启动相关初始化
-├── drivers/                           ← 驱动文件 
-├── cmake/                             ← CMake构建扩展 
-├── components/                        ← 自研软件库
-├── modules/                           ← 第三方开源库 
+├── boards/                            ← 板级配置
+├── soc/                               ← SoC目录
+├── system/                            ← 系统基础设施
+├── drivers/                           ← 外设驱动
+├── components/                        ← 功能组件
+├── modules/                           ← 第三方开源库
+├── samples/                           ← 示例代码
+├── demos/                             ← 完整演示项目
 ├── tools/                             ← 开发工具集
-├── samples/                           ← 示例代码 
-├── tests/                             ← 测试代码
-├── docs/                              ← 文档构建 
-├── README.md                          ← 仓库文档
+├── cmake/                             ← CMake 构建扩展
+├── docs/                              ← 文档构建
+├── test/                              ← 测试代码
 ├── VERSION                            ← 版本信息
-├── LICENSE                            ← 开源许可证
+└── LICENSE                            ← 开源许可证
 ```
 
 ---

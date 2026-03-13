@@ -12,7 +12,7 @@ ARCS SDK 文档
    :caption: 章节
 
    get_started
-   gdb
+   build_and_debug/index
    boards/index_zh
    drivers/index_zh
    components/index_zh

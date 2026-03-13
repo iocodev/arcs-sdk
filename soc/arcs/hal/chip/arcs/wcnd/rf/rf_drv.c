@@ -362,6 +362,17 @@ void rf_load_mfg_cali_goldden()
     IP_RFIF->REG_TX_REG1.bit.RF_TX_PPA_IN_ATT_RES = 2;
     IP_RFIF->REG_TX_DAC_LOGIC0.bit.REG_RFDAC_SRC_10U_TRIM_OFDM = 30;
     IP_RFIF->REG_TX_DAC_LOGIC0.bit.REG_RFDAC_SRC_10U_TRIM_DSSS = 30;
+#elif RF_BOARD_VER == 4 // Aopu module
+    IP_AON_CTRL->REG_AON_FRC_CTRL0.bit.XO24M_CAP_FRC_REG = 7;
+    IP_RFIF->REG_TX_LOGIC0.bit.REG_RF_TX_PPA_CAP_SW_WF_0_OFDM = 13;
+    IP_RFIF->REG_TX_LOGIC0.bit.REG_RF_TX_PPA_CAP_SW_WF_1_OFDM = 12;
+    IP_RFIF->REG_TX_LOGIC0.bit.REG_RF_TX_PPA_CAP_SW_WF_2_OFDM = 10;
+    IP_RFIF->REG_TX_LOGIC0.bit.REG_RF_TX_PPA_CAP_SW_WF_0_DSSS = 13;
+    IP_RFIF->REG_TX_LOGIC0.bit.REG_RF_TX_PPA_CAP_SW_WF_1_DSSS = 12;
+    IP_RFIF->REG_TX_LOGIC1.bit.REG_RF_TX_PPA_CAP_SW_WF_2_DSSS = 10;
+    IP_RFIF->REG_TX_LOGIC1.bit.REG_RF_TX_PPA_CAP_SW_BT_0 = 13;
+    IP_RFIF->REG_TX_LOGIC1.bit.REG_RF_TX_PPA_CAP_SW_BT_1 = 12;
+    IP_RFIF->REG_TX_LOGIC1.bit.REG_RF_TX_PPA_CAP_SW_BT_2 = 10;
 #endif
 }
 
@@ -899,16 +910,13 @@ void rf_init()
     rf_load_nv_config();
     rf_delay_config(CRM_GetCmn_peri_pclkFreq());
     rf_war_config();
-    #if defined(WCN_TYPE_WF)
-    //get para from efuse
+#if defined(WCN_TYPE_WF)
+    /* Get parameters from efuse */
     ls_get_efuse_para();
-    ls_temp_default_por(); //default 26 temp por
-    #endif
+    ls_temp_default_por(); /* default 26C temperature POR */
     wf_clk_init();
     wf_soc_init();
-
-#if defined(WCN_TYPE_WF)
-    /* update efuse calibrate data */
+    /* Update efuse calibration data */
     nv_fixzone_load_rf_config();
 #endif
 #if defined(WCN_TYPE_BT)

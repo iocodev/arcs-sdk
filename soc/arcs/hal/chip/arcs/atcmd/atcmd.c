@@ -395,8 +395,10 @@ int atcmd_help(int type, void *params)
     atcmd_wifi_help();
 #endif
     atcmd_local_help();
+#if defined(CFG_ATCMD_NET)
     atcmd_iperf_help();
     atcmd_lwip_help();
+#endif
 #if BT_WIFI_COEX
     atcmd_bt_help();
 #endif
@@ -410,8 +412,10 @@ void atcmd_init(void)
     atcmd_wifi_register();
 #endif
     atcmd_local_register();
+#if defined(CFG_ATCMD_NET)
     atcmd_iperf_register();
     atcmd_lwip_register();
+#endif
 #if BT_WIFI_COEX
     atcmd_bt_register();
 #endif

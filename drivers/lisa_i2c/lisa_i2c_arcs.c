@@ -577,6 +577,7 @@ LISA_DEVICE_REGISTER(i2c0,                        /* 设备名称 */
                      &i2c0_priv,                  /* 私有数据指针 */
                      NULL,                        /* 用户数据 */
                      arcs_i2c0_init,              /* 初始化函数 */
+                     LISA_DEVICE_LEVEL_NORMAL,    /* 级别 */
                      LISA_DEVICE_PRIORITY_NORMAL); /* 优先级 */
 #endif
 
@@ -586,5 +587,6 @@ LISA_DEVICE_REGISTER(i2c1,                        /* 设备名称 */
                      &i2c1_priv,                  /* 私有数据指针 */
                      NULL,                        /* 用户数据 */
                      arcs_i2c1_init,              /* 初始化函数 */
+                     LISA_DEVICE_LEVEL_NORMAL,    /* 级别 */
                      LISA_DEVICE_PRIORITY_NORMAL); /* 优先级 */
 #endif
