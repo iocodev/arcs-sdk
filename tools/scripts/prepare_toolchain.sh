@@ -17,10 +17,9 @@ fi
 TOOLCHAIN_URL=https://listenai-firmware-delivery.oss-cn-beijing.aliyuncs.com/ARCS/tools/toolchain/linux-amd64/nuclei_riscv_newlibc_prebuilt_linux64_2025.02.tar.bz2
 
 INSTALL_DIR="${1:-${HOME}/.listenai}"
-GCC_DIR="${INSTALL_DIR}/gcc"
 
-mkdir -p "${GCC_DIR}"
+mkdir -p "${INSTALL_DIR}"
 trap 'rm -f "${INSTALL_DIR}/nuclei-toolchain.tar.bz2"' ERR
 wget -O "${INSTALL_DIR}/nuclei-toolchain.tar.bz2" ${TOOLCHAIN_URL}
-tar -xvjf "${INSTALL_DIR}/nuclei-toolchain.tar.bz2" --strip-components=1 -C "${GCC_DIR}"
+tar -xvjf "${INSTALL_DIR}/nuclei-toolchain.tar.bz2" -C "${INSTALL_DIR}"
 rm -f "${INSTALL_DIR}/nuclei-toolchain.tar.bz2"

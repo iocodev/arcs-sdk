@@ -14,6 +14,14 @@
 环境搭建
 ========
 
+安装系统依赖
+----------------
+
+.. code-block:: shell
+
+   sudo apt update
+   sudo apt install -y wget bzip2 python3 git
+
 自动搭建（推荐）
 ----------------
 
