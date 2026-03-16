@@ -77,6 +77,20 @@ find_dev_tools() {
     local current_dir="$SCRIPT_DIR"
     local dir_name="$DEV_TOOLS_DIR_NAME"
 
+    # 优先检查 ~/.listenai（env.sh 默认安装路径）
+    if [ -d "${HOME}/.listenai" ]; then
+        local home_tools="${HOME}/.listenai"
+        if [ -d "$home_tools/$DEV_TOOL_LISTENAI_TOOLS_DIR_NAME" ]; then
+            echo "Found LISTENAI_TOOLS_PATH: $home_tools/$DEV_TOOL_LISTENAI_TOOLS_DIR_NAME"
+            export LISTENAI_TOOLS_PATH="$home_tools/$DEV_TOOL_LISTENAI_TOOLS_DIR_NAME"
+        fi
+        if [ -d "$home_tools/$DEV_TOOL_TOOLCHAIN_DIR_NAME" ]; then
+            echo "Found NUCLEI_TOOLCHAIN_PATH: $home_tools/$DEV_TOOL_TOOLCHAIN_DIR_NAME"
+            export NUCLEI_TOOLCHAIN_PATH="$home_tools/$DEV_TOOL_TOOLCHAIN_DIR_NAME"
+        fi
+        return 0
+    fi
+
     echo "trying to find $dir_name in parent directories..."
 
     while [ "$current_dir" != "/" ]; do

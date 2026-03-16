@@ -123,10 +123,29 @@ _env_setup_path() {
 
 # ─── 工具链安装 ───────────────────────────────────────────────────────────────
 
+_env_check_deps() {
+    # 检查系统依赖，返回缺失的包列表
+    local missing=()
+    command -v wget &>/dev/null || command -v curl &>/dev/null || missing+=("wget")
+    command -v bzip2 &>/dev/null || command -v python3 &>/dev/null || missing+=("bzip2")
+    command -v git &>/dev/null || missing+=("git")
+    if [ ${#missing[@]} -gt 0 ]; then
+        _env_miss "缺少系统依赖: ${missing[*]}"
+        _env_info "请运行: sudo apt install -y ${missing[*]}"
+        return 1
+    fi
+    return 0
+}
+
 _env_install_toolchain() {
     local dev_tools_path="$1"
     local force="${2:-false}"
     local has_error=false
+
+    # 前置依赖检查
+    if ! _env_check_deps; then
+        return 1
+    fi
 
     # GCC 交叉编译器
     local toolchain_path="$dev_tools_path/$_ENV_TOOLCHAIN_DIR_NAME"
@@ -138,6 +157,7 @@ _env_install_toolchain() {
             _env_ok "GCC 工具链安装完成"
         else
             _env_miss "GCC 工具链安装失败"
+            _env_info "可尝试手动安装: bash tools/scripts/prepare_toolchain.sh"
             has_error=true
         fi
     fi
@@ -152,6 +172,7 @@ _env_install_toolchain() {
             _env_ok "listenai-tools 安装完成"
         else
             _env_miss "listenai-tools 安装失败"
+            _env_info "可尝试手动安装: bash tools/scripts/prepare_listenai_tools.sh"
             has_error=true
         fi
     fi
@@ -388,7 +409,7 @@ _env_default() {
         gcc_ver=$("$NUCLEI_TOOLCHAIN_PATH/bin/riscv64-unknown-elf-gcc" --version 2>/dev/null | head -1 | sed 's/.*) //')
         _env_ok "GCC toolchain       $gcc_ver"
     else
-        _env_miss "GCC toolchain       未就绪，运行 'source env.sh setup' 安装"
+        _env_miss "GCC toolchain       未就绪"
         has_problem=true
     fi
 
@@ -397,8 +418,21 @@ _env_default() {
         cmake_ver=$("$LISTENAI_TOOLS_PATH/cmake/bin/cmake" --version 2>/dev/null | head -1 | awk '{print $NF}')
         _env_ok "listenai-tools      CMake $cmake_ver"
     else
-        _env_miss "listenai-tools      未就绪，运行 'source env.sh setup' 安装"
+        _env_miss "listenai-tools      未就绪"
         has_problem=true
+    fi
+
+    if [ "$has_problem" = true ]; then
+        echo ""
+        _env_info "解决方法:"
+        _env_info "  方法一: 安装依赖后自动下载"
+        _env_info "    sudo apt install -y wget bzip2"
+        _env_info "    source env.sh setup"
+        echo ""
+        _env_info "  方法二: 已有工具链时手动设置"
+        _env_info "    export NUCLEI_TOOLCHAIN_PATH=\$HOME/.listenai/gcc"
+        _env_info "    export LISTENAI_TOOLS_PATH=\$HOME/.listenai/listenai-tools"
+        _env_info "    source env.sh"
     fi
 
     # ── 2. 设置 PATH ──
@@ -490,7 +524,7 @@ _env_main() {
 _env_main "$@"
 
 # 清理内部函数，避免污染用户 shell
-unset -f _env_main _env_default _env_check _env_install_toolchain
+unset -f _env_main _env_default _env_check _env_check_deps _env_install_toolchain
 unset -f _env_set_from_dev_tools _env_setup_path _env_find_dev_tools _env_info_cmd
 unset -f _env_toolchain_valid _env_tools_valid
 unset -f _env_submodule_sync _env_submodule_status _env_submodule_clean _env_submodule_check_quick
