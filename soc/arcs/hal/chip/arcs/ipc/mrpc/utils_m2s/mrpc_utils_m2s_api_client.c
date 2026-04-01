@@ -34,4 +34,3 @@ int32_t pm_sync_config(pm_config_t * config)
     return resp.hdr.status;
 }
 
-

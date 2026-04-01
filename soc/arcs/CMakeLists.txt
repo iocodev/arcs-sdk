@@ -1,5 +1,5 @@
 # SoC-specific linker fragments (outside HAL submodule)
-set(_SOC_LD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/linker)
+set(_SOC_LD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/common/linker)
 if(EXISTS ${_SOC_LD_DIR})
     # WiFi memory layout (only when WiFi RAM is enabled)
     if(CONFIG_MEM_WFRAM_SIZE GREATER 0)
@@ -40,4 +40,4 @@ if(EXISTS ${_SOC_LD_DIR})
 endif()
 
 add_subdirectory(hal)
-add_subdirectory(startup)
+add_subdirectory(common)

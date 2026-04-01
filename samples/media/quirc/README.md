@@ -113,7 +113,6 @@ samples/media/quirc/
 ├── CMakeLists.txt          # CMake 配置
 ├── Kconfig                 # 配置选项
 ├── prj.conf                # 项目配置
-├── build.sh                # 构建脚本
 ├── sample.yaml             # 示例描述
 ├── README.md               # 本文件
 ├── src/

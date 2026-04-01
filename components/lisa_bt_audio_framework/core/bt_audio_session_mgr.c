@@ -1169,9 +1169,9 @@ static void uplink_encode_task(void *param)
                                         pcm_buffer, pcm_frame_size);
         
         if (pcm_len < pcm_frame_size) {
-            /* 数据不足一帧，等待更多数据 */
-            vTaskDelay(pdMS_TO_TICKS(5));
-            continue;
+            /* 数据不足一帧，填充静音后继续编码，防止 BT 链路因无数据而断开 */
+            memset(pcm_buffer + pcm_len, 0, pcm_frame_size - pcm_len);
+
         }
         
         /* 2. 编码一帧PCM */

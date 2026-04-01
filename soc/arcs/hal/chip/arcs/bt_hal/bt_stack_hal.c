@@ -757,11 +757,11 @@ uint8_t bt_stack_nvs_del(uint8_t param_id)
 #else
 uint8_t bt_stack_nvs_get(uint8_t param_id, uint8_t * lengthPtr, uint8_t *buf)
 {
-    size_t len = 0;
+    uint32_t len = 0;
     uint8_t ret = 0;
     len = *lengthPtr;
-    ret = nvds_get(param_id, &len, buf);
-    *lengthPtr = (uint8_t)len;
+    ret = nvds_get(param_id, (size_t *)&len, buf);
+    *lengthPtr = len;
     //CLOGD("nvs_get,id:0x%x, ret:%d", param_id, ret);
     return ret;
 }

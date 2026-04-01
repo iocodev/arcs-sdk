@@ -13,6 +13,7 @@ usage() {
     echo "  -h, --help             显示此帮助信息"
     echo "  -r, --release          以 Release 模式构建 (移除 DEBUG_PATH 信息)"
     echo "  -w, --warnings-as-errors 将警告视为错误"
+    echo "  -c, --config <file>    指定配置文件 (默认: prj.conf)"
     echo "  -v, --verbose          显示详细的编译命令 (Ninja: -v, Makefile: VERBOSE=1)"
     echo "  -d, --debug            启用调试模式 (仅 Ninja: -d explain)"
     echo "  -G, --generator <type> 指定构建工具 (Ninja 或 Makefile, 默认: Ninja)"
@@ -39,6 +40,7 @@ RELEASE=false
 VERBOSE=false
 DEBUG=false
 GENERATOR="Ninja"
+CONFIG_FILE="prj.conf"
 DEV_TOOLS_DIR_NAME="listenai-dev-tools"
 DEV_TOOL_TOOLCHAIN_DIR_NAME="gcc"
 DEV_TOOL_LISTENAI_TOOLS_DIR_NAME="listenai-tools"
@@ -108,6 +110,24 @@ find_dev_tools() {
         fi
         current_dir=$(dirname "$current_dir")
     done
+}
+
+resolve_config_path() {
+    case "$CONFIG_FILE" in
+        /*)
+            echo "$CONFIG_FILE"
+            ;;
+        *)
+            echo "$PROJECT_PATH/$CONFIG_FILE"
+            ;;
+    esac
+}
+
+resolve_project_path() {
+    if ! PROJECT_PATH=$(cd "$PROJECT_PATH" 2>/dev/null && pwd); then
+        echo "错误: 项目源码路径不存在: $PROJECT_PATH"
+        exit 1
+    fi
 }
 
 while [[ $# -gt 0 ]]; do
@@ -183,6 +203,14 @@ while [[ $# -gt 0 ]]; do
       RELEASE=true
       shift 1
       ;;
+    -c|--config)
+      if [ -z "$2" ] || [[ "$2" == -* ]]; then
+          echo "错误: -c/--config 需要一个配置文件参数"
+          exit 1
+      fi
+      CONFIG_FILE="$2"
+      shift 2
+      ;;
     -D*)
       CMAKE_VARS+=("$1")
       shift 1
@@ -194,9 +222,19 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+resolve_project_path
+
+CONFIG_PATH=$(resolve_config_path)
+
+if [ ! -f "$CONFIG_PATH" ]; then
+    echo "错误: 配置文件 $CONFIG_FILE 不存在"
+    exit 1
+fi
+
 echo "Source: $PROJECT_PATH"
 echo "Target: $TARGET"
 echo "Clean : $CLEAN"
+echo "Config: $CONFIG_PATH"
 
 if [ -z "$LISTENAI_TOOLS_PATH" ] || [ -z "$NUCLEI_TOOLCHAIN_PATH" ]; then
     find_dev_tools
@@ -254,6 +292,8 @@ if [ "$RELEASE" = true ]; then
     CMAKE_VARS+=("-DENABLE_DEBUG_PATH=OFF")
     echo "Release mode enabled (-DENABLE_DEBUG_PATH=OFF)"
 fi
+
+CMAKE_VARS+=("-DCONFIG_DEFAULT=$CONFIG_PATH")
 
 if [ "$CMAKE_GENERATOR" = "Ninja" ]; then
     $CMAKE_PROGRAM -B "$OUTPUT" -G "$CMAKE_GENERATOR" -S "$PROJECT_PATH" \

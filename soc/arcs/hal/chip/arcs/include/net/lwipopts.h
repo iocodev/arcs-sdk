@@ -33,8 +33,9 @@
 #define LWIP_HDR_LWIPOPTS_H__
 
 #include <stdint.h>
+#include "log_print.h"
 
-#define lwip_printf
+#define lwip_printf CLOGV//tfp_printf
 #ifndef ASSERT_ERR
 #define ASSERT_ERR( x ) configASSERT( x )
 #endif
@@ -60,6 +61,7 @@ uint16_t fhost_ip_chksum(const void *dataptr, int len);
 
 #define LWIP_CHKSUM_ALGORITHM         3
 #if defined(CFG_AMP_IPC_TCPIP) && defined(CFG_AMP_IPC_MASTER)
+extern uint16_t net_ip_chksum(const void *dataptr, int len);
 #define LWIP_CHKSUM                   net_ip_chksum
 
 #define LWIP_FUNC_ATTR                 //__attribute__ ((section (".ramcode")))
@@ -106,7 +108,11 @@ uint16_t fhost_ip_chksum(const void *dataptr, int len);
 #define MAC_RXQ_DEPTH                 8
 #define MAC_TXQ_DEPTH                 8
 #define TCP_MSS                       1460
-#define TCP_WND                       (2 * MAC_RXQ_DEPTH * TCP_MSS)
+#ifdef CFG_SHORT_TCP_WND
+#define TCP_WND                       (12 * TCP_MSS)
+#else
+#define TCP_WND                       (20 * TCP_MSS)
+#endif
 
 #define TCP_SND_BUF                   (4 * MAC_TXQ_DEPTH * TCP_MSS)
 

@@ -23,8 +23,21 @@ if ACOMP
 	config ACOMP_FD
 		bool "algo component face detection"
 
+	config ACOMP_CV
+		bool "algo component cv"
+
+	config ACOMP_XTTS
+		bool "algo component xtts"
+
+	config ACOMP_TRANSLATION
+		bool "algo component translation"
+
+rsource "resmgr/Kconfig"
 rsource "wakeup/Kconfig"
 rsource "fd/Kconfig"
+rsource "cv/Kconfig"
+rsource "xtts/Kconfig"
+rsource "translation/Kconfig"
 endif
 
 if ACOMP_LOGGER

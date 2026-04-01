@@ -100,9 +100,11 @@ __attribute__((weak, noreturn)) void system_entry(void)
     sysheap_init();
 #endif
 
+#if CONFIG_CONSOLE
     /* heap 可用后初始化 console（创建互斥锁等） */
     extern void console_init(void);
     console_init();
+#endif
 
     /* 日志系统初始化, 此时可用日志系统 */
 #if CONFIG_LOG
@@ -126,8 +128,10 @@ __attribute__((weak, noreturn)) void system_entry(void)
     sys_init_run_level(SYS_INIT_LEVEL_PRE_KERNEL);
 #endif
 
+#if !CONFIG_CPP_INIT_DEFERRED
     extern void cpp_init(void);
     cpp_init();
+#endif
 
 #if CONFIG_MODULE_FREERTOS
     xTaskCreate(main_task, "main", CONFIG_MAIN_TASK_STACK_SIZE, NULL, CONFIG_MAIN_TASK_PRIORITY, NULL);

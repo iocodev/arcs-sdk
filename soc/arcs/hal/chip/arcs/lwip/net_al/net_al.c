@@ -1138,15 +1138,6 @@ bool net_ip_task_avail(void)
     return true;
 }
 
-void net_dhcps_start(struct netif * netif)
-{
-    dhcps_start(netif);
-}
-
-void net_dhcps_stop(void)
-{
-    dhcps_stop();
-}
 
 void net_wifi_init_done(void)
 {

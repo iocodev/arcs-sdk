@@ -45,7 +45,7 @@ libjpeg-turbo 编解码并显示示例
 
    .. code-block:: bash
 
-      ./build.sh
+      ./build.sh -S samples/media/jpeg_turbo/jpeg_turbo_show
       cskburn -C arcs -s /dev/ttyACM0 -b 3000000 0x0 ./build/arcs.bin
 
 关键函数说明

@@ -383,5 +383,16 @@ uint8_t app_ble_voice_data_send(uint8_t conidx, uint8_t report_idx, uint8_t leng
 uint8_t app_ble_voice_data_send_handler(ble_hogpd_info_t *hogpd_info);
 uint8_t app_ble_conn_handler(ble_conn_info_t *conn_info);
 
+#if (BT_STACK_PRESENT)
+uint8_t app_bt_scan(uint8_t enable);
+uint8_t app_bt_inq_start(uint8_t disc_mode, uint8_t max_count);
+uint8_t app_bt_inq_stop(void);
+uint8_t app_bt_conn(gap_bdaddr_t addr, uint8_t type, uint16_t clk_off, uint8_t page_scan_rep_mode);
+uint8_t app_bt_conn_cancel(void);
+uint8_t app_bt_disconnect(uint8_t conidx, uint8_t reason);
+#endif
+
+
+
 /// @} BT STACK
 #endif // BT_BLE_IF_H_

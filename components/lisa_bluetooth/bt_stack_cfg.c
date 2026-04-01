@@ -56,7 +56,7 @@
 struct plf_sys_config bt_stack_plf_cfg =
 {
     /* Lisa local stack does not expose an external HCI transport. */
-    .hcit_feat = PLF_HCIT_NONE,
+    .hcit_feat = PLF_BUILD_FEAT_HCIT,
     .core_feat = PLF_BUILD_FEAT_CORE,
     .stack_feat = PLF_BUILD_FEAT_STACK,
     .msg_heap = 5*1024,
