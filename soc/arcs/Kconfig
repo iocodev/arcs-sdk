@@ -6,6 +6,12 @@ config SOC_ARCS
 
 if SOC_ARCS
 
+config SOC_HAS_NPU
+	bool "SoC has NPU"
+	help
+		SoC 集成 NPU（神经网络处理单元）。
+		由具体型号的 defconfig 自动设置，无需手动开启。
+
 config MEM_CONFIG
 	bool
 	default y
@@ -43,17 +49,19 @@ endmenu
 menu "PSRAM"
 config MEM_PSRAM_BASE
 	hex "base address"
-	default 0x28000000
+	default 0x28000000 if ARCS_AP_CORE
+	default 0x28800000 if ARCS_CP_CORE
 	help
 		外部 PSRAM 起始地址，由芯片硬件决定。
 		仅双核内存分区场景可覆盖。
 
 config MEM_PSRAM_SIZE
 	hex "size"
-	default 0x00800000
+	default 0x00800000 if !SOC_SERIES_LS26XX
 	help
 		外部 PSRAM 大小。双核分区时可按核心调整。
 		设为 0 表示该核心不使用 PSRAM。
+		选择了 LS26xx 具体型号时，由型号 defconfig 覆盖此默认值。
 endmenu
 
 menu "Flash"
@@ -205,5 +213,7 @@ endmenu
 endmenu # Memory Layout
 
 rsource "hal/Kconfig"
-rsource "startup/Kconfig"
+rsource "common/startup/Kconfig"
 endif # SOC_ARCS
+
+rsource "ls26xx/Kconfig"

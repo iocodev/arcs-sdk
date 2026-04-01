@@ -6,7 +6,6 @@
 .. toctree::
     :maxdepth: 1
 
-    system_components_zh
     service_components_zh
     network_components_zh
     media_components_zh

@@ -24,17 +24,10 @@
 
 ### 1. 构建项目
 
-在示例目录下执行构建脚本：
+在 SDK 根目录执行构建命令：
 
 ```bash
-cd samples/drivers/audio_adc
-./build.sh
-```
-
-或者在 SDK 根目录执行：
-
-```bash
-./build.sh -S samples/drivers/audio_adc -C
+./build.sh -S samples/drivers/hal/audio_adc
 ```
 
 构建成功后，会在 `build` 目录下生成 CP 核固件 `arcs.bin`。

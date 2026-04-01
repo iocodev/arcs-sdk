@@ -7,6 +7,8 @@ try:
 except ImportError:
     yaml = None
 
+_YAML_FILENAMES = ('sample.yaml', 'testcase.yaml')
+
 def find_files(directory, filename):
     """递归查找指定目录下的文件"""
     matches = []
@@ -15,16 +17,30 @@ def find_files(directory, filename):
             matches.append(os.path.join(root, name))
     return matches
 
+def _has_yaml_in_ancestor(dir_path, search_root):
+    """Check if any ancestor directory (up to search_root) already has a
+    sample.yaml or testcase.yaml.  This identifies sub-projects managed by a
+    parent via ExternalProject_Add that should not be checked independently."""
+    search_root = os.path.normpath(os.path.abspath(search_root))
+    current = os.path.normpath(os.path.abspath(dir_path))
+    # Walk upward, stopping at (but not checking) search_root
+    current = os.path.dirname(current)
+    while current.startswith(search_root) and current != search_root:
+        if any(os.path.exists(os.path.join(current, f)) for f in _YAML_FILENAMES):
+            return True
+        current = os.path.dirname(current)
+    return False
+
 def check_cmakelists_and_yaml(directory, verbose=False):
     """检查CMakeLists.txt文件和testcase.yaml/sample.yaml文件"""
     cmake_files = find_files(directory, 'CMakeLists.txt')
     if verbose:
         print(f"Found {len(cmake_files)} CMakeLists.txt files in {directory}")
-    
+
     result = True
     sdk_files_count = 0
     yaml_missing_count = 0
-    
+
     for cmake_file in cmake_files:
         with open(cmake_file, 'r', encoding='utf-8') as f:
             content = f.read()
@@ -33,15 +49,22 @@ def check_cmakelists_and_yaml(directory, verbose=False):
                 'find_package(listenai-cmake REQUIRED HINTS $ENV{ARCS_BASE})' in content):
                 sdk_files_count += 1
                 dir_path = os.path.dirname(cmake_file)
-                
+
+                # Skip sub-projects whose parent already owns a yaml
+                # (e.g. firmware built via ExternalProject_Add)
+                if _has_yaml_in_ancestor(dir_path, directory):
+                    if verbose:
+                        print(f"Skipping sub-project (parent has yaml): {dir_path}")
+                    continue
+
                 # 检查目录是否包含 'test' 子字符串 - 检查全路径
                 is_test_dir = 'test' in dir_path.lower()
                 yaml_filename = 'testcase.yaml' if is_test_dir else 'sample.yaml'
                 yaml_file = os.path.join(dir_path, yaml_filename)
-                
+
                 if verbose:
                     print(f"Checking {cmake_file} -> {'test' if is_test_dir else 'normal'} directory")
-                
+
                 if not os.path.exists(yaml_file):
                     yaml_missing_count += 1
                     if is_test_dir:
@@ -49,10 +72,10 @@ def check_cmakelists_and_yaml(directory, verbose=False):
                     else:
                         print(f"{yaml_filename} not found in directory: {dir_path}")
                     result = False
-    
+
     if verbose:
         print(f"Directory {directory}: Found {sdk_files_count} SDK CMakeLists.txt files, {yaml_missing_count} missing yaml files")
-    
+
     return result
 
 def extract_test_ids(yaml_file, verbose=False):
@@ -66,7 +89,7 @@ def extract_test_ids(yaml_file, verbose=False):
                 print(f"Skipping yaml without `tests` mapping: {yaml_file}")
             return []
 
-        tests = data.get('tests')
+        tests = data['tests']
         if not isinstance(tests, dict):
             raise ValueError("`tests` must be a mapping")
         return list(tests.keys())
@@ -128,8 +151,8 @@ def check_duplicate_test_ids(directories, verbose=False):
     for directory in directories:
         if not os.path.isdir(directory):
             continue
-        yaml_files.extend(find_files(directory, 'sample.yaml'))
-        yaml_files.extend(find_files(directory, 'testcase.yaml'))
+        for name in _YAML_FILENAMES:
+            yaml_files.extend(find_files(directory, name))
 
     test_id_to_files = {}
     for yaml_file in yaml_files:
@@ -186,11 +209,10 @@ def main():
     
     if not all_valid:
         print(f"testcases check failed")
-        sys.exit(-1)
+        sys.exit(1)
     else:
         # Always print a success message regardless of verbose mode
         print("All directories have the correct yaml files. Check PASSED.")
 
 if __name__ == "__main__":
     main()
-    

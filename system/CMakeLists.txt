@@ -6,6 +6,7 @@ listenai_library_sources(
     copy_table.c
     newlib_stubs.c
     printk.c
+    ipc_print_auto_init.c
 )
 
 add_subdirectory(init)
@@ -26,6 +27,6 @@ if (DEFINED CONFIG_BACK_TRACE)
     add_compile_definitions(CFG_BACK_TRACE)
 endif()
 
-if (DEFINED CONFIG_BOOT)
+if (DEFINED CONFIG_BOOT AND NOT BOOT_STANDALONE_BUILD)
     include(${CMAKE_CURRENT_SOURCE_DIR}/boot.cmake)
 endif()

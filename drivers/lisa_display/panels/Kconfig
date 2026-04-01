@@ -23,10 +23,16 @@ config LISA_DISPLAY_PANEL_ST7701S
 	bool "ST7701S Panel Driver"
 	help
 		Enable Driver for ST7701S display panel.
+
+config LISA_DISPLAY_PANEL_NV3030B
+	bool "NV3030B Panel Driver"
+	help
+		Enable driver for NV3030B display panel (170x320, SPI 4-wire).
 endchoice
 
 rsource "Kconfig.axs15231b"
 rsource "Kconfig.st7789p3"
 rsource "Kconfig.st7701s"
+rsource "Kconfig.nv3030b"
 
 endif

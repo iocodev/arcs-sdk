@@ -34,6 +34,7 @@ static void mrpc_pm_sync_config(void *msg, struct mrpc_resp_msg *resp_msg)
 #endif
 }
 
+
 mrpc_msg_handler_t mrpc_msg_utils_m2s_handlers[MRPC_MSG_ID_UTILS_M2S_MAX - MRPC_MSG_ID_UTILS_M2S_START] =
 {
     mrpc_pm_sync_config,  /*MRPC_MSG_ID_PM_SYNC_CONFIG*/

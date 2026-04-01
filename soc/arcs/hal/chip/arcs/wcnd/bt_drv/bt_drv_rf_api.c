@@ -360,9 +360,9 @@ uint8_t bt_rf_api_init(struct ble_rf_api *api)
     rf_api_p->rssi_convert = bt_rf_rssi_convert;
     rf_api_p->txpwr_cs_get = bt_rf_txpwr_cs_get;
 
-    rf_api_p->rssi_high_thr = -10;
-    rf_api_p->rssi_low_thr = -30;
-    rf_api_p->rssi_interf_thr = -50;
+    rf_api_p->rssi_high_thr = -20;
+    rf_api_p->rssi_low_thr = -60;
+    rf_api_p->rssi_interf_thr = -80;
 //#if defined(BLE_EMB_PRESENT)
     rf_api_p->force_agc_enable = bt_rf_force_agc_enable;
 //#endif //CFG_BLE

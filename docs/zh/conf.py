@@ -81,6 +81,7 @@ external_content_contents = [
     (SDK_BASE, "components/**/*.rst"),
     (SDK_BASE, "components/**/*.md"),
     (SDK_BASE, "system/**/*.md"),
+    (SDK_BASE, "system/**/*.rst"),
     (SDK_BASE, "samples/**/*.rst"),
     (SDK_BASE, "samples/**/*.md"),
     (SDK_BASE, "demos/**/*.rst"),

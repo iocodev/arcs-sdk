@@ -127,6 +127,7 @@ static void audio_source_task(void *pvParameters)
     }
     
     audio_task_handle = NULL;
+    g_audio_start = false;
     LOGI("Audio source task stopped");
     vTaskDelete(NULL);
 }

@@ -127,7 +127,7 @@ _env_check_deps() {
     # 检查系统依赖，返回缺失的包列表
     local missing=()
     command -v wget &>/dev/null || command -v curl &>/dev/null || missing+=("wget")
-    command -v bzip2 &>/dev/null || command -v python3 &>/dev/null || missing+=("bzip2")
+    command -v bzip2 &>/dev/null || missing+=("bzip2")
     command -v git &>/dev/null || missing+=("git")
     if [ ${#missing[@]} -gt 0 ]; then
         _env_miss "缺少系统依赖: ${missing[*]}"

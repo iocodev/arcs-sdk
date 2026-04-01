@@ -11,6 +11,7 @@
 #include "bt_audio_adapter.h"
 #include "bt_os_task.h"
 #include "aud_common.h"
+#include "bt_api.h"
 #include "bt_music_hal.h"
 #include "bt_call_hal.h"
 #include "bt_stack_hal.h"
@@ -261,7 +262,7 @@ static void bt_audio_adapter_send_data_confirm(const void *pkt_data, size_t len)
     
     memcpy(cfm_ev.msg_body->param, pkt_data, len);
     
-    if (btos_send_event(task_id, &cfm_ev, BTOS_TASK_MAX_DELAY) == 0) {
+    if (btos_send_event(task_id, &cfm_ev, BTOS_TASK_MAX_DELAY) == pdFALSE) {
         LISA_LOGE(TAG, "Failed to send data confirm event");
         btos_free(cfm_ev.msg_body);
     }
@@ -363,7 +364,7 @@ int bt_audio_adapter_stop_audio_stream(bt_audio_profile_e profile)
     } else if (profile == BT_PROFILE_HFP) {
         /* HFP AG: 断开 SCO */
         app_hfp_call_end(conidx, 0);
-        app_hfp_call_remove_audio(conidx, 0);
+        app_hfp_call_remove_audio(conidx, CO_ERROR_REMOTE_USER_TERM_CON);
         LISA_LOGI(TAG, "HFP SCO disconnect requested");
     }
 }

@@ -47,6 +47,7 @@ CFLAGS  += -I $(TOPDIR)/include/NMSIS/Core/Include \
           -I $(TOPDIR)/include/rtos \
           -I $(TOPDIR)/chip/${CHIP}/bsp \
           -I $(TOPDIR)/chip/${CHIP}/btos \
+          -I $(TOPDIR)/chip/${CHIP}/bt_hal \
           -I $(TOPDIR)/chip/${CHIP}/btos/task/api \
           -I $(TOPDIR)/chip/${CHIP}/include \
           -I $(TOPDIR)/chip/${CHIP}/include/net \
@@ -67,7 +68,9 @@ CFLAGS  += -I $(TOPDIR)/include/NMSIS/Core/Include \
           -I $(TOPDIR)/modules/rtos/portable/${BUILDTOOL}/non_secure \
           -I $(TOPDIR)/include/nvs \
           -I $(TOPDIR)/src/${APP_PATH} \
-          -I $(TOPDIR)/chip/${CHIP}/cli_cmd
+          -I $(TOPDIR)/chip/${CHIP}/cli_cmd \
+          -I $(TOPDIR)/src/${APP_PATH} \
+          -I $(TOPDIR)/src/${APP_PATH}/if/bt_if
 
 
 include $(TOPDIR)/rules.mk

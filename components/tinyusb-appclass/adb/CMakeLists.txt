@@ -18,5 +18,10 @@ if (DEFINED CONFIG_ADB)
         adb_sync_ext_disk.c
     )
 
+    listenai_library_sources_ifdef(
+        CONFIG_ADB_REBOOT
+        adb_reboot.c
+    )
+
     listenai_include_directories(./)
 endif()

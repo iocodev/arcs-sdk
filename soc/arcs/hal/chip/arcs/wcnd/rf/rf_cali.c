@@ -115,6 +115,10 @@ uint32_t CALI_MEM_START_OFFSET;
 uint32_t CALI_MEM_MID_OFFSET;
 uint32_t CALI_MEM_END_OFFSET;
 
+extern int32_t wf_cali_read_hw_power(void);
+extern int32_t wf_cali_read_hw_power_without_dc(void);
+
+
 /*===================================================================================
 *
 * function: add sign for compensation value
@@ -1345,7 +1349,9 @@ __STATIC int8_t rf_ppacap_update_nv(void)
     uint8_t rec_cap_1 = cali->get_ppa_cap(1);
     uint8_t rec_cap_2 = cali->get_ppa_cap(2);
 
+    #if defined(RF_SELF_CALI_WRITE_TO_NV) || defined(RF_SELF_CALI_FROM_NV)
     nv_update_selfcali_ppa_cap_params(&rec_cap_0, &rec_cap_1, &rec_cap_2);
+    #endif
     return 0;
 }
 

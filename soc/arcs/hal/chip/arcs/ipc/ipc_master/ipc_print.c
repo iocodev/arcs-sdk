@@ -11,19 +11,95 @@
  */
 
 #include <string.h>
-#include <stdarg.h>
-#include <stdbool.h>
 #include "ls_rtos.h"
 #include "ipc.h"
+#include "ipc_print_policy.h"
 
+#if defined(CONFIG_ARCS_HAL_IPC_PRINT)
+#ifndef CONFIG_ARCS_HAL_IPC_PRINT_SOURCE_TAG
+#define CONFIG_ARCS_HAL_IPC_PRINT_SOURCE_TAG "AP"
+#endif
 
-
+static char ipc_dbg_line_buf[CONFIG_ARCS_HAL_IPC_PRINT_BUF_SIZE];
+static uint32_t ipc_dbg_line_len;
+#else
 #define IPC_PRINT(fmt, ...)   logDbg(fmt, ##__VA_ARGS__)
+#endif
 
 
 static rtos_task_handle ipc_dbg_task_handle = RTOS_TASK_NULL;
 static volatile struct ipc_dbg_tag *dbg_buffer;
 extern uint8_t _ipc_dbg_start[], _ipc_dbg_end[];
+
+#if defined(CONFIG_ARCS_HAL_IPC_PRINT)
+static void ipc_dbg_flush_line(void)
+{
+    if (ipc_dbg_line_len == 0)
+        return;
+
+    logDbg("[" CONFIG_ARCS_HAL_IPC_PRINT_SOURCE_TAG "] %.*s", (int)ipc_dbg_line_len, ipc_dbg_line_buf);
+    ipc_dbg_line_len = 0;
+}
+
+void ipc_dbg_output_string(const char *buf, uint32_t len)
+{
+    if ((buf == NULL) || (len == 0))
+        return;
+
+    while (len > 0)
+    {
+        const char *line_end = memchr(buf, '\n', len);
+        uint32_t chunk_len = line_end ? (uint32_t)(line_end - buf) + 1 : len;
+        uint32_t remain = sizeof(ipc_dbg_line_buf) - ipc_dbg_line_len;
+
+        if (remain == 0)
+        {
+            ipc_dbg_flush_line();
+            remain = sizeof(ipc_dbg_line_buf);
+        }
+
+        if (chunk_len > remain)
+            chunk_len = remain;
+
+        memcpy(ipc_dbg_line_buf + ipc_dbg_line_len, buf, chunk_len);
+        ipc_dbg_line_len += chunk_len;
+        buf += chunk_len;
+        len -= chunk_len;
+
+        if ((ipc_dbg_line_len > 0) &&
+            ((ipc_dbg_line_buf[ipc_dbg_line_len - 1] == '\n') || (ipc_dbg_line_len == sizeof(ipc_dbg_line_buf))))
+            ipc_dbg_flush_line();
+    }
+}
+#else
+static void ipc_dbg_get_width(uint32_t len, char *fmt);
+
+static void ipc_dbg_output_chunk(const char *buf, uint32_t len)
+{
+    char fmt[8] = "%.0000S";
+    char *ptr = &fmt[2];
+
+    if ((buf == NULL) || (len == 0))
+        return;
+
+    ipc_dbg_get_width(len, ptr);
+    IPC_PRINT(fmt, (uint8_t *)buf);
+}
+
+#define ipc_dbg_output_string ipc_dbg_output_chunk
+
+static void ipc_dbg_get_width(uint32_t len, char *fmt)
+{
+    uint32_t number, i = 0;
+
+    do
+    {
+        number = len % 10;
+        fmt[3 - i] = number + '0';
+        len = len / 10;
+    } while (i++ < 3);
+}
+#endif
 
 
 void ipc_dbg_enable(int32_t enable)
@@ -42,25 +118,11 @@ void rtos_ipc_dbg_task_resume(int32_t isr)
 
 static void rtos_ipc_dbg_task_suspend(void)
 {
-    rtos_task_wait_notification(-1);
-}
-
-static void ipc_dbg_get_width(uint32_t len, char *fmt)
-{
-    uint32_t number, i = 0;
-
-    do
-    {
-        number = len % 10;
-        fmt[3 - i] = number + '0';
-        len = len / 10;
-    } while (i++ < 3);
+    rtos_task_wait_notification(ipc_print_poll_timeout_ms_get());
 }
 
 static RTOS_TASK_FCT(ipc_dbg_task)
 {
-    char fmt[8] = "%.0000S";
-    char *ptr = &fmt[2];
     uint32_t read_idx, write_idx, read_pos, write_pos, edge, write_pos_raw;
 
     dbg_buffer->pattern = IPC_PATTERN1;
@@ -83,22 +145,20 @@ static RTOS_TASK_FCT(ipc_dbg_task)
 
             if (write_pos <= edge)
             {
-                ipc_dbg_get_width(write_pos - read_pos, ptr);
-                IPC_PRINT(fmt, (uint8_t*)dbg_buffer->buffer_start + read_idx);
+                ipc_dbg_output_string((const char *)((uint8_t *)dbg_buffer->buffer_start + read_idx),
+                                      write_pos - read_pos);
             }
             else if ((write_pos - read_pos) >= dbg_buffer->buffer_size)
             {
-                ipc_dbg_get_width(dbg_buffer->buffer_size - write_idx, ptr);
-                IPC_PRINT(fmt, (uint8_t*)dbg_buffer->buffer_start + write_idx);
-                ipc_dbg_get_width(write_idx, ptr);
-                IPC_PRINT(fmt, (uint8_t*)dbg_buffer->buffer_start);
+                ipc_dbg_output_string((const char *)((uint8_t *)dbg_buffer->buffer_start + write_idx),
+                                      dbg_buffer->buffer_size - write_idx);
+                ipc_dbg_output_string((const char *)dbg_buffer->buffer_start, write_idx);
             }
             else
             {
-                ipc_dbg_get_width(dbg_buffer->buffer_size - read_idx, ptr);
-                IPC_PRINT(fmt, (uint8_t*)dbg_buffer->buffer_start + read_idx);
-                ipc_dbg_get_width(write_idx, ptr);
-                IPC_PRINT(fmt, (uint8_t*)dbg_buffer->buffer_start);
+                ipc_dbg_output_string((const char *)((uint8_t *)dbg_buffer->buffer_start + read_idx),
+                                      dbg_buffer->buffer_size - read_idx);
+                ipc_dbg_output_string((const char *)dbg_buffer->buffer_start, write_idx);
             }
             dbg_buffer->read_pos = write_pos_raw;
         }

@@ -77,12 +77,13 @@ SECTIONS {
         /* Default Vector Table */
         . = ALIGN(4);
         PROVIDE(_rom_code_start = .);
-        * (.vtable)
+        KEEP(* (.vtable))
 
         /* Starup Initialition Region */
         . = ALIGN(4);
         KEEP(startup.* (SORT_NONE(.init)))
         KEEP(scatload.* (SORT(.init)))
+        KEEP(* (.init))
         PROVIDE(_rom_code_end = .);
     } >ROM AT>ROM
 

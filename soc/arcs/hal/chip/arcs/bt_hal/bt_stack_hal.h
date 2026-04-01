@@ -18,9 +18,10 @@
  * INCLUDE FILES
  ****************************************************************************************
  */
-#include "ble_gap.h"
 #include "os_task_init.h"
+#include "ble_gap.h"
 #include "bt_stack_cfg.h"
+#define MAX_DISCOVER_DEVICE     (8)
 
 /*
  * DEFINES

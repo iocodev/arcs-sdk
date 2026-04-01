@@ -1,0 +1,113 @@
+enable_language(ASM)
+
+listenai_library_named(boot_app)
+
+listenai_library_compile_options(
+    PRIVATE
+    -Oz
+    -fomit-frame-pointer
+    -foptimize-sibling-calls
+    -fno-unwind-tables
+    -fno-asynchronous-unwind-tables
+)
+
+set(BOOT_HAL_BASE ${ARCS_SDK_BASE}/soc/arcs/hal)
+set(BOOT_HAL_CHIP_BASE ${BOOT_HAL_BASE}/chip/arcs)
+
+listenai_compile_definitions(
+    CHIP=4
+    IC_BOARD=1
+    PSRAM_LOG_CHECK=0
+    IC_HAL_DCACHE_SIZE=32
+    CONFIG_EXT_RAM
+    IC_HAL_DCACHE_IS_COHERENT=0
+    BOOT_HARTID=0
+    MBX_AP_WORK=1
+    CFG_RTOS=1
+    IC_USE_RTOS=1
+    BOARD_BOOTCLOCKRUN_SPI0_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_UART0_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_SPI1_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_UART1_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_SPI2_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_UART2_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_GPT_T0_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_GPT_S_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_GPADC_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_IR_TX_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_RGB_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_SDIO_H_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_QSPI0_CLK_DEF=0
+    BOARD_BOOTCLOCKRUN_QSPI1_CLK_DEF=0
+)
+
+listenai_include_directories(
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/xzdec/include
+    ${BOOT_HAL_BASE}/include/bsp
+    ${BOOT_HAL_BASE}/include/NMSIS/Core/Include
+    ${BOOT_HAL_BASE}/include/NMSIS/DSP/Include
+    ${BOOT_HAL_BASE}/include/NMSIS/DSP/Include/dsp
+    ${BOOT_HAL_BASE}/include/NMSIS/DSP/PrivateInclude
+    ${BOOT_HAL_CHIP_BASE}/atcmd
+    ${BOOT_HAL_CHIP_BASE}/bsp
+    ${BOOT_HAL_CHIP_BASE}/include
+    ${BOOT_HAL_CHIP_BASE}/include/bt
+    ${BOOT_HAL_CHIP_BASE}/include/utils
+    ${BOOT_HAL_CHIP_BASE}/include/wifi
+    ${BOOT_HAL_CHIP_BASE}/include/register
+    ${BOOT_HAL_CHIP_BASE}/driver
+    ${BOOT_HAL_CHIP_BASE}/driver/uart
+    ${BOOT_HAL_CHIP_BASE}/driver/gpio
+    ${BOOT_HAL_CHIP_BASE}/driver/debug
+    ${BOOT_HAL_CHIP_BASE}/driver/private_include
+    ${BOOT_HAL_BASE}/modules/debug/include
+    ${BOOT_HAL_BASE}/modules/debug
+    ${BOOT_HAL_BASE}/modules/ota/include
+    ${BOOT_HAL_BASE}/modules/nvs/include
+)
+
+if(CONFIG_BOOT_SECOND_STAGE)
+    listenai_library_sources(
+        start.S
+        boot.c
+        cache.c
+        runtime_globals.c
+        scatload.c
+        syslog.c
+        stdio_shim.c
+    )
+else()
+    listenai_library_sources(
+        start.S
+        boot.c
+        scatload.c
+        cache.c
+        ${BOOT_HAL_CHIP_BASE}/driver/cmu/clock_config.c
+        ${BOOT_HAL_CHIP_BASE}/driver/cmu/ClockManager.c
+        ${BOOT_HAL_CHIP_BASE}/driver/system/PSRAMManager.c
+    )
+endif()
+
+listenai_library_sources_ifdef(CONFIG_BOOT_SECOND_STAGE
+    main.c
+    sdmmc_init.c
+    boot_flash.c
+    boot_config.c
+    backtrace.c
+    boot_mem_chunk.c
+)
+
+listenai_library_sources_ifdef(CONFIG_BOOT_TXZ_OTA
+    boot_nvs.c
+    boot_partab.c
+    boot_env.c
+    boot_remap.c
+    boot_crc32.c
+    boot_ota.c
+    xzdec/xz_crc32.c
+    xzdec/xz_dec_stream.c
+    xzdec/xz_dec_lzma2.c
+    xzdec/xz_dec_bcj.c
+)
