@@ -11,8 +11,8 @@ default: build_sh
 builders:
   cmake:
     commands:
-      - "cmake -B {output_path} -G Ninja -S {target_path} -D WARN_AS_ERROR=true"
-      - "cmake --build {output_path}"
+      - 'cmake_bin="${LISTENAI_TOOLS_PATH:+$LISTENAI_TOOLS_PATH/cmake/bin/}cmake"; ninja_bin="${LISTENAI_TOOLS_PATH:+$LISTENAI_TOOLS_PATH/ninja/}ninja"; "$cmake_bin" -B {output_path} -G Ninja -S {target_path} -D CMAKE_MAKE_PROGRAM="$ninja_bin" -D WARN_AS_ERROR=true'
+      - 'cmake_bin="${LISTENAI_TOOLS_PATH:+$LISTENAI_TOOLS_PATH/cmake/bin/}cmake"; "$cmake_bin" --build {output_path}'
     log_file: "build.log"
 
   build_sh:
