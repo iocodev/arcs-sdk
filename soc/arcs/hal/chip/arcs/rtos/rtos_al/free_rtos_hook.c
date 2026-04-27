@@ -140,7 +140,7 @@ static StackType_t *uxTimerTaskStack = NULL;
 
     if (uxTimerTaskStack == NULL)
     {
-        uxTimerTaskStack = rtos_malloc(configMINIMAL_STACK_SIZE * sizeof(StackType_t));
+        uxTimerTaskStack = rtos_malloc(configTIMER_TASK_STACK_DEPTH * sizeof(StackType_t));
     }
 
     /* Pass out a pointer to the StaticTask_t structure in which the Timer

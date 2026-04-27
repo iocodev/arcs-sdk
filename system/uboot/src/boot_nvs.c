@@ -3,6 +3,8 @@
 #include "chip.h"
 #include <string.h>
 
+#define __boot_nvs_ramcode__ __attribute__((section(".boot_f.ramcode")))
+
 #define ALIGN_DOWN(x, a)    ((x) & ~((a) - 1))
 #define ALIGN_UP(x, a)      (((x) + (a) - 1) & ~((a) - 1))
 
@@ -11,12 +13,12 @@ int boot_nvs_init(void)
     return boot_flash_init();
 }
 
-void boot_nvs_read(void *dst, const void *src, size_t len)
+__boot_nvs_ramcode__ void boot_nvs_read(void *dst, const void *src, size_t len)
 {
     boot_flash_read((uint8_t *)src, (uint8_t *)dst, len);
 }
 
-int boot_nvs_erase(uint32_t addr, size_t size)
+__boot_nvs_ramcode__ int boot_nvs_erase(uint32_t addr, size_t size)
 {
     if (size == 0) {
         return 0;
@@ -30,7 +32,7 @@ int boot_nvs_erase(uint32_t addr, size_t size)
     return boot_flash_erase((uint8_t *)aligned_addr, aligned_size);
 }
 
-int boot_nvs_write(uint32_t addr, const void *data, size_t size)
+__boot_nvs_ramcode__ int boot_nvs_write(uint32_t addr, const void *data, size_t size)
 {
     if (data == NULL || size == 0) {
         return 0;
@@ -56,4 +58,3 @@ int boot_nvs_erase_write(uint32_t addr, const void *data, size_t size)
     ret = boot_nvs_write(addr, data, size);
     return ret;
 }
-

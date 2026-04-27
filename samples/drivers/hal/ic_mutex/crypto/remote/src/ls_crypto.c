@@ -12,7 +12,7 @@
  ****************************************************************************************
  */
 
- #include "log_print.h"
+ #include "lisa_log.h"
  #include "Driver_CRYPTO.h"
  #include "FreeRTOS.h"
  #include <stdio.h>
@@ -134,10 +134,7 @@ void ls_crypto_sha256_test(void)
 
     CRYPTO_Hash(CRYPTO0_Handler, (uint32_t*)source, DATA_LEN, (uint32_t*)dest, 0);
     
-    for (int i = 0; i < 32; i++) {
-        printf("%02x ", dest[i]);
-    }
-    printf("\n");
+    LOGH("SHA256", dest, 32);
 
 
     CRYPTO_PowerControl(CRYPTO0_Handler, CSK_CRYPTO_HW_AES_SHA, CSK_POWER_OFF);

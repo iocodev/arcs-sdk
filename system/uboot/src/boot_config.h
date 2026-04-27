@@ -1,6 +1,8 @@
 #ifndef __BOOT_CONFIG_H__
 #define __BOOT_CONFIG_H__
 
+#include <stdbool.h>
+
 #include "stdint.h"
 #include "stddef.h"
 
@@ -15,8 +17,11 @@
 
 #define APPLICATION_ADDRESS             CONFIG_APPLICATION_ADDRESS
 #define APPLICATION_DYNAMIC_ADDRESS     CONFIG_APPLICATION_DYNAMIC_ADDRESS
-/* App image starts immediately after the reserved boot flash area. */
+#ifdef CONFIG_APPLICATION_ADDRESS
+#define BOOT_DEFAULT_APP_ADDRESS        CONFIG_APPLICATION_ADDRESS
+#else
 #define BOOT_DEFAULT_APP_ADDRESS        (CONFIG_MEM_FLASH_BASE + CONFIG_BOOT_FLASH_SIZE)
+#endif
 #define BOOT_RECOVERY_REQUEST_MAX_COUNT 5
 
 static inline uint32_t boot_default_app_addr_get(void)
@@ -57,7 +62,9 @@ struct boot_config {
 struct boot_info {
     uint32_t reboot_cnt: 8;
     uint32_t recover_reason: 8;
-    uint32_t reserved: 13;
+    uint32_t ota_pending: 1;    /* OTA handoff 待处理 */
+    uint32_t shutdown_req: 1;   /* app 请求软关机 */
+    uint32_t reserved: 11;
     uint32_t handshake_timeout: 1;
     uint32_t boot_wdt: 1;
     uint32_t req: 1;
@@ -111,6 +118,43 @@ static inline const struct boot_cfg_hr *boot_config_load(uint8_t **next_addr)
     }
 
     return cfg;
+}
+
+static inline bool boot_config_is_valid(const struct boot_config *cfg)
+{
+    if (cfg == NULL) {
+        return false;
+    }
+
+    if (cfg->hr.tag != BOOT_CONFIG_TAG) {
+        return false;
+    }
+
+    if (cfg->hr.version != BOOT_CONFIG_VERSION) {
+        return false;
+    }
+
+    if (cfg->hr.size != (sizeof(struct boot_config) - sizeof(struct boot_cfg_hr))) {
+        return false;
+    }
+
+    return true;
+}
+
+static inline const struct boot_config *boot_config_load_valid(uint8_t **next_addr)
+{
+    const struct boot_config *cfg = (const struct boot_config *)boot_config_load(next_addr);
+
+    if (!boot_config_is_valid(cfg)) {
+        return NULL;
+    }
+
+    return cfg;
+}
+
+static inline bool boot_config_has_recovery_request(const struct boot_config *cfg)
+{
+    return boot_config_is_valid(cfg) && cfg->recover != 0;
 }
 
 #ifdef CONFIG_BOOT_VADDR_REMAP

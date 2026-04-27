@@ -38,6 +38,11 @@ boot_config_t *boot_partab_load(void)
         printk("boot_config: invalid size %d\n", tmp.size);
         return NULL;
     }
+
+    if (tmp.part_count == 0U || tmp.part_count > MAX_PARTITIONS) {
+        printk("boot_config: invalid part count %d\n", tmp.part_count);
+        return NULL;
+    }
     
     /* CRC校验 (计算时crc32字段置0) */
     uint32_t saved_crc = tmp.crc32;
@@ -50,7 +55,8 @@ boot_config_t *boot_partab_load(void)
     }
     
     printk("boot_config: valid, version=%d, parts=%d\n", tmp.version, tmp.part_count);
-    printk("boot_config: easyflash_base=0x%08x, size=0x%x\n", tmp.easyflash_base, tmp.easyflash_size);
+    printk("boot_config: control_store_base=0x%08x, size=0x%x\n",
+           tmp.control_store_base, tmp.control_store_size);
     
     g_boot_config = cfg;
     return cfg;
@@ -95,6 +101,12 @@ partition_t *boot_partition_find_app(boot_config_t *cfg, boot_slot_t slot)
  */
 partition_t *boot_partition_find_ota(boot_config_t *cfg)
 {
+    partition_t *part = boot_partition_find(cfg, "OTA_TXZ");
+
+    if (part != NULL) {
+        return part;
+    }
+
     return boot_partition_find(cfg, "OTA");
 }
 
@@ -171,7 +183,8 @@ void boot_partab_dump(boot_config_t *cfg)
     printk("size: %d\n", cfg->size);
     printk("crc32: 0x%08x\n", cfg->crc32);
     printk("scheme: %s\n", (cfg->boot_scheme == BOOT_SCHEME_AB) ? "A/B" : "A/OTA");
-    printk("easyflash: base=0x%08x size=0x%x\n", cfg->easyflash_base, cfg->easyflash_size);
+    printk("control_store: base=0x%08x size=0x%x\n",
+           cfg->control_store_base, cfg->control_store_size);
     printk("partitions: %d\n", cfg->part_count);
     
     for (uint32_t i = 0; i < cfg->part_count && i < MAX_PARTITIONS; i++) {
@@ -240,4 +253,3 @@ int boot_remap_all_partitions(boot_config_t *cfg, boot_slot_t slot)
     
     return 0;
 }
-

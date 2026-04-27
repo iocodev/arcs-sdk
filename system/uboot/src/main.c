@@ -1,34 +1,68 @@
 #include "xutils.h"
 // #include <stdio.h>
-// #include <stdlib.h>
+#include <stdlib.h>
 // #include <string.h>
 
 #include "syslog.h"
 #include "cache.h"
 #include "PSRAMManager.h"
 #include "ClockManager.h"
+#include "PowerManager.h"
 #include "Driver_WDT.h"
 // #include "FreeRTOS.h"
 // #include "task.h"
 // #include "timers.h"
 // #include "stdio.h"
-// #include "arcs_ap.h"
+#include "arcs_ap.h"
 
 // #include "adb.h"
 // #include "adb_device.h"
 // #include "adb_shell.h"
 // #include "adb_sync.h"
+#include "boot_adb_runtime.h"
 #include "boot_config.h"
-// #include "boot_version.h"
+#ifdef CONFIG_BOOT_ADB
+#include "boot_recovery_adb_gate.h"
+#endif
+#ifdef CONFIG_BOOT_DISPLAY
+#include "boot_display.h"
+#endif
+#include "boot_version.h"
 
 #include "boot_flash.h"
-// #include "trng.h"
+#include "trng.h"
 #include "IOMuxManager.h"
 #include "Driver_GPIO.h"
-#include "boot_mem_chunk.h"
 #include "multi_heap.h"
+#include "esp_heap_caps.h"
+#ifdef CONFIG_BOOT_OTA_PACKAGE
+#include "boot_config.h"
+#include "boot_ota.h"
+#include "boot_ota_handoff.h"
+#include "boot_ota_lifecycle.h"
+#include "boot_ota_request.h"
+#include "boot_ota_source.h"
+#endif
 
 extern int boot_watchdog_feed(void);
+extern int lisa_device_init(void);
+
+#ifdef CONFIG_BOOT_ADB_SHELL
+static void boot_flush_exec_range(const void *addr, uint32_t size)
+{
+    uintptr_t start = (uintptr_t)addr;
+    uintptr_t line_mask = HAL_DCACHE_CFG_LINE_SIZE - 1U;
+    uintptr_t aligned_start = start & ~line_mask;
+    uintptr_t aligned_end = (start + size + line_mask) & ~line_mask;
+
+    HAL_FlushDCache_by_Addr((uint32_t *)aligned_start, (uint32_t)(aligned_end - aligned_start));
+    __asm__ volatile("fence.i");
+}
+
+int lisa_log_init(void);
+#endif
+
+#define BOOT_MAIN_TASK_STACK_WORDS 2048
 
 #if 0
 static const uint32_t psram_size[] = {0, 32, 0, 64, 0, 128, 512, 256};
@@ -61,11 +95,7 @@ void vTimerCallback(TimerHandle_t xTimer)
     __asm__ volatile("fence.i");
     /* 为防止看门狗无法复位, 冗余软件复位 */
     info->req = 1;
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2CMN_RST_EN = 1;
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2CP_RST_EN = 1;
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2AP_RST_EN = 1;
-    __COMPILER_BARRIER();
-    IP_CMN_SYS->REG_SW_RESET_CP0.all = 0xCAFE000A;
+    __HAL_PMU_WholeChip_RST_ENABLE();
 }
 
 void usb_task(void *arg)
@@ -154,41 +184,114 @@ static void heap_info(void)
     printf("\n");
 }
 
+#ifdef CONFIG_BOOT_OTA_PACKAGE
+static int boot_ota_update_handler(const uboot_ota_request_t *req,
+                                   uboot_ota_failure_info_t *failure,
+                                   void *ctx)
+{
+    boot_ota_source_t source;
+    int ret;
+
+    (void)ctx;
+
+    if (boot_ota_source_from_request(req, &source, failure) != 0) {
+        printk("ota: request source convert failed\n");
+        return -1;
+    }
+
+    ret = boot_ota_txz_update_from_source(NULL, &source, failure);
+    if (ret == BOOT_OTA_SOURCE_ERR_UNAVAILABLE) {
+        printk("ota: source unavailable, discard request\n");
+        return BOOT_OTA_LIFECYCLE_FAILED_DISCARD_REQUEST;
+    }
+
+    return ret;
+}
+
+static void boot_ota_try_handle_update(void)
+{
+    int result;
+
+    if (boot_ota_request_get_mode() != BOOT_MODE_UPDATE) {
+        if (boot_ota_handoff_has_pending_update()) {
+            printk("ota: clear stale pending handoff and reboot\n");
+            boot_ota_handoff_clear_pending_update();
+            sys_platform_sw_full_reset();
+        }
+        return;
+    }
+
+    result = boot_ota_lifecycle_run(boot_ota_update_handler, NULL);
+    if (result == BOOT_OTA_LIFECYCLE_IDLE) {
+        return;
+    }
+
+    if (result == BOOT_OTA_LIFECYCLE_UPDATED) {
+        boot_ota_handoff_clear_pending_update();
+        printk("ota: lifecycle updated, reboot\n");
+        sys_platform_sw_full_reset();
+        return;
+    }
+
+    if (result == BOOT_OTA_LIFECYCLE_DISCARDED) {
+        boot_ota_handoff_clear_pending_update();
+        printk("ota: lifecycle discarded, continue normal boot\n");
+        return;
+    }
+
+    printk("ota: lifecycle failed, retry after reboot\n");
+    boot_recovery_software_enter();
+    sys_platform_sw_full_reset();
+}
+#endif
+
 void main_task(void *p)
 {
-#ifdef CONFIG_SDK_MODULE_LETTER_SHELL
+#ifdef CONFIG_BOOT_ADB_SHELL
     extern void boot_handshake_detect_init(void);
     boot_handshake_detect_init();
 #endif
 
     boot_watchdog_feed();
-    boot_mem_large_chunk_init();
 
     /* 双flash需要使用此引脚 */
     IOMuxManager_PinConfigure(CSK_IOMUX_PAD_A, 11, CSK_IOMUX_FUNC_ALTER1);
     GPIO_Initialize(GPIOA(), NULL, NULL);
 
-#ifdef CONFIG_LISA_DISPLAY
-    extern void lcd_display_show_text(void);
-    lcd_display_show_text();
+#ifdef CONFIG_BOOT_DISPLAY
+    {
+        struct boot_info *info = (struct boot_info *)&IP_AON_CTRL->REG_AON_DIG_RSVD4.all;
+        if (info->recover_reason != RECOVER_REASON_NONE) {
+            boot_display_init();
+            boot_display_show_recovery();
+        }
+    }
 #endif
 
     boot_flash_init();
     /* set recover flag */
     boot_config_init();
 
-#ifdef CONFIG_DISK_DRIVER
+#ifdef CONFIG_BOOT_OTA_PACKAGE
+    boot_ota_try_handle_update();
+#endif
+
+#ifdef CONFIG_BOOT_ADB
+    uint32_t boot_info_raw = IP_AON_CTRL->REG_AON_DIG_RSVD4.all;
+
+    if (boot_recovery_adb_should_start(boot_info_raw)) {
+        (void)boot_adb_runtime_start(boot_info_raw);
+    } else {
+        boot_adb_runtime_log_skip(boot_info_raw);
+    }
+#endif
+
+#if CONFIG_DISK_DRIVER && !(CONFIG_BOOT_ADB && CONFIG_ADB_SYNC)
+    /* Sync-enabled recovery ADB owns /SD: preparation before USB connect. */
     extern int disk_init(const void *dev);
     disk_init(NULL);
 #endif
 
-    boot_watchdog_feed();
-
-#ifdef CONFIG_CHERRYUSB
-    extern void usb_task_init(void);
-    usb_task_init();
-#endif
-    
     uint32_t last_time = pdTICKS_TO_MS(xTaskGetTickCount());
     while (1) {
         extern int boot_watchdog_feed(void);
@@ -224,17 +327,17 @@ const char *device_id_str_get(void)
     if (*id1 == 0 && *id2 == 0) {
         uint32_t olen = 0;
         trng_get(fake_id, 6, &olen);
-        sprintf(id_str, "FAKE");
+        sprintf(id_str, "fake");
         char *s = id_str + 4;
         for (i = 0; i < 6; i++) {
-            sprintf(s + i * 2, "%02X", fake_id[i]);
+            sprintf(s + i * 2, "%02x", fake_id[i]);
         }
     } else {
         for (i = 0; i < 8; i++) {
-            sprintf(id_str + i * 2, "%02X", id_1[i]);
+            sprintf(id_str + i * 2, "%02x", id_1[i]);
         }
         for (i = 0; i < 8; i++) {
-            sprintf(id_str + i * 2 + 8, "%02X", id_2[i]);
+            sprintf(id_str + i * 2 + 8, "%02x", id_2[i]);
         }
     }
 
@@ -309,28 +412,47 @@ static void psram_test(void)
 
 void main(void)
 {
+#ifdef CONFIG_BOOT_LOG
+    syslog_init(CONFIG_SYSLOG_UART_PORT, CONFIG_SYSLOG_UART_BAUDRATE);
+#endif
     extern int boot_watchdog_init(void);
     boot_watchdog_init();
-    syslog_init(CONFIG_SYSLOG_UART_PORT, CONFIG_SYSLOG_UART_BAUDRATE);
-    boot_watchdog_feed();
+#ifdef CONFIG_BOOT_LOG
     printk("\n\n------------------------------------------------\n");
-
     printk("boot running...\n");
-    // printk("boot version: %d.%d.%d\n", VERSION_MAJOR, VERSION_MINOR, VERSION_BUILD);
-    // printk("boot commit: %s\n", VERSION_COMMIT);
+    printk("boot version: %d.%d.%d\n", VERSION_MAJOR, VERSION_MINOR, VERSION_BUILD);
+    printk("boot commit: %s\n", VERSION_COMMIT);
     printk("serial num: %s\n", device_id_str_get());
-
     boot_mode_reason_print();
+#endif
     boot_watchdog_feed();
 
     extern int sysheap_init(void);
     sysheap_init();
 
+#ifdef CONFIG_BOOT_DISPLAY
+    /* 驱动被 relocate 到 PSRAM，先把代码/数据从 flash 拷过去；DCache 非一致，
+     * 需要 flush 后 fence.i，下一次取指才能看到新代码。*/
+    extern void scatload_psram(void);
+    extern void HAL_FlushDCache_by_Addr(uint32_t *addr, uint32_t dsize);
+    scatload_psram();
+    HAL_FlushDCache_by_Addr((uint32_t *)CONFIG_MEM_PSRAM_BASE, CONFIG_MEM_PSRAM_SIZE);
+    __asm__ volatile("fence.i");
+#endif
+
+#ifdef CONFIG_BOOT_ADB_SHELL
+    boot_flush_exec_range((const void *)lisa_log_init, 256U);
+    lisa_log_init();
+#endif
+
+#ifdef CONFIG_LISA_DEVICE
+    lisa_device_init();
+#endif
+
     // extern void trace_init(void);
     // trace_init();
 
-    boot_watchdog_feed();
-    BaseType_t r = xTaskCreate(main_task, "main", OS_STACK_DEF, NULL, OS_PRIO_DEF, NULL);
+    BaseType_t r = xTaskCreate(main_task, "main", BOOT_MAIN_TASK_STACK_WORDS, NULL, OS_PRIO_DEF, NULL);
     if (r != pdPASS) {
         printk("xTaskCreate failed\n");
         while (1) {

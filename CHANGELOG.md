@@ -1,5 +1,79 @@
 # Change Log
 
+## [0.1.6] - 2026-04-22:
+
+- All changes since 0.1.5
+
+### Changed:
+  - env/build:
+    - 增加 macOS 开发环境和 cskburn 支持
+    - 完善 boot 构建与 app-only watchdog 接入
+  - system/boot:
+    - boot 控制存储改为寄存器+Flash 混合方案
+    - OTA 触发和 config.json 流程同步更新
+  - samples:
+    - 优化 USB 与网络示例的内存配置
+    - 调整双屏相关示例的目录组织和运行方式
+    - 更新 uboot 相关示例的重启与触发流程
+  - soc: 更新 dual-core scanpen 默认 SRAM 内存布局
+  - modules: 更新 micro-rtsp-c，完善 RTSP 相关资源释放与传输时序
+
+### Fixed:
+  - https: 修复 https 交互异常
+  - sdmmc: 恢复 app 侧稳定初始化时序
+  - udp: 增加 UDP tx copy 配置，修复发送数据异常
+  - fs: 修复 lsfs fat mkfs 栈溢出
+  - audio/bluetooth:
+    - 修复 bt_audio_session 和 hfp_source 相关稳定性问题
+    - 对齐蓝牙接口与 lisa_audio echo 行为
+  - runtime/log:
+    - 修复 rtc 语义不一致问题
+    - 修复 printk 栈溢出和 easylogger 输出交织
+    - 修复 lisa_websocket 分片处理问题
+  - camera/display:
+    - 修复 camera/dvp 运行时重配置问题
+    - 修复双屏 SPI 挂载与总线参数问题
+    - 补齐 NV3030B 默认面板支持
+  - samples:
+    - 修复 wake_up 示例不可运行问题
+    - 修复 boot-only 宏和 lisa_net 绑定同步问题
+
+### Added:
+  - adb/boot-adb:
+    - 新增 CherryUSB recovery 后端和 raw flash 传输能力
+    - 新增 sync metadata、app class 和 device 示例
+    - 完善重连、死锁、FATFS push 与校验链路稳定性
+  - display:
+    - 新增多显示实例支持
+    - 新增双屏独立旋转能力
+    - 新增全 panel custom init_params 支持
+    - 补齐 dual display 示例
+  - modem:
+    - 重构 modem 示例
+    - 新增 USB AT 后端
+    - 完善默认 transport 配置
+  - acomp:
+    - 新增 tuner 组件和示例
+    - 支持 wakeup/fd 算法从 SD 卡加载资源
+    - 完善相关释放与停止流程
+  - samples:
+    - network:
+      - 新增 wifi_pm 示例
+      - 新增 wifi A2DP iperf 共存示例
+    - adb:
+      - 新增 adb push benchmark 示例
+      - 新增 recovery boot standalone 示例
+    - ota:
+      - 新增 app-only flash/tf trigger 示例
+      - 新增 flash real-flow OTA 示例
+    - display:
+      - 新增 lvgl8 dual widgets 示例
+      - 新增 lvgl8 dual benchmark 和 multiple displays 示例
+  - system: 新增 sys_reboot，支持 soft 和 hard 重启
+  - coex: 新增 coex_slot_time shell 命令
+
+### Deprecated:
+
 ## [0.1.5] - 2026-03-31:
 
 - All changes since 0.1.4

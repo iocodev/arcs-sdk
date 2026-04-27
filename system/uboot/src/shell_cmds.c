@@ -10,6 +10,7 @@
 #include "task.h"
 
 #include "Driver_CRYPTO.h"
+#include "PowerManager.h"
 #include "disk/disk_access.h"
 
 #include "boot_version.h"
@@ -245,7 +246,7 @@ static int md5_calc_disk(Shell *sh, const char *disk_name, uint64_t addr, uint64
         if (r) {
             shellPrint(sh, "disk access read error, disk name:%s\n", disk_name);
             md5Finalize(&ctx);
-            inram_free(buff);
+            boot_mem_large_chunk_put(buff);
             return -1;
         }
         addr += cnt * sec_size;
@@ -352,12 +353,7 @@ SHELL_EXPORT_CMD(SHELL_CMD_PERMISSION(0) | SHELL_CMD_TYPE(SHELL_TYPE_CMD_MAIN) |
 void reboot_software(void)
 {
     vTaskDelay(pdMS_TO_TICKS(200));
-
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2CMN_RST_EN = 1;
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2CP_RST_EN = 1;
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2AP_RST_EN = 1;
-    __COMPILER_BARRIER();
-    IP_CMN_SYS->REG_SW_RESET_CP0.all = 0xCAFE000A;
+    __HAL_PMU_WholeChip_RST_ENABLE();
 }
 
 void reboot_hardware(void)
@@ -431,6 +427,9 @@ static int recovery(int argc, char *argv[])
         shellPrint(sh, "recovery exit successfully\r\n");
         return 0;
     } else if (strncmp(argv[1], "soft", strlen(argv[1])) == 0) {
+        struct boot_info *info = (struct boot_info *)&IP_AON_CTRL->REG_AON_DIG_RSVD4.all;
+
+        info->recover_reason = RECOVER_REASON_SOFT_REQ;
         shellPrint(sh, "recovery software enter successfully\r\n");
         boot_recovery_software_enter();
         return 0;
@@ -557,8 +556,11 @@ SHELL_EXPORT_CMD(SHELL_CMD_PERMISSION(ROOT_CMD) | SHELL_CMD_TYPE(SHELL_TYPE_CMD_
 
 void exception_app_handle(void)
 {
+    struct boot_info *info = (struct boot_info *)&IP_AON_CTRL->REG_AON_DIG_RSVD4.all;
+
     printf("exception_app_handle\n");
 
+    info->recover_reason = RECOVER_REASON_APP_INVALID;
     boot_recovery_software_enter();
     reboot_software();
 }
@@ -809,21 +811,17 @@ static int flash_erase_low(uint32_t addr, uint32_t size)
     const int erase_size = 64 * 1024;
     int n = size / erase_size;
     int r = 0;
-    boot_watchdog_feed();
-    uint32_t start = xTaskGetTickCount();
     for (int i = 0; i < n; i++) {
         r = boot_flash_erase((uint8_t *)(addr + 0x30000000 + i * erase_size), erase_size);
         if (r) {
             break;
         }
-        boot_watchdog_feed();
     }
     if (r == 0) {
         int remain = size % erase_size;
         if (remain) {
             r = boot_flash_erase((uint8_t *)(addr + 0x30000000 + n * erase_size), remain);
         }
-        boot_watchdog_feed();
     }
 
     return r;
@@ -1231,6 +1229,7 @@ static void conn_timer_callback(TimerHandle_t xTimer)
 
     /* 这里进行软重启到boot中 */
     /* set recovery request */
+    info->recover_reason = RECOVER_REASON_AP_WDT_TIMEOUT;
     info->req = 1;
 
     /* 设置超时标记位, 表示重启后需要继续进行握手检测 */
@@ -1238,11 +1237,7 @@ static void conn_timer_callback(TimerHandle_t xTimer)
 
     vTaskDelay(pdMS_TO_TICKS(20));
     /* soft reset */
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2CMN_RST_EN = 1;
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2CP_RST_EN = 1;
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2AP_RST_EN = 1;
-    __COMPILER_BARRIER();
-    IP_CMN_SYS->REG_SW_RESET_CP0.all = 0xCAFE000A;
+    __HAL_PMU_WholeChip_RST_ENABLE();
 
     /* 等待复位 */
     while (1) {

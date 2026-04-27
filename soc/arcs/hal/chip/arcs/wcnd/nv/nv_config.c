@@ -60,6 +60,20 @@ extern int test_efuse_write_word(uint32_t addr, uint32_t val);
 uint8_t nv_self_cali_cfg_buf[MAX_SEC_LEN] = {0};
 uint32_t g_magic_code = 0;
 
+/** Golden value define */
+int8_t wf_golden_val_set = WIFI_RF_SET_GOLDEN;
+int8_t wf_xo_cap_golden_val = XO_CAP_GOLDEN_VAL;
+int8_t wf_pwr_offset_low_golden_val = PWR_OFFSET_LOW_GOLDEN_VAL;
+int8_t wf_pwr_offset_mid_golden_val = PWR_OFFSET_MID_GOLDEN_VAL;
+int8_t wf_pwr_offset_high_golden_val = PWR_OFFSET_HIGH_GOLDEN_VAL;
+int8_t wf_rssi_offset_dsss_golden_val = RSSI_OFFSET_DSSS_GOLDEN_VAL;
+int8_t wf_rssi_offset_ofdm_golden_val = RSSI_OFFSET_OFDM_GOLDEN_VAL;
+
+/*
+ * WiFi mfg conf base address
+ * config: mac address, xo_cap, power offset, rssi offset, power table, ppa gain...
+ */
+uint32_t wf_conf_base_addr = FLASH_WF_MFG_CONF_BASE_ADDR;
 /*
  * STRUCTURE DEFINITIONS
  ****************************************************************************************
@@ -364,10 +378,17 @@ int8_t nv_fixzone_head_check(uint32_t base_addr, uint32_t magic_code)
 
 int8_t nv_fixzone_init()
 {
-    ls_nv_fixzone_valid_flag = !nv_fixzone_head_check(FIXZONE_NV_BASE_ADDR, NV_MAGIC_PATTERN);
+
+    ls_nv_fixzone_valid_flag = !nv_fixzone_head_check(wf_conf_base_addr, NV_MAGIC_PATTERN);
+    if (wf_conf_base_addr)
+        CLOGI("Partition addr 0x%8lx for WiFi PHY/RF param conf \n", wf_conf_base_addr);
     return 0;
 }
 
+uint32_t nv_fixzone_get_wf_conf_base_addr(void)
+{
+    return wf_conf_base_addr;
+}
 #if 0
 static void gen_random_mac(uint8_t *mac_addr)
 {
@@ -416,7 +437,7 @@ static int8_t get_mac_from_nvs(uint8_t *mac_addr)
 #endif
 int8_t nv_fixzone_get_wf_mac(uint8_t *mac_addr)
 {
-    ls_nv_fixzone_body_t *body = (ls_nv_fixzone_body_t *)(FIXZONE_NV_BASE_ADDR+sizeof(ls_nv_fixzone_header_t));
+    ls_nv_fixzone_body_t *body = (ls_nv_fixzone_body_t *)(wf_conf_base_addr+sizeof(ls_nv_fixzone_header_t));
 
     if (!mac_addr || !ls_nv_fixzone_valid_flag)
         return -1;
@@ -426,7 +447,7 @@ int8_t nv_fixzone_get_wf_mac(uint8_t *mac_addr)
 }
 int8_t nv_fixzone_get_bt_mac(uint8_t *mac_addr)
 {
-    ls_nv_fixzone_body_t *body = (ls_nv_fixzone_body_t *)(FIXZONE_NV_BASE_ADDR+sizeof(ls_nv_fixzone_header_t));
+    ls_nv_fixzone_body_t *body = (ls_nv_fixzone_body_t *)(wf_conf_base_addr+sizeof(ls_nv_fixzone_header_t));
 
     if (!mac_addr)
         return -1;
@@ -439,6 +460,38 @@ int8_t nv_fixzone_get_bt_mac(uint8_t *mac_addr)
     memcpy(mac_addr, body->wf_mac, 6);
     return 0;
 }
+
+static int8_t nv_fixzone_golden_val_config(void)
+{
+    if (wf_golden_val_set) {
+        // XO golden value update
+        if (wf_xo_cap_golden_val) {
+            IP_AON_CTRL->REG_AON_FRC_CTRL0.bit.XO24M_CAP_FRC_REG = wf_xo_cap_golden_val;
+            IP_AON_CTRL->REG_AON_FRC_CTRL0.bit.XO24M_CAP_FRC = 1;
+        }
+        // power offset golden value update
+        if (wf_pwr_offset_high_golden_val || wf_pwr_offset_mid_golden_val || wf_pwr_offset_low_golden_val) {
+            wf_power_offset_fake_reg[0] = wf_pwr_offset_low_golden_val;
+            wf_power_offset_fake_reg[1] = wf_pwr_offset_mid_golden_val;
+            wf_power_offset_fake_reg[2] = wf_pwr_offset_high_golden_val;
+            wf_power_offset_en = 1;
+        }
+        // rssi offset golden value update
+        if (wf_rssi_offset_dsss_golden_val || wf_rssi_offset_ofdm_golden_val) {
+            IP_WIFI_CTRL->REG_WIFI_RSSI_OFFSET.bit.CFG_RSSI_DSSS_OFFSET = (int16_t)wf_rssi_offset_dsss_golden_val;
+            IP_WIFI_CTRL->REG_WIFI_RSSI_OFFSET.bit.CFG_RSSI_OFDM_OFFSET = (int16_t)wf_rssi_offset_ofdm_golden_val;
+        }
+
+        CLOGI("golden value: xo cap %d low/mig/high chan pwr off %d %d %d rssi dsss/ofdm offset %d %d \n", \
+            wf_xo_cap_golden_val,wf_pwr_offset_low_golden_val,wf_pwr_offset_mid_golden_val,wf_pwr_offset_high_golden_val,wf_rssi_offset_dsss_golden_val,wf_rssi_offset_ofdm_golden_val);
+        return 0;
+    } else {
+        CLOGI("No golden value set \n");
+        return -1;
+    }
+
+}
+
 
 int8_t nv_fixzone_efuse_load_rf_config(void)
 {
@@ -472,16 +525,26 @@ int8_t nv_fixzone_efuse_load_rf_config(void)
     return 0;
 }
 
+/*
+ * xo_cap/power offset/rssi offset load from flash factory zone, or golden value configured by customer, or value from efuse
+ * the 1st priority is load from flash factory zone
+ * the 2nd priority is load form golden value
+ * the 3rd priority is load from efuse
+ */
 int8_t nv_fixzone_load_rf_config(void)
 {
 #if 1
     uint8_t i = 0;
-    ls_nv_fixzone_body_t *body = (ls_nv_fixzone_body_t *)(FIXZONE_NV_BASE_ADDR+sizeof(ls_nv_fixzone_header_t));
+    int8_t ret = 0;
+    ls_nv_fixzone_body_t *body = (ls_nv_fixzone_body_t *)(wf_conf_base_addr+sizeof(ls_nv_fixzone_header_t));
 
     nv_fixzone_init();
 
     if (!ls_nv_fixzone_valid_flag) {
-        nv_fixzone_efuse_load_rf_config();
+        ret = nv_fixzone_golden_val_config();
+        if (ret)
+            nv_fixzone_efuse_load_rf_config();
+
         return 0;
     }
 

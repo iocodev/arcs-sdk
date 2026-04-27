@@ -11,8 +11,11 @@ int boot_flash_id_get(uint32_t *id);
 int boot_flash_size_get(uint32_t *size);
 bool boot_flash_auto_unlock_mode_set(bool m);
 bool boot_flash_auto_unlock_mode_get(void);
+void boot_flash_read(uint8_t *src, uint8_t *dst, uint32_t size);
 int boot_flash_write(uint8_t *addr, uint8_t *data, uint32_t size);
 int boot_flash_erase(uint8_t *addr, uint32_t size);
+void boot_flash_session_begin(void);
+void boot_flash_session_end(void);
 
 void boot_flash_lock_clear(void);
 void boot_flash_lock_resume(void);

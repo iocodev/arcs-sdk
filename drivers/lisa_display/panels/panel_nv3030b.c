@@ -201,4 +201,4 @@ int panel_nv3030b_device_init(void)
     return LISA_DEVICE_OK;
 }
 
-LISA_DEVICE_REGISTER(lcd_panel, &lisa_display_nv3030b_driver, NULL, NULL, &panel_nv3030b_device_init, LISA_DEVICE_LEVEL_NORMAL, LISA_DEVICE_PRIORITY_HIGH);
+LISA_DEVICE_REGISTER(nv3030b, &lisa_display_nv3030b_driver, NULL, NULL, &panel_nv3030b_device_init, LISA_DEVICE_LEVEL_NORMAL, LISA_DEVICE_PRIORITY_HIGH);

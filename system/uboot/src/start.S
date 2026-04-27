@@ -161,7 +161,16 @@ early_exc_entry:
     j early_exc_entry
 
 #ifdef CONFIG_BOOT_SECOND_STAGE
-.section .init
+.section .boot_f.ramcode
+.align 6
+.globl boot_s_early_exc_entry
+.type boot_s_early_exc_entry, @function
+boot_s_early_exc_entry:
+    wfi
+    j boot_s_early_exc_entry
+.size boot_s_early_exc_entry, . - boot_s_early_exc_entry
+
+.section .boot_f.ramcode
 .globl boot_s
 .type boot_s, @function
 boot_s:
@@ -183,19 +192,13 @@ boot_s:
     li t0, MMISC_CTL_NMI_CAUSE_FFF
     csrs CSR_MMISC_CTL, t0
 
-    /*  Intialize ECLIC vector interrupt base address mtvt to vector_base */
-    la t0, OS_CPU_Vector_Table
-    csrw CSR_MTVT, t0
-
-    /* Set ECLIC non-vector entry to be controlled by mtvt2 CSR register.
-     * Intialize ECLIC non-vector interrupt base address mtvt2 to irq_entry. */
-    la t0, irq_entry
+    /* Keep the early trap target inside SRAM until the second-stage runtime shadow is ready. */
+    la t0, boot_s_early_exc_entry
     csrw CSR_MTVT2, t0
     csrs CSR_MTVT2, 0x1
 
-    /* Set Exception Entry MTVEC to early_exc_entry Due to settings above, Exception and NMI will share common entry.
-     * This early_exc_entry is only used during early boot stage before main */
-    la t0, early_exc_entry
+    /* Set Exception Entry MTVEC to the SRAM early trap loop. */
+    la t0, boot_s_early_exc_entry
     csrw CSR_MTVEC, t0
 
     /* Set the interrupt processing mode to ECLIC mode */
@@ -224,7 +227,6 @@ boot_s:
     /* Enable mcycle and minstret counter */
     csrci CSR_MCOUNTINHIBIT, 0x5
 
-    /* ===== Startup Stage 3 ===== */
     /* Load each prev-stage section from ROM to RAM when the LMA!=VMA and LEN > 0 */
     call scatload
 
@@ -232,8 +234,26 @@ boot_s:
      * SystemInit will just be called by boot cpu */
     call SystemInit
 
-    /* When all initialization steps done set exception entry to correct exception entry and jump to main.
-     * And set the interrupt processing mode to ECLIC mode */
+    li a0, CONFIG_MEM_PSRAM_BASE
+    li a1, CONFIG_MEM_PSRAM_SIZE
+    call HAL_InvalidateDCache_by_Addr
+    fence.i
+
+    call scatload_psram
+
+    la a0, __psram_text_start
+    la a1, __psram_text_end
+    sub a1, a1, a0
+    call HAL_FlushDCache_by_Addr
+    fence.i
+
+    fence.i
+
+    /* Once the second-stage runtime is shadowed, switch trap handlers to the runtime copies. */
+    la t0, irq_entry
+    csrw CSR_MTVT2, t0
+    csrs CSR_MTVT2, 0x1
+
     la t0, exc_entry
     csrw CSR_MTVEC, t0
     li t0, 0x3f
@@ -251,8 +271,12 @@ boot_s:
     addi t0, t0, 1024
     csrw CSR_MSCRATCH, t0
 
+    /* Make the shadowed PSRAM runtime visible before the first runtime fetch. */
+    fence.i
+
     /* Call Application Entry */
     call main
+.size boot_s, . - boot_s
 
 #elif defined(CONFIG_BOOT_RECOVERY)
     /* boot_s stub: only needed when RECOVERY=y but SECOND_STAGE=n */
@@ -262,4 +286,5 @@ boot_s:
 boot_s:
     wfi
     j boot_s
+.size boot_s, . - boot_s
 #endif

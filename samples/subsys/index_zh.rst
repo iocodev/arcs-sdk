@@ -13,5 +13,6 @@
     lisa_shell/README.md
     logger/README.md
     sys_heap/README.md
+    uboot/index_zh
     usb/index_zh
     linker_script/index_zh
