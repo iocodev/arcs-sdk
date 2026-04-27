@@ -52,6 +52,9 @@ check_tool(LISTENAI_TOOLS_MKHDR "ListenAI mkhdr tool")
 include(${LISTENAI_CMAKE_PATH}/hex.cmake)
 include(${LISTENAI_CMAKE_PATH}/version.cmake)
 
+get_filename_component(UBOOT_CMAKE_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+include(${UBOOT_CMAKE_ROOT}/version.cmake)
+
 function(listenai_find_modules dir)
     set(cmake_lists_path "${dir}/CMakeLists.txt")
     if(EXISTS "${cmake_lists_path}")
@@ -75,6 +78,21 @@ endforeach()
 
 include(${LISTENAI_CMAKE_PATH}/kconfig.cmake)
 include(${LISTENAI_CMAKE_PATH}/extensions.cmake)
+
+if(CONFIG_BOOT_APP_CORE_AUTO)
+    execute_process(
+        COMMAND ${LISTENAI_TOOLS_MKHDR} -h
+        OUTPUT_VARIABLE _mkhdr_help
+        ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+    string(FIND "${_mkhdr_help}" "-f " _mkhdr_has_f)
+    if(_mkhdr_has_f EQUAL -1)
+        message(WARNING
+            "CONFIG_BOOT_APP_CORE_AUTO requires mkhdr with -f support.\n"
+            "Current mkhdr: ${LISTENAI_TOOLS_MKHDR}\n"
+            "Please update mkhdr to write target_core into the image header.")
+    endif()
+endif()
 
 if (NOT DEFINED CHIP)
     set(CHIP arcs)

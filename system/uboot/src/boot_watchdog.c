@@ -1,6 +1,7 @@
 #include "stdint.h"
 #include "chip.h"
 #include "Driver_WDT.h"
+#include "PowerManager.h"
 #include "stdio.h"
 #include "boot_config.h"
 
@@ -9,6 +10,7 @@ static void boot_watchdog_handler(void)
     ECLIC_DisableIRQ(IRQ_AP_WDT_VECTOR);
     struct boot_info *info = (struct boot_info *)&IP_AON_CTRL->REG_AON_DIG_RSVD4.all;
     info->boot_wdt = 1;
+    info->recover_reason = RECOVER_REASON_BOOT_WDT_TIMEOUT;
     __asm__ volatile("fence.i");
     printf("boot_watchdog_handler\n");
 
@@ -17,11 +19,7 @@ static void boot_watchdog_handler(void)
 
     /* 为防止看门狗无法复位, 冗余软件复位 */
     info->req = 1;
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2CMN_RST_EN = 1;
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2CP_RST_EN = 1;
-    IP_CMN_SYS->REG_SW_RESET_CP1.bit.CMNSW2AP_RST_EN = 1;
-    __COMPILER_BARRIER();
-    IP_CMN_SYS->REG_SW_RESET_CP0.all = 0xCAFE000A;
+    __HAL_PMU_WholeChip_RST_ENABLE();
 }
 
 int boot_watchdog_init(void)

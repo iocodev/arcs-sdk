@@ -17,14 +17,14 @@
 
 本方案为新芯片设计的Boot启动方案，从老项目 `lsboot` 迁移并优化，主要特性：
 
-- **双启动方案**：支持 A/B分区 和 A/OTA 两种模式二选一
-- **硬件地址映射**：利用CIPHER控制器实现地址重映射（A/B模式）
+- **双启动方案**：支持 A/B分区 和 A/OTA 两种模式二选一（A/B模式目前版本暂未支持）
+- **硬件地址映射**：利用CIPHER控制器实现地址重映射（A/B模式，目前版本暂未支持）
 - **TXZ压缩升级**：支持XZ压缩的OTA包
-- **自动回滚机制**：A/B模式下启动失败自动回滚
+- **自动回滚机制**：A/B模式下启动失败自动回滚（目前版本暂未支持）
 
 ### 1.2 两种启动模式对比
 
-| 特性 | A/B分区模式 | A/OTA模式 |
+| 特性 | A/B分区模式（目前版本暂未支持） | A/OTA模式 |
 |------|-------------|-----------|
 | 固件数量 | 两套完整固件 | 一套固件 |
 | 升级方式 | 写入非活动槽位 | 解压覆盖原分区 |
@@ -47,7 +47,7 @@
 
 ## 2. 系统架构
 
-### 2.1 A/B分区模式 Flash布局
+### 2.1 A/B分区模式 Flash布局（目前版本暂未支持）
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -105,7 +105,7 @@
 └────────────┴────────────────────────────────────────────────────────┘
 ```
 
-### 2.3 地址映射原理（A/B模式）
+### 2.3 地址映射原理（A/B模式，目前版本暂未支持）
 
 ```
       物理地址空间                    虚拟地址空间 (映射后)
@@ -137,7 +137,7 @@
 ```c
 /* 启动方案 */
 typedef enum {
-    BOOT_SCHEME_AB = 0,         /* A/B分区模式 */
+    BOOT_SCHEME_AB = 0,         /* A/B分区模式（目前版本暂未支持） */
     BOOT_SCHEME_OTA = 1,        /* A/OTA模式 */
 } boot_scheme_t;
 
@@ -185,7 +185,7 @@ typedef struct {
 | 键名 | 值 | 说明 |
 |------|-----|------|
 | `boot.mode` | "normal" / "update" | 启动模式 |
-| `boot.active` | "A" / "B" | 当前活动槽位（A/B模式） |
+| `boot.active` | "A" / "B" | 当前活动槽位（A/B模式，目前版本暂未支持） |
 
 ---
 
@@ -237,7 +237,7 @@ typedef struct {
              └─────────────┘                             └─────────────┘
 ```
 
-### 4.2 A/B模式启动流程
+### 4.2 A/B模式启动流程（目前版本暂未支持）
 
 ```
                         ┌─────────────┐
@@ -345,7 +345,7 @@ typedef struct {
 
 ### 5.1 升级流程
 
-**A/B模式**：升级到非活动槽位
+**A/B模式**（目前版本暂未支持）：升级到非活动槽位
 ```
 OTA分区(txz) ──解压──► 非活动槽位分区 ──► 切换active ──► 重启
 ```
@@ -386,7 +386,7 @@ ota.tar:
 
 ```bash
 # 创建OTA包
-tar -cvf ota.tar app.bin cp.bin res.bin
+tar -cvf ota.tar AP.bin CP.bin RES.bin
 
 # XZ压缩 (字典128KB，与TXZ_DICT_MAX匹配)
 7z a ota.txz ota.tar -mx9 -m0=LZMA2:d128k:fb273 -mmt-
@@ -400,7 +400,7 @@ tar -cvf ota.tar app.bin cp.bin res.bin
 
 ---
 
-## 6. A/B模式回滚机制
+## 6. A/B模式回滚机制（目前版本暂未支持）
 
 ### 6.1 原理
 
@@ -488,7 +488,7 @@ make all
 
 ### 7.2 JSON配置格式
 
-**A/B模式示例 (config_ab.json)**:
+**A/B模式示例 (config_ab.json)**（目前版本暂未支持）:
 ```json
 {
     "scheme": "ab",
@@ -601,7 +601,7 @@ make all
 | `name` | string | 分区名，最长15字符。TAR包中的文件名需匹配此名称 |
 | `base` | hex | 物理地址 |
 | `size` | hex | 分区大小 |
-| `exec` | hex | 执行地址/虚拟地址。A/B模式APP设为0x10000000（Region B），其他为0xFFFFFFFF |
+| `exec` | hex | 执行地址/虚拟地址。A/B模式APP设为0x10000000（Region B，目前版本暂未支持），其他为0xFFFFFFFF |
 | `flags` | array | 标志: valid, bootable, compress, remap |
 | `crc32` | hex | 分区数据CRC（可选，默认0） |
 
@@ -614,10 +614,10 @@ make all
 CONFIG_BOOT_AB_PARTITION=y
 
 # TXZ升级
-CONFIG_BOOT_TXZ_OTA=y
+CONFIG_BOOT_OTA_PACKAGE=y
 CONFIG_TXZ_DICT_MAX=128
 
-# 地址映射 (A/B模式需要，只使用 Region B)
+# 地址映射 (A/B模式需要，只使用 Region B，目前版本暂未支持)
 CONFIG_BOOT_REMAP=y
 CONFIG_AP_VIRTUAL_ADDRESS=0x10000000  /* Region B 基址 */
 
@@ -638,7 +638,7 @@ CONFIG_LISA_KV_TYPE_EF=y        # 默认后端: EasyFlash
 
 ## 9. AP/CP Linker配置
 
-### A/B模式（使用虚拟地址）
+### A/B模式（使用虚拟地址，目前版本暂未支持）
 
 **AP Linker (ap.ld)**:
 ```c
@@ -693,7 +693,7 @@ MEMORY {
 | 文件 | 说明 |
 |------|------|
 | `tools/partab_gen.py` | JSON转二进制分区表 |
-| `tools/config_ab.json` | A/B模式配置示例 |
+| `tools/config_ab.json` | A/B模式配置示例（目前版本暂未支持） |
 | `tools/config_ota.json` | A/OTA模式配置示例 |
 
 ---
@@ -740,7 +740,7 @@ boot_slot_t boot_env_get_active_slot(void);
 int boot_env_set_active_slot(boot_slot_t slot);
 ```
 
-### 11.4 地址映射 (A/B模式)
+### 11.4 地址映射 (A/B模式，目前版本暂未支持)
 
 ```c
 /* 映射 APP 分区到 Region B */
@@ -779,7 +779,7 @@ static void boot_error_reboot(const char *msg)
 - APP分区未找到
 - APP校验失败
 - 地址映射失败
-- 两个槽位都启动失败（A/B模式）
+- 两个槽位都启动失败（A/B模式，目前版本暂未支持）
 
 ---
 
@@ -795,7 +795,7 @@ void app_main(void)
 
     // 关键功能自检
     if (wifi_init() != 0 || audio_init() != 0) {
-        system_reboot();  // 失败，重启（A/B模式会自动切换到备用槽位）
+        system_reboot();  // 失败，重启（A/B模式会自动切换到备用槽位，目前版本暂未支持）
         return;
     }
 
@@ -804,26 +804,31 @@ void app_main(void)
 }
 ```
 
-**注意**: A/B模式已删除启动确认机制，如果AP启动失败（看门狗复位或崩溃），bootloader会在下次启动时自动切换到备用槽位。
+**注意**: A/B模式（目前版本暂未支持）已删除启动确认机制，如果AP启动失败（看门狗复位或崩溃），bootloader会在下次启动时自动切换到备用槽位。
 
 ### A.2 AP端触发OTA
 
 ```c
 void handle_ota_request(const char *url)
 {
-    // 下载OTA包到OTA分区
-    download_to_flash(url, OTA_PARTITION_ADDR);
+    uint32_t ota_offset = OTA_STAGING_OFFSET;
+    uint32_t ota_size;
 
-    // 标记OTA分区有效
-    mark_ota_valid();
+    // 下载完整 OTA 包到 FLASH staging 区
+    ota_size = download_to_flash(url, ota_offset);
 
-    // 设置升级模式
-    lisa_kv_set_string("boot.mode", "update");
-
-    // 重启进入升级
-    system_reboot();
+    // 只写 OTA 请求，不直接操作 boot.mode 或内部 KV key
+    uboot_ota_start_from_flash(ota_offset, ota_size);
+    sys_reboot(SYS_REBOOT_SOFT);
 }
 ```
+
+**说明**:
+
+- APP 只负责放置完整 OTA 包并发起升级请求
+- BOOT 下次启动后读取 OTA 请求，再根据静态分区表按文件名匹配 OTA 包中的镜像
+- 目标分区由 boot 分区表决定，APP 不需要传入目标地址或分区列表
+- 如果需要变更升级内容，应重新生成并替换整个 OTA 包
 
 ### A.3 生成配置和分区表
 

@@ -4,16 +4,17 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "boot_partab.h"
+#include "boot_ota_source.h"
 
 /*
- * TXZ升级配置
+ * OTA包配置
  * 
  * 压缩命令示例:
  * 7z a ota.txz ota.tar -mx9 -m0=LZMA2:d128k:fb273 -mmt-
  */
 #define TXZ_DICT_MAX        (128 * 1024)    /* XZ字典最大大小 (与压缩参数d128k匹配) */
-#define TXZ_INPUT_BUF_SIZE  (4096 * 4)      /* 输入缓冲区大小 (4KB) */
-#define TXZ_OUTPUT_BUF_SIZE (128 * 1024)    /* 输出缓冲区大小 (128KB) */
+#define TXZ_INPUT_BUF_SIZE  (4096 * 4)      /* 输入缓冲区大小 (16KB) */
+#define TXZ_OUTPUT_BUF_SIZE (32 * 1024)     /* 输出缓冲区大小 (32KB, 降低boot峰值内存占用) */
 
 /*
  * TAR文件类型
@@ -60,10 +61,14 @@ typedef union {
  * OTA文件映射信息
  */
 typedef struct {
-    const char  *path_match;    /* 文件路径匹配模式 (如 "*.bin") */
+    char        path_match[160]; /* 包内文件路径 */
     uint32_t    part_base;      /* 目标分区基址 */
     uint32_t    part_size;      /* 目标分区大小 */
     uint32_t    file_size;      /* 实际文件大小 (输出) */
+    uint8_t     expected_md5[16]; /* manifest 中声明的 MD5 */
+    bool        matched;        /* 包内是否找到该文件 */
+    bool        verified;       /* 是否已经完成并通过 MD5 校验 */
+    bool        written;        /* 是否已经完整写入 */
 } ota_file_t;
 
 #define MAX_OTA_FILES   8
@@ -72,25 +77,22 @@ typedef struct {
  * OTA升级参数
  */
 typedef struct {
-    uint32_t    src_addr;       /* 源数据地址 (txz包) */
+    uint32_t    src_addr;       /* 源数据地址 (tar/txz包) */
     uint32_t    src_size;       /* 源数据大小 */
-    ota_file_t  files[MAX_OTA_FILES + 1];   /* 文件映射表 (最后一项为空) */
+    uint32_t    file_count;     /* 需写入文件数量 */
+    ota_file_t  files[MAX_OTA_FILES];   /* 文件映射表 */
 } ota_param_t;
 
 /*
- * TXZ升级
+ * OTA升级
  * @param cfg boot配置
- * @param ota_part OTA分区 (包含txz数据)
+ * @param ota_part OTA分区 (包含tar/txz数据)
  * @param target_slot 目标槽位
  * @return 0成功，其他失败
  */
 int boot_ota_txz_update(boot_config_t *cfg, partition_t *ota_part);
-
-/*
- * 设置文件映射
- * 配置哪些文件写到哪个分区
- */
-int boot_ota_set_file_map(ota_param_t *param, boot_config_t *cfg);
+int boot_ota_txz_update_from_source(boot_config_t *cfg,
+                                    boot_ota_source_t *source,
+                                    uboot_ota_failure_info_t *failure);
 
 #endif /* __BOOT_OTA_H__ */
-

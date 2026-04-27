@@ -244,6 +244,8 @@ void test_getcwd(void)
 
 static int fs_init(void)
 {
+    int ret;
+
 #ifdef CONFIG_BOARD_ARCS_EVB
     lisa_sdio_pinmux();
 #endif
@@ -255,20 +257,20 @@ static int fs_init(void)
 #endif
     lsfs_init();
 
-    int ret = lsfs_mount(&s_lsfs_mnt);
+    /*
+     * stdio_func uses the TF card as disposable test media. Reset the FAT
+     * volume on every run so leftover state from earlier jobs does not affect
+     * rename/remove assertions.
+     */
+    ret = lsfs_mkfs(s_lsfs_mnt.type, &s_lsfs_mnt.mnt_point[1], NULL, 0);
     if (ret != 0) {
-        CLOG("No file system, try reformatting, mount ret: %d", ret);
-        ret = lsfs_mkfs(s_lsfs_mnt.type, &s_lsfs_mnt.mnt_point[1], NULL, 0);
-        if (ret == 0) {
-            CLOG("mkfs success, retry mount");
-            ret = lsfs_mount(&s_lsfs_mnt);
-        } else {
-            CLOG("mkfs failed, ret: %d", ret);
-        }
+        CLOG("Failed to format filesystem: %d", ret);
+        return ret;
     }
 
+    ret = lsfs_mount(&s_lsfs_mnt);
     if (ret != 0) {
-        CLOG("Failed to mount filesystem: %d", ret);
+        CLOG("Failed to mount filesystem after mkfs: %d", ret);
         return ret;
     }
 

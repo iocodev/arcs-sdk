@@ -4,12 +4,36 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+#ifndef CONFIG_MEM_FLASH_BASE
+#define CONFIG_MEM_FLASH_BASE 0x30000000UL
+#endif
+
+#ifndef CONFIG_BOOT_FLASH_SIZE
+#define CONFIG_BOOT_FLASH_SIZE 0x2000UL
+#endif
+
+#ifndef CONFIG_BOOT_PARTAB_SIZE
+#define CONFIG_BOOT_PARTAB_SIZE 0x1000UL
+#endif
+
 /*
- * Boot配置区域地址 (紧跟boot后面，地址写死)
- * TODO: 根据实际linker配置调整
+ * OTA partab occupies the last flash page in the reserved boot area so the
+ * application image still starts at CONFIG_BOOT_FLASH_SIZE.
  */
-#define BOOT_CONFIG_BASE        0x3000F000
-#define BOOT_CONFIG_SIZE        0x1000      /* 4KB */
+#define BOOT_CONFIG_SIZE        CONFIG_BOOT_PARTAB_SIZE
+#define BOOT_CONFIG_BASE        (CONFIG_MEM_FLASH_BASE + CONFIG_BOOT_FLASH_SIZE - BOOT_CONFIG_SIZE)
+
+#if (BOOT_CONFIG_SIZE % 4096) != 0
+#error "BOOT_CONFIG_SIZE must be 4KB aligned"
+#endif
+
+#if CONFIG_BOOT_FLASH_SIZE < BOOT_CONFIG_SIZE
+#error "CONFIG_BOOT_FLASH_SIZE must reserve at least one page for boot partab"
+#endif
+
+#if (BOOT_CONFIG_BASE % 4096) != 0
+#error "BOOT_CONFIG_BASE must be 4KB aligned"
+#endif
 
 #define PARTAB_MAGIC            0x50415254  /* "PART" */
 #define PARTAB_VERSION          0x0001
@@ -57,9 +81,9 @@ typedef struct {
     uint32_t    size;                   /* 结构体大小 */
     uint32_t    crc32;                  /* CRC校验 (计算时此字段置0) */
     
-    /* EasyFlash 配置 */
-    uint32_t    easyflash_base;         /* EasyFlash 起始地址 */
-    uint32_t    easyflash_size;         /* EasyFlash 大小 */
+    /* Boot control store 配置 */
+    uint32_t    control_store_base;     /* control store 起始地址 */
+    uint32_t    control_store_size;     /* control store 大小 */
     
     /* 启动方案配置 */
     uint8_t     boot_scheme;            /* 启动方案: BOOT_SCHEME_AB 或 BOOT_SCHEME_OTA */
@@ -81,12 +105,11 @@ typedef enum {
 } boot_slot_t;
 
 /*
- * 启动模式 (EasyFlash中存储)
+ * 启动模式
  */
 typedef enum {
     BOOT_MODE_NORMAL = 0,               /* 正常引导 */
-    BOOT_MODE_UPDATE_TXZ,               /* txz压缩升级 */
-    BOOT_MODE_UPDATE_RAW,               /* 原始镜像升级 */
+    BOOT_MODE_UPDATE = 1,               /* OTA 升级（自动识别 tar/txz 格式） */
 } boot_mode_t;
 
 /*

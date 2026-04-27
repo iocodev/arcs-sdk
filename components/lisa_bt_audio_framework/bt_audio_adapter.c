@@ -228,6 +228,8 @@ static uint8_t bt_audio_adapter_handle_data(void *data)
     
     if (g_event_ops && g_event_ops->bt_event_rcv_data) {
         g_event_ops->bt_event_rcv_data(pkt_data, pkt_len);
+    } else {
+        LISA_LOGW(TAG, "No event handler for received data");
     }
 
     return 0;
@@ -281,7 +283,7 @@ int bt_audio_adapter_send_frames(uint8_t conidx, const uint8_t *data,
     }
     
     if (g_current_profile == BT_PROFILE_A2DP) {
-        extern uint8_t app_a2dp_send_media_to_peer(uint8_t conidx, uint8_t frame_num, 
+        extern void app_a2dp_send_media_to_peer(uint8_t conidx, uint8_t frame_num, 
                                                     uint16_t len, uint8_t *data);
         
 #if BT_MUSIC_PRESENT
@@ -327,7 +329,7 @@ int bt_audio_adapter_start_audio_stream(bt_audio_profile_e profile)
     /* 根据 profile 类型调用对应的启动函数 */
     if (profile == BT_PROFILE_A2DP) {
         /* A2DP Source: 启动音乐流 */
-        extern uint8_t app_a2dp_start(uint8_t conidx);
+        extern void app_a2dp_start(uint8_t conidx);
         app_a2dp_start(conidx);
         LISA_LOGI(TAG, "A2DP stream start requested");
         

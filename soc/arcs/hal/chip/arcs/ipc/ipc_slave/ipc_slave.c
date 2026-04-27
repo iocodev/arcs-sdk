@@ -34,7 +34,9 @@
 #ifdef CFG_AMP_IPC_MRPC_SERVER_UTILS_M2S
 #include "mrpc_utils_m2s_api_server.h"
 #endif
+#ifdef CONFIG_PM
 #include "pm_impl.h"
+#endif
 #include "vrtc.h"
 
 static struct ipc_ccb *slave_msg_ccb;

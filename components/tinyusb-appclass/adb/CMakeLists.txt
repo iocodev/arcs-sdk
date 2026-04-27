@@ -15,6 +15,8 @@ if (DEFINED CONFIG_ADB)
     listenai_library_sources_ifdef(
         CONFIG_ADB_SYNC
         adb_sync.c
+        adb_sync_stage.c
+        adb_sync_metadata.c
         adb_sync_ext_disk.c
     )
 
@@ -23,5 +25,13 @@ if (DEFINED CONFIG_ADB)
         adb_reboot.c
     )
 
-    listenai_include_directories(./)
+    listenai_include_directories(
+        ./
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../modules/tinyusb/src
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../modules/tinyusb/src/device
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../modules/fs/lsfs
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../modules/fs/disk/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../modules/fs/port/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../system/uboot/src
+    )
 endif()

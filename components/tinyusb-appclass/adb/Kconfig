@@ -9,7 +9,7 @@ config ADB
 config ADB_MAX_PAYLOAD_SIZE
 	int "adb max payload size"
 	default 51200
-	range 1024 65536
+	range 1024 1048576
 
 config ADB_TASK_PRIORITY
 	int "adb task priority"
@@ -52,6 +52,7 @@ config ADB_SHELL_EARLY_LOG_SIZE
 
 config ADB_PUSH_PULL_DEFAULT_ROOT
 	string "adb push/pull default root"
+	default "/SD:/adb/" if BOOT_ADB_SYNC
 	default "/RAM:/adb/"
 	depends on ADB_SYNC
 

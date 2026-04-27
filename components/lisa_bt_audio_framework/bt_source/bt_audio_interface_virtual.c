@@ -34,6 +34,7 @@
 #include "semphr.h"
 #include <string.h>
 #include <stdlib.h>
+#include "sysutils.h"
 
 #define TAG "BT_VINTF"
 
@@ -92,7 +93,7 @@ typedef struct {
     uint8_t current_volume;                  /* 当前音量 (0-100) */
 } bt_vintf_context_t;
 
-static bt_vintf_context_t g_vintf_ctx = {0};
+__psram_data__ static bt_vintf_context_t g_vintf_ctx = {0};
 
 
 static void vintf_on_bt_start(aud_codec_info_t codec_info);
@@ -222,6 +223,8 @@ static bt_audio_error_t bt_vintf_create_uplink_session(bt_audio_codec_type_t cod
     // 在link层调用CVSD的编解码，应用层不需要进行处理
     if (codec == BT_CODEC_CVSD)
         g_vintf_ctx.playback_is_passthrough = true;
+    else
+        g_vintf_ctx.playback_is_passthrough = false;
     
     /* 创建上行session（CAPTURE方向：录音→编码→发送）*/
     bt_audio_session_config_t session_config = {
@@ -293,6 +296,8 @@ static bt_audio_error_t bt_vintf_create_downlink_session(bt_audio_codec_type_t c
     // 在link层调用CVSD的编解码，应用层不需要进行处理
     if (codec == BT_CODEC_CVSD)
         g_vintf_ctx.capture_is_passthrough = true;
+    else
+        g_vintf_ctx.capture_is_passthrough = false;
     
     /* 创建下行session（PLAYBACK方向：接收→解码→回调）*/
     bt_audio_session_config_t session_config = {
@@ -442,12 +447,13 @@ static void vintf_on_bt_start(aud_codec_info_t codec_info)
         }
     }
     
-    if (g_vintf_ctx.open_complete_callback)
-        g_vintf_ctx.open_complete_callback(format);
-
     /* 设置为OPENED状态 */
     g_vintf_ctx.state = VINTF_STATE_OPENED;
     g_vintf_ctx.session_ready = true;
+    
+    if (g_vintf_ctx.open_complete_callback)
+        g_vintf_ctx.open_complete_callback(format);
+
     LISA_LOGI(TAG, "Profile opened: state=OPENED");
 }
 

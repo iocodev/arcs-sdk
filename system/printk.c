@@ -1,16 +1,21 @@
 /*
  * printk.c - Kernel debug output
  *
- * printk/vprintk output through stdout (same backend as printf).
- * The underlying output goes through console_write() via newlib _write_r().
+ * Uses vsnprintf + console_write to avoid the heavy stack usage of
+ * newlib's vprintf/vfprintf (which allocates ~1 KB FILE buffer on stack).
  */
 
 #include <stdio.h>
 #include <stdarg.h>
 
-#include "tinyprintf.h"
+#if CONFIG_CONSOLE
+#include "console.h"
+#endif
+
+#define PRINTK_BUF_SIZE 256
 
 #if defined(CFG_AMP_IPC) && defined(CFG_AMP_IPC_SLAVE) && defined(CONFIG_ARCS_HAL_IPC_PRINT)
+#include "tinyprintf.h"
 extern int32_t ipc_slave_print(char *string, int32_t len);
 
 struct ipc_print_buffer {
@@ -49,17 +54,27 @@ static int tfp_try_ipc_output(const char *fmt, va_list ap)
 
 int vprintk(const char *format, va_list args)
 {
-    vprintf(format, args);
-    return 0;
+    char buf[PRINTK_BUF_SIZE];
+    int len = vsnprintf(buf, sizeof(buf), format, args);
+    if (len > 0) {
+        if (len >= (int)sizeof(buf))
+            len = sizeof(buf) - 1;
+#if CONFIG_CONSOLE
+        console_write(buf, len);
+#elif defined(CFG_AMP_IPC) && defined(CFG_AMP_IPC_SLAVE) && defined(CONFIG_ARCS_HAL_IPC_PRINT)
+        ipc_slave_print(buf, len);
+#endif
+    }
+    return len;
 }
 
 int printk(const char *format, ...)
 {
     va_list args;
     va_start(args, format);
-    vprintf(format, args);
+    int len = vprintk(format, args);
     va_end(args);
-    return 0;
+    return len;
 }
 
 void tfp_vprintf(const char *fmt, va_list ap)

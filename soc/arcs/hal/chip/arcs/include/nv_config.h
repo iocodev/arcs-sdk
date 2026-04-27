@@ -24,7 +24,7 @@
 #define FLASH_NOR_OTP_NV_BASE_ADDR (CMN_FLASH_REGION + 0x200000)
 #endif
 #define FLASH_OTP_NV_LENGTH   512
-#define FIXZONE_NV_BASE_ADDR  0x301FF000
+
 #define WF_PPA_CAP_BITS_MASK       0x1f
 #define WF_PPA_CAP_BITS_WIDTH         5
 #define WF_PPA_CAP_0_BIT_OFFSET      16
@@ -52,6 +52,31 @@
 #define XO24M_CAP_DIM                  1
 #define EFUSE_NV_SLOT0_ADDR    64
 #define EFUSE_NV_SLOT1_ADDR    68
+
+#ifndef FLASH_WF_MFG_CONF_BASE_ADDR
+#define FLASH_WF_MFG_CONF_BASE_ADDR     0
+#endif
+#ifndef WIFI_RF_SET_GOLDEN
+#define WIFI_RF_SET_GOLDEN              0
+#endif
+#ifndef XO_CAP_GOLDEN_VAL
+#define XO_CAP_GOLDEN_VAL               0
+#endif
+#ifndef PWR_OFFSET_LOW_GOLDEN_VAL
+#define PWR_OFFSET_LOW_GOLDEN_VAL       0
+#endif
+#ifndef PWR_OFFSET_MID_GOLDEN_VAL
+#define PWR_OFFSET_MID_GOLDEN_VAL       0
+#endif
+#ifndef PWR_OFFSET_HIGH_GOLDEN_VAL
+#define PWR_OFFSET_HIGH_GOLDEN_VAL      0
+#endif
+#ifndef RSSI_OFFSET_DSSS_GOLDEN_VAL
+#define RSSI_OFFSET_DSSS_GOLDEN_VAL     0
+#endif
+#ifndef RSSI_OFFSET_OFDM_GOLDEN_VAL
+#define RSSI_OFFSET_OFDM_GOLDEN_VAL     0
+#endif
 #ifndef MAC2STR
 #define MAC2STR(a) (a)[0], (a)[1], (a)[2], (a)[3], (a)[4], (a)[5]
 #define MACSTR "%02x:%02x:%02x:%02x:%02x:%02x"
@@ -170,4 +195,7 @@ extern int8_t nv_fixzone_load_rf_config(void);
 extern int8_t nv_reset_rf_config(void);
 extern int8_t nv_selfcali_erase_otp(void);
 extern int8_t nv_selfcali_get_otp_flag(uint32_t *flag);
+
+uint32_t nv_fixzone_get_wf_conf_base_addr(void);
+
 #endif//_NV_CONFIG_H_

@@ -35,6 +35,8 @@
         PROVIDE(_boot_f_ramcode_start = .);
         KEEP(* (.boot_f.ramcode))
         KEEP(* (.boot_f.ramcode.*))
+        *libc.a:libc_a-rand.o(.text .text.* .stext .stext.*)
+        *libc_nano.a:libc_a-rand.o(.text .text.* .stext .stext.*)
         * (.ramcode)
 
         /* Early init HAL sources compiled directly (not via libarcs-hal.a) */
@@ -50,6 +52,8 @@
         PROVIDE(_boot_f_data_start = .);
         KEEP(* (.boot_f.data))
         KEEP(* (.boot_f.data.*))
+        *libc.a:libc_a-impure.o(.data .data.* .sdata .sdata.*)
+        *libc_nano.a:libc_a-impure.o(.data .data.* .sdata .sdata.*)
         * (.data)
         * (.sdata .sdata.*)
         * (.rodata .rodata.*)
@@ -68,6 +72,8 @@
         PROVIDE(_boot_f_bss_start = .);
         KEEP(* (.boot_f.bss))
         KEEP(* (.boot_f.bss.*))
+        *libc.a:libc_a-impure.o(.bss .bss.* .sbss .sbss.* COMMON)
+        *libc_nano.a:libc_a-impure.o(.bss .bss.* .sbss .sbss.* COMMON)
         * (.bss)
         * (.sbss .sbss.*)
         . = ALIGN(4);

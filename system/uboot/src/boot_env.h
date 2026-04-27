@@ -26,10 +26,10 @@
 
 /*
  * 初始化启动环境
- * @param ef_base EasyFlash起始地址 (从boot_config读取)
+ * @param store_base control store 起始地址 (从boot_config读取)
  * @return 0成功，其他失败
  */
-int boot_env_init(uint32_t ef_base);
+int boot_env_init(uint32_t store_base);
 
 /*
  * 获取启动模式
@@ -37,9 +37,20 @@ int boot_env_init(uint32_t ef_base);
 boot_mode_t boot_env_get_mode(void);
 
 /*
+ * 是否处于升级模式
+ */
+bool boot_env_is_update_mode(void);
+
+/*
  * 设置启动模式
  */
 int boot_env_set_mode(boot_mode_t mode);
+
+/*
+ * 进入升级/正常模式
+ */
+int boot_env_enter_update_mode(void);
+int boot_env_enter_normal_mode(void);
 
 /*
  * 获取当前活动槽位
@@ -53,4 +64,3 @@ int boot_env_set_active_slot(boot_slot_t slot);
 
 
 #endif /* __BOOT_ENV_H__ */
-

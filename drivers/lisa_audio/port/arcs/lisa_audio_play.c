@@ -312,6 +312,34 @@ static void play_event_callback(uint32_t event, uint32_t user)
     portYIELD_FROM_ISR(yield);
 }
 
+static void arcs_audio_play_release_runtime(lisa_audio_play_priv_t *priv)
+{
+    if (priv == NULL) {
+        return;
+    }
+
+    if (priv->play_queue) vQueueDelete(priv->play_queue);
+    if (priv->free_queue) vQueueDelete(priv->free_queue);
+    if (priv->event) vEventGroupDelete(priv->event);
+    if (priv->buffer_pool) lisa_mem_free(priv->buffer_pool);
+#if defined(CONFIG_LISA_AUDIO_PLAY_ECHO_ENABLE) || defined(CONFIG_LISA_AUDIO_PLAY_SOFT_ECHO)
+    if (priv->echo_fifo) {
+        if (priv->echo_fifo[0]) {
+            lisa_mem_free(priv->echo_fifo[0]);
+        }
+        lisa_mem_free(priv->echo_fifo);
+    }
+#endif
+
+    priv->play_queue = NULL;
+    priv->free_queue = NULL;
+    priv->event = NULL;
+    priv->buffer_pool = NULL;
+#if defined(CONFIG_LISA_AUDIO_PLAY_ECHO_ENABLE) || defined(CONFIG_LISA_AUDIO_PLAY_SOFT_ECHO)
+    priv->echo_fifo = NULL;
+#endif
+}
+
 int arcs_audio_play_config(lisa_audio_play_priv_t *priv, const lisa_audio_play_config_t *config)
 {
     int ret = 0;
@@ -417,26 +445,7 @@ int arcs_audio_play_config(lisa_audio_play_priv_t *priv, const lisa_audio_play_c
     priv->buffer_samples = config->buffer_samples * MONO_CHANNELS;
     priv->buffer_size = priv->buffer_samples * (uint8_t)config->format.sample_bits;
 
-    if (priv->play_queue) vQueueDelete(priv->play_queue);
-    if (priv->free_queue) vQueueDelete(priv->free_queue);
-    if (priv->event) vEventGroupDelete(priv->event);
-    if (priv->buffer_pool) lisa_mem_free(priv->buffer_pool);
-#if defined(CONFIG_LISA_AUDIO_PLAY_ECHO_ENABLE) || defined(CONFIG_LISA_AUDIO_PLAY_SOFT_ECHO)
-    if (priv->echo_fifo) {
-        if (priv->echo_fifo[0]) {
-            lisa_mem_free(priv->echo_fifo[0]);
-        }
-        lisa_mem_free(priv->echo_fifo);
-    }
-#endif
-
-    priv->play_queue = NULL;
-    priv->free_queue = NULL;
-    priv->event = NULL;
-    priv->buffer_pool = NULL;
-#if defined(CONFIG_LISA_AUDIO_PLAY_ECHO_ENABLE) || defined(CONFIG_LISA_AUDIO_PLAY_SOFT_ECHO)
-    priv->echo_fifo = NULL;
-#endif
+    arcs_audio_play_release_runtime(priv);
 
     const uint32_t pool_alignment = 32;
     const uint32_t pool_size = priv->buffer_count * priv->buffer_size;

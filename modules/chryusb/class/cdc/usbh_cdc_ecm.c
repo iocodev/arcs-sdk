@@ -196,7 +196,11 @@ get_mac:
 
     USB_LOG_INFO("Register CDC ECM Class:%s\r\n", hport->config.intf[intf].devname);
 
+#ifdef CONFIG_USBHOST_PLATFORM_CDC_ECM
     usbh_cdc_ecm_run(cdc_ecm_class);
+#else
+    USB_LOG_INFO("CDC ECM netif binding disabled, skip platform netif run\r\n");
+#endif
     return ret;
 }
 
@@ -222,7 +226,9 @@ static int usbh_cdc_ecm_disconnect(struct usbh_hubport *hport, uint8_t intf)
         if (hport->config.intf[intf].devname[0] != '\0') {
             usb_osal_thread_schedule_other();
             USB_LOG_INFO("Unregister CDC ECM Class:%s\r\n", hport->config.intf[intf].devname);
+#ifdef CONFIG_USBHOST_PLATFORM_CDC_ECM
             usbh_cdc_ecm_stop(cdc_ecm_class);
+#endif
         }
 
         memset(cdc_ecm_class, 0, sizeof(struct usbh_cdc_ecm));

@@ -104,7 +104,7 @@ static void hfp_disconnect_cmp(uint8_t conidx, uint16_t status);
 void hfp_aud_start_ind(uint8_t conidx, uint16_t codec, uint16_t status);
 void hfp_aud_stop_ind(uint8_t conidx, uint16_t conhdl, uint16_t reason);
 static void hfp_receive_media_from_peer(uint8_t conidx, uint8_t pkt_sta, uint16_t len, uint8_t *data);
-static void hfp_send_media_cmp(uint8_t conidx, uint16_t status, uint8_t *data);
+static void hfp_send_media_cmp(uint8_t conidx, uint8_t status, uint8_t *data);
 static void hfp_status_ind(uint8_t conidx, uint8_t req_type, uint8_t status_type, uint16_t val);
 static void hfp_call_ind(uint8_t conidx, uint8_t req_type, uint8_t call_type, uint8_t call_idx);
 #endif
@@ -777,7 +777,7 @@ static void hfp_receive_media_from_peer(uint8_t conidx, uint8_t pkt_sta, uint16_
 /**
  * @brief HFP 音频发送完成回调
  */
-static void hfp_send_media_cmp(uint8_t conidx, uint16_t status, uint8_t *data)
+static void hfp_send_media_cmp(uint8_t conidx, uint8_t status, uint8_t *data)
 {
     bt_stack_if_env_tag_t *stack_env = bt_stack_if_get_env();
     if(stack_env->bt_call_send_cnt > 0)

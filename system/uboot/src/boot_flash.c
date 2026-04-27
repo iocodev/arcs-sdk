@@ -6,15 +6,26 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdio.h>
+#include <string.h>
 
 #ifndef ARRAY_SIZE
 #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
 #endif
 
+#define __boot_flash_ramcode__ __attribute__((section(".boot_f.ramcode")))
+
+/* 单次擦除粒度：boot 看门狗配置 int_time_15 @ 32kHz 约 1s，必须比这小不少。
+ * 16KB 在典型 NOR flash 上约 4 个 4KB sector，耗时百毫秒量级，留足余量；
+ * 更小粒度 session 进出占比会过高。 */
+#define BOOT_FLASH_ERASE_CHUNK (16U * 1024U)
+
+extern int boot_watchdog_feed(void);
+
 static int boot_flash_register_set(uint32_t addr, uint32_t data_in, uint32_t data_mask, uint32_t *data_out);
 static int boot_flash_register_get(uint32_t addr, uint32_t *data_out);
 
 static bool boot_flash_auto_unlock = true;
+static uint32_t boot_flash_session_depth;
 
 #if CONFIG_DUAL_FLASH
 static struct flash_status_register fl_status[2] = {0};
@@ -26,7 +37,8 @@ static FLASH_DEV flash_dev = {
     .base_addr = CMN_FLASHC_BASE,
     .d_width = 4,
     .sclk_div = 0xFF,        // divider is 1
-    .run_mod = RUN_WITH_INT, // RUN_WITH_INT//RUN_WITHOUT_INT
+    /* OTA erase/program runs under FreeRTOS in second stage; keep flash ops in a critical section. */
+    .run_mod = RUN_WITHOUT_INT,
     .timeout = 2000000,
     .addr_bytes = 3,
     .addr_auto = 0,
@@ -195,6 +207,29 @@ void boot_flash_lock_resume(void)
     }
 }
 
+void boot_flash_session_begin(void)
+{
+    if (boot_flash_session_depth == 0) {
+        boot_flash_lock_clear();
+        flash_write_protection_set(&flash_dev, false);
+    }
+
+    boot_flash_session_depth++;
+}
+
+void boot_flash_session_end(void)
+{
+    if (boot_flash_session_depth == 0) {
+        return;
+    }
+
+    boot_flash_session_depth--;
+    if (boot_flash_session_depth == 0) {
+        flash_write_protection_set(&flash_dev, true);
+        boot_flash_lock_resume();
+    }
+}
+
 bool boot_flash_auto_unlock_mode_set(bool m)
 {
     boot_flash_auto_unlock = m;
@@ -205,6 +240,15 @@ bool boot_flash_auto_unlock_mode_set(bool m)
 bool boot_flash_auto_unlock_mode_get(void)
 {
     return boot_flash_auto_unlock;
+}
+
+__boot_flash_ramcode__ void boot_flash_read(uint8_t *src, uint8_t *dst, uint32_t size)
+{
+    if (src == NULL || dst == NULL || size == 0) {
+        return;
+    }
+
+    memcpy(dst, src, size);
 }
 
 int boot_flash_id_get(uint32_t *id)
@@ -237,26 +281,53 @@ int boot_flash_size_get(uint32_t *size)
     return 0;
 }
 
-int boot_flash_write(uint8_t *addr, uint8_t *data, uint32_t size)
+__boot_flash_ramcode__ int boot_flash_write(uint8_t *addr, uint8_t *data, uint32_t size)
 {
     int r;
-    boot_flash_lock_clear();
-    flash_write_protection_set(&flash_dev, false);
+    bool own_session = (boot_flash_session_depth == 0);
+
+    boot_watchdog_feed();
+
+    if (own_session) {
+        boot_flash_session_begin();
+    }
     r = flash_write(&flash_dev, (off_t)(addr - 0x30000000), data, size);
-    flash_write_protection_set(&flash_dev, true);
-    boot_flash_lock_resume();
+    if (own_session) {
+        boot_flash_session_end();
+    }
 
     return r;
 }
 
-int boot_flash_erase(uint8_t *addr, uint32_t size)
+__boot_flash_ramcode__ int boot_flash_erase(uint8_t *addr, uint32_t size)
 {
-    int r;
-    boot_flash_lock_clear();
-    flash_write_protection_set(&flash_dev, false);
-    r = flash_erase(&flash_dev, (off_t)(addr - 0x30000000), size);
-    flash_write_protection_set(&flash_dev, true);
-    boot_flash_lock_resume();
+    int r = 0;
+    bool own_session = (boot_flash_session_depth == 0);
+
+    /* 大块擦除（几 MB 级别 app 分区）需要分段喂狗：以 sector 粒度循环，
+     * 每轮重进 flash session，途中可以安全调用 boot_watchdog_feed（不在
+     * flash session 内，指令取自 flash 没问题）。 */
+    uint32_t erased = 0;
+    while (erased < size) {
+        uint32_t chunk = size - erased;
+        if (chunk > BOOT_FLASH_ERASE_CHUNK) {
+            chunk = BOOT_FLASH_ERASE_CHUNK;
+        }
+
+        boot_watchdog_feed();
+
+        if (own_session) {
+            boot_flash_session_begin();
+        }
+        r = flash_erase(&flash_dev, (off_t)(addr + erased - 0x30000000), chunk);
+        if (own_session) {
+            boot_flash_session_end();
+        }
+        if (r != 0) {
+            break;
+        }
+        erased += chunk;
+    }
 
     return r;
 }

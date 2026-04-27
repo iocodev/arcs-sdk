@@ -217,7 +217,7 @@ int acomp_xtts_stop(void)
     }
 
     ret = acomp_ipc_build_frame_send_sync(xtts_handle->dev_index, ACOMP_CONTEXT_IPC_GLB_CONTROL | IPC_HEADER_REQ_REPALY,
-                                          ACOMP_IPC_CMD_STOP, 0, NULL, 0);
+                                          ACOMP_IPC_CMD_ABORT, 0, NULL, 0);
     if (ret != ACOMP_ERR_OK) {
         LISA_LOGE(TAG, "acomp xtts stop failed!");
     }
@@ -407,9 +407,8 @@ int acomp_xtts_stream_ch_disable(int chn)
         return ACOMP_ERR_INVALID_ARG;
     }
 
-    ret = acomp_stream_ipc_channel_destroy(chn);
+    ret = acomp_stream_ipc_channel_destroy(xtts_handle->stream, xtts_handle->dev_index, (uint32_t)chn);
     LISA_LOGI(TAG, "acomp_xtts_stream_ch_disable chn index(%d),ret(%d)", chn, ret);
-    xtts_handle->stream->ch[chn] = NULL;
     return ret;
 }
 

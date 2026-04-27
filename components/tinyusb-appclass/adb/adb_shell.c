@@ -392,6 +392,15 @@ static int adb_shell_write_datas(const char *data, int size)
     return size;
 }
 
+void adb_shell_flush(void)
+{
+    if (curr_service == NULL || curr_service->data == NULL) {
+        return;
+    }
+
+    shell_task_flush_tx(curr_service->data);
+}
+
 static int adb_shell_write(struct adb_service *s, adb_packet_t *p)
 {
     struct adb_shell_context *ctx = s->data;

@@ -99,6 +99,9 @@ int boot_recovery_hardware_enter(void)
     boot_flash_lock_clear();
     int r = boot_config_save();
     boot_flash_lock_resume();
+    if (r != 0) {
+        boot_config_set_recover(false);
+    }
 
     return r;
 }
@@ -109,6 +112,9 @@ int boot_recovery_hardware_exit(void)
     boot_flash_lock_clear();
     int r = boot_config_save();
     boot_flash_lock_resume();
+    if (r != 0) {
+        boot_config_set_recover(true);
+    }
 
     return r;
 }
